@@ -101,8 +101,8 @@ test('en el celular, el título del hero son tres renglones con los dos de abajo
   expect(renglones[0].der).toBeLessThan(330)
 })
 
-// En el Inicio del celular el encabezado va sobre la crema, sin la línea de abajo hasta que la página baja
-test('en el celular, el encabezado del Inicio no lleva la línea hasta bajar', async ({ page }) => {
+// En el Inicio del celular el encabezado va sobre la crema y sin la línea de abajo, tampoco al bajar
+test('en el celular, el encabezado del Inicio no lleva la línea', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   const header = page.locator('header').first()
@@ -112,5 +112,6 @@ test('en el celular, el encabezado del Inicio no lleva la línea hasta bajar', a
     'rgb(250, 245, 235)',
   )
   await page.mouse.wheel(0, 600)
-  await expect.poll(borde).not.toBe('rgba(0, 0, 0, 0)')
+  await page.waitForTimeout(300)
+  expect(await borde()).toBe('rgba(0, 0, 0, 0)')
 })
