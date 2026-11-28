@@ -93,10 +93,10 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Celular y tablet: el dibujo entre el título y el panel. Su fondo blanco toma el color de la crema */}
+        {/* Celular y tablet: el dibujo entre el título y el panel. Su fondo blanco toma el color de la crema: se funde el dibujo entero, no la imagen y el video por separado, porque si no la imagen quieta se ve a través del video */}
         <div
           aria-hidden
-          className="-mx-4 w-[calc(100%+32px)] md:-mx-6 md:w-[calc(100%+48px)] lg:hidden [&_img]:mix-blend-multiply [&_video]:mix-blend-multiply"
+          className="-mx-4 w-[calc(100%+32px)] md:-mx-6 md:w-[calc(100%+48px)] mix-blend-multiply lg:hidden"
         >
           <AngloEnMovimiento variante="celular" />
         </div>

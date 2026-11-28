@@ -115,3 +115,24 @@ test('en el celular, el encabezado del Inicio no lleva la línea', async ({ page
   await page.waitForTimeout(300)
   expect(await borde()).toBe('rgba(0, 0, 0, 0)')
 })
+
+// En el celular el dibujo se funde con la crema entero: si la imagen quieta y el video se fundieran por
+// separado, la imagen se vería a través del video y el dibujo quedaría doble (28/11/2026)
+test('en el celular, la imagen quieta no se ve a través del video del Anglo', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const video = page.getByTestId('anglo-video-celular')
+  await expect(video).toBeAttached()
+  const modos = await video.evaluate((v) => {
+    const capas = [v, v.parentElement!.querySelector('img')!]
+    let envoltorio: HTMLElement | null = v.parentElement
+    while (envoltorio && getComputedStyle(envoltorio).mixBlendMode === 'normal')
+      envoltorio = envoltorio.parentElement
+    return {
+      capas: capas.map((c) => getComputedStyle(c).mixBlendMode),
+      envoltorio: envoltorio && getComputedStyle(envoltorio).mixBlendMode,
+    }
+  })
+  expect(modos.capas).toEqual(['normal', 'normal'])
+  expect(modos.envoltorio).toBe('multiply')
+})
