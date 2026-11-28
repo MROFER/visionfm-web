@@ -41,7 +41,7 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
   return (
     <section
       aria-label="Visión FM 96.5"
-      className="relative isolate overflow-hidden bg-blanco text-marino"
+      className="relative isolate overflow-hidden bg-blanco text-marino max-lg:bg-crema"
     >
       {/* Web: el dibujo del Anglo en movimiento lento, con más agua abajo para llenar el hueco debajo de los botones */}
       <div
@@ -51,22 +51,30 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
         <AngloEnMovimiento variante="web" prioridad />
       </div>
 
-      <div className="contenedor relative flex flex-wrap items-center gap-x-14 gap-y-8 pt-10 pb-8 md:pt-16 md:pb-14 lg:min-h-[max(600px,calc(100svh-103px))] lg:items-start lg:pt-[83px] lg:pb-24">
+      <div
+        className={`contenedor relative flex flex-wrap items-center gap-x-14 gap-y-8 pt-10 pb-8 md:pt-16 md:pb-14 lg:min-h-[max(600px,calc(100svh-103px))] lg:items-start lg:pt-[83px] lg:pb-24 ${children ? 'max-md:pb-0' : ''}`}
+      >
         <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-5 md:gap-6">
-          {/* Web y tablet: tres renglones a la izquierda. Celular (28/11/2026): dos renglones centrados que llenan
-              el ancho entre los márgenes, "Visión FM 96.5" y abajo "La radio de Fray Bentos" con Fray Bentos en
-              naranja, separados 8 px. La frase va justificada, de margen a margen como el título */}
-          <h1 className="m-0 font-[family-name:var(--fuente-destacada)] text-[44px] leading-[1.03] font-extrabold tracking-[-0.035em] max-md:text-center md:text-[64px] lg:text-[71px]">
-            <span className="block max-md:text-[length:min(calc((100vw-32px)*0.152),68px)] max-md:tracking-[-0.035em] max-md:whitespace-nowrap">
-              Visión FM 96.5
+          {/* Web y tablet: "Visión FM 96.5 / la radio de / Fray Bentos" a la izquierda. Celular (28/11/2026):
+              "La radio de / Fray Bentos / siempre con vos" en Montserrat, con los tamaños y el interlineado de
+              la imagen que eligió Maximiliano, a 37 px de cada borde (donde empieza y termina el texto del panel): "Fray Bentos" y "siempre con vos" llenan
+              el ancho y "La radio de" queda más corto. "Visión FM 96.5" sigue en el título para los buscadores,
+              sin verse. Cada renglón lleva su propio espaciado en em (heredado se volvería px) y se corre a la
+              izquierda lo que la letra trae de aire, para que la tinta empiece justo en el margen */}
+          <h1 className="m-0 font-[family-name:var(--fuente-destacada)] text-[44px] leading-[1.03] font-extrabold tracking-[-0.035em] max-md:mx-[21px] max-md:font-[family-name:var(--fuente-hero-celular)] max-md:leading-none max-md:font-bold md:text-[64px] lg:text-[71px]">
+            <span className="block max-md:sr-only">Visión FM 96.5</span>{' '}
+            <span className="block max-md:-ml-[0.08em] max-md:text-[length:calc(min(100vw-74px,406px)*0.1533)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap max-md:first-letter:uppercase">
+              la radio de
             </span>{' '}
-            <span className="block max-md:mt-2 max-md:text-[length:min(calc((100vw-32px)*0.1003),44px)] max-md:tracking-[-0.035em] max-md:whitespace-nowrap max-md:first-letter:uppercase">
-              <span className="md:block">la radio de</span>{' '}
-              <span className="max-md:text-acento md:block">Fray Bentos</span>
+            <span className="block max-md:mt-[-0.1502em] max-md:-ml-[0.08em] max-md:text-[length:calc(min(100vw-74px,406px)*0.18348)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap max-md:text-acento">
+              Fray Bentos
+            </span>{' '}
+            <span className="hidden max-md:mt-[-0.1242em] max-md:-ml-[0.01em] max-md:block max-md:text-[length:calc(min(100vw-74px,406px)*0.13193)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap">
+              siempre con vos
             </span>
           </h1>
-          {/* En web, una idea por renglón */}
-          <p className="m-0 max-w-[520px] text-[17px] leading-[1.5] text-pretty text-marino [text-shadow:0_0_10px_#fff,0_0_4px_#fff] max-md:text-justify md:text-xl lg:max-w-none">
+          {/* En web, una idea por renglón. En el celular no va: el título queda solo */}
+          <p className="m-0 max-w-[520px] text-[17px] leading-[1.5] text-pretty text-marino [text-shadow:0_0_10px_#fff,0_0_4px_#fff] max-md:hidden md:text-xl lg:max-w-none">
             <span className="lg:block">Escuchá la radio en vivo,</span>{' '}
             <span className="lg:block">
               leé las noticias de Fray{'\u00a0'}Bentos y Río{'\u00a0'}Negro
@@ -85,10 +93,10 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Celular y tablet: el dibujo entre los botones y el panel */}
+        {/* Celular y tablet: el dibujo entre el título y el panel. Su fondo blanco toma el color de la crema */}
         <div
           aria-hidden
-          className="-mx-4 w-[calc(100%+32px)] md:-mx-6 md:w-[calc(100%+48px)] lg:hidden"
+          className="-mx-4 w-[calc(100%+32px)] md:-mx-6 md:w-[calc(100%+48px)] lg:hidden [&_img]:mix-blend-multiply [&_video]:mix-blend-multiply"
         >
           <AngloEnMovimiento variante="celular" />
         </div>
@@ -119,7 +127,12 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
           </div>
           <ListaSiguientes siguientes={siguientes} hoy={hoy} claro />
         </div>
-        {children && <div className="w-full pt-3 md:hidden">{children}</div>}
+        {/* La crema termina en el panel: la publicidad ya va sobre blanco */}
+        {children && (
+          <div className="-mx-4 w-[calc(100%+32px)] bg-blanco px-4 pt-5 pb-8 md:hidden">
+            {children}
+          </div>
+        )}
       </div>
 
       <a

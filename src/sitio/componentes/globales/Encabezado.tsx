@@ -39,6 +39,7 @@ export function Encabezado({
   const [rutaAnterior, setRutaAnterior] = useState(ruta)
   const nav = useRef<HTMLElement>(null)
   const cierre = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const enInicio = ruta === '/'
 
   // Al navegar se cierra todo
   if (ruta !== rutaAnterior) {
@@ -82,7 +83,12 @@ export function Encabezado({
           className="fixed inset-0 z-[19] bg-tinta/60 lg:hidden"
         />
       )}
-      <header className="relative z-20 border-b-[3px] border-marino bg-blanco">
+      {/* En el Inicio del celular el encabezado va sobre la crema del hero y sin la línea de abajo, también al bajar */}
+      <header
+        className={`relative z-20 border-b-[3px] border-marino bg-blanco ${
+          enInicio ? 'max-lg:border-b-transparent max-lg:bg-crema' : ''
+        }`}
+      >
         {/* Web */}
         <div className="contenedor hidden items-center justify-between gap-4 py-2 lg:flex">
           <Link href="/" className="text-marino" aria-label="Visión FM 96.5, ir al inicio">
