@@ -66,7 +66,7 @@ for (const [ancho, movimiento, web, celular] of [
 }
 
 // En el celular el título es "La radio de / Fray Bentos / siempre con vos" (28/11/2026): un renglón cada uno,
-// a 26 px de cada borde; "Fray Bentos" y "siempre con vos" llegan al margen derecho y "La radio de" queda
+// a 37 px de cada borde; "Fray Bentos" y "siempre con vos" llegan al margen derecho y "La radio de" queda
 // más corto. "Visión FM 96.5" sigue en el título sin verse, y la frase no va
 test('en el celular, el título del hero son tres renglones con los dos de abajo a todo el ancho', async ({
   page,
@@ -94,11 +94,11 @@ test('en el celular, el título del hero son tres renglones con los dos de abajo
   expect(renglones).toHaveLength(3)
   for (const r of renglones) {
     expect(r.renglones).toBe(1)
-    expect(Math.abs(r.izq - 26)).toBeLessThan(5)
+    expect(Math.abs(r.izq - 37)).toBeLessThan(5)
   }
-  expect(Math.abs(renglones[1].der - 364)).toBeLessThan(6)
-  expect(Math.abs(renglones[2].der - 364)).toBeLessThan(6)
-  expect(renglones[0].der).toBeLessThan(330)
+  expect(Math.abs(renglones[1].der - 353)).toBeLessThan(6)
+  expect(Math.abs(renglones[2].der - 353)).toBeLessThan(6)
+  expect(renglones[0].der).toBeLessThan(320)
 })
 
 // En el Inicio del celular el encabezado va sobre la crema y sin la línea de abajo, tampoco al bajar

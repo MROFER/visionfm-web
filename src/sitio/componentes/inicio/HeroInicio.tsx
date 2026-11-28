@@ -57,19 +57,19 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
         <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-5 md:gap-6">
           {/* Web y tablet: "Visión FM 96.5 / la radio de / Fray Bentos" a la izquierda. Celular (28/11/2026):
               "La radio de / Fray Bentos / siempre con vos" en Montserrat, con los tamaños y el interlineado de
-              la imagen que eligió Maximiliano, a 26 px de cada borde: "Fray Bentos" y "siempre con vos" llenan
+              la imagen que eligió Maximiliano, a 37 px de cada borde (donde empieza y termina el texto del panel): "Fray Bentos" y "siempre con vos" llenan
               el ancho y "La radio de" queda más corto. "Visión FM 96.5" sigue en el título para los buscadores,
               sin verse. Cada renglón lleva su propio espaciado en em (heredado se volvería px) y se corre a la
               izquierda lo que la letra trae de aire, para que la tinta empiece justo en el margen */}
-          <h1 className="m-0 font-[family-name:var(--fuente-destacada)] text-[44px] leading-[1.03] font-extrabold tracking-[-0.035em] max-md:mx-2.5 max-md:font-[family-name:var(--fuente-hero-celular)] max-md:leading-none max-md:font-bold md:text-[64px] lg:text-[71px]">
+          <h1 className="m-0 font-[family-name:var(--fuente-destacada)] text-[44px] leading-[1.03] font-extrabold tracking-[-0.035em] max-md:mx-[21px] max-md:font-[family-name:var(--fuente-hero-celular)] max-md:leading-none max-md:font-bold md:text-[64px] lg:text-[71px]">
             <span className="block max-md:sr-only">Visión FM 96.5</span>{' '}
-            <span className="block max-md:-ml-[0.08em] max-md:text-[length:calc(min(100vw-52px,428px)*0.1533)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap max-md:first-letter:uppercase">
+            <span className="block max-md:-ml-[0.08em] max-md:text-[length:calc(min(100vw-74px,406px)*0.1533)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap max-md:first-letter:uppercase">
               la radio de
             </span>{' '}
-            <span className="block max-md:mt-[-0.1502em] max-md:-ml-[0.08em] max-md:text-[length:calc(min(100vw-52px,428px)*0.18348)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap max-md:text-acento">
+            <span className="block max-md:mt-[-0.1502em] max-md:-ml-[0.08em] max-md:text-[length:calc(min(100vw-74px,406px)*0.18348)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap max-md:text-acento">
               Fray Bentos
             </span>{' '}
-            <span className="hidden max-md:mt-[-0.1242em] max-md:-ml-[0.01em] max-md:block max-md:text-[length:calc(min(100vw-52px,428px)*0.13193)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap">
+            <span className="hidden max-md:mt-[-0.1242em] max-md:-ml-[0.01em] max-md:block max-md:text-[length:calc(min(100vw-74px,406px)*0.13193)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap">
               siempre con vos
             </span>
           </h1>
