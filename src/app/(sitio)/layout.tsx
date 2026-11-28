@@ -38,6 +38,13 @@ const destacada = localFont({
   variable: '--fuente-destacada',
   display: 'swap',
 })
+// Montserrat: solo el título del hero del Inicio en el celular ("La radio de Fray Bentos siempre con vos")
+const heroCelular = localFont({
+  src: './fuentes/montserrat.woff2',
+  weight: '100 900',
+  variable: '--fuente-hero-celular',
+  display: 'swap',
+})
 const cuerpo = localFont({
   src: './fuentes/public-sans.woff2',
   weight: '400 800',
@@ -74,7 +81,10 @@ export default async function SitioLayout({ children }: { children: React.ReactN
     obtenerClima(),
   ])
   return (
-    <html lang="es-UY" className={`${titulos.variable} ${destacada.variable} ${cuerpo.variable}`}>
+    <html
+      lang="es-UY"
+      className={`${titulos.variable} ${destacada.variable} ${heroCelular.variable} ${cuerpo.variable}`}
+    >
       <body>
         <Radio
           streamUrl={ajustes.streamUrl}

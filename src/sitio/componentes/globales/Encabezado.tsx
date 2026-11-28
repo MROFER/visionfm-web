@@ -39,6 +39,16 @@ export function Encabezado({
   const [rutaAnterior, setRutaAnterior] = useState(ruta)
   const nav = useRef<HTMLElement>(null)
   const cierre = useRef<ReturnType<typeof setTimeout>>(undefined)
+  const enInicio = ruta === '/'
+  // En el Inicio, si la página ya bajó (el encabezado queda fijo arriba), vuelve la línea de abajo
+  const [bajo, setBajo] = useState(false)
+  useEffect(() => {
+    if (!enInicio) return
+    const medir = () => setBajo(window.scrollY > 4)
+    medir()
+    window.addEventListener('scroll', medir, { passive: true })
+    return () => window.removeEventListener('scroll', medir)
+  }, [enInicio])
 
   // Al navegar se cierra todo
   if (ruta !== rutaAnterior) {
@@ -82,7 +92,12 @@ export function Encabezado({
           className="fixed inset-0 z-[19] bg-tinta/60 lg:hidden"
         />
       )}
-      <header className="relative z-20 border-b-[3px] border-marino bg-blanco">
+      {/* En el Inicio del celular el encabezado va sobre la crema del hero y sin la línea, que aparece al bajar */}
+      <header
+        className={`relative z-20 border-b-[3px] border-marino bg-blanco ${
+          enInicio ? `max-lg:bg-crema ${bajo ? '' : 'max-lg:border-b-transparent'}` : ''
+        }`}
+      >
         {/* Web */}
         <div className="contenedor hidden items-center justify-between gap-4 py-2 lg:flex">
           <Link href="/" className="text-marino" aria-label="Visión FM 96.5, ir al inicio">

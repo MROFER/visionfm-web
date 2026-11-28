@@ -65,26 +65,52 @@ for (const [ancho, movimiento, web, celular] of [
   })
 }
 
-// En el celular el título va en dos renglones centrados que llenan el ancho: "Visión FM 96.5" y "La radio de
-// Fray Bentos" (28/11/2026)
-test('en el celular, el título del hero son dos renglones a todo el ancho', async ({ page }) => {
+// En el celular el título es "La radio de / Fray Bentos / siempre con vos" (28/11/2026): un renglón cada uno,
+// a 26 px de cada borde; "Fray Bentos" y "siempre con vos" llegan al margen derecho y "La radio de" queda
+// más corto. "Visión FM 96.5" sigue en el título sin verse, y la frase no va
+test('en el celular, el título del hero son tres renglones con los dos de abajo a todo el ancho', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   const h1 = page.locator('section[aria-label="Visión FM 96.5"] h1')
-  const medidas = await h1.evaluate((h) => {
-    const ancho = h.clientWidth
-    return [...h.children].map((s) => {
-      const r = document.createRange()
-      r.selectNodeContents(s)
-      const rects = [...r.getClientRects()]
-      const tops = new Set(rects.map((x) => Math.round(x.top)))
-      return { renglones: tops.size, ancho: r.getBoundingClientRect().width / ancho }
-    })
-  })
-  expect(medidas).toHaveLength(2)
-  for (const m of medidas) {
-    expect(m.renglones).toBe(1)
-    expect(m.ancho).toBeGreaterThan(0.95)
-    expect(m.ancho).toBeLessThanOrEqual(1.01)
+  await expect(h1).toHaveText(/Visión FM 96\.5\s+la radio de\s+Fray Bentos\s+siempre con vos/)
+  await expect(page.locator('section[aria-label="Visión FM 96.5"] h1 ~ p')).toBeHidden()
+  const renglones = await h1.evaluate((h) =>
+    [...h.children]
+      .filter((s) => s.getBoundingClientRect().height > 2)
+      .map((s) => {
+        const r = document.createRange()
+        r.selectNodeContents(s)
+        const rects = [...r.getClientRects()]
+        const caja = r.getBoundingClientRect()
+        return {
+          renglones: new Set(rects.map((x) => Math.round(x.top))).size,
+          izq: caja.left,
+          der: caja.right,
+        }
+      }),
+  )
+  expect(renglones).toHaveLength(3)
+  for (const r of renglones) {
+    expect(r.renglones).toBe(1)
+    expect(Math.abs(r.izq - 26)).toBeLessThan(5)
   }
+  expect(Math.abs(renglones[1].der - 364)).toBeLessThan(6)
+  expect(Math.abs(renglones[2].der - 364)).toBeLessThan(6)
+  expect(renglones[0].der).toBeLessThan(330)
+})
+
+// En el Inicio del celular el encabezado va sobre la crema, sin la línea de abajo hasta que la página baja
+test('en el celular, el encabezado del Inicio no lleva la línea hasta bajar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/')
+  const header = page.locator('header').first()
+  const borde = () => header.evaluate((h) => getComputedStyle(h).borderBottomColor)
+  expect(await borde()).toBe('rgba(0, 0, 0, 0)')
+  expect(await header.evaluate((h) => getComputedStyle(h).backgroundColor)).toBe(
+    'rgb(250, 245, 235)',
+  )
+  await page.mouse.wheel(0, 600)
+  await expect.poll(borde).not.toBe('rgba(0, 0, 0, 0)')
 })
