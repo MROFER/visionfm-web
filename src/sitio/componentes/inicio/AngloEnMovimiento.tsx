@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 
 const VARIANTES = {
   web: { medios: '(min-width: 1024px)', archivo: 'anglo-bucle', poster: 'anglo-bucle-inicio.png', ancho: 1280, alto: 720 },
-  celular: { medios: '(max-width: 1023px)', archivo: 'anglo-bucle-celular', poster: 'anglo-bucle-celular.png', ancho: 780, alto: 336 },
+  celular: { medios: '(max-width: 1023px)', archivo: 'anglo-celular-agua', poster: 'anglo-celular-agua.png', ancho: 780, alto: 494 },
 } as const
 
 /**

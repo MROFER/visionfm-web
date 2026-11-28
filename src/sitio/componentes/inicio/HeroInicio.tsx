@@ -85,10 +85,10 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
           </div>
         </div>
 
-        {/* Celular y tablet: el dibujo entre los botones y el panel */}
+        {/* Celular y tablet: el dibujo entre los botones y el panel, con el agua completa y apagado hacia abajo */}
         <div
           aria-hidden
-          className="-mx-4 w-[calc(100%+32px)] md:-mx-6 md:w-[calc(100%+48px)] lg:hidden"
+          className="-mx-4 w-[calc(100%+32px)] [mask-image:linear-gradient(0deg,transparent,#000_18%)] md:-mx-6 md:w-[calc(100%+48px)] lg:hidden"
         >
           <AngloEnMovimiento variante="celular" />
         </div>
