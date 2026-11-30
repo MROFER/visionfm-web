@@ -59,13 +59,14 @@ export default async function Cinevision() {
         <section id="cartelera" aria-labelledby="titulo-cartelera" className="scroll-mt-4">
           {/* Sin línea abajo y en mayúsculas (29/11/2026). A la derecha, Compra rápida: las mayúsculas de
               CARTELERA van justo del borde de adentro de arriba al de adentro de abajo del botón, y el trazo
-              queda por fuera. La letra mide de alto 0,7656 em y arranca 0,0944 em debajo de la caja; con
-              32 px eso es 24,5 px desde 3 px, y con 52 px, 40 px desde 4,9 px. La fecha va chica debajo del
+              queda por fuera. La letra mide de alto 0,7656 em y arranca 0,0944 em debajo de la caja. En el
+              celular CARTELERA mide lo mismo que PRÓXIMOS ESTRENOS (28 px, o menos si la pantalla no alcanza) y
+              el botón se calcula con ese tamaño; en web, 52 px: 40 px de alto desde 4,9 px. La fecha va chica debajo del
               botón, como introducción a los días */}
           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pb-3 md:pb-[18px]">
             <h2
               id="titulo-cartelera"
-              className={`${titulo} text-[32px] tracking-[-0.01em] uppercase md:text-[52px]`}
+              className={`${titulo} text-[length:min(28px,(100vw-32px)/11.5)] tracking-[-0.01em] uppercase md:text-[52px]`}
             >
               Cartelera
             </h2>
@@ -220,7 +221,7 @@ function Mapa({ imagen, link, direccion }: { imagen: Parameters<typeof Foto>[0][
 
 /**
  * Compra rápida, a la derecha de CARTELERA: borde de 2 px en tinta y el "+" en un bloque de acento con
- * el costado izquierdo cortado en diagonal. Mide 29 px de alto en el celular y 44 en web, así el borde
+ * el costado izquierdo cortado en diagonal. Mide 25 px de alto en el celular (con 28 px de título) y 44 en web, así el borde
  * de adentro coincide con las mayúsculas del título; la zona que se puede tocar es más alta que el dibujo.
  * Por ahora baja a Entradas y cómo llegar: las entradas se compran en la boletería.
  */
@@ -228,7 +229,7 @@ function CompraRapida() {
   return (
     <a
       href="#entradas"
-      className="relative mt-px flex h-[29px] items-stretch border-2 border-tinta bg-blanco text-tinta no-underline before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento md:mt-[3px] md:h-11"
+      className="relative mt-[calc(min(28px,(100vw-32px)/11.5)*0.0944-2px)] flex h-[calc(min(28px,(100vw-32px)/11.5)*0.7656+4px)] items-stretch border-2 border-tinta bg-blanco text-tinta no-underline before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento md:mt-[3px] md:h-11"
     >
       <span className="flex items-center pr-[7px] pl-[9px] text-[10.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase md:pr-3.5 md:pl-4 md:text-[13px] md:tracking-[0.08em]">
         Compra rápida
