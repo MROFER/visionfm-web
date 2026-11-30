@@ -492,7 +492,11 @@ export function Radio({
             escucharVivo(e.currentTarget)
           }
         }}
-        onTimeUpdate={(e) => setActual(e.currentTarget.currentTime)}
+        // Solo las entrevistas muestran el tiempo. Con el vivo, actualizarlo varias veces por segundo volvía a
+        // dibujar todo lo que usa la radio (en el Inicio, el hero entero) y trababa el deslizar de costado
+        onTimeUpdate={(e) => {
+          if (pista?.tipo === 'entrevista') setActual(e.currentTarget.currentTime)
+        }}
         onDurationChange={(e) => {
           const d = e.currentTarget.duration
           setDuracion(Number.isFinite(d) ? d : 0)
