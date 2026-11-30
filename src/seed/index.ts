@@ -523,7 +523,7 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
     cine.comoSeCompran = 'En la boletería de la sala, desde una hora antes de cada función.'
   }
   if (!cinevision.comoLlegar?.mapaImagen) {
-    const direccion = cinevision.comoLlegar?.direccion || 'Brasil 3244, 65000 Fray Bentos'
+    const direccion = cinevision.comoLlegar?.direccion || 'Brasil 3244, Fray Bentos'
     cine.comoLlegar = {
       direccion,
       telefono: cinevision.comoLlegar?.telefono || '4562 0000',
