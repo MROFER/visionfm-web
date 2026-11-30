@@ -94,3 +94,32 @@ test.describe('en el celular', () => {
     ).toBe(false)
   })
 })
+
+// En el celular el carrusel lleva márgenes chicos, esquinas redondeadas y es un poco más bajo (29/11/2026):
+// 12 px a cada lado, 14 px de radio y 212 px de alto a 390 de ancho. En web sigue igual.
+test('en el celular, el carrusel tiene márgenes, esquinas redondeadas y 212 px de alto', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/cinevision')
+  const marco = page.locator('section[aria-roledescription="carrusel"] > div').first()
+  const caja = (await marco.boundingBox())!
+  expect(caja.x).toBeCloseTo(12, 0)
+  expect(caja.width).toBeCloseTo(366, 0)
+  expect(caja.height).toBeCloseTo(212, 0)
+  await expect(marco).toHaveCSS('border-top-left-radius', '14px')
+  await expect(marco).toHaveCSS('overflow', 'hidden')
+  // Los negativos siguen adentro, abajo al medio
+  const nav = (await page.getByRole('navigation', { name: 'Imágenes del carrusel' }).boundingBox())!
+  expect(nav.y + nav.height).toBeLessThanOrEqual(caja.y + caja.height)
+})
+
+test('en web, el carrusel no cambia', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/cinevision')
+  const marco = page.locator('section[aria-roledescription="carrusel"] > div').first()
+  await expect(marco).toHaveCSS('border-top-left-radius', '0px')
+  const caja = (await marco.boundingBox())!
+  expect(caja.width).toBeCloseTo(1240, 0)
+  expect(caja.height).toBeCloseTo(384, 0)
+})

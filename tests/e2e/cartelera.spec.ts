@@ -118,3 +118,18 @@ test('en web, los días no muestran el "+"', async ({ page }) => {
   test.skip((await mas.count()) === 0, 'Hace falta más de un día con funciones')
   await expect(mas).toBeHidden()
 })
+
+// En el celular CARTELERA mide lo mismo que PRÓXIMOS ESTRENOS, también cuando la pantalla obliga a achicarlos
+for (const ancho of [320, 390]) {
+  test(`a ${ancho} px, CARTELERA y PRÓXIMOS ESTRENOS tienen el mismo tamaño`, async ({ page }) => {
+    await page.setViewportSize({ width: ancho, height: 900 })
+    await page.goto('/cinevision')
+    const estrenos = page.locator('#titulo-estrenos')
+    test.skip((await estrenos.count()) === 0, 'Hace falta un próximo estreno')
+    const cartelera = await page
+      .locator('#titulo-cartelera')
+      .evaluate((e) => getComputedStyle(e).fontSize)
+    expect(cartelera).toBe(await estrenos.evaluate((e) => getComputedStyle(e).fontSize))
+    expect(parseFloat(cartelera)).toBeLessThanOrEqual(28)
+  })
+}
