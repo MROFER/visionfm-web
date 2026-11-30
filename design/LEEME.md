@@ -193,9 +193,11 @@ En mobile el orden es el mismo; la película destacada **debe mostrar género, d
   - En web hay flechas redondas a los costados.
 - **Cartelera** con filtro por día (Todos / Vie / Sáb / Dom):
   - Web: **solo afiches**, sin texto.
-  - Mobile: **grilla de 2 columnas**, afiche + nombre debajo.
+  - Mobile: **grilla de 2 columnas**, afiche + nombre debajo, **centrado** con el afiche (29/11/2026).
   - Cada afiche lleva a la página de la película.
-- **Próximos estrenos:** afiche + "Estreno: [FECHA]" debajo (mobile: carrusel horizontal con nombre y fecha). La fecha va en una cinta naranja en la esquina del afiche ("ESTRENO 16 DIC"), en web desde el 7/11/2026 y en el celular desde el 8/11/2026, donde abajo del afiche queda solo el nombre. En web el afiche lleva además el mismo hover que la cartelera (título y género).
+  - Título (29/11/2026): **CARTELERA** en mayúsculas y **sin la línea** de abajo, 32 px en el celular y 52 px en web. A la derecha, el botón **Compra rápida**: borde tinta de 2 px, letras en negrita espaciada y el "+" en un bloque naranja con el costado cortado en diagonal. Las mayúsculas de CARTELERA van justo del borde de adentro de arriba al borde de adentro de abajo del botón (29 px de alto en el celular, 44 en web), con el trazo por fuera. Por ahora baja a Entradas y cómo llegar. Debajo del botón, la fecha chica, gris y sin negrita ("Del 29/11 al 5/12").
+  - Los días, en el celular, van en la cinta con el **"+" que late** a la derecha, como las demás pestañas del sitio.
+- **Próximos estrenos:** afiche + "Estreno: [FECHA]" debajo (mobile: carrusel horizontal con nombre y fecha). La fecha va en una cinta naranja en la esquina del afiche ("ESTRENO 16 DIC"), en web desde el 7/11/2026 y en el celular desde el 8/11/2026, donde abajo del afiche queda solo el nombre. En web el afiche lleva además el mismo hover que la cartelera (título y género). El título **PRÓXIMOS ESTRENOS** va en mayúsculas y sin línea (29/11/2026), al tamaño de CARTELERA en web (52 px) y **siempre en un renglón**: en el celular, 28 px o menos si la pantalla no alcanza, y centrado. Los nombres abajo del afiche van centrados.
 - **Entradas y precios** (General, promociones, cómo se compran) y **Cómo llegar** (mapa, dirección, teléfono).
 
 **Película (`/cinevision/{slug}`)**

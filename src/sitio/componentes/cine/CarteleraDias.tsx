@@ -14,7 +14,7 @@ const TODOS = 'todos'
 
 /**
  * La cartelera con el filtro por día: en web solo afiches, que al pasar el mouse se oscurecen y muestran
- * nombre y género; en el celular, 2 columnas con el nombre abajo.
+ * nombre y género; en el celular, 2 columnas con el nombre abajo, centrado con el afiche (29/11/2026).
  */
 export function CarteleraDias({ peliculas, dias }: { peliculas: AficheCartelera[]; dias: string[] }) {
   const [dia, setDia] = useState(TODOS)
@@ -55,7 +55,7 @@ export function CarteleraDias({ peliculas, dias }: { peliculas: AficheCartelera[
                   {p.genero && <span className="text-lg">{p.genero}</span>}
                 </div>
               </div>
-              <span className="font-titulos text-base leading-[1.2] font-bold group-hover:text-acento lg:sr-only">
+              <span className="text-center font-titulos text-base leading-[1.2] font-bold group-hover:text-acento lg:sr-only">
                 {p.titulo}
               </span>
             </Link>
