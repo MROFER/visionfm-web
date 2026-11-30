@@ -210,6 +210,8 @@ Acceso: área Cinevisión.
 Las funciones con `fechaHora` pasada no se consultan en el sitio. Se conservan 90 días y después se borran solas.
 Acceso: área Cinevisión. Vista de panel propia: grilla semanal con "Copiar semana anterior".
 
+> **Módulo de entradas.** Con el módulo instalado, cada función suma su sala, su lista de precios, si vende por la web y si está suspendida. Una función con entradas vendidas no se edita ni se borra: se suspende o se reprograma. Las colecciones del módulo (cines, salas, tipos de entrada, listas de precios, butacas tomadas, órdenes, entradas y avisos de pago) viven en su plugin y se describen en [`11-modulo-entradas.md`](11-modulo-entradas.md).
+
 ## anuncios
 
 | Campo | Tipo | Notas |
