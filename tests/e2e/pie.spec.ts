@@ -16,7 +16,12 @@ for (const [nombre, ancho] of [
       'href',
       '/institucional/publicidad',
     )
-    await expect(pie.getByRole('link', { name: 'Cómo llegar' })).toHaveCount(0)
+    // Sin la sección de precios (30/11/2026), Cinevisión lleva "Cómo llegar" en lugar de "Entradas y precios"
+    await expect(pie.getByRole('link', { name: 'Cómo llegar' })).toHaveAttribute(
+      'href',
+      '/cinevision#como-llegar',
+    )
+    await expect(pie.getByRole('link', { name: 'Entradas y precios' })).toHaveCount(0)
 
     // Noticias: en el celular, tres secciones y el resto con "+ Ver más"; en web, todas
     const opinion = pie.getByRole('link', { name: 'Opinión' })

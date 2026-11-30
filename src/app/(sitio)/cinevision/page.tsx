@@ -3,7 +3,6 @@ import Link from 'next/link'
 
 import { CarruselCine } from '@/sitio/componentes/cine/CarruselCine'
 import { CarteleraDias } from '@/sitio/componentes/cine/CarteleraDias'
-import { Precios } from '@/sitio/componentes/cine/Precios'
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
 import { Foto } from '@/sitio/componentes/ui/Foto'
@@ -12,7 +11,6 @@ import { obtenerCinevision, proximosEstrenos } from '@/sitio/datos/cinevision'
 import { diasConFunciones } from '@/sitio/lib/cine'
 import { urlDelSitio } from '@/sitio/lib/compartir'
 import { fechaCorta, fechaNumerica, hoyEnMontevideo } from '@/sitio/lib/fecha'
-import { telefonoParaLink } from '@/sitio/navegacion'
 import { cine as nodoCine, migas, pelicula as nodosPelicula } from '@/sitio/seo/estructurados'
 
 export const metadata: Metadata = {
@@ -149,73 +147,35 @@ export default async function Cinevision() {
           </section>
         )}
 
-        <div className="grid gap-8 md:grid-cols-[repeat(auto-fit,minmax(320px,1fr))] md:gap-10">
-          <section
-            id="entradas"
-            aria-labelledby="titulo-entradas"
-            className="flex scroll-mt-4 flex-col gap-3 md:gap-3.5 md:border-t-[3px] md:border-tinta md:pt-3.5"
-          >
-            <h2
-              id="titulo-entradas"
-              className={`${titulo} border-b-[3px] border-tinta pb-2 text-[26px] md:border-0 md:pb-0 md:text-3xl`}
-            >
-              Entradas <span className="md:hidden">y cómo llegar</span>
-              <span className="hidden md:inline">y precios</span>
-            </h2>
-            <Precios datos={cine} />
-          </section>
-
-          <section
-            id="como-llegar"
-            aria-labelledby="titulo-como-llegar"
-            className="-mt-5 flex scroll-mt-4 flex-col gap-3 md:mt-0 md:gap-3.5 md:border-t-[3px] md:border-tinta md:pt-3.5"
-          >
-            <h2 id="titulo-como-llegar" className={`${titulo} sr-only md:not-sr-only md:text-3xl`}>
+        {/* Sin "Entradas y cómo llegar" (30/11/2026): solo el mapa de verdad y, debajo, la dirección chica a la
+            derecha. Los precios siguen en la página de cada película, junto a las funciones */}
+        {direccion && (
+          <section id="como-llegar" aria-labelledby="titulo-como-llegar" className="flex scroll-mt-4 flex-col gap-2">
+            <h2 id="titulo-como-llegar" className="sr-only">
               Cómo llegar
             </h2>
-            <Mapa imagen={cine.comoLlegar.mapa} link={cine.comoLlegar.mapaLink} direccion={direccion} />
-            {(direccion || telefono) && (
-              <p className="m-0 text-[15px]">
-                {direccion}
-                {direccion && telefono && <span className="hidden md:inline"> · </span>}
-                {telefono && (
-                  <a href={`tel:${telefonoParaLink(telefono)}`} className="hidden font-bold md:inline">
-                    {telefono}
-                  </a>
-                )}
-              </p>
-            )}
-            {telefono && (
-              <a
-                href={`tel:${telefonoParaLink(telefono)}`}
-                className="etiqueta flex min-h-12 items-center justify-center border-2 border-tinta no-underline md:hidden"
-              >
-                Llamar al {telefono}
-              </a>
-            )}
+            <Mapa direccion={direccion} />
+            <p className="m-0 text-right text-xs font-medium text-meta md:text-sm">{direccion}</p>
           </section>
-        </div>
+        )}
       </div>
     </main>
   )
 }
 
-function Mapa({ imagen, link, direccion }: { imagen: Parameters<typeof Foto>[0]['imagen']; link: string; direccion: string }) {
-  const foto = (
-    <Foto
-      imagen={imagen}
-      sizes="(min-width: 768px) 600px, 100vw"
-      className="h-40 w-full md:h-[200px]"
-      textoSinFoto="Mapa"
+/**
+ * El mapa de Google con la dirección que se carga en el panel (Cinevisión → Cómo llegar). Se puede mover y
+ * agrandar, y carga recién cuando se acerca a la pantalla.
+ */
+function Mapa({ direccion }: { direccion: string }) {
+  return (
+    <iframe
+      title={`Mapa: ${direccion}`}
+      src={`https://www.google.com/maps?q=${encodeURIComponent(direccion)}&output=embed`}
+      loading="lazy"
+      referrerPolicy="no-referrer-when-downgrade"
+      className="block h-[220px] w-full border-0 bg-sin-foto md:h-[320px]"
     />
-  )
-  if (!imagen && !link) return null
-  return link ? (
-    <a href={link} target="_blank" rel="noopener noreferrer" aria-label={`Ver ${direccion || 'el cine'} en el mapa`} className="block">
-      {foto}
-    </a>
-  ) : (
-    foto
   )
 }
 
@@ -223,12 +183,12 @@ function Mapa({ imagen, link, direccion }: { imagen: Parameters<typeof Foto>[0][
  * Compra rápida, a la derecha de CARTELERA: borde de 2 px en tinta y el "+" en un bloque de acento con
  * el costado izquierdo cortado en diagonal. Mide 25 px de alto en el celular (con 28 px de título) y 44 en web, así el borde
  * de adentro coincide con las mayúsculas del título; la zona que se puede tocar es más alta que el dibujo.
- * Por ahora baja a Entradas y cómo llegar: las entradas se compran en la boletería.
+ * Por ahora baja al mapa (Cómo llegar): las entradas se compran en la boletería.
  */
 function CompraRapida() {
   return (
     <a
-      href="#entradas"
+      href="#como-llegar"
       className="relative mt-[calc(min(28px,(100vw-32px)/11.5)*0.0944-2px)] flex h-[calc(min(28px,(100vw-32px)/11.5)*0.7656+4px)] items-stretch border-2 border-tinta bg-blanco text-tinta no-underline before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento md:mt-[3px] md:h-11"
     >
       <span className="flex items-center pr-[7px] pl-[9px] text-[10.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase md:pr-3.5 md:pl-4 md:text-[13px] md:tracking-[0.08em]">

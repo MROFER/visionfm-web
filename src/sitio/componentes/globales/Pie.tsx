@@ -40,17 +40,13 @@ function Columna({ grupo }: { grupo: GrupoMenu }) {
 /**
  * Pie oscuro (design/LEEME.md, sección 6). Arriba, la marca con el mismo logo del encabezado y las redes
  * (la ubicación de la radio ya la dicen los datos estructurados, src/sitio/seo/estructurados.ts).
- * Después, los grupos del menú con los mismos links y en el mismo orden que el encabezado (sin "Cómo
- * llegar"): en web en fila; en el celular en dos columnas (Radio y Noticias, Cinevisión e Institucional),
+ * Después, los grupos del menú con los mismos links y en el mismo orden que el encabezado: en web en fila; en el celular en dos columnas (Radio y Noticias, Cinevisión e Institucional),
  * con Noticias plegada para que las dos queden parejas. Al final, los legales y los créditos, centrados en
  * el celular.
  */
 export function Pie({ ajustes, secciones }: { ajustes: AjustesSitio; secciones: SeccionMenu[] }) {
   const anio = new Date().getFullYear()
-  const menu = menuPrincipal(secciones).map((g) => ({
-    ...g,
-    enlaces: g.enlaces.filter((e) => e.href !== '/cinevision#como-llegar'),
-  }))
+  const menu = menuPrincipal(secciones)
   const logo = (tamano: number) => (
     <span className="shrink-0 text-blanco">
       <LogoApilado tamano={tamano} className="block" />
