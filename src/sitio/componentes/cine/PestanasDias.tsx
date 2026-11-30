@@ -1,6 +1,11 @@
 'use client'
 
-/** Pestañas de los días de función ("Todos", "Vie 09"…), con la línea de acento en la elegida. */
+import { CintaConMas } from '../ui/CintaConMas'
+
+/**
+ * Pestañas de los días de función ("Todos", "Vie 09"…), con la línea de acento en la elegida. En el
+ * celular no entran todas: van en la cinta con el "+" que late, como las demás del sitio (29/11/2026).
+ */
 export function PestanasDias({
   opciones,
   elegida,
@@ -20,10 +25,11 @@ export function PestanasDias({
   // celular (8/11/2026)
   const aLoAncho = repartidas && opciones.length >= 5
   return (
-    <div
-      role="tablist"
-      aria-label="Días de función"
-      className={`flex gap-[18px] overflow-x-auto border-b border-linea [scrollbar-width:none] ${
+    <CintaConMas
+      etiqueta="Días de función"
+      etiquetaMas="Ver más días"
+      rol="tablist"
+      claseNav={`flex gap-[18px] overflow-x-auto border-b border-linea ${
         aLoAncho ? 'md:gap-x-7 lg:justify-between lg:gap-x-3' : 'md:gap-x-7'
       }`}
     >
@@ -43,6 +49,6 @@ export function PestanasDias({
           {o.etiqueta}
         </button>
       ))}
-    </div>
+    </CintaConMas>
   )
 }

@@ -12,6 +12,7 @@ export function CintaConMas({
   etiquetaMas,
   className = '',
   claseNav,
+  rol,
   children,
 }: {
   /** Nombre del `<nav>` para los lectores de pantalla. */
@@ -22,6 +23,8 @@ export function CintaConMas({
   className?: string
   /** Clases del `<nav>`. */
   claseNav: string
+  /** "tablist" cuando la cinta son pestañas que cambian un panel (los días de Cinevisión). */
+  rol?: 'tablist'
   children: ReactNode
 }) {
   const cinta = useRef<HTMLElement>(null)
@@ -42,7 +45,7 @@ export function CintaConMas({
 
   return (
     <div className={`relative ${className}`}>
-      <nav ref={cinta} aria-label={etiqueta} className={`[scrollbar-width:none] ${claseNav}`}>
+      <nav ref={cinta} role={rol} aria-label={etiqueta} className={`[scrollbar-width:none] ${claseNav}`}>
         {children}
         {/* Lugar al final para que la última opción no quede tapada por el "+" */}
         <span aria-hidden className="w-6 shrink-0 md:hidden" />

@@ -57,16 +57,26 @@ export default async function Cinevision() {
         </div>
 
         <section id="cartelera" aria-labelledby="titulo-cartelera" className="scroll-mt-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 border-b-[3px] border-tinta pb-2 md:items-end md:pb-3">
-            <h2 id="titulo-cartelera" className={`${titulo} text-[30px] md:text-[44px]`}>
+          {/* Sin línea abajo y en mayúsculas (29/11/2026). A la derecha, Compra rápida: las mayúsculas de
+              CARTELERA van justo del borde de adentro de arriba al de adentro de abajo del botón, y el trazo
+              queda por fuera. La letra mide de alto 0,7656 em y arranca 0,0944 em debajo de la caja; con
+              32 px eso es 24,5 px desde 3 px, y con 52 px, 40 px desde 4,9 px. La fecha va chica debajo del
+              botón, como introducción a los días */}
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pb-3 md:pb-[18px]">
+            <h2
+              id="titulo-cartelera"
+              className={`${titulo} text-[32px] tracking-[-0.01em] uppercase md:text-[52px]`}
+            >
               Cartelera
             </h2>
-            {rango && (
-              <span className="text-xs font-extrabold md:text-sm md:tracking-[0.08em] md:uppercase">
-                <span className="hidden md:inline">Del </span>
-                {rango}
-              </span>
-            )}
+            <div className="ml-auto flex flex-col items-end text-right">
+              <CompraRapida />
+              {rango && (
+                <span className="mt-1.5 text-xs font-medium tracking-[0.01em] text-meta md:mt-2 md:text-sm">
+                  Del {rango}
+                </span>
+              )}
+            </div>
           </div>
           {cartelera.length ? (
             <CarteleraDias
@@ -89,9 +99,11 @@ export default async function Cinevision() {
 
         {estrenos.length > 0 && (
           <section id="estrenos" aria-labelledby="titulo-estrenos" className="scroll-mt-4">
+            {/* En mayúsculas, sin línea y al tamaño de CARTELERA (29/11/2026). Siempre en un renglón: en el
+                celular, 28 px o menos si la pantalla no alcanza (la frase mide 11,27 em de ancho), y centrado */}
             <h2
               id="titulo-estrenos"
-              className={`${titulo} mb-3.5 border-b-[3px] border-tinta pb-2 text-[26px] md:mb-6 md:pb-3 md:text-4xl`}
+              className={`${titulo} mb-4 text-[length:min(28px,calc((100vw-32px)/11.5))] tracking-[-0.01em] whitespace-nowrap uppercase max-md:text-center md:mb-6 md:text-[52px]`}
             >
               Próximos estrenos
             </h2>
@@ -123,7 +135,9 @@ export default async function Cinevision() {
                         Estreno {fechaCorta(p.fechaEstreno)}
                       </span>
                     </div>
-                    <span className="font-titulos text-base font-bold group-hover:text-acento md:sr-only">{p.titulo}</span>
+                    <span className="text-center font-titulos text-base font-bold group-hover:text-acento md:sr-only">
+                      {p.titulo}
+                    </span>
                     <span className="sr-only">
                       Estreno: {fechaNumerica(p.fechaEstreno)}
                     </span>
@@ -201,5 +215,30 @@ function Mapa({ imagen, link, direccion }: { imagen: Parameters<typeof Foto>[0][
     </a>
   ) : (
     foto
+  )
+}
+
+/**
+ * Compra rápida, a la derecha de CARTELERA: borde de 2 px en tinta y el "+" en un bloque de acento con
+ * el costado izquierdo cortado en diagonal. Mide 29 px de alto en el celular y 44 en web, así el borde
+ * de adentro coincide con las mayúsculas del título; la zona que se puede tocar es más alta que el dibujo.
+ * Por ahora baja a Entradas y cómo llegar: las entradas se compran en la boletería.
+ */
+function CompraRapida() {
+  return (
+    <a
+      href="#entradas"
+      className="relative mt-px flex h-[29px] items-stretch border-2 border-tinta bg-blanco text-tinta no-underline before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento md:mt-[3px] md:h-11"
+    >
+      <span className="flex items-center pr-[7px] pl-[9px] text-[10.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase md:pr-3.5 md:pl-4 md:text-[13px] md:tracking-[0.08em]">
+        Compra rápida
+      </span>
+      <span
+        aria-hidden
+        className="-ml-2 flex w-[30px] items-center justify-center bg-acento text-[17px] leading-none text-blanco [clip-path:polygon(9px_0,100%_0,100%_100%,0_100%)] md:w-11 md:text-2xl md:[clip-path:polygon(12px_0,100%_0,100%_100%,0_100%)]"
+      >
+        <span className="ml-1.5 md:ml-2">+</span>
+      </span>
+    </a>
   )
 }
