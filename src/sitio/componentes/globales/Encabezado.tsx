@@ -40,6 +40,16 @@ export function Encabezado({
   const nav = useRef<HTMLElement>(null)
   const cierre = useRef<ReturnType<typeof setTimeout>>(undefined)
   const enInicio = ruta === '/'
+  // En el celular, fuera del Inicio, el encabezado toma una sombra suave cuando la página ya bajó y el
+  // contenido pasa por debajo (en lugar de la línea, que ya no va)
+  const [bajo, setBajo] = useState(false)
+  useEffect(() => {
+    if (enInicio) return
+    const medir = () => setBajo(window.scrollY > 4)
+    medir()
+    window.addEventListener('scroll', medir, { passive: true })
+    return () => window.removeEventListener('scroll', medir)
+  }, [enInicio])
 
   // Al navegar se cierra todo
   if (ruta !== rutaAnterior) {
@@ -83,10 +93,10 @@ export function Encabezado({
           className="fixed inset-0 z-[19] bg-tinta/60 lg:hidden"
         />
       )}
-      {/* En el Inicio del celular el encabezado va sobre la crema del hero y sin la línea de abajo, también al bajar */}
+      {/* En el celular el encabezado no lleva la línea de abajo (29/11/2026). En el Inicio va sobre la crema del hero, también al bajar; en las demás páginas, al bajar toma una sombra suave */}
       <header
-        className={`relative z-20 border-b-[3px] border-marino bg-blanco ${
-          enInicio ? 'max-lg:border-b-transparent max-lg:bg-crema' : ''
+        className={`relative z-20 border-b-[3px] border-marino bg-blanco transition-shadow duration-200 max-lg:border-b-transparent ${
+          enInicio ? 'max-lg:bg-crema' : bajo ? 'max-lg:shadow-[0_6px_18px_rgb(1_16_35/0.09)]' : ''
         }`}
       >
         {/* Web */}
