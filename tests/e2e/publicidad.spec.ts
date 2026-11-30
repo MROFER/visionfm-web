@@ -80,9 +80,44 @@ test('la publicidad del final de la nota va antes de «Seguí leyendo»', async 
 test('en el celular, la publicidad de Cinevisión es la tira de 320×100', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/cinevision')
-  const pieza = page.locator('aside[data-ubicacion="cinevision"]').locator('img:visible, a:visible').first()
+  const pieza = page
+    .locator('aside[data-ubicacion="cinevision"]')
+    .locator('img:visible, a:visible')
+    .first()
   await expect(pieza).toBeVisible()
   const caja = (await pieza.boundingBox())!
   expect(Math.round(caja.width)).toBe(320)
   expect(Math.abs(caja.height - 100)).toBeLessThanOrEqual(2)
 })
+
+// Sin rótulo "Publicidad" arriba de los avisos (30/11/2026): se ve el aviso y nada más. El espacio libre
+// es la caja con "Publicidad" adentro, que lleva a anunciar.
+for (const [nombre, tamano] of [
+  ['en web', { width: 1440, height: 900 }],
+  ['en el celular', { width: 390, height: 844 }],
+] as const) {
+  test(`${nombre}, los avisos no llevan el rótulo "Publicidad" arriba`, async ({ page }) => {
+    await page.setViewportSize(tamano)
+    for (const ruta of ['/', NOTA, '/cinevision']) {
+      await page.goto(ruta)
+      // Espera a que lleguen los anuncios: la caja de carga desaparece
+      await expect(
+        page.locator('aside[aria-label="Publicidad"] div[aria-hidden].border'),
+      ).toHaveCount(0)
+      const rotulos = await page.evaluate(
+        () =>
+          [...document.querySelectorAll('aside[aria-label="Publicidad"] span')].filter(
+            (s) =>
+              s.textContent?.trim().toLowerCase() === 'publicidad' && s.getClientRects().length > 0,
+          ).length,
+      )
+      expect(rotulos, ruta).toBe(0)
+      // Si un espacio está libre, dice "Publicidad" adentro y lleva a anunciar
+      const libres = page.getByRole('link', { name: 'Publicidad: anunciá en Visión' })
+      for (const libre of await libres.all()) {
+        if (!(await libre.isVisible())) continue
+        await expect(libre).toHaveText(/^Publicidad/)
+      }
+    }
+  })
+}

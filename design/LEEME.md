@@ -154,7 +154,7 @@ En web cada grupo es un desplegable. El grupo de la sección actual va subrayado
 - **Footer:** marca + "Radio, noticias y cine en Fray Bentos desde 2005." + íconos de redes · grilla 2×2 (Radio / Noticias / Cinevisión / Institucional) · ciudad · links legales · © · "Desarrollado por Labs Fray Bentos".
 
 ### Publicidad (una sola por página, arriba)
-- Web: banner **970×90 rotativo** debajo del header (en Inicio, entre el hero en vivo y Noticias; en Nota, por encima del título). Etiqueta "PUBLICIDAD" e indicadores de rotación.
+- Web: banner **970×90 rotativo** debajo del header (en Inicio, entre el hero en vivo y Noticias; en Nota, por encima del título). Sin rótulo arriba (30/11/2026): se ve el aviso y nada más. El espacio libre es una caja con "PUBLICIDAD" adentro, que lleva a anunciar.
 - Mobile: banner **320×100 rotativo** en la posición equivalente (en Inicio reemplaza a los dos últimos ítems de "A continuación").
 - **Cinevisión, Película y sus versiones mobile NO llevan publicidad**: ese lugar es para el carrusel.
 

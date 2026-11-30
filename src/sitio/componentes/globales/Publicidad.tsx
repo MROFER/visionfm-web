@@ -60,7 +60,8 @@ const propia = (aviso: AjustesSitio['avisoPropio']): Pieza => ({
  * Al cargar pide los anuncios que rotan hoy en su ubicación (`/api/anuncios`) y elige uno según el peso
  * (docs/07-permisos-y-publicidad.md, sección 3). Cuenta una impresión por anuncio cuando se ve al menos
  * a la mitad. Sin anuncios vigentes muestra el aviso propio de la radio de los Ajustes, y sin aviso propio
- * invita a anunciar: el espacio nunca queda vacío.
+ * invita a anunciar con la caja que dice "Publicidad": el espacio nunca queda vacío. Arriba de los avisos
+ * no va el rótulo "Publicidad" (30/11/2026): se ve el aviso y nada más.
  *
  * Con `cuadrados` (al final de la nota) el anuncio sale en el formato que se eligió al subirlo: tira,
  * cuadrado o ancho. Si es cuadrado, en web van al lado otros anuncios cuadrados hasta esos lugares, y los
@@ -178,7 +179,6 @@ export function Publicidad({
           const p = eleccion === undefined ? null : elegido ? deAnuncio(elegido, ubicacion) : propia(aviso)
           return (
             <div key={i} className="flex flex-col items-center gap-2" data-aviso data-anuncio={p?.id ?? undefined}>
-              <span className="text-[10px] font-extrabold tracking-[0.14em] text-meta uppercase">Publicidad</span>
               {!p ? (
                 <Reservado clase={`${colores} h-[250px] w-[300px]`} />
               ) : p.rectangulo ? (
@@ -202,11 +202,6 @@ export function Publicidad({
       data-ubicacion={ubicacion}
       className="flex flex-col items-center gap-2"
     >
-      <span
-        className={`text-[10px] font-extrabold tracking-[0.14em] uppercase ${oscuro ? 'text-oscuro-2' : 'text-meta'}`}
-      >
-        Publicidad
-      </span>
       <div className="md:hidden" data-aviso data-anuncio={pieza?.id ?? undefined}>
         {!pieza ? (
           <Reservado clase={`${colores} ${tamanoMovil}`} />
@@ -302,13 +297,17 @@ function Reservado({ clase }: { clase: string }) {
   return <div aria-hidden className={`border ${clase}`} />
 }
 
+/**
+ * El espacio libre: la caja con "Publicidad" adentro, que lleva a anunciar. Arriba de los avisos no va
+ * ningún rótulo (30/11/2026); los lectores de pantalla igual lo anuncian por el nombre del <aside>.
+ */
 function Vacio({ href, clase }: { href: string; clase: string }) {
   return (
     <Link
       href={href}
-      className={`flex items-center justify-center border border-dashed text-[13px] font-bold no-underline ${clase}`}
+      className={`flex items-center justify-center border border-dashed text-[11px] font-extrabold tracking-[0.14em] uppercase no-underline ${clase}`}
     >
-      Anunciá en Visión
+      Publicidad<span className="sr-only">: anunciá en Visión</span>
     </Link>
   )
 }
