@@ -487,8 +487,10 @@
 }
 /*
  * Hero del Inicio: el panel del programa al aire flota, en web y en el celular. Solo se anima el transform,
- * en su propia capa (will-change), así el navegador lo mueve sin repintar y sin saltos de píxel; la sombra
- * de cuando sube es otra capa que solo cambia de opacidad. Curva senoidal: sube y baja sin frenazos.
+ * en su propia capa (will-change), así el navegador lo mueve sin repintar y sin saltos de píxel. Curva
+ * senoidal: sube y baja sin frenazos. La sombra de abajo queda quieta, a media fuerza (30/11/2026): cuando
+ * también latía, las dos animaciones juntas obligaban al navegador a recalcular la página en cada cuadro y,
+ * con la radio sonando, trababan en el celular el deslizar de costado de las secciones de Noticias.
  */
 @media (prefers-reduced-motion: no-preference) {
   .flotante-claro {
@@ -503,9 +505,7 @@
     border-radius: inherit;
     pointer-events: none;
     box-shadow: 0 26px 46px rgb(1 16 35 / 0.12);
-    opacity: 0;
-    will-change: opacity;
-    animation: flotar-claro-sombra 6s cubic-bezier(0.37, 0, 0.63, 1) infinite;
+    opacity: 0.5;
   }
 }
 @keyframes flotar-claro {
@@ -515,11 +515,6 @@
   }
   50% {
     transform: translate3d(0, -8px, 0);
-  }
-}
-@keyframes flotar-claro-sombra {
-  50% {
-    opacity: 1;
   }
 }
 @media (prefers-reduced-motion: reduce) {
