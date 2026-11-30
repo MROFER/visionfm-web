@@ -188,7 +188,7 @@ En mobile el orden es el mismo; la película destacada **debe mostrar género, d
 **Entrevistas:** buscador, entrevista destacada con reproductor, listado con fecha, programa y duración, y paginación.
 
 **Cinevisión**
-- **Carrusel** a todo el ancho (web 1440×640; mobile 390×240). Hoy son espacios grises "Imagen principal", "Imagen 2"… para insertar imágenes; la imagen principal se diseñará aparte.
+- **Carrusel** a todo el ancho (web 1440×640; mobile 390×240). En el celular (29/11/2026) va con **12 px de margen** a los costados, **esquinas redondeadas de 14 px** y **212 px de alto** a 390 de ancho (366×212, proporcional a la pantalla). La imagen del celular se sigue cargando en 390×240 y se recorta apenas arriba y abajo. Hoy son espacios grises "Imagen principal", "Imagen 2"… para insertar imágenes; la imagen principal se diseñará aparte.
   - Los **indicadores no son puntos: son negativos de película chicos** (base `#1C1D21`, 3 perforaciones arriba y abajo, ventana gris). El activo tiene ventana clara, borde fino blanco y escala ×1.15. Se pueden tocar.
   - En web hay flechas redondas a los costados.
 - **Cartelera** con filtro por día (Todos / Vie / Sáb / Dom):

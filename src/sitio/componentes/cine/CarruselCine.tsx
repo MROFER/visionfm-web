@@ -21,7 +21,9 @@ const AUTOAVANCE = 7000
 const MARGEN = 8
 
 /**
- * Carrusel de Cinevisión (design/LEEME.md, secciones 7 y 8): a todo el ancho en el celular y, en web,
+ * Carrusel de Cinevisión (design/LEEME.md, secciones 7 y 8). En el celular (29/11/2026, valores que eligió
+ * Maximiliano) va con 12 px de margen a los costados, esquinas de 14 px y 212 px de alto a 390 de ancho
+ * (366×212, crece y se achica con la pantalla). En web,
  * dentro de los márgenes del contenedor y más bajo que en el diseño (1240×384 como máximo), para que
  * entre entero en una notebook. Flechas en web, negativos de película como indicadores y deslizar con
  * el dedo (scroll-snap). Avanza solo hasta que alguien lo toca, y nunca si el sistema pide menos movimiento.
@@ -131,13 +133,13 @@ export function CarruselCine({ diapositivas }: { diapositivas: DiapositivaCine[]
     <section
       aria-roledescription="carrusel"
       aria-label="Cinevisión"
-      className="md:mx-auto md:max-w-sitio md:px-6 md:pt-3"
+      className="px-3 pt-2 md:mx-auto md:max-w-sitio md:px-6 md:pt-3"
       onPointerDown={() => setQuieto(true)}
       onFocusCapture={() => setQuieto(true)}
       onMouseEnter={() => setEncima(true)}
       onMouseLeave={() => setEncima(false)}
     >
-      <div className="relative bg-carrusel">
+      <div className="relative isolate overflow-hidden rounded-[14px] bg-carrusel md:overflow-visible md:rounded-none">
         <div
           ref={pista}
           onScroll={(e) => {
@@ -195,13 +197,13 @@ export function CarruselCine({ diapositivas }: { diapositivas: DiapositivaCine[]
                     srcSet={
                       d.movil.tamanos.map((t) => `${t.url} ${t.ancho}w`).join(', ') || undefined
                     }
-                    sizes="100vw"
+                    sizes="calc(100vw - 24px)"
                     alt={d.alt}
-                    width={390}
-                    height={240}
+                    width={366}
+                    height={212}
                     loading={i === 0 && !copia ? 'eager' : 'lazy'}
                     fetchPriority={i === 0 && !copia ? 'high' : undefined}
-                    className="aspect-[390/240] w-full object-cover md:aspect-[1240/384] md:max-h-[384px]"
+                    className="aspect-[366/212] w-full object-cover md:aspect-[1240/384] md:max-h-[384px]"
                   />
                 </picture>
               )
