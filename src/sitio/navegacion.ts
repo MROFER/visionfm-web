@@ -40,7 +40,6 @@ export function menuPrincipal(secciones: SeccionMenu[]): GrupoMenu[] {
       enlaces: [
         { etiqueta: 'Cartelera', href: '/cinevision#cartelera' },
         { etiqueta: 'Estrenos', href: '/cinevision#estrenos' },
-        { etiqueta: 'Entradas y precios', href: '/cinevision#entradas' },
         { etiqueta: 'Cómo llegar', href: '/cinevision#como-llegar' },
       ],
     },

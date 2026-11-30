@@ -123,3 +123,28 @@ test('en web, el carrusel no cambia', async ({ page }) => {
   expect(caja.width).toBeCloseTo(1240, 0)
   expect(caja.height).toBeCloseTo(384, 0)
 })
+
+// Sin "Entradas y cómo llegar" (30/11/2026): queda el mapa de Google con la dirección del panel y, debajo,
+// la dirección chica a la derecha. Sin precios ni botón para llamar.
+for (const ancho of [390, 1440]) {
+  test(`a ${ancho} px, Cinevisión termina con el mapa y la dirección, sin precios`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: ancho, height: 900 })
+    await page.goto('/cinevision')
+    await expect(page.locator('#entradas')).toHaveCount(0)
+    await expect(page.getByRole('link', { name: /^Llamar al/ })).toHaveCount(0)
+    const seccion = page.locator('#como-llegar')
+    const mapa = seccion.locator('iframe')
+    await expect(mapa).toHaveAttribute(
+      'src',
+      /^https:\/\/www\.google\.com\/maps\?q=.+&output=embed$/,
+    )
+    const direccion = seccion.locator('p')
+    await expect(direccion).toHaveCSS('text-align', 'right')
+    const m = (await mapa.boundingBox())!
+    const d = (await direccion.boundingBox())!
+    expect(d.y).toBeGreaterThanOrEqual(m.y + m.height)
+    expect(Math.abs(d.x + d.width - (m.x + m.width))).toBeLessThanOrEqual(1)
+  })
+}

@@ -41,7 +41,7 @@ for (const ancho of [390, 1440]) {
     expect(fila).toBe('0px')
 
     const boton = page.getByRole('link', { name: 'Compra rápida' })
-    await expect(boton).toHaveAttribute('href', '#entradas')
+    await expect(boton).toHaveAttribute('href', '#como-llegar')
     const b = (await boton.boundingBox())!
     expect(Math.abs(b.y + 2 - t.arriba)).toBeLessThanOrEqual(1.5)
     expect(Math.abs(b.y + b.height - 2 - t.abajo)).toBeLessThanOrEqual(1.5)
