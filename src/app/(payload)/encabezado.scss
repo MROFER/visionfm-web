@@ -482,8 +482,10 @@ header.list-header.mp-con-volver {
 
 // Celular: la campana y el avatar quedan a la izquierda de la hamburguesa; el nombre se esconde
 @media (max-width: 760px) {
-  .app-header__wrapper {
-    padding-right: 56px;
+  // Payload les deja un margen a la derecha: sin él quedan pegadas a la hamburguesa
+  .app-header__actions-wrapper {
+    margin-left: auto;
+    margin-right: 0;
   }
   .mp-acciones {
     gap: 8px;
