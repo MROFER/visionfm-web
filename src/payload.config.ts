@@ -8,6 +8,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { tareaSincronizarAccess } from './base/acceso/sincronizar'
+import { sinPestanaApi } from './base/admin/sinPestanaApi'
 import { almacenamientoR2 } from './base/almacenamiento'
 import { conRevalidacion } from './base/cache'
 import { LIMITE_GLOBAL } from './base/lib/limiteSubida'
@@ -41,8 +42,9 @@ import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
+// La pestaña API del panel no la ve nadie (src/base/admin/sinPestanaApi.ts)
 export default buildConfig(
-  conRegistroDeActividad(
+  sinPestanaApi(conRegistroDeActividad(
     conRevalidacion(
       {
         admin: {
@@ -153,5 +155,5 @@ export default buildConfig(
       },
       mapaDeCache,
     ),
-  ),
+  )),
 )
