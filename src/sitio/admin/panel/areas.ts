@@ -11,7 +11,12 @@ export type ClaveIcono =
   | 'archivos'
   | 'sistema'
 
-export type ItemMenu = { nombre: string; href: string }
+export type ItemMenu = {
+  nombre: string
+  href: string
+  /** Etiqueta chica al lado del nombre en la ventana del área, como "3 para revisar" */
+  nota?: string
+}
 
 export type AreaMenu = {
   clave: string
@@ -20,6 +25,8 @@ export type AreaMenu = {
   /** Para marcar el área en la que se está: las rutas de sus colecciones y fichas */
   items: ItemMenu[]
   nuevo?: ItemMenu
+  /** Línea gris debajo del nombre en la ventana del área */
+  bajada?: string
 }
 
 type DefArea = {
@@ -80,6 +87,9 @@ export const AREAS: DefArea[] = [
   { clave: 'sistema', nombre: 'Sistema', icono: 'sistema', grupo: 'Sistema' },
 ]
 
+/** Qué guarda cada lista de Archivos, para no confundirlas */
+const NOTAS_FIJAS: Record<string, string> = { medios: 'fotos', archivos: 'audios y documentos' }
+
 export type Entidad = {
   tipo: 'coleccion' | 'ficha'
   slug: string
@@ -107,7 +117,12 @@ export function armarAreas(entidades: Entidad[], admin = '/admin'): AreaMenu[] {
         clave: a.clave,
         nombre: a.nombre,
         icono: a.icono,
-        items: suyas.map((e) => ({ nombre: e.nombre, href: href(e) })),
+        items: suyas.map((e) => ({
+          // Mensajes es una sola lista: en su ventana va como en el boceto
+          nombre: a.clave === 'mensajes' && suyas.length === 1 ? 'Todos los mensajes' : e.nombre,
+          href: href(e),
+          ...(NOTAS_FIJAS[e.slug] ? { nota: NOTAS_FIJAS[e.slug] } : {}),
+        })),
         ...(paraCrear && a.nuevo
           ? { nuevo: { nombre: a.nuevo.nombre, href: `${href(paraCrear)}/create` } }
           : {}),
@@ -122,4 +137,55 @@ export function areaActual(areas: AreaMenu[], ruta: string) {
     areas.find((a) => a.items.some((i) => ruta === i.href || ruta.startsWith(`${i.href}/`)))
       ?.clave ?? null
   )
+}
+
+const plural = (n: number, uno: string, varios: string) => `${n} ${n === 1 ? uno : varios}`
+
+/** Suma a la ventana de cada área lo que espera ahí: la bajada y la nota del ítem que lo tiene. */
+export function conPendientes(
+  areas: AreaMenu[],
+  conteos: Partial<Record<string, number>>,
+  admin = '/admin',
+): AreaMenu[] {
+  const notas: Record<string, string> = {}
+  const bajadas: Record<string, string> = { mensajes: 'De los formularios del sitio' }
+  const notas_ = conteos.noticias ?? 0
+  if (notas_) {
+    bajadas.noticias = plural(notas_, 'nota espera revisión', 'notas esperan revisión')
+    notas[`${admin}/collections/noticias`] = `${notas_} para revisar`
+  }
+  const anuncios = conteos.publi ?? 0
+  if (anuncios) {
+    bajadas.publi = plural(anuncios, 'anuncio vence esta semana', 'anuncios vencen esta semana')
+    notas[`${admin}/collections/anuncios`] = `${anuncios} por vencer`
+  }
+  return areas.map((a) => ({
+    ...a,
+    ...(bajadas[a.clave] ? { bajada: bajadas[a.clave] } : {}),
+    items: a.items.map((i) => (notas[i.href] ? { ...i, nota: notas[i.href] } : i)),
+  }))
+}
+
+export type Ubicacion = { sobre: string; volver: string }
+
+/**
+ * Lo que va arriba del título de cada pantalla (boceto del panel nuevo): el área, y en un documento
+ * también la lista, más adónde lleva la flecha de volver.
+ */
+export function ubicar(areas: AreaMenu[], ruta: string, admin = '/admin'): Ubicacion | null {
+  const limpia = ruta.replace(/\/+$/, '')
+  if (limpia === `${admin}/account`) return { sobre: 'Tu cuenta', volver: admin }
+  for (const a of areas) {
+    for (const i of a.items) {
+      if (limpia === i.href) {
+        return { sobre: a.nombre, volver: admin }
+      }
+      if (limpia.startsWith(`${i.href}/`)) {
+        const lista =
+          a.items.length > 1 && i.nombre !== a.nombre ? `${a.nombre} · ${i.nombre}` : a.nombre
+        return { sobre: lista, volver: i.href }
+      }
+    }
+  }
+  return null
 }

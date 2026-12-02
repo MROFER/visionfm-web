@@ -27,7 +27,7 @@ const DIA = 24 * 60 * 60 * 1000
 export const DIAS_AVISO_ANUNCIO = 7
 const MAXIMO = 20
 
-const TIPOS_MENSAJE: Record<string, string> = {
+export const TIPOS_MENSAJE: Record<string, string> = {
   contacto: 'Contacto',
   sumarse: 'Sumarse',
   tarifas: 'Tarifas de publicidad',
@@ -158,4 +158,17 @@ export async function buscarAvisos(
 export function sinLeer(avisos: Aviso[], vistosHasta?: string | null): Set<string> {
   const desde = vistosHasta ? new Date(vistosHasta).getTime() : 0
   return new Set(avisos.filter((a) => new Date(a.fecha).getTime() > desde).map((a) => a.clave))
+}
+
+const MINUTO = 60 * 1000
+
+/** "hace 5 min", "hace 3 h", "ayer", "hace 4 días". Se calcula al abrir una ventana, no en el servidor. */
+export function haceCuanto(fecha: string, ahora = Date.now()): string {
+  const min = Math.max(0, Math.round((ahora - new Date(fecha).getTime()) / MINUTO))
+  if (min < 1) return 'recién'
+  if (min < 60) return `hace ${min} min`
+  const h = Math.round(min / 60)
+  if (h < 24) return `hace ${h} h`
+  const d = Math.round(h / 24)
+  return d === 1 ? 'ayer' : `hace ${d} días`
 }
