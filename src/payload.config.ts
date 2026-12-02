@@ -65,6 +65,8 @@ export default buildConfig(
           components: {
             // Menú del panel nuevo: tira de íconos por área (src/sitio/admin/panel)
             Nav: '@/sitio/admin/panel/Menu#Menu',
+            // Arriba a la derecha: campana de avisos y perfil (reemplazan el círculo de cuenta de Payload)
+            actions: ['@/sitio/admin/panel/Acciones#Acciones'],
             graphics: {
               Logo: '@/sitio/admin/Marca#Logo',
               Icon: '@/sitio/admin/Marca#Icono',

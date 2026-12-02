@@ -1,0 +1,386 @@
+// Encabezado y aspecto general del panel (boceto del panel nuevo): letra Urbanist, fondo gris claro,
+// campana de avisos y perfil arriba a la derecha.
+
+@font-face {
+  font-family: 'Urbanist';
+  src: url('./fuentes/urbanist.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-body: 'Urbanist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mp-fondo: #efefed;
+  --mp-fondo-luz: #f9f9f8;
+  --mp-acento: #c03a0b;
+  --mp-sombra-pop: 0 30px 70px -28px rgba(20, 20, 20, 0.35), 0 4px 14px rgba(20, 20, 20, 0.07);
+}
+
+html[data-theme='dark'] {
+  --mp-fondo: #121313;
+  --mp-fondo-luz: #1a1b1b;
+  --mp-sombra-pop: 0 30px 70px -28px rgba(0, 0, 0, 0.7), 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+
+body {
+  font-family: var(--font-body);
+  background:
+    radial-gradient(1100px 680px at 22% -8%, var(--mp-fondo-luz), transparent 72%), var(--mp-fondo);
+  background-attachment: fixed;
+}
+
+// El fondo gris se ve detrás de todo; la barra de arriba no tapa con blanco
+.template-default,
+.template-default__wrap,
+.app-header__bg {
+  background: transparent;
+}
+
+// En la compu el riel de íconos va sobre el mismo fondo gris
+@media (min-width: 761px) {
+  .mp-riel {
+    background: transparent;
+  }
+}
+
+// Títulos grandes y livianos, como en el boceto
+.doc-header__title,
+.list-header__title,
+.collection-list h1,
+.dashboard h1 {
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+// El círculo de cuenta de Payload: lo reemplaza el perfil
+.app-header__account {
+  display: none;
+}
+
+.app-header__actions-wrapper,
+.app-header__actions {
+  overflow: visible;
+}
+
+.mp-acciones {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.mp-redondo {
+  position: relative;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  border: 1px solid var(--mp-linea);
+  background: transparent;
+  color: var(--mp-tinta);
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--mp-tinta);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--mp-tinta);
+    outline-offset: 3px;
+  }
+}
+
+.mp-redondo-chico {
+  width: 44px;
+  height: 44px;
+  cursor: inherit;
+
+  .mp-i {
+    width: 19px;
+    height: 19px;
+  }
+}
+
+// Número rojo: en la campana y sobre los íconos del menú
+.mp-badge {
+  position: absolute;
+  top: -3px;
+  right: -3px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--mp-acento);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 0 0 3px var(--mp-fondo);
+  pointer-events: none;
+}
+
+.mp-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 62px;
+  padding: 0 20px 0 6px;
+  border-radius: 999px;
+  border: 1px solid var(--mp-linea);
+  background: transparent;
+  color: var(--mp-tinta);
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover,
+  &[aria-expanded='true'] {
+    border-color: var(--mp-tinta);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--mp-tinta);
+    outline-offset: 3px;
+  }
+}
+
+.mp-avatar {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--mp-linea);
+  background: var(--mp-sup);
+  display: grid;
+  place-items: center;
+  flex: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.mp-u-txt,
+.mp-yo span:last-child {
+  b {
+    display: block;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 1.2;
+  }
+  small {
+    display: block;
+    font-size: 14px;
+    line-height: 1.25;
+    color: var(--mp-meta);
+  }
+}
+
+.mp-u-flecha {
+  width: 18px;
+  height: 18px;
+  color: var(--mp-meta);
+}
+
+// Ventanitas de avisos y de la cuenta
+.mp-pop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 14px);
+  z-index: 60;
+  width: 410px;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100dvh - var(--app-header-height) - 24px);
+  overflow: auto;
+  padding: 14px;
+  border-radius: 30px;
+  background: var(--mp-sup);
+  color: var(--mp-tinta);
+  box-shadow: var(--mp-sombra-pop);
+  white-space: normal;
+  text-align: left;
+  animation: mp-pop-baja 0.18s ease-out;
+}
+
+.mp-pop-usuario {
+  width: 310px;
+}
+
+@keyframes mp-pop-baja {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+}
+
+.mp-pop-cab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 10px 10px;
+
+  h2 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+}
+
+.mp-link {
+  border: 0;
+  background: none;
+  padding: 0;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--mp-tinta);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.mp-pop-vacio {
+  margin: 0;
+  padding: 10px 10px 14px;
+  color: var(--mp-meta);
+}
+
+.mp-avisos,
+.mp-menu-u {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.mp-aviso {
+  display: flex;
+  gap: 12px;
+  padding: 10px;
+  border-radius: 20px;
+  color: var(--mp-tinta);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--mp-sup-2);
+  }
+
+  .mp-aviso-cuerpo {
+    flex: 1;
+    min-width: 0;
+  }
+  .mp-aviso-txt {
+    display: block;
+    overflow-wrap: anywhere;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+  b {
+    font-weight: 600;
+  }
+  small {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 2px;
+    font-size: 13px;
+    color: var(--mp-meta);
+  }
+}
+
+.mp-punto {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--mp-acento);
+}
+
+.mp-pop-pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 6px;
+  padding: 12px 10px 4px;
+  border-top: 1px solid var(--mp-linea);
+  font-size: 14px;
+  color: var(--mp-meta);
+}
+
+.mp-yo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 8px 14px;
+}
+
+.mp-menu-u a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 16px;
+  color: var(--mp-tinta);
+  font-size: 16px;
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--mp-sup-2);
+  }
+  .mp-i {
+    width: 18px;
+    height: 18px;
+    color: var(--mp-meta);
+  }
+}
+
+// Celular: la campana y el avatar quedan a la izquierda de la hamburguesa; el nombre se esconde
+@media (max-width: 760px) {
+  .app-header__wrapper {
+    padding-right: 56px;
+  }
+  .mp-acciones {
+    gap: 8px;
+  }
+  // En el celular arriba va solo el logo, como en el boceto: no hay lugar para la ruta
+  .step-nav > *:not(.step-nav__home) {
+    display: none;
+  }
+  .mp-redondo:not(.mp-redondo-chico) {
+    width: 44px;
+    height: 44px;
+  }
+  .mp-usuario {
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+  .mp-usuario .mp-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 14px;
+  }
+  .mp-u-txt,
+  .mp-u-flecha {
+    display: none;
+  }
+  .mp-pop,
+  .mp-pop-usuario {
+    position: fixed;
+    top: calc(var(--app-header-height) + 4px);
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-width: none;
+  }
+}

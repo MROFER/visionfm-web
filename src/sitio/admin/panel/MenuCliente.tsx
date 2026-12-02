@@ -39,7 +39,15 @@ const guardar = (abierto: boolean) => {
  * La tira de íconos del panel. En la compu queda fija a la izquierda y se puede expandir con los nombres.
  * En el celular la abre la hamburguesa de arriba a la derecha y cae desde arriba; se cierra solo con la X.
  */
-export function MenuCliente({ areas, admin }: { areas: AreaMenu[]; admin: string }) {
+export function MenuCliente({
+  areas,
+  admin,
+  conteos = {},
+}: {
+  areas: AreaMenu[]
+  admin: string
+  conteos?: Partial<Record<string, number>>
+}) {
   const ruta = usePathname()
   const actual = areaActual(areas, ruta)
   const enInicio = ruta === admin || ruta === `${admin}/`
@@ -185,6 +193,7 @@ export function MenuCliente({ areas, admin }: { areas: AreaMenu[]; admin: string
           {areas.map((a, i) => {
             const esActual = a.clave === actual
             const expandida = abierto ? desplegada === a.clave : fly?.clave === a.clave
+            const pendientes = conteos[a.clave] ?? 0
             return (
               <li key={a.clave} style={{ '--n': i + 1 } as CSSProperties}>
                 <button
@@ -193,10 +202,16 @@ export function MenuCliente({ areas, admin }: { areas: AreaMenu[]; admin: string
                   aria-expanded={expandida}
                   aria-current={esActual ? 'true' : undefined}
                   data-tip={a.nombre}
+                  aria-label={pendientes ? `${a.nombre}, ${pendientes} pendientes` : undefined}
                   onClick={(e) => tocarArea(a.clave, e.currentTarget)}
                 >
                   <span className="mp-ic">
                     <Icono nombre={a.icono} />
+                    {pendientes > 0 && (
+                      <span className="mp-badge" aria-hidden="true">
+                        {pendientes > 99 ? '99+' : pendientes}
+                      </span>
+                    )}
                   </span>
                   <span className="mp-nombre">{a.nombre}</span>
                   <Icono nombre="chev" className="mp-i mp-flecha" />

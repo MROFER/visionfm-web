@@ -1,7 +1,8 @@
 import { getTranslation } from '@payloadcms/translations'
 import type { I18nClient } from '@payloadcms/translations'
-import type { Payload, SanitizedPermissions, VisibleEntities } from 'payload'
+import type { Payload, SanitizedPermissions, TypedUser, VisibleEntities } from 'payload'
 
+import { avisosDeLaPagina } from './Acciones'
 import { armarAreas, type Entidad } from './areas'
 import { MenuCliente } from './MenuCliente'
 
@@ -10,6 +11,7 @@ type Props = {
   permissions: SanitizedPermissions
   i18n: I18nClient
   visibleEntities: VisibleEntities
+  user?: TypedUser | null
 }
 
 const grupoDe = (admin: unknown, i18n: I18nClient) => {
@@ -21,7 +23,7 @@ const grupoDe = (admin: unknown, i18n: I18nClient) => {
  * Menú del panel (boceto del panel nuevo): reemplaza la barra lateral de Payload por la tira de íconos por
  * área. Muestra solo lo que el usuario puede leer, igual que el menú de Payload.
  */
-export function Menu({ payload, permissions, i18n, visibleEntities }: Props) {
+export async function Menu({ payload, permissions, i18n, visibleEntities, user }: Props) {
   const { collections, globals, routes } = payload.config
   const entidades: Entidad[] = [
     ...collections
@@ -47,5 +49,16 @@ export function Menu({ payload, permissions, i18n, visibleEntities }: Props) {
         grupo: grupoDe(g.admin, i18n),
       })),
   ]
-  return <MenuCliente areas={armarAreas(entidades, routes.admin)} admin={routes.admin} />
+  // Los números rojos sobre cada área: lo que espera por el usuario ahí
+  const { conteos } =
+    user && user.collection === 'usuarios'
+      ? await avisosDeLaPagina(payload, user, routes.admin)
+      : { conteos: {} }
+  return (
+    <MenuCliente
+      areas={armarAreas(entidades, routes.admin)}
+      admin={routes.admin}
+      conteos={conteos}
+    />
+  )
 }

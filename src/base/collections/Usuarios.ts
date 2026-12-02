@@ -17,6 +17,7 @@ import {
   prepararInvitacion,
   reenviarInvitacion,
 } from '../usuarios/invitacion'
+import { marcarAvisosVistos } from '../usuarios/avisos'
 
 const yo = (user: unknown) => user as UsuarioConPermisos | null
 
@@ -53,7 +54,7 @@ export const Usuarios: CollectionConfig = {
     // "Olvidé mi contraseña" vale 1 h; la invitación usa el mismo mecanismo con 48 h
     forgotPassword: { expiration: 60 * 60 * 1000 },
   },
-  endpoints: [reenviarInvitacion],
+  endpoints: [reenviarInvitacion, marcarAvisosVistos],
   access: {
     // Cada uno se ve a sí mismo; gestionar o aprobar notas permite ver al resto del equipo
     read: ({ req }) => {
@@ -253,6 +254,13 @@ export const Usuarios: CollectionConfig = {
         { label: 'Resumen por hora', value: 'resumen-por-hora' },
         { label: 'Nunca', value: 'nunca' },
       ],
+    },
+    {
+      // Última vez que marcó la campana del panel como leída: lo posterior se muestra como nuevo
+      name: 'avisosVistos',
+      type: 'date',
+      access: { create: () => false, update: () => false },
+      admin: { hidden: true },
     },
   ],
 }
