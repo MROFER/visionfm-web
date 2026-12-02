@@ -1,0 +1,305 @@
+'use client'
+
+import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+} from 'react'
+import { createPortal } from 'react-dom'
+
+import { areaActual, type AreaMenu } from './areas'
+import { Icono } from './Iconos'
+
+const CELULAR = '(max-width: 760px)'
+const sinSuscripcion = () => () => {}
+const GUARDADO = 'panel-menu-abierto'
+
+const leerGuardado = () => {
+  try {
+    return localStorage.getItem(GUARDADO) === '1'
+  } catch {
+    return false
+  }
+}
+const guardar = (abierto: boolean) => {
+  try {
+    localStorage.setItem(GUARDADO, abierto ? '1' : '0')
+  } catch {
+    // Sin almacenamiento (ventana privada): el menú arranca cerrado
+  }
+}
+
+/**
+ * La tira de íconos del panel. En la compu queda fija a la izquierda y se puede expandir con los nombres.
+ * En el celular la abre la hamburguesa de arriba a la derecha y cae desde arriba; se cierra solo con la X.
+ */
+export function MenuCliente({ areas, admin }: { areas: AreaMenu[]; admin: string }) {
+  const ruta = usePathname()
+  const actual = areaActual(areas, ruta)
+  const enInicio = ruta === admin || ruta === `${admin}/`
+
+  // En el servidor no hay body donde poner la hamburguesa: aparece al hidratar
+  const montado = useSyncExternalStore(
+    sinSuscripcion,
+    () => true,
+    () => false,
+  )
+  const [celular, setCelular] = useState(false)
+  const [abierto, setAbierto] = useState(false)
+  const [cajon, setCajon] = useState(false)
+  const [fly, setFly] = useState<{ clave: string; estilo: CSSProperties } | null>(null)
+  const [desplegada, setDesplegada] = useState<string | null>(actual)
+  const riel = useRef<HTMLElement>(null)
+  const flyRef = useRef<HTMLDivElement>(null)
+
+  useLayoutEffect(() => {
+    const mq = window.matchMedia(CELULAR)
+    const cambiar = () => {
+      setCelular(mq.matches)
+      setAbierto(mq.matches ? false : leerGuardado())
+      setFly(null)
+    }
+    cambiar()
+    mq.addEventListener('change', cambiar)
+    return () => mq.removeEventListener('change', cambiar)
+  }, [])
+
+  // El resto del panel se acomoda con estas marcas: el ancho del riel en la compu y el lugar del cajón en el celular
+  useEffect(() => {
+    const html = document.documentElement
+    html.toggleAttribute('data-menu-abierto', abierto)
+    html.toggleAttribute('data-menu-cajon', celular && cajon)
+    return () => {
+      html.removeAttribute('data-menu-abierto')
+      html.removeAttribute('data-menu-cajon')
+    }
+  }, [abierto, cajon, celular])
+
+  // Al cambiar de página se cierra lo que flota; el cajón del celular queda como estaba
+  const [rutaAntes, setRutaAntes] = useState(ruta)
+  if (ruta !== rutaAntes) {
+    setRutaAntes(ruta)
+    setFly(null)
+    setDesplegada(actual)
+  }
+
+  const cerrarFly = useCallback(() => setFly(null), [])
+
+  useEffect(() => {
+    if (!fly) return
+    const fuera = (e: PointerEvent) => {
+      const t = e.target as Node
+      if (flyRef.current?.contains(t) || riel.current?.contains(t)) return
+      setFly(null)
+    }
+    const tecla = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setFly(null)
+    }
+    document.addEventListener('pointerdown', fuera)
+    document.addEventListener('keydown', tecla)
+    return () => {
+      document.removeEventListener('pointerdown', fuera)
+      document.removeEventListener('keydown', tecla)
+    }
+  }, [fly])
+
+  const tocarArea = (clave: string, boton: HTMLElement) => {
+    if (abierto) {
+      setDesplegada((d) => (d === clave ? null : clave))
+      return
+    }
+    if (fly?.clave === clave) {
+      setFly(null)
+      return
+    }
+    const r = boton.getBoundingClientRect()
+    const top = Math.max(12, Math.min(r.top - 8, window.innerHeight - 420))
+    setFly({
+      clave,
+      estilo: celular
+        ? { top, right: window.innerWidth - r.left + 12 }
+        : { top, left: r.right + 14 },
+    })
+  }
+
+  const cambiarModo = (valor: boolean) => {
+    setAbierto(valor)
+    setFly(null)
+    if (!celular) guardar(valor)
+  }
+
+  const areaFly = fly && areas.find((a) => a.clave === fly.clave)
+
+  return (
+    <>
+      {/* Va directo en el body: dentro del panel, la barra de arriba de Payload la tapaba en algunas pantallas */}
+      {montado &&
+        createPortal(
+          <button
+            type="button"
+            className="mp-hamburguesa"
+            aria-expanded={cajon}
+            aria-controls="mp-riel"
+            aria-label={cajon ? 'Cerrar el menú' : 'Abrir el menú'}
+            onClick={() => {
+              setCajon((c) => !c)
+              setAbierto(false)
+              setFly(null)
+            }}
+          >
+            <Icono nombre={cajon ? 'x' : 'menu'} />
+          </button>,
+          document.body,
+        )}
+
+      {celular && cajon && abierto && (
+        <div className="mp-velo" aria-hidden="true" onClick={() => cambiarModo(false)} />
+      )}
+
+      <nav
+        id="mp-riel"
+        ref={riel}
+        className={`mp-riel${abierto ? ' mp-abierto' : ''}`}
+        aria-label="Menú del panel"
+      >
+        <ul className="mp-lista">
+          <li style={{ '--n': 0 } as CSSProperties}>
+            <Link
+              href={admin}
+              className={`mp-ic-btn${enInicio ? ' es-actual' : ''}`}
+              aria-current={enInicio ? 'page' : undefined}
+              data-tip="Panel de control"
+            >
+              <span className="mp-ic">
+                <Icono nombre="inicio" />
+              </span>
+              <span className="mp-nombre">Panel de control</span>
+            </Link>
+          </li>
+          {areas.map((a, i) => {
+            const esActual = a.clave === actual
+            const expandida = abierto ? desplegada === a.clave : fly?.clave === a.clave
+            return (
+              <li key={a.clave} style={{ '--n': i + 1 } as CSSProperties}>
+                <button
+                  type="button"
+                  className={`mp-ic-btn${esActual ? ' es-actual' : ''}`}
+                  aria-expanded={expandida}
+                  aria-current={esActual ? 'true' : undefined}
+                  data-tip={a.nombre}
+                  onClick={(e) => tocarArea(a.clave, e.currentTarget)}
+                >
+                  <span className="mp-ic">
+                    <Icono nombre={a.icono} />
+                  </span>
+                  <span className="mp-nombre">{a.nombre}</span>
+                  <Icono nombre="chev" className="mp-i mp-flecha" />
+                </button>
+                {abierto && desplegada === a.clave && (
+                  <ul className="mp-sub">
+                    <Opciones area={a} ruta={ruta} clase="mp-sub-item" />
+                  </ul>
+                )}
+              </li>
+            )
+          })}
+        </ul>
+        <div className="mp-pie" style={{ '--n': areas.length + 1 } as CSSProperties}>
+          <a href={`${admin}/logout`} className="mp-ic-btn mp-salir" data-tip="Salir">
+            <span className="mp-ic">
+              <Icono nombre="salir" />
+            </span>
+            <span className="mp-nombre">Salir</span>
+          </a>
+          <button
+            type="button"
+            className="mp-ic-btn mp-toggle"
+            aria-pressed={abierto}
+            data-tip={abierto ? 'Achicar el menú' : 'Expandir el menú'}
+            onClick={() => cambiarModo(!abierto)}
+          >
+            <span className="mp-ic">
+              <Icono nombre="expandir" />
+            </span>
+            <span className="mp-nombre">{abierto ? 'Achicar el menú' : 'Expandir el menú'}</span>
+          </button>
+        </div>
+      </nav>
+
+      {areaFly && fly && (
+        <div
+          ref={flyRef}
+          className="mp-flyout"
+          style={fly.estilo}
+          role="dialog"
+          aria-label={areaFly.nombre}
+        >
+          <div className="mp-fly-cab">
+            <span className="mp-fly-ic">
+              <Icono nombre={areaFly.icono} />
+            </span>
+            <p className="mp-fly-tit">{areaFly.nombre}</p>
+          </div>
+          <ul className="mp-fly-lista">
+            <Opciones
+              area={areaFly}
+              ruta={ruta}
+              clase="mp-fly-item"
+              alElegir={cerrarFly}
+              conFlecha
+            />
+          </ul>
+        </div>
+      )}
+    </>
+  )
+}
+
+function Opciones({
+  area,
+  ruta,
+  clase,
+  alElegir,
+  conFlecha,
+}: {
+  area: AreaMenu
+  ruta: string
+  clase: string
+  alElegir?: () => void
+  conFlecha?: boolean
+}) {
+  return (
+    <>
+      {area.items.map((it) => {
+        const esta = ruta === it.href || ruta.startsWith(`${it.href}/`)
+        return (
+          <li key={it.href}>
+            <Link
+              href={it.href}
+              className={`${clase}${esta ? ' es-actual' : ''}`}
+              aria-current={esta ? 'page' : undefined}
+              onClick={alElegir}
+            >
+              <span className="mp-txt">{it.nombre}</span>
+              {conFlecha && <Icono nombre="chev" className="mp-i mp-chev" />}
+            </Link>
+          </li>
+        )
+      })}
+      {area.nuevo && (
+        <li>
+          <Link href={area.nuevo.href} className="mp-nuevo" onClick={alElegir}>
+            <Icono nombre="mas" />
+            {area.nuevo.nombre}
+          </Link>
+        </li>
+      )}
+    </>
+  )
+}
