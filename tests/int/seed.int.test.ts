@@ -34,8 +34,9 @@ async function vaciar() {
   // Los globales apuntan a notas, películas e imágenes: primero se sueltan
   await payload.updateGlobal({
     slug: 'portada',
-    data: { notaDestacada: null, peliculaDestacada: null },
+    data: { notaDestacada: null },
   })
+  await payload.updateGlobal({ slug: 'portada-cinevision', data: { peliculaDestacada: null } })
   await payload.updateGlobal({
     slug: 'cinevision',
     data: { carrusel: [], precios: [], comoLlegar: { mapaImagen: null } },

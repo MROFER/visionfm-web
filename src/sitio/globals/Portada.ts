@@ -79,11 +79,5 @@ export const Portada: GlobalConfig = {
       },
       validate: soloPublicadas,
     },
-    {
-      name: 'peliculaDestacada',
-      label: 'Película destacada',
-      type: 'relationship',
-      relationTo: 'peliculas',
-    },
   ],
 }

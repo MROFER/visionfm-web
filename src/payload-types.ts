@@ -122,6 +122,7 @@ export interface Config {
   globals: {
     portada: Portada;
     cinevision: Cinevision;
+    'portada-cinevision': PortadaCinevision;
     institucional: Institucional;
     ajustes: Ajuste;
     'payload-jobs-stats': PayloadJobsStat;
@@ -129,6 +130,7 @@ export interface Config {
   globalsSelect: {
     portada: PortadaSelect<false> | PortadaSelect<true>;
     cinevision: CinevisionSelect<false> | CinevisionSelect<true>;
+    'portada-cinevision': PortadaCinevisionSelect<false> | PortadaCinevisionSelect<true>;
     institucional: InstitucionalSelect<false> | InstitucionalSelect<true>;
     ajustes: AjustesSelect<false> | AjustesSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
@@ -1598,7 +1600,6 @@ export interface Portada {
    */
   modoNota?: ('automatica' | 'elegir') | null;
   notaDestacada?: (number | null) | Noticia;
-  peliculaDestacada?: (number | null) | Pelicula;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1639,6 +1640,20 @@ export interface Cinevision {
     mapaLink?: string | null;
     telefono?: string | null;
   };
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portada-cinevision".
+ */
+export interface PortadaCinevision {
+  id: number;
+  /**
+   * En automática va la película con la próxima función. Si la elegida sale de cartelera, el Inicio vuelve solo a la automática.
+   */
+  modoPelicula?: ('automatica' | 'elegir') | null;
+  peliculaDestacada?: (number | null) | Pelicula;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1788,7 +1803,6 @@ export interface PayloadJobsStat {
 export interface PortadaSelect<T extends boolean = true> {
   modoNota?: T;
   notaDestacada?: T;
-  peliculaDestacada?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
@@ -1831,6 +1845,17 @@ export interface CinevisionSelect<T extends boolean = true> {
         mapaLink?: T;
         telefono?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "portada-cinevision_select".
+ */
+export interface PortadaCinevisionSelect<T extends boolean = true> {
+  modoPelicula?: T;
+  peliculaDestacada?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
