@@ -28,6 +28,7 @@ import { ReenviarInvitacion as ReenviarInvitacion_513e173976849075225103fcb47a4c
 import { Menu as Menu_ad3d4ea72f0f01a8aacbddd3aaec8f0d } from '@/sitio/admin/panel/Menu'
 import { Icono as Icono_8538064caaf122a8936d7a1bebceba12 } from '@/sitio/admin/Marca'
 import { Logo as Logo_8538064caaf122a8936d7a1bebceba12 } from '@/sitio/admin/Marca'
+import { Acciones as Acciones_e5bdf5177578164830264d81eba80ae1 } from '@/sitio/admin/panel/Acciones'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -63,6 +64,7 @@ export const importMap = {
   "@/sitio/admin/panel/Menu#Menu": Menu_ad3d4ea72f0f01a8aacbddd3aaec8f0d,
   "@/sitio/admin/Marca#Icono": Icono_8538064caaf122a8936d7a1bebceba12,
   "@/sitio/admin/Marca#Logo": Logo_8538064caaf122a8936d7a1bebceba12,
+  "@/sitio/admin/panel/Acciones#Acciones": Acciones_e5bdf5177578164830264d81eba80ae1,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

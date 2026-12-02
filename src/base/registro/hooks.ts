@@ -9,6 +9,7 @@ import type {
 } from 'payload'
 
 import { diferencias, dispositivoDe, ipDe } from './diferencias'
+import { SIN_REGISTRO } from '../usuarios/avisos'
 import { SLUG_REGISTRO } from './RegistroActividad'
 
 /** Campos del usuario cuyo cambio se registra como "cambió permisos". */
@@ -63,7 +64,9 @@ const alCambiar: CollectionAfterChangeHook = async ({
   previousDoc,
   operation,
   req,
+  context,
 }) => {
+  if (context?.[SIN_REGISTRO]) return doc
   const cambios = diferencias(operation === 'create' ? null : previousDoc, doc)
   // Guardados sin cambios reales (por ejemplo, un ingreso que actualiza la sesión) no se registran
   if (operation === 'update' && cambios.campos.length === 0) return doc

@@ -23,6 +23,7 @@ import * as migration_20261105_205736_publicidad_costado_nota from './20261105_2
 import * as migration_20261106_233941_publicidad_costado_entrevista from './20261106_233941_publicidad_costado_entrevista';
 import * as migration_20261108_021634_tu_musica from './20261108_021634_tu_musica';
 import * as migration_20261202_205932_pelicula_destacada_cinevision from './20261202_205932_pelicula_destacada_cinevision';
+import * as migration_20261202_221812_avisos_vistos from './20261202_221812_avisos_vistos';
 
 export const migrations = [
   {
@@ -148,6 +149,11 @@ export const migrations = [
   {
     up: migration_20261202_205932_pelicula_destacada_cinevision.up,
     down: migration_20261202_205932_pelicula_destacada_cinevision.down,
-    name: '20261202_205932_pelicula_destacada_cinevision'
+    name: '20261202_205932_pelicula_destacada_cinevision',
+  },
+  {
+    up: migration_20261202_221812_avisos_vistos.up,
+    down: migration_20261202_221812_avisos_vistos.down,
+    name: '20261202_221812_avisos_vistos'
   },
 ];

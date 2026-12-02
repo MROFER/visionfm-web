@@ -360,6 +360,7 @@ export interface Usuario {
   esOwner?: boolean | null;
   recibeAvisosRevision?: boolean | null;
   avisosEmail?: ('al-instante' | 'resumen-por-hora' | 'nunca') | null;
+  avisosVistos?: string | null;
   updatedAt: string;
   createdAt: string;
   email: string;
@@ -1469,6 +1470,7 @@ export interface UsuariosSelect<T extends boolean = true> {
   esOwner?: T;
   recibeAvisosRevision?: T;
   avisosEmail?: T;
+  avisosVistos?: T;
   updatedAt?: T;
   createdAt?: T;
   email?: T;

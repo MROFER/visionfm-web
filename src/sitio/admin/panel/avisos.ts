@@ -1,0 +1,161 @@
+import type { Payload, TypedUser } from 'payload'
+
+/** Área del menú a la que lleva cada aviso (las claves de AREAS en areas.ts). */
+export type AreaAviso = 'noticias' | 'publi' | 'mensajes'
+
+export type Aviso = {
+  clave: string
+  area: AreaAviso
+  /** Lo que pasó, con el nombre del contenido aparte para mostrarlo resaltado */
+  antes: string
+  destacado?: string
+  despues?: string
+  etiqueta: string
+  /** Desde cuándo está pendiente: decide si es nuevo para el usuario */
+  fecha: string
+  href: string
+}
+
+export type Avisos = {
+  avisos: Aviso[]
+  /** Pendientes por área, para los números rojos del menú */
+  conteos: Partial<Record<AreaAviso, number>>
+}
+
+const DIA = 24 * 60 * 60 * 1000
+/** Un anuncio empieza a avisar esta cantidad de días antes de vencer */
+export const DIAS_AVISO_ANUNCIO = 7
+const MAXIMO = 20
+
+const TIPOS_MENSAJE: Record<string, string> = {
+  contacto: 'Contacto',
+  sumarse: 'Sumarse',
+  tarifas: 'Tarifas de publicidad',
+  musica: 'Música',
+}
+
+const nombreDe = (valor: unknown) =>
+  valor && typeof valor === 'object' && 'nombre' in valor
+    ? String((valor as { nombre: unknown }).nombre)
+    : undefined
+
+/** Días enteros que faltan hasta una fecha, contando por día calendario. */
+export function diasHasta(fecha: string | Date, hoy: Date): number {
+  const fin = new Date(fecha)
+  const a = Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())
+  const b = Date.UTC(fin.getFullYear(), fin.getMonth(), fin.getDate())
+  return Math.round((b - a) / DIA)
+}
+
+const venceEn = (dias: number) =>
+  dias <= 0 ? 'vence hoy' : dias === 1 ? 'vence mañana' : `vence en ${dias} días`
+
+/**
+ * Lo que espera por el usuario en el panel: notas para revisar, anuncios por vencer y mensajes nuevos.
+ * Cada consulta respeta los permisos del usuario, así que cada uno ve solo lo de sus áreas.
+ */
+export async function buscarAvisos(
+  payload: Payload,
+  user: TypedUser,
+  admin: string,
+  hoy = new Date(),
+): Promise<Avisos> {
+  const comun = { user, overrideAccess: false, depth: 1, limit: MAXIMO } as const
+  const tope = new Date(hoy.getTime() + DIAS_AVISO_ANUNCIO * DIA)
+  const inicioDeHoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())
+
+  const [notas, anuncios, mensajes] = await Promise.all([
+    payload
+      .find({
+        ...comun,
+        collection: 'noticias',
+        where: { estadoEditorial: { equals: 'en-revision' } },
+        sort: '-updatedAt',
+        draft: true,
+        select: { titulo: true, autor: true, updatedAt: true },
+      })
+      .catch(() => null),
+    payload
+      .find({
+        ...comun,
+        collection: 'anuncios',
+        where: {
+          and: [
+            { hasta: { greater_than_equal: inicioDeHoy.toISOString() } },
+            { hasta: { less_than_equal: tope.toISOString() } },
+          ],
+        },
+        sort: 'hasta',
+        select: { nombre: true, hasta: true },
+      })
+      .catch(() => null),
+    payload
+      .find({
+        ...comun,
+        collection: 'mensajes',
+        where: { estado: { equals: 'nuevo' } },
+        sort: '-createdAt',
+        select: { nombre: true, tipo: true, createdAt: true },
+      })
+      .catch(() => null),
+  ])
+
+  const avisos: Aviso[] = []
+
+  for (const nota of notas?.docs ?? []) {
+    const autor = nombreDe(nota.autor)
+    avisos.push({
+      clave: `nota-${nota.id}`,
+      area: 'noticias',
+      antes: autor ? `${autor} mandó a revisión` : 'Para revisar:',
+      destacado: `«${nota.titulo}»`,
+      etiqueta: 'Noticias',
+      fecha: String(nota.updatedAt),
+      href: `${admin}/collections/noticias/${nota.id}`,
+    })
+  }
+
+  for (const anuncio of anuncios?.docs ?? []) {
+    const hasta = String(anuncio.hasta)
+    avisos.push({
+      clave: `anuncio-${anuncio.id}`,
+      area: 'publi',
+      antes: 'El anuncio de',
+      destacado: anuncio.nombre,
+      despues: `${venceEn(diasHasta(hasta, hoy))}.`,
+      etiqueta: 'Publicidad',
+      // Pasa a ser nuevo el día que entra en la ventana de aviso
+      fecha: new Date(new Date(hasta).getTime() - DIAS_AVISO_ANUNCIO * DIA).toISOString(),
+      href: `${admin}/collections/anuncios/${anuncio.id}`,
+    })
+  }
+
+  for (const mensaje of mensajes?.docs ?? []) {
+    avisos.push({
+      clave: `mensaje-${mensaje.id}`,
+      area: 'mensajes',
+      antes: `Mensaje nuevo en ${TIPOS_MENSAJE[mensaje.tipo] ?? 'el sitio'} de`,
+      destacado: mensaje.nombre,
+      etiqueta: 'Mensajes',
+      fecha: String(mensaje.createdAt),
+      href: `${admin}/collections/mensajes/${mensaje.id}`,
+    })
+  }
+
+  avisos.sort((a, b) => b.fecha.localeCompare(a.fecha))
+
+  return {
+    avisos,
+    conteos: {
+      noticias: notas?.totalDocs ?? 0,
+      publi: anuncios?.totalDocs ?? 0,
+      mensajes: mensajes?.totalDocs ?? 0,
+    },
+  }
+}
+
+/** Avisos que el usuario todavía no vio: los posteriores a la última vez que marcó todo como leído. */
+export function sinLeer(avisos: Aviso[], vistosHasta?: string | null): Set<string> {
+  const desde = vistosHasta ? new Date(vistosHasta).getTime() : 0
+  return new Set(avisos.filter((a) => new Date(a.fecha).getTime() > desde).map((a) => a.clave))
+}
