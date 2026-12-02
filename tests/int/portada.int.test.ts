@@ -73,6 +73,12 @@ afterAll(async () => {
 })
 
 describe('nota destacada de la portada', () => {
+  it('el modo se puede cambiar en el panel (Payload deja los virtuales de solo lectura)', () => {
+    const ficha = payload.config.globals.find((g) => g.slug === 'portada')
+    const modo = ficha?.fields.find((f) => 'name' in f && f.name === 'modoNota')
+    expect((modo?.admin as { readOnly?: boolean } | undefined)?.readOnly).toBe(false)
+  })
+
   it('sin nota elegida, el panel la muestra en automática', async () => {
     expect((await leer()).modoNota).toBe('automatica')
   })
