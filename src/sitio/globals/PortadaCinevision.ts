@@ -72,6 +72,8 @@ export const PortadaCinevision: GlobalConfig = {
         { label: 'Elegir una de las películas en cartelera', value: 'elegir' },
       ],
       admin: {
+        // Payload deja los campos virtuales de solo lectura si no se le dice lo contrario
+        readOnly: false,
         layout: 'vertical',
         description:
           'En automática va la película con la próxima función. Si la elegida sale de cartelera, el Inicio vuelve solo a la automática.',

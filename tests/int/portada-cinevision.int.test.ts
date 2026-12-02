@@ -65,6 +65,12 @@ afterAll(async () => {
 })
 
 describe('película destacada de Cinevisión', () => {
+  it('el modo se puede cambiar en el panel (Payload deja los virtuales de solo lectura)', () => {
+    const ficha = payload.config.globals.find((g) => g.slug === 'portada-cinevision')
+    const modo = ficha?.fields.find((f) => 'name' in f && f.name === 'modoPelicula')
+    expect((modo?.admin as { readOnly?: boolean } | undefined)?.readOnly).toBe(false)
+  })
+
   it('sin película elegida, el panel la muestra en automática', async () => {
     expect((await leer()).modoPelicula).toBe('automatica')
   })

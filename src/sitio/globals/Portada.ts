@@ -58,6 +58,8 @@ export const Portada: GlobalConfig = {
         { label: 'Elegir una de las notas publicadas', value: 'elegir' },
       ],
       admin: {
+        // Payload deja los campos virtuales de solo lectura si no se le dice lo contrario
+        readOnly: false,
         layout: 'vertical',
         description:
           'En automática va la última nota marcada como destacada o, si no hay, la última publicada.',
