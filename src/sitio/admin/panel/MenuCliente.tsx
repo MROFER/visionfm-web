@@ -252,13 +252,8 @@ export function MenuCliente({
             )
           })}
         </ul>
+        {/* Salir va en el menú de la cuenta, arriba a la derecha, como en el boceto */}
         <div className="mp-pie" style={{ '--n': areas.length + 1 } as CSSProperties}>
-          <a href={`${admin}/logout`} className="mp-ic-btn mp-salir" data-tip="Salir">
-            <span className="mp-ic">
-              <Icono nombre="salir" />
-            </span>
-            <span className="mp-nombre">Salir</span>
-          </a>
           <button
             type="button"
             className="mp-ic-btn mp-toggle"
