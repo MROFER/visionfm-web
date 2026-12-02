@@ -1593,6 +1593,10 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
  */
 export interface Portada {
   id: number;
+  /**
+   * En automática va la última nota marcada como destacada o, si no hay, la última publicada.
+   */
+  modoNota?: ('automatica' | 'elegir') | null;
   notaDestacada?: (number | null) | Noticia;
   peliculaDestacada?: (number | null) | Pelicula;
   updatedAt?: string | null;
@@ -1782,6 +1786,7 @@ export interface PayloadJobsStat {
  * via the `definition` "portada_select".
  */
 export interface PortadaSelect<T extends boolean = true> {
+  modoNota?: T;
   notaDestacada?: T;
   peliculaDestacada?: T;
   updatedAt?: T;
