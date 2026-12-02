@@ -62,6 +62,7 @@ Elementos globales en todas las páginas: barra superior (fecha, "Al aire", tel�
 4. En Funciones elige el día en las pestañas y ve horarios con idioma y formato, más precios y cómo se compran las entradas.
 5. Mira el tráiler: la imagen se reemplaza por el video de YouTube al tocar play.
 6. **Sin funciones esta semana:** "No hay funciones programadas. Mirá los próximos estrenos." con link.
+7. **Con el módulo de entradas prendido:** "Comprar +" en `/cinevision` abre la compra rápida (película, día y horario), y cada horario de la película tiene su botón "Comprar", "Agotada" o "En boletería". Los dos llevan al mapa de butacas y de ahí a Mercado Pago. Con el módulo apagado no aparece nada de esto. La compra, la boletería, la puerta y las devoluciones están en [`11-modulo-entradas.md`](11-modulo-entradas.md).
 
 ### F6 · Enviar un formulario (contacto, sumarse, tarifas, música)
 1. El usuario completa los campos; la validación avisa campo por campo al salir de cada uno. Debe marcar la casilla de consentimiento con link a la política de privacidad.

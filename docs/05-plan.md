@@ -134,6 +134,7 @@ Reuniones, revisiones de diseño, ajustes de la radio y pruebas en dispositivos 
 - Mes 1: **permisos etapa 2** (10–14 h): roles editables desde la grilla, roles nuevos, ajustes propios con motivo, reglas de delegación y transferencia de titularidad.
 - Extraer `src/base` + infraestructura a un repo plantilla de la agencia.
 - Evaluar publicación automática en Facebook al publicar una nota.
+- **Módulo de entradas de Cinevisión** ([`11-modulo-entradas.md`](11-modulo-entradas.md)): 12 PRs con la venta apagada y un cobrador simulado, que pueden adelantarse antes del lanzamiento. Los pagos reales, las revisiones de seguridad y el piloto con una función esperan al sitio en producción y a las respuestas del cine, su abogado y su contador.
 
 ## Dependencias externas
 

@@ -55,7 +55,7 @@ Un sitio que trate por igual a las tres partes del medio (radio, redacción y Ci
 ### No entra (versión 1)
 
 - Comentarios de lectores, cuentas de usuario o newsletter.
-- Venta de entradas en línea (las entradas se compran en boletería).
+- Venta de entradas en línea en el lanzamiento. Llega con el **módulo de entradas** de Cinevisión, que se construye apagado y se prende desde el panel cuando el cine carga lo mínimo (ver [`11-modulo-entradas.md`](11-modulo-entradas.md)). Hasta entonces, las entradas se compran en boletería.
 - App nativa o notificaciones push.
 - Podcast en plataformas externas (Spotify, Apple) y transcripción de entrevistas.
 - Roles editables, roles nuevos y delegación de permisos (etapa 2, al mes del lanzamiento).
