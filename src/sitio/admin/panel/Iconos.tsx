@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { ClaveIcono } from './areas'
 
 // Íconos de trazo del boceto del panel (24×24, 1,8 de grosor)
-type Extra = 'menu' | 'x' | 'expandir' | 'chev' | 'mas' | 'salir' | 'campana' | 'abajo' | 'volver'
+type Extra = 'menu' | 'x' | 'expandir' | 'chev' | 'mas' | 'salir' | 'campana' | 'abajo' | 'volver' | 'check' | 'reloj' | 'diagonal' | 'ticket'
 const TRAZOS: Record<ClaveIcono | Extra, ReactNode> =
   {
     inicio: (
@@ -106,6 +106,27 @@ const TRAZOS: Record<ClaveIcono | Extra, ReactNode> =
       </>
     ),
     abajo: <path d="m6 9 6 6 6-6" />,
+    check: <path d="M20 6 9 17l-5-5" />,
+    reloj: (
+      <>
+        <circle cx="12" cy="12" r="9" />
+        <path d="M12 7v5l3 2" />
+      </>
+    ),
+    diagonal: (
+      <>
+        <path d="M7 17 17 7" />
+        <path d="M8 7h9v9" />
+      </>
+    ),
+    ticket: (
+      <>
+        <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z" />
+        <path d="M13 5v2" />
+        <path d="M13 17v2" />
+        <path d="M13 11v2" />
+      </>
+    ),
     volver: (
       <>
         <path d="m12 19-7-7 7-7" />

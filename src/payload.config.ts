@@ -20,6 +20,7 @@ import { Redirecciones } from './base/collections/Redirecciones'
 import { Usuarios } from './base/collections/Usuarios'
 import { conRegistroDeActividad, RegistroActividad } from './base/registro'
 import { Anuncios } from './sitio/collections/Anuncios'
+import { AnunciosClicsHora } from './sitio/collections/AnunciosClicsHora'
 import { AnunciosMetricas } from './sitio/collections/AnunciosMetricas'
 import { Entrevistas } from './sitio/collections/Entrevistas'
 import { Equipo } from './sitio/collections/Equipo'
@@ -67,6 +68,10 @@ export default buildConfig(
             Nav: '@/sitio/admin/panel/Menu#Menu',
             // Arriba a la derecha: campana de avisos y perfil (reemplazan el círculo de cuenta de Payload)
             actions: ['@/sitio/admin/panel/Acciones#Acciones'],
+            // Inicio del panel: "Panel de control" del boceto (src/sitio/admin/inicio)
+            views: {
+              dashboard: { Component: '@/sitio/admin/inicio/Inicio#Inicio' },
+            },
             graphics: {
               Logo: '@/sitio/admin/Marca#Logo',
               Icon: '@/sitio/admin/Marca#Icono',
@@ -102,6 +107,7 @@ export default buildConfig(
           Funciones,
           Anuncios,
           AnunciosMetricas,
+          AnunciosClicsHora,
           Mensajes,
           Paginas,
           Medios,

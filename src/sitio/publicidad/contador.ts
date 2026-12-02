@@ -30,6 +30,16 @@ export async function sumarMetrica(
       clics = anuncios_metricas.clics + EXCLUDED.clics,
       updated_at = now()
   `)
+  if (clics > 0) {
+    // Para el gráfico de clics por hora del inicio del panel
+    await db.execute(sql`
+      INSERT INTO anuncios_clics_hora (hora, clics)
+      VALUES (date_trunc('hour', ${ahora.toISOString()}::timestamptz), ${clics})
+      ON CONFLICT (hora) DO UPDATE SET
+        clics = anuncios_clics_hora.clics + EXCLUDED.clics,
+        updated_at = now()
+    `)
+  }
   await db.execute(sql`
     UPDATE anuncios SET
       impresiones = COALESCE(impresiones, 0) + ${impresiones},
