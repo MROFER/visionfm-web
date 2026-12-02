@@ -1,3 +1,5 @@
+@use './menu';
+
 // Colores de la radio en el panel (design/LEEME.md, sección 4): acento en los botones principales
 :root {
   --marca-acento: #c03a0b;
@@ -9,4 +11,15 @@
   --hover-bg: var(--marca-acento-oscuro);
   --color: #fff;
   --hover-color: #fff;
+}
+
+// Las fotos dentro del cuerpo de una nota no pasan del ancho de la pantalla: en el celular ensanchaban
+// toda la página y la hamburguesa del menú quedaba afuera
+.LexicalEditorTheme__upload__doc-drawer-toggler {
+  max-width: 100%;
+
+  img {
+    max-width: 100%;
+    height: auto;
+  }
 }

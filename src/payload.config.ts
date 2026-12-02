@@ -63,6 +63,8 @@ export default buildConfig(
             ],
           },
           components: {
+            // Menú del panel nuevo: tira de íconos por área (src/sitio/admin/panel)
+            Nav: '@/sitio/admin/panel/Menu#Menu',
             graphics: {
               Logo: '@/sitio/admin/Marca#Logo',
               Icon: '@/sitio/admin/Marca#Icono',
