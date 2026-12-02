@@ -36,6 +36,7 @@ import { Ajustes } from './sitio/globals/Ajustes'
 import { Cinevision } from './sitio/globals/Cinevision'
 import { Institucional } from './sitio/globals/Institucional'
 import { Portada } from './sitio/globals/Portada'
+import { PortadaCinevision } from './sitio/globals/PortadaCinevision'
 import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
@@ -103,7 +104,7 @@ export default buildConfig(
           Redirecciones,
           RegistroActividad,
         ],
-        globals: [Portada, Cinevision, Institucional, Ajustes],
+        globals: [Portada, Cinevision, PortadaCinevision, Institucional, Ajustes],
         editor: lexicalEditor(),
         secret: process.env.PAYLOAD_SECRET || '',
         typescript: {

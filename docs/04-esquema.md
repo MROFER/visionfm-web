@@ -282,7 +282,10 @@ Se cargan en la migración de WordPress y las crean los hooks de noticias. Acces
 `streamUrl`*, `telefono`*, `whatsapp`*, `direccion`, `email`, `redes` (array red/url), `emailsFormularios` (contacto, sumarse, tarifas, musica; no se publican), `avisoPropio` (`imagenWeb` 970×90, `imagenMovil` 320×100, `imagenRectangulo` 300×250, `link`: el aviso de la radio que ocupa las ubicaciones sin anuncios). Acceso: área Sistema.
 
 ### portada
-`notaDestacada` (→ noticias), `peliculaDestacada` (→ peliculas). Acceso: área Noticias (Publicar).
+`notaDestacada` (→ noticias, solo publicadas; vacía = automática: la última marcada como destacada o la última publicada). Acceso: área Noticias (Publicar).
+
+### portada-cinevision
+`peliculaDestacada` (→ peliculas, solo publicadas con funciones de hoy a 7 días; vacía = automática: la primera de la cartelera). Acceso: área Cinevisión (Editar todo).
 
 ### cinevision
 `carrusel` (array: `imagenWeb` 2480×768 (se muestra a 1240×384 como máximo, el doble para pantallas retina), `imagenMovil` 390×240, `alt`*, `link`, `orden`), `precios` (array: `concepto`, `precio`), `promociones` (array), `comoSeCompran` (textarea), `comoLlegar` (`direccion`, `mapaImagen`, `mapaLink`, `telefono`). Acceso: área Cinevisión.
@@ -316,6 +319,6 @@ erDiagram
   ARCHIVOS |o--o{ MENSAJES : adjunto
 ```
 
-Fichas únicas: `portada` → `noticias` y `peliculas`; `cinevision` → `medios`; `institucional` → `archivos` (kit comercial). `paginas` y `redirecciones` no tienen relaciones.
+Fichas únicas: `portada` → `noticias`; `portada-cinevision` → `peliculas`; `cinevision` → `medios`; `institucional` → `archivos` (kit comercial). `paginas` y `redirecciones` no tienen relaciones.
 
 En PostgreSQL, Payload guarda cada colección en su tabla, las relaciones muchos a muchos en tablas `_rels`, los arrays (como `horarios`) en subtablas y las versiones en tablas `_v`.

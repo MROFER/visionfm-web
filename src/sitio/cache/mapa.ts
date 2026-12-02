@@ -81,6 +81,7 @@ export const mapaDeCache: MapaDeCache = {
     ajustes: { etiquetas: ['ajustes'], rutas: [], todo: true },
     portada: { etiquetas: ['portada'], rutas: ['/', '/noticias'] },
     cinevision: { etiquetas: ['cinevision'], rutas: ['/cinevision'] },
+    'portada-cinevision': { etiquetas: ['portada'], rutas: ['/'] },
     institucional: {
       etiquetas: ['institucional'],
       rutas: [

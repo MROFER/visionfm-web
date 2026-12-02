@@ -63,7 +63,7 @@ beforeAll(async () => {
     data: { ...base, titulo: 'Borrador' } as Noticia,
     draft: true,
   })
-  await guardar({ notaDestacada: null, peliculaDestacada: null })
+  await guardar({ notaDestacada: null })
 })
 
 afterAll(async () => {

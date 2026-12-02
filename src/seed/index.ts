@@ -539,7 +539,7 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
   if (!portada.notaDestacada) {
     await payload.updateGlobal({
       slug: 'portada',
-      data: { notaDestacada: notas[0]?.id, peliculaDestacada: peliculas[0]?.id },
+      data: { notaDestacada: notas[0]?.id },
     })
     cuenta.creados++
   }

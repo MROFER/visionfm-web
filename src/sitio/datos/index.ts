@@ -140,11 +140,14 @@ const publico = { overrideAccess: false } as const
 export const obtenerPortada = unstable_cache(
   async () => {
     const p = await payload()
-    const portada = await p.findGlobal({ slug: 'portada', depth: 0, ...publico })
+    const [portada, cine] = await Promise.all([
+      p.findGlobal({ slug: 'portada', depth: 0, ...publico }),
+      p.findGlobal({ slug: 'portada-cinevision', depth: 0, ...publico }),
+    ])
     return {
       notaDestacada: typeof portada.notaDestacada === 'number' ? portada.notaDestacada : null,
-      peliculaDestacada:
-        typeof portada.peliculaDestacada === 'number' ? portada.peliculaDestacada : null,
+      // La elige Cinevisión; si no está en la cartelera, el Inicio pone la primera
+      peliculaDestacada: typeof cine.peliculaDestacada === 'number' ? cine.peliculaDestacada : null,
     }
   },
   ['portada'],
