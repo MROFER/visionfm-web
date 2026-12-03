@@ -1,4 +1,4 @@
-import { entradasCine } from '@mrofer/entradas-cine'
+import { cobroSimulado, entradasCine } from '@mrofer/entradas-cine'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -164,9 +164,23 @@ export default buildConfig({
     entradasCine({
       puede: (usuario, area, accion) =>
         tienePermiso(usuario as unknown as UsuarioConPermisos, area, accion),
-      funciones: { slug: 'funciones', campoFormato: 'formato' },
+      funciones: {
+        slug: 'funciones',
+        campoFormato: 'formato',
+        campoInicio: 'fechaHora',
+        titulo: (f) => String((f.pelicula as { titulo?: string } | null)?.titulo ?? 'Función'),
+        vendible: (f) => !f.borrador,
+      },
       formatos: FORMATOS,
       grupo: 'Cinevisión',
+      // Por ahora solo el cobro de prueba (ENTRADAS_COBRO=simulado). Mercado Pago llega en el PR 7
+      cobro:
+        process.env.ENTRADAS_COBRO === 'simulado' && process.env.PAYLOAD_SECRET
+          ? cobroSimulado({
+              secreto: process.env.PAYLOAD_SECRET,
+              pagina: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/api/entradas/simulado`,
+            })
+          : null,
     }),
     // Últimos, así alcanzan también a lo que suman los plugins: la caché, el registro de actividad
     // y la pestaña API, que no la ve nadie (src/base/admin/sinPestanaApi.ts)

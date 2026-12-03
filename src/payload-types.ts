@@ -91,6 +91,7 @@ export interface Config {
     tiposEntrada: TipoEntrada;
     listasPrecios: ListaPrecios;
     butacasTomadas: ButacasTomada;
+    ordenes: Orden;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -123,6 +124,7 @@ export interface Config {
     tiposEntrada: TiposEntradaSelect<false> | TiposEntradaSelect<true>;
     listasPrecios: ListasPreciosSelect<false> | ListasPreciosSelect<true>;
     butacasTomadas: ButacasTomadasSelect<false> | ButacasTomadasSelect<true>;
+    ordenes: OrdenesSelect<false> | OrdenesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -1022,6 +1024,58 @@ export interface ButacasTomada {
   version: number;
   vence?: string | null;
   reserva?: string | null;
+  orden?: (number | null) | Orden;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ordenes".
+ */
+export interface Orden {
+  id: number;
+  estado: 'pendiente' | 'pagada' | 'rechazada' | 'vencida' | 'anulada' | 'aDevolver' | 'devuelta';
+  canal: 'web' | 'mostrador';
+  funcion?: (number | null) | Funcione;
+  reserva: string;
+  clave: string;
+  butacas: string[];
+  version: number;
+  renglones: {
+    tipo: number | TipoEntrada;
+    nombre: string;
+    precio: number;
+    cantidad: number;
+    butacas: number;
+    subtotal: number;
+    id?: string | null;
+  }[];
+  total: number;
+  comprador: {
+    nombre: string;
+    email: string;
+    telefono?: string | null;
+  };
+  condiciones?: number | null;
+  copia?: {
+    titulo?: string | null;
+    inicio?: string | null;
+    sala?: string | null;
+  };
+  vence?: string | null;
+  pago?: {
+    cobrador?: string | null;
+    cobro?: string | null;
+    operacion?: string | null;
+    estado?: string | null;
+    monto?: number | null;
+    fecha?: string | null;
+  };
+  pagadaEn?: string | null;
+  devolucion?: {
+    motivo?: string | null;
+    fecha?: string | null;
+  };
   updatedAt: string;
   createdAt: string;
 }
@@ -1260,6 +1314,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'butacasTomadas';
         value: number | ButacasTomada;
+      } | null)
+    | ({
+        relationTo: 'ordenes';
+        value: number | Orden;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1846,6 +1904,67 @@ export interface ButacasTomadasSelect<T extends boolean = true> {
   version?: T;
   vence?: T;
   reserva?: T;
+  orden?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ordenes_select".
+ */
+export interface OrdenesSelect<T extends boolean = true> {
+  estado?: T;
+  canal?: T;
+  funcion?: T;
+  reserva?: T;
+  clave?: T;
+  butacas?: T;
+  version?: T;
+  renglones?:
+    | T
+    | {
+        tipo?: T;
+        nombre?: T;
+        precio?: T;
+        cantidad?: T;
+        butacas?: T;
+        subtotal?: T;
+        id?: T;
+      };
+  total?: T;
+  comprador?:
+    | T
+    | {
+        nombre?: T;
+        email?: T;
+        telefono?: T;
+      };
+  condiciones?: T;
+  copia?:
+    | T
+    | {
+        titulo?: T;
+        inicio?: T;
+        sala?: T;
+      };
+  vence?: T;
+  pago?:
+    | T
+    | {
+        cobrador?: T;
+        cobro?: T;
+        operacion?: T;
+        estado?: T;
+        monto?: T;
+        fecha?: T;
+      };
+  pagadaEn?: T;
+  devolucion?:
+    | T
+    | {
+        motivo?: T;
+        fecha?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
 }

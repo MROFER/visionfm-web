@@ -30,6 +30,7 @@ import * as migration_20261203_125052_entradas_roles from './20261203_125052_ent
 import * as migration_20261203_130219_entradas_salas from './20261203_130219_entradas_salas';
 import * as migration_20261203_132132_entradas_precios from './20261203_132132_entradas_precios';
 import * as migration_20261203_133800_entradas_reservas from './20261203_133800_entradas_reservas';
+import * as migration_20261203_171923_entradas_ordenes from './20261203_171923_entradas_ordenes';
 
 export const migrations = [
   {
@@ -190,6 +191,11 @@ export const migrations = [
   {
     up: migration_20261203_133800_entradas_reservas.up,
     down: migration_20261203_133800_entradas_reservas.down,
-    name: '20261203_133800_entradas_reservas'
+    name: '20261203_133800_entradas_reservas',
+  },
+  {
+    up: migration_20261203_171923_entradas_ordenes.up,
+    down: migration_20261203_171923_entradas_ordenes.down,
+    name: '20261203_171923_entradas_ordenes'
   },
 ];
