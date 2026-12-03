@@ -85,6 +85,9 @@ export interface Config {
     usuarios: Usuario;
     redirecciones: Redireccione;
     registroActividad: RegistroActividad;
+    salas: Sala;
+    cines: Cine;
+    planosSala: PlanosSala;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -111,6 +114,9 @@ export interface Config {
     usuarios: UsuariosSelect<false> | UsuariosSelect<true>;
     redirecciones: RedireccionesSelect<false> | RedireccionesSelect<true>;
     registroActividad: RegistroActividadSelect<false> | RegistroActividadSelect<true>;
+    salas: SalasSelect<false> | SalasSelect<true>;
+    cines: CinesSelect<false> | CinesSelect<true>;
+    planosSala: PlanosSalaSelect<false> | PlanosSalaSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -127,6 +133,7 @@ export interface Config {
     'portada-cinevision': PortadaCinevision;
     institucional: Institucional;
     ajustes: Ajuste;
+    ajustesVenta: AjustesVenta;
     'payload-jobs-stats': PayloadJobsStat;
   };
   globalsSelect: {
@@ -135,6 +142,7 @@ export interface Config {
     'portada-cinevision': PortadaCinevisionSelect<false> | PortadaCinevisionSelect<true>;
     institucional: InstitucionalSelect<false> | InstitucionalSelect<true>;
     ajustes: AjustesSelect<false> | AjustesSelect<true>;
+    ajustesVenta: AjustesVentaSelect<false> | AjustesVentaSelect<true>;
     'payload-jobs-stats': PayloadJobsStatsSelect<false> | PayloadJobsStatsSelect<true>;
   };
   locale: null;
@@ -597,6 +605,59 @@ export interface Funcione {
    * No sale en la cartelera. Una función que se superpone con otra publicada queda en borrador hasta que se corrija.
    */
   borrador?: boolean | null;
+  /**
+   * Con una sola sala posible se elige sola.
+   */
+  sala?: (number | null) | Sala;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Cada sala con su mapa de butacas. El mapa guarda sus versiones.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "salas".
+ */
+export interface Sala {
+  id: number;
+  nombre: string;
+  cine: number | Cine;
+  /**
+   * Una función solo puede ir en una sala que admita su formato.
+   */
+  formatos: ('2d' | '3d')[];
+  /**
+   * Una sala que no está en uso no aparece al programar funciones.
+   */
+  enUso?: boolean | null;
+  plano:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  butacas?: number | null;
+  versionPlano?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Los datos que salen en la compra, en la entrada y en los emails.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cines".
+ */
+export interface Cine {
+  id: number;
+  nombre: string;
+  direccion: string;
+  /**
+   * Va en la entrada y en "Tu compra". Opcional.
+   */
+  comoLlegar?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -857,6 +918,28 @@ export interface RegistroActividad {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "planosSala".
+ */
+export interface PlanosSala {
+  id: number;
+  sala: number | Sala;
+  version: number;
+  plano:
+    | {
+        [k: string]: unknown;
+      }
+    | unknown[]
+    | string
+    | number
+    | boolean
+    | null;
+  butacas?: number | null;
+  quien?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1066,6 +1149,18 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'registroActividad';
         value: number | RegistroActividad;
+      } | null)
+    | ({
+        relationTo: 'salas';
+        value: number | Sala;
+      } | null)
+    | ({
+        relationTo: 'cines';
+        value: number | Cine;
+      } | null)
+    | ({
+        relationTo: 'planosSala';
+        value: number | PlanosSala;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1297,6 +1392,7 @@ export interface FuncionesSelect<T extends boolean = true> {
   idioma?: T;
   formato?: T;
   borrador?: T;
+  sala?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1563,6 +1659,45 @@ export interface RegistroActividadSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "salas_select".
+ */
+export interface SalasSelect<T extends boolean = true> {
+  nombre?: T;
+  cine?: T;
+  formatos?: T;
+  enUso?: T;
+  plano?: T;
+  butacas?: T;
+  versionPlano?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "cines_select".
+ */
+export interface CinesSelect<T extends boolean = true> {
+  nombre?: T;
+  direccion?: T;
+  comoLlegar?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "planosSala_select".
+ */
+export interface PlanosSalaSelect<T extends boolean = true> {
+  sala?: T;
+  version?: T;
+  plano?: T;
+  butacas?: T;
+  quien?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -1824,6 +1959,64 @@ export interface Ajuste {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ajustesVenta".
+ */
+export interface AjustesVenta {
+  id: number;
+  /**
+   * Con la venta apagada el sitio no muestra nada para comprar, y el panel deja preparar todo.
+   */
+  ventaActiva?: boolean | null;
+  canales?: {
+    web?: boolean | null;
+    mostrador?: boolean | null;
+  };
+  plazos: {
+    /**
+     * Lo que dura una butaca elegida sin pagar.
+     */
+    minutosReserva: number;
+    webHastaMinutosAntes: number;
+    topeButacas: number;
+    mostradorConPeliculaEmpezada?: boolean | null;
+  };
+  devoluciones: {
+    /**
+     * Ley 20.531, desde el 1/1/2027: se devuelve hasta que empieza la función, si no pasaron estos días desde la compra.
+     */
+    diasArrepentimiento: number;
+    politicaCine?: boolean | null;
+    horasPoliticaCine?: number | null;
+  };
+  /**
+   * Lo pide la Ley 18.331. Sale en el formulario de compra y en los emails.
+   */
+  responsable?: {
+    razonSocial?: string | null;
+    domicilio?: string | null;
+    email?: string | null;
+    telefono?: string | null;
+  };
+  textos?: {
+    /**
+     * Cada cambio es una versión nueva, y cada compra guarda la que aceptó.
+     */
+    condiciones?: string | null;
+    /**
+     * Va en la página del botón de arrepentimiento y en el email de la compra.
+     */
+    arrepentimiento?: string | null;
+    /**
+     * Para qué se usan los datos y cómo pedir verlos, corregirlos o borrarlos.
+     */
+    datosPersonales?: string | null;
+  };
+  versionCondiciones?: number | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-jobs-stats".
  */
 export interface PayloadJobsStat {
@@ -1960,6 +2153,53 @@ export interface AjustesSelect<T extends boolean = true> {
         link?: T;
       };
   cuadradosFinalNota?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ajustesVenta_select".
+ */
+export interface AjustesVentaSelect<T extends boolean = true> {
+  ventaActiva?: T;
+  canales?:
+    | T
+    | {
+        web?: T;
+        mostrador?: T;
+      };
+  plazos?:
+    | T
+    | {
+        minutosReserva?: T;
+        webHastaMinutosAntes?: T;
+        topeButacas?: T;
+        mostradorConPeliculaEmpezada?: T;
+      };
+  devoluciones?:
+    | T
+    | {
+        diasArrepentimiento?: T;
+        politicaCine?: T;
+        horasPoliticaCine?: T;
+      };
+  responsable?:
+    | T
+    | {
+        razonSocial?: T;
+        domicilio?: T;
+        email?: T;
+        telefono?: T;
+      };
+  textos?:
+    | T
+    | {
+        condiciones?: T;
+        arrepentimiento?: T;
+        datosPersonales?: T;
+      };
+  versionCondiciones?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
