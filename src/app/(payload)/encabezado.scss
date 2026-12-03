@@ -53,6 +53,142 @@ body {
   letter-spacing: -0.02em;
 }
 
+// Arriba va solo el logo, como en el boceto: dónde se está lo dice la línea gris sobre el título
+.step-nav > *:not(.step-nav__home) {
+  display: none;
+}
+
+.list-header__title {
+  font-size: clamp(36px, 4.2vw, 62px);
+  line-height: 1.08;
+}
+.doc-header__title {
+  font-size: clamp(30px, 3.6vw, 54px);
+  line-height: 1.12;
+}
+
+// Flecha para volver y área en gris, arriba del título de cada pantalla
+.mp-con-volver {
+  position: relative;
+}
+header.list-header.mp-con-volver {
+  padding-left: 84px;
+}
+.doc-header.mp-con-volver {
+  padding-left: calc(var(--gutter-h) + 84px);
+}
+.mp-cab-extra {
+  display: contents;
+}
+.mp-volver {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  border: 1px solid var(--mp-linea);
+  display: grid;
+  place-items: center;
+  color: var(--mp-tinta);
+  transition: border-color 0.2s;
+
+  &:hover,
+  &:focus-visible {
+    border-color: var(--mp-tinta);
+  }
+  .mp-i {
+    width: 22px;
+    height: 22px;
+  }
+}
+.doc-header .mp-volver {
+  left: var(--gutter-h);
+}
+.mp-sobre {
+  margin: 0 0 2px;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--mp-meta);
+}
+
+// Ventanas del menú: bajada, notas chicas y los últimos mensajes
+.mp-fly-bajada {
+  margin: 0;
+  font-size: 14px;
+  color: var(--mp-meta);
+}
+.mp-nota {
+  margin-left: auto;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--mp-sup-2);
+  color: var(--mp-meta);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.mp-fly-msjs {
+  list-style: none;
+  margin: 0 0 6px;
+  padding: 0 0 8px;
+  display: grid;
+  gap: 2px;
+  border-bottom: 1px solid var(--mp-linea);
+}
+.mp-fly-msj {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  padding: 10px 12px;
+  border-radius: 18px;
+  color: var(--mp-tinta);
+  text-decoration: none;
+
+  &:hover,
+  &:focus-visible {
+    background: var(--mp-sup-2);
+  }
+  .mp-punto {
+    flex: none;
+    width: 8px;
+    height: 8px;
+    margin-top: 8px;
+  }
+  b {
+    display: block;
+    font-weight: 600;
+    font-size: 15px;
+  }
+  span span {
+    display: block;
+    font-size: 14px;
+    line-height: 1.35;
+    color: var(--mp-meta);
+  }
+  small {
+    font-size: 12px;
+    color: var(--mp-meta);
+  }
+}
+.mp-punto.es-leido {
+  background: transparent;
+}
+.mp-sub-msj {
+  .mp-punto {
+    flex: none;
+  }
+  b {
+    font-weight: 600;
+  }
+  .mp-txt {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
 // El círculo de cuenta de Payload: lo reemplaza el perfil
 .app-header__account {
   display: none;
@@ -346,15 +482,23 @@ body {
 
 // Celular: la campana y el avatar quedan a la izquierda de la hamburguesa; el nombre se esconde
 @media (max-width: 760px) {
-  .app-header__wrapper {
-    padding-right: 56px;
+  // Payload les deja un margen a la derecha: sin él quedan pegadas a la hamburguesa
+  .app-header__actions-wrapper {
+    margin-left: auto;
+    margin-right: 0;
   }
   .mp-acciones {
     gap: 8px;
   }
-  // En el celular arriba va solo el logo, como en el boceto: no hay lugar para la ruta
-  .step-nav > *:not(.step-nav__home) {
-    display: none;
+  header.list-header.mp-con-volver {
+    padding-left: 58px;
+  }
+  .doc-header.mp-con-volver {
+    padding-left: calc(var(--gutter-h) + 58px);
+  }
+  .mp-volver {
+    width: 44px;
+    height: 44px;
   }
   .mp-redondo:not(.mp-redondo-chico) {
     width: 44px;

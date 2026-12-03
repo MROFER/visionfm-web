@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { haceCuanto } from '@/sitio/admin/panel/AccionesCliente'
-import { type Aviso, diasHasta, sinLeer } from '@/sitio/admin/panel/avisos'
+import { type Aviso, diasHasta, haceCuanto, sinLeer } from '@/sitio/admin/panel/avisos'
 
 const aviso = (clave: string, fecha: string): Aviso => ({
   clave,

@@ -14,6 +14,8 @@ import {
 import { createPortal } from 'react-dom'
 
 import { areaActual, type AreaMenu } from './areas'
+import { haceCuanto } from './avisos'
+import { TituloDePantalla } from './TituloDePantalla'
 import { Icono } from './Iconos'
 
 const CELULAR = '(max-width: 760px)'
@@ -35,6 +37,16 @@ const guardar = (abierto: boolean) => {
   }
 }
 
+/** Un mensaje de los formularios para la ventana de Mensajes del menú */
+export type MensajeCorto = {
+  de: string
+  texto: string
+  tipo: string
+  fecha: string
+  nuevo: boolean
+  href: string
+}
+
 /**
  * La tira de íconos del panel. En la compu queda fija a la izquierda y se puede expandir con los nombres.
  * En el celular la abre la hamburguesa de arriba a la derecha y cae desde arriba; se cierra solo con la X.
@@ -43,10 +55,12 @@ export function MenuCliente({
   areas,
   admin,
   conteos = {},
+  mensajes = [],
 }: {
   areas: AreaMenu[]
   admin: string
   conteos?: Partial<Record<string, number>>
+  mensajes?: MensajeCorto[]
 }) {
   const ruta = usePathname()
   const actual = areaActual(areas, ruta)
@@ -166,6 +180,8 @@ export function MenuCliente({
           document.body,
         )}
 
+      <TituloDePantalla areas={areas} admin={admin} />
+
       {celular && cajon && abierto && (
         <div className="mp-velo" aria-hidden="true" onClick={() => cambiarModo(false)} />
       )}
@@ -218,6 +234,17 @@ export function MenuCliente({
                 </button>
                 {abierto && desplegada === a.clave && (
                   <ul className="mp-sub">
+                    {a.clave === 'mensajes' &&
+                      mensajes.map((m) => (
+                        <li key={m.href}>
+                          <Link href={m.href} className="mp-sub-item mp-sub-msj">
+                            {m.nuevo && <span className="mp-punto" aria-label="Sin leer" />}
+                            <span className="mp-txt">
+                              <b>{m.de}</b> · {m.texto}
+                            </span>
+                          </Link>
+                        </li>
+                      ))}
                     <Opciones area={a} ruta={ruta} clase="mp-sub-item" />
                   </ul>
                 )}
@@ -225,13 +252,8 @@ export function MenuCliente({
             )
           })}
         </ul>
+        {/* Salir va en el menú de la cuenta, arriba a la derecha, como en el boceto */}
         <div className="mp-pie" style={{ '--n': areas.length + 1 } as CSSProperties}>
-          <a href={`${admin}/logout`} className="mp-ic-btn mp-salir" data-tip="Salir">
-            <span className="mp-ic">
-              <Icono nombre="salir" />
-            </span>
-            <span className="mp-nombre">Salir</span>
-          </a>
           <button
             type="button"
             className="mp-ic-btn mp-toggle"
@@ -259,8 +281,32 @@ export function MenuCliente({
             <span className="mp-fly-ic">
               <Icono nombre={areaFly.icono} />
             </span>
-            <p className="mp-fly-tit">{areaFly.nombre}</p>
+            <div>
+              <p className="mp-fly-tit">{areaFly.nombre}</p>
+              {areaFly.bajada && <p className="mp-fly-bajada">{areaFly.bajada}</p>}
+            </div>
           </div>
+          {areaFly.clave === 'mensajes' && mensajes.length > 0 && (
+            <ul className="mp-fly-msjs">
+              {mensajes.map((m) => (
+                <li key={m.href}>
+                  <Link href={m.href} className="mp-fly-msj" onClick={cerrarFly}>
+                    <span
+                      className={`mp-punto${m.nuevo ? '' : ' es-leido'}`}
+                      aria-label={m.nuevo ? 'Sin leer' : undefined}
+                    />
+                    <span>
+                      <b>{m.de}</b>
+                      {m.texto && <span>{m.texto}</span>}
+                      <small>
+                        {m.tipo} · {haceCuanto(m.fecha)}
+                      </small>
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
           <ul className="mp-fly-lista">
             <Opciones
               area={areaFly}
@@ -302,6 +348,7 @@ function Opciones({
               onClick={alElegir}
             >
               <span className="mp-txt">{it.nombre}</span>
+              {it.nota && <span className="mp-nota">{it.nota}</span>}
               {conFlecha && <Icono nombre="chev" className="mp-i mp-chev" />}
             </Link>
           </li>

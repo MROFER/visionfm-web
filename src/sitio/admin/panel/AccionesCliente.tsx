@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { useEffect, useRef, useState } from 'react'
 
-import type { Aviso } from './avisos'
+import { type Aviso, haceCuanto } from './avisos'
 import { Icono } from './Iconos'
 
 type Usuario = { nombre: string; iniciales: string; rol: string }
@@ -15,19 +15,6 @@ type Props = {
   usuario: Usuario
   admin: string
   api: string
-}
-
-const MINUTO = 60 * 1000
-
-/** "hace 5 min", "hace 3 h", "ayer", "hace 4 días". Solo se calcula al abrir la campana. */
-export function haceCuanto(fecha: string, ahora = Date.now()): string {
-  const min = Math.max(0, Math.round((ahora - new Date(fecha).getTime()) / MINUTO))
-  if (min < 1) return 'recién'
-  if (min < 60) return `hace ${min} min`
-  const h = Math.round(min / 60)
-  if (h < 24) return `hace ${h} h`
-  const d = Math.round(h / 24)
-  return d === 1 ? 'ayer' : `hace ${d} días`
 }
 
 export function AccionesCliente({ avisos, vistosHasta, usuario, admin, api }: Props) {

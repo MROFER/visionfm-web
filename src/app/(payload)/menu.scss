@@ -270,8 +270,7 @@
   gap: 8px;
 }
 
-.mp-toggle .mp-ic,
-.mp-salir .mp-ic {
+.mp-toggle .mp-ic {
   width: 44px;
   height: 44px;
   margin-left: calc((var(--mp-circ) - 44px) / 2);
@@ -294,11 +293,6 @@
     font-size: 15px;
     color: var(--mp-meta);
   }
-}
-
-.mp-salir .mp-i {
-  width: 20px;
-  height: 20px;
 }
 
 /* Opciones del área, al costado del ícono */

@@ -1,6 +1,12 @@
 import { describe, expect, it } from 'vitest'
 
-import { areaActual, armarAreas, type Entidad } from '@/sitio/admin/panel/areas'
+import {
+  areaActual,
+  armarAreas,
+  conPendientes,
+  type Entidad,
+  ubicar,
+} from '@/sitio/admin/panel/areas'
 
 // Menú del panel nuevo: áreas por grupo, solo con lo que el usuario puede ver
 const col = (slug: string, nombre: string, grupo: string, puedeCrear = true): Entidad => ({
@@ -37,7 +43,7 @@ describe('menú del panel', () => {
   it('Mensajes va en su propia área aunque en Payload esté en Institucional', () => {
     expect(areas.find((a) => a.clave === 'insti')?.items.map((i) => i.nombre)).toEqual(['Páginas'])
     expect(areas.find((a) => a.clave === 'mensajes')?.items.map((i) => i.nombre)).toEqual([
-      'Mensajes',
+      'Todos los mensajes',
     ])
   })
 
@@ -54,5 +60,29 @@ describe('menú del panel', () => {
     expect(areaActual(areas, '/admin/globals/portada')).toBe('noticias')
     expect(areaActual(areas, '/admin')).toBeNull()
     expect(areaActual(areas, '/admin/collections/noticiasx')).toBeNull()
+  })
+
+  it('la ventana de cada área dice lo que espera ahí', () => {
+    const con = conPendientes(areas, { noticias: 3, publi: 0 })
+    const noticias = con.find((a) => a.clave === 'noticias')
+    expect(noticias?.bajada).toBe('3 notas esperan revisión')
+    expect(noticias?.items[0].nota).toBe('3 para revisar')
+    expect(con.find((a) => a.clave === 'mensajes')?.bajada).toBe('De los formularios del sitio')
+    expect(conPendientes(areas, { noticias: 1 })[0].bajada).toBe('1 nota espera revisión')
+  })
+
+  it('arriba del título va el área, y en un documento también la lista', () => {
+    expect(ubicar(areas, '/admin/collections/peliculas')).toEqual({
+      sobre: 'Cinevisión',
+      volver: '/admin',
+    })
+    expect(ubicar(areas, '/admin/collections/secciones/4')).toEqual({
+      sobre: 'Noticias · Secciones',
+      volver: '/admin/collections/secciones',
+    })
+    expect(ubicar(areas, '/admin/collections/noticias/7')?.sobre).toBe('Noticias')
+    expect(ubicar(areas, '/admin/collections/mensajes/2')?.sobre).toBe('Mensajes')
+    expect(ubicar(areas, '/admin/account')).toEqual({ sobre: 'Tu cuenta', volver: '/admin' })
+    expect(ubicar(areas, '/admin')).toBeNull()
   })
 })

@@ -3,7 +3,9 @@ import type { I18nClient } from '@payloadcms/translations'
 import type { Payload, SanitizedPermissions, TypedUser, VisibleEntities } from 'payload'
 
 import { avisosDeLaPagina } from './Acciones'
-import { armarAreas, type Entidad } from './areas'
+import { TIPOS_MENSAJE } from './avisos'
+import { armarAreas, conPendientes, type Entidad } from './areas'
+import type { MensajeCorto } from './MenuCliente'
 import { MenuCliente } from './MenuCliente'
 
 type Props = {
@@ -49,16 +51,44 @@ export async function Menu({ payload, permissions, i18n, visibleEntities, user }
         grupo: grupoDe(g.admin, i18n),
       })),
   ]
+  const conSesion = user && user.collection === 'usuarios' ? user : null
   // Los números rojos sobre cada área: lo que espera por el usuario ahí
-  const { conteos } =
-    user && user.collection === 'usuarios'
-      ? await avisosDeLaPagina(payload, user, routes.admin)
-      : { conteos: {} }
+  const { conteos } = conSesion
+    ? await avisosDeLaPagina(payload, conSesion, routes.admin)
+    : { conteos: {} }
+
+  // La ventana de Mensajes muestra los dos últimos, como en el boceto
+  const mensajes: MensajeCorto[] =
+    conSesion && permissions?.collections?.mensajes?.read
+      ? await payload
+          .find({
+            collection: 'mensajes',
+            user: conSesion,
+            overrideAccess: false,
+            depth: 0,
+            limit: 2,
+            sort: '-createdAt',
+            select: { nombre: true, tipo: true, mensaje: true, estado: true, createdAt: true },
+          })
+          .then(({ docs }) =>
+            docs.map((m) => ({
+              de: m.nombre,
+              texto: (m.mensaje ?? '').split('\n')[0].slice(0, 80),
+              tipo: TIPOS_MENSAJE[m.tipo] ?? '',
+              fecha: m.createdAt,
+              nuevo: m.estado === 'nuevo',
+              href: `${routes.admin}/collections/mensajes/${m.id}`,
+            })),
+          )
+          .catch(() => [])
+      : []
+
   return (
     <MenuCliente
-      areas={armarAreas(entidades, routes.admin)}
+      areas={conPendientes(armarAreas(entidades, routes.admin), conteos, routes.admin)}
       admin={routes.admin}
       conteos={conteos}
+      mensajes={mensajes}
     />
   )
 }
