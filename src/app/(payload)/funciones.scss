@@ -15,7 +15,18 @@ html[data-theme='dark'] {
 }
 
 .collection-list--funciones .list-header__content {
-  align-items: flex-end;
+  align-items: start;
+}
+// Los dos botones del encabezado, del alto de "Crear" en las demás listas y centrados con el título
+.list-header .fs-acciones {
+  flex-wrap: nowrap;
+  margin-block: calc((var(--mp-tit-lh) - var(--mp-cab-btn)) / 2);
+
+  .fs-btn {
+    height: var(--mp-cab-btn);
+    padding: 0 22px;
+    font-size: 15px;
+  }
 }
 
 .fs-acciones {

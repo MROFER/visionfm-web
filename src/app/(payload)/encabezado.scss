@@ -120,9 +120,16 @@ body {
   // más alto el renglón
   --mp-cab-btn: 48px;
 }
+@media (min-width: 761px) and (max-width: 1024px) {
+  :root {
+    --mp-volver-t: 52px;
+    --mp-volver-sep: 18px;
+  }
+}
 @media (max-width: 760px) {
   :root {
     --mp-volver-t: 44px;
+    --mp-volver-sep: 14px;
   }
 }
 .list-header__title,
@@ -141,10 +148,10 @@ body {
   position: relative;
 }
 header.list-header.mp-con-volver {
-  padding-left: 84px;
+  padding-left: calc(var(--mp-volver-t) + var(--mp-volver-sep, 22px));
 }
 .doc-header.mp-con-volver {
-  padding-left: calc(var(--gutter-h) + 84px);
+  padding-left: calc(var(--gutter-h) + var(--mp-volver-t) + var(--mp-volver-sep, 22px));
 }
 .mp-cab-extra {
   display: contents;
@@ -154,8 +161,8 @@ header.list-header.mp-con-volver {
   left: 0;
   top: 50%;
   transform: translateY(-50%);
-  width: 62px;
-  height: 62px;
+  width: var(--mp-volver-t);
+  height: var(--mp-volver-t);
   border-radius: 50%;
   border: 1px solid var(--mp-linea);
   display: grid;
@@ -622,16 +629,6 @@ button.mp-pronto {
   .mp-acciones {
     gap: 8px;
   }
-  header.list-header.mp-con-volver {
-    padding-left: 58px;
-  }
-  .doc-header.mp-con-volver {
-    padding-left: calc(var(--gutter-h) + 58px);
-  }
-  .mp-volver {
-    width: 44px;
-    height: 44px;
-  }
   .doc-tabs {
     margin-top: 8px;
   }
@@ -642,11 +639,6 @@ button.mp-pronto {
   }
   html[data-menu-cajon] .doc-header::after {
     right: calc(var(--mp-riel) + 12px);
-  }
-  // Payload pone un degradé blanco a la derecha de las pestañas por si no entran: con la píldora entran y
-  // el degradé quedaba como un recuadro blanco sobre el gris
-  .doc-tabs::after {
-    display: none;
   }
   .mp-redondo:not(.mp-redondo-chico) {
     width: 44px;

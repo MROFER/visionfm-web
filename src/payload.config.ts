@@ -97,6 +97,22 @@ export default buildConfig(
         i18n: {
           supportedLanguages: { es },
           fallbackLanguage: 'es',
+          // Textos de Payload que en el panel quedaban raros: "verdadero/falso" en las tablas, "<Sin Crédito>"
+          // en las celdas vacías, mayúsculas de más y "1 seleccionados"
+          translations: {
+            es: {
+              general: {
+                true: 'Sí',
+                false: 'No',
+                noLabel: '—',
+                noResultsDescription: 'Todavía no hay ninguno, o ninguno coincide con los filtros.',
+                selectedCount: 'Seleccionados: {{count}}',
+              },
+              fields: { collapseAll: 'Contraer todo', showAll: 'Mostrar todo' },
+              authentication: { forceUnlock: 'Forzar desbloqueo' },
+              upload: { previewSizes: 'Tamaños de vista previa' },
+            },
+          },
         },
         collections: [
           Noticias,
@@ -119,7 +135,10 @@ export default buildConfig(
           RegistroActividad,
         ],
         globals: [Portada, Cinevision, PortadaCinevision, Institucional, Ajustes],
-        editor: lexicalEditor(),
+        // Sin la línea gris de la izquierda: el texto arranca donde arranca el de los demás campos
+        editor: lexicalEditor({
+          admin: { hideGutter: true, placeholder: 'Empezá a escribir, o escribí "/" para ver las opciones…' },
+        }),
         secret: process.env.PAYLOAD_SECRET || '',
         typescript: {
           outputFile: path.resolve(dirname, 'payload-types.ts'),
