@@ -345,6 +345,18 @@ html[data-theme='dark'] {
   border-radius: 20px;
 }
 
+// Tablet y celular: Payload estira la tabla hasta los bordes de la pantalla. La tarjeta respeta los mismos
+// márgenes que el resto del contenido (como la vista Semana), también con el menú abierto
+@media (max-width: 1024px) {
+  .collection-list .table {
+    width: 100%;
+    left: 0;
+  }
+  .collection-list .table::after {
+    display: none;
+  }
+}
+
 // Celular: el buscador queda arriba de Columnas y Filtros, así que la caja ya no es una píldora
 @media (max-width: 760px) {
   .search-bar {
