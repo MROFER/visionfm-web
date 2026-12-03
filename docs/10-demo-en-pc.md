@@ -1,6 +1,6 @@
 # La demo en una PC con Windows
 
-Mientras no haya servidor, la demo corre en una PC con Windows y Docker Desktop. La PC no compila el sitio: descarga la imagen que publica GitHub Actions (`ghcr.io/mrofer/visionfm-web:staging`) y un túnel de Cloudflare la publica en `visionfm-labs-staging.fraybentos.uy`, detrás de Access. Todo está en [`compose.demo.yml`](../compose.demo.yml).
+Mientras no haya servidor, la demo corre en una PC con Windows y Docker Desktop. La PC no compila el sitio: descarga la imagen que publica GitHub Actions (`ghcr.io/mrofer/visionfm-web:staging`, privada porque lleva adentro el módulo de entradas) y un túnel de Cloudflare la publica en `visionfm-labs-staging.fraybentos.uy`, detrás de Access. Todo está en [`compose.demo.yml`](../compose.demo.yml).
 
 **Cómo queda:** la PC no abre ningún puerto a internet. El sitio sale solo por el túnel y nadie entra sin pasar por Access (la demo no se indexa ni la ve cualquiera, docs/06-revision.md). La demo está en línea mientras la PC esté prendida y con Docker Desktop abierto.
 
@@ -52,6 +52,20 @@ notepad .env
 ```
 
 Se abre el Bloc de notas: pegar el token del túnel después de `TUNNEL_TOKEN=`, en la misma línea, guardar y cerrar. Las claves no hace falta anotarlas: quedan en ese archivo.
+
+### Permiso para bajar las imágenes (una vez)
+
+Las imágenes del sitio son privadas. La PC las baja con un token de GitHub que solo puede leerlas:
+
+1. En GitHub: foto de perfil → **Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token (classic)**.
+2. Nombre `demo-pc`, el vencimiento que prefieras y marcar **solo** `read:packages`. **Generate token** y copiarlo.
+3. En PowerShell:
+
+```powershell
+docker login ghcr.io -u MROFER
+```
+
+Cuando pide `Password`, pegar el token (no se ve mientras se pega) y Enter. Tiene que decir `Login Succeeded`. El token queda guardado en Docker Desktop de esta PC: no pegarlo en ningún otro lado. Si vence, se crea otro y se repite el paso 3.
 
 ## 3. Levantar la demo
 
