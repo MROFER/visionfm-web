@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { CarruselCine } from '@/sitio/componentes/cine/CarruselCine'
 import { CarteleraDias } from '@/sitio/componentes/cine/CarteleraDias'
+import { CompraRapida } from '@/sitio/componentes/cine/CompraRapida'
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
 import { Foto } from '@/sitio/componentes/ui/Foto'
@@ -69,7 +70,9 @@ export default async function Cinevision() {
               Cartelera
             </h2>
             <div className="ml-auto flex flex-col items-end text-right">
-              <CompraRapida />
+              <CompraRapida
+                peliculas={cartelera.map((p) => ({ slug: p.slug, titulo: p.titulo, funciones: p.funciones }))}
+              />
               {rango && (
                 <span className="mt-1.5 text-xs font-medium tracking-[0.01em] text-meta md:mt-2 md:text-sm">
                   Del {rango}
@@ -176,30 +179,5 @@ function Mapa({ direccion }: { direccion: string }) {
       referrerPolicy="no-referrer-when-downgrade"
       className="block h-[220px] w-full border-0 bg-sin-foto md:h-[320px]"
     />
-  )
-}
-
-/**
- * Compra rápida, a la derecha de CARTELERA: borde de 2 px en tinta y el "+" en un bloque de acento con
- * el costado izquierdo cortado en diagonal. Mide 25 px de alto en el celular (con 28 px de título) y 44 en web, así el borde
- * de adentro coincide con las mayúsculas del título; la zona que se puede tocar es más alta que el dibujo.
- * Por ahora baja al mapa (Cómo llegar): las entradas se compran en la boletería.
- */
-function CompraRapida() {
-  return (
-    <a
-      href="#como-llegar"
-      className="relative mt-[calc(min(28px,(100vw-32px)/11.5)*0.0944-2px)] flex h-[calc(min(28px,(100vw-32px)/11.5)*0.7656+4px)] items-stretch border-2 border-tinta bg-blanco text-tinta no-underline before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento md:mt-[3px] md:h-11"
-    >
-      <span className="flex items-center pr-[7px] pl-[9px] text-[10.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase md:pr-3.5 md:pl-4 md:text-[13px] md:tracking-[0.08em]">
-        Compra rápida
-      </span>
-      <span
-        aria-hidden
-        className="-ml-2 flex w-[30px] items-center justify-center bg-acento text-[17px] leading-none text-blanco [clip-path:polygon(9px_0,100%_0,100%_100%,0_100%)] md:w-11 md:text-2xl md:[clip-path:polygon(12px_0,100%_0,100%_100%,0_100%)]"
-      >
-        <span className="ml-1.5 md:ml-2">+</span>
-      </span>
-    </a>
   )
 }
