@@ -90,6 +90,7 @@ export interface Config {
     planosSala: PlanosSala;
     tiposEntrada: TipoEntrada;
     listasPrecios: ListaPrecios;
+    butacasTomadas: ButacasTomada;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -121,6 +122,7 @@ export interface Config {
     planosSala: PlanosSalaSelect<false> | PlanosSalaSelect<true>;
     tiposEntrada: TiposEntradaSelect<false> | TiposEntradaSelect<true>;
     listasPrecios: ListasPreciosSelect<false> | ListasPreciosSelect<true>;
+    butacasTomadas: ButacasTomadasSelect<false> | ButacasTomadasSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -1010,6 +1012,21 @@ export interface PlanosSala {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "butacasTomadas".
+ */
+export interface ButacasTomada {
+  id: number;
+  funcion: number | Funcione;
+  butaca: string;
+  estado: 'reservada' | 'vendida' | 'bloqueada';
+  version: number;
+  vence?: string | null;
+  reserva?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -1239,6 +1256,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'listasPrecios';
         value: number | ListaPrecios;
+      } | null)
+    | ({
+        relationTo: 'butacasTomadas';
+        value: number | ButacasTomada;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1811,6 +1832,20 @@ export interface ListasPreciosSelect<T extends boolean = true> {
       };
   enUso?: T;
   orden?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "butacasTomadas_select".
+ */
+export interface ButacasTomadasSelect<T extends boolean = true> {
+  funcion?: T;
+  butaca?: T;
+  estado?: T;
+  version?: T;
+  vence?: T;
+  reserva?: T;
   updatedAt?: T;
   createdAt?: T;
 }

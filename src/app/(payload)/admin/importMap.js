@@ -22,6 +22,7 @@ import { RelationshipFeatureClient as RelationshipFeatureClient_e70f5e05f09f93e0
 import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
+import { OcupacionFuncion as OcupacionFuncion_a466c89c3a89c7acfce0e78eced96d86 } from '@mrofer/entradas-cine/servidor'
 import { GrillaFunciones as GrillaFunciones_b70a58718b2b32c0ce8178b962e6bd21 } from '@/sitio/admin/GrillaFunciones'
 import { Funcion as Funcion_738a895faaeec1b0facd15fccd3dd57a } from '@/sitio/admin/funciones/Funcion'
 import { Programar as Programar_f79b421a24f20e39bee46b62e71f05cf } from '@/sitio/admin/funciones/Programar'
@@ -65,6 +66,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#BlockquoteFeatureClient": BlockquoteFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
+  "@mrofer/entradas-cine/servidor#OcupacionFuncion": OcupacionFuncion_a466c89c3a89c7acfce0e78eced96d86,
   "@/sitio/admin/GrillaFunciones#GrillaFunciones": GrillaFunciones_b70a58718b2b32c0ce8178b962e6bd21,
   "@/sitio/admin/funciones/Funcion#Funcion": Funcion_738a895faaeec1b0facd15fccd3dd57a,
   "@/sitio/admin/funciones/Programar#Programar": Programar_f79b421a24f20e39bee46b62e71f05cf,
