@@ -92,6 +92,7 @@ export interface Config {
     listasPrecios: ListaPrecios;
     butacasTomadas: ButacasTomada;
     ordenes: Orden;
+    entradas: Entrada;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -125,6 +126,7 @@ export interface Config {
     listasPrecios: ListasPreciosSelect<false> | ListasPreciosSelect<true>;
     butacasTomadas: ButacasTomadasSelect<false> | ButacasTomadasSelect<true>;
     ordenes: OrdenesSelect<false> | OrdenesSelect<true>;
+    entradas: EntradasSelect<false> | EntradasSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -1039,6 +1041,7 @@ export interface Orden {
   funcion?: (number | null) | Funcione;
   reserva: string;
   clave: string;
+  codigo?: string | null;
   butacas: string[];
   version: number;
   renglones: {
@@ -1076,6 +1079,21 @@ export interface Orden {
     motivo?: string | null;
     fecha?: string | null;
   };
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "entradas".
+ */
+export interface Entrada {
+  id: number;
+  orden: number | Orden;
+  funcion?: (number | null) | Funcione;
+  butaca: string;
+  codigo: string;
+  estado: 'valida' | 'usada' | 'devuelta';
+  ingreso?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1318,6 +1336,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'ordenes';
         value: number | Orden;
+      } | null)
+    | ({
+        relationTo: 'entradas';
+        value: number | Entrada;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1918,6 +1940,7 @@ export interface OrdenesSelect<T extends boolean = true> {
   funcion?: T;
   reserva?: T;
   clave?: T;
+  codigo?: T;
   butacas?: T;
   version?: T;
   renglones?:
@@ -1965,6 +1988,20 @@ export interface OrdenesSelect<T extends boolean = true> {
         motivo?: T;
         fecha?: T;
       };
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "entradas_select".
+ */
+export interface EntradasSelect<T extends boolean = true> {
+  orden?: T;
+  funcion?: T;
+  butaca?: T;
+  codigo?: T;
+  estado?: T;
+  ingreso?: T;
   updatedAt?: T;
   createdAt?: T;
 }

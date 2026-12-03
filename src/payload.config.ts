@@ -181,6 +181,9 @@ export default buildConfig({
               pagina: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/api/entradas/simulado`,
             })
           : null,
+      // Lo que abre el QR de cada entrada con la cámara del teléfono: la página de la entrada en el sitio
+      enlaceEntrada: (codigo) =>
+        `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/cinevision/entrada/${codigo}`,
     }),
     // Últimos, así alcanzan también a lo que suman los plugins: la caché, el registro de actividad
     // y la pestaña API, que no la ve nadie (src/base/admin/sinPestanaApi.ts)
