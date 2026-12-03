@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 const SECCIONES = [
-  { nombre: 'Radio', detalle: 'En vivo, programación y entrevistas', href: '/radio/en-vivo' },
+  { nombre: 'Radio', detalle: 'Programación y entrevistas', href: '/radio/programacion' },
   { nombre: 'Noticias', detalle: 'Lo último de Fray Bentos y la región', href: '/noticias' },
   { nombre: 'Cinevisión', detalle: 'Cartelera, estrenos y entradas', href: '/cinevision' },
   { nombre: 'Institucional', detalle: 'Quiénes somos, publicidad y contacto', href: '/institucional' },

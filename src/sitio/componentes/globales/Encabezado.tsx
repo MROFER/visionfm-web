@@ -2,13 +2,19 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 
-import { DIRECTOS_CELULAR, grupoActual, telefonoParaLink, type GrupoMenu } from '../../navegacion'
+import {
+  DIRECTOS_CELULAR,
+  enlaceWebActual,
+  grupoActual,
+  MENU_WEB,
+  telefonoParaLink,
+  type GrupoMenu,
+} from '../../navegacion'
 import type { Clima } from '../../datos/clima'
 import { BotonEnVivo } from '../reproductor/BotonEnVivo'
 import { CabeceraCelular } from '../reproductor/CabeceraCelular'
-import { IconoFlechaAbajo } from '../ui/iconos'
 import { LogoApilado } from '../ui/Logo'
 import { Cinta, type NotaCinta } from './Cinta'
 
@@ -17,9 +23,8 @@ const LINEA =
   'absolute right-0 h-[3px] w-7 bg-current transition-[translate,rotate,scale,opacity] duration-200 ease-out motion-reduce:transition-none'
 
 /**
- * Header del sitio (design/LEEME.md, sección 6). Desde 1024 px: menú con desplegables y botón
- * "Escuchar en vivo". El desplegable se abre al pasar el mouse o con la flecha, y el nombre de cada grupo
- * lleva a su página. Más angosto: logo y radio animados (CabeceraCelular), hamburguesa con grupos en
+ * Header del sitio (design/LEEME.md, sección 6). Desde 1024 px: cinco links directos (Programación,
+ * Entrevistas, Noticias, Cinevisión e Institucional), sin desplegables, y el botón "Escuchar en vivo". Más angosto: logo y radio animados (CabeceraCelular), hamburguesa con grupos en
  * acordeón y, debajo, la cinta con la fecha, las destacadas y el clima.
  */
 export function Encabezado({
@@ -33,12 +38,10 @@ export function Encabezado({
 }) {
   const ruta = usePathname()
   const actual = grupoActual(ruta)
-  const [desplegado, setDesplegado] = useState<GrupoMenu['clave'] | null>(null)
+  const enlaceWeb = enlaceWebActual(ruta)
   const [menuAbierto, setMenuAbierto] = useState(false)
   const [grupoAbierto, setGrupoAbierto] = useState<GrupoMenu['clave'] | null>(null)
   const [rutaAnterior, setRutaAnterior] = useState(ruta)
-  const nav = useRef<HTMLElement>(null)
-  const cierre = useRef<ReturnType<typeof setTimeout>>(undefined)
   const enInicio = ruta === '/'
   // En el celular, fuera del Inicio, el encabezado toma una sombra suave cuando la página ya bajó y el
   // contenido pasa por debajo (en lugar de la línea, que ya no va)
@@ -54,25 +57,8 @@ export function Encabezado({
   // Al navegar se cierra todo
   if (ruta !== rutaAnterior) {
     setRutaAnterior(ruta)
-    setDesplegado(null)
     setMenuAbierto(false)
   }
-
-  useEffect(() => {
-    if (!desplegado) return
-    const fuera = (e: PointerEvent) => {
-      if (!nav.current?.contains(e.target as Node)) setDesplegado(null)
-    }
-    const escape = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setDesplegado(null)
-    }
-    document.addEventListener('pointerdown', fuera)
-    document.addEventListener('keydown', escape)
-    return () => {
-      document.removeEventListener('pointerdown', fuera)
-      document.removeEventListener('keydown', escape)
-    }
-  }, [desplegado])
 
   // Con el menú del celular abierto, la página de atrás queda quieta
   useEffect(() => {
@@ -104,62 +90,19 @@ export function Encabezado({
           <Link href="/" className="text-marino" aria-label="Visión FM 96.5, ir al inicio">
             <LogoApilado tamano={40} className="block" />
           </Link>
-          <nav ref={nav} aria-label="Principal" className="flex gap-7 text-marino-menu">
-            {menu.map((g) => (
-              <div
-                key={g.clave}
-                className="relative flex items-center"
-                // Con el mouse, el desplegable se abre al pasar por encima y se cierra al salir (con una pausa
-                // corta, para que no se cierre si el mouse se desvía un poco al bajar a la lista)
-                onPointerEnter={(e) => {
-                  if (e.pointerType !== 'mouse') return
-                  clearTimeout(cierre.current)
-                  setDesplegado(g.clave)
-                }}
-                onPointerLeave={(e) => {
-                  if (e.pointerType !== 'mouse') return
-                  clearTimeout(cierre.current)
-                  cierre.current = setTimeout(
-                    () => setDesplegado((d) => (d === g.clave ? null : d)),
-                    150,
-                  )
-                }}
+          {/* Cinco links directos, sin desplegables (3/12/2026): las opciones de cada uno están en su página */}
+          <nav aria-label="Principal" className="flex gap-7 text-marino-menu">
+            {MENU_WEB.map((e) => (
+              <Link
+                key={e.href}
+                href={e.href}
+                aria-current={ruta === e.href ? 'page' : undefined}
+                className={`flex min-h-12 items-center text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline hover:text-acento-hover ${
+                  enlaceWeb === e.href ? 'shadow-[inset_0_-3px_0_var(--color-acento)]' : ''
+                }`}
               >
-                {/* El nombre lleva a la página del grupo; la flecha abre la lista con el teclado o el dedo */}
-                <Link
-                  href={g.href}
-                  aria-current={ruta === g.href ? 'page' : undefined}
-                  className={`flex min-h-12 items-center text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline ${
-                    actual === g.clave ? 'shadow-[inset_0_-3px_0_var(--color-acento)]' : ''
-                  }`}
-                >
-                  {g.etiqueta}
-                </Link>
-                <button
-                  type="button"
-                  aria-label={`Ver las opciones de ${g.etiqueta}`}
-                  aria-expanded={desplegado === g.clave}
-                  onClick={() => setDesplegado(desplegado === g.clave ? null : g.clave)}
-                  className="sr-only flex min-h-12 cursor-pointer items-center pl-1.5 focus-visible:not-sr-only"
-                >
-                  <IconoFlechaAbajo />
-                </button>
-                {desplegado === g.clave && (
-                  <div className="absolute top-full -left-[18px] z-30 flex min-w-[260px] flex-col border-2 border-marino bg-blanco text-marino-menu">
-                    {g.enlaces.map((e) => (
-                      <Link
-                        key={e.href}
-                        href={e.href}
-                        onClick={() => setDesplegado(null)}
-                        aria-current={ruta === e.href ? 'page' : undefined}
-                        className="border-b border-linea px-[18px] py-[13px] text-[15px] font-bold no-underline last:border-b-0 hover:text-acento-hover"
-                      >
-                        {e.etiqueta}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
+                {e.etiqueta}
+              </Link>
             ))}
           </nav>
           <BotonEnVivo variante="header" compacto />

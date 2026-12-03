@@ -38,8 +38,8 @@ for (const [nombre, tamano] of [
         ['/radio/entrevistas', 1],
         // En web, cada entrevista suma los cuadrados entre el reproductor y «Más entrevistas»
         [entrevista, 2 + costado],
-        // En el celular, la del reproductor a pantalla completa; en web, la de entre la radio y el pie
-        ['/radio/en-vivo', 1],
+        // En el celular, la del reproductor a pantalla completa. En web no hay página En vivo (3/12/2026)
+        ...(nombre === 'en web' ? [] : ([['/radio/en-vivo', 1]] as [string, number][])),
         ['/institucional', 1],
       ]
       for (const [ruta, cuantas] of esperadas) {
