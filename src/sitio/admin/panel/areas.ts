@@ -36,7 +36,10 @@ type DefArea = {
   /** El grupo de Payload (`admin.group`) o, para un área de una sola colección, su slug */
   grupo?: string
   colecciones?: string[]
-  nuevo?: { coleccion: string; nombre: string }
+  /** `ruta` va después de la colección: `/create` si no se indica */
+  nuevo?: { coleccion: string; nombre: string; ruta?: string }
+  /** Pantallas propias de una colección que van en la ventana del área, después de su lista */
+  extras?: { coleccion: string; nombre: string; ruta: string }[]
 }
 
 /** El orden y los íconos del boceto. Mensajes tiene su área aunque en Payload esté en Institucional. */
@@ -60,7 +63,8 @@ export const AREAS: DefArea[] = [
     nombre: 'Cinevisión',
     icono: 'cine',
     grupo: 'Cinevisión',
-    nuevo: { coleccion: 'peliculas', nombre: 'Nueva película' },
+    nuevo: { coleccion: 'funciones', nombre: 'Programar funciones', ruta: '/programar' },
+    extras: [{ coleccion: 'funciones', nombre: 'Programar funciones', ruta: '/programar' }],
   },
   {
     clave: 'publi',
@@ -117,14 +121,24 @@ export function armarAreas(entidades: Entidad[], admin = '/admin'): AreaMenu[] {
         clave: a.clave,
         nombre: a.nombre,
         icono: a.icono,
-        items: suyas.map((e) => ({
-          // Mensajes es una sola lista: en su ventana va como en el boceto
-          nombre: a.clave === 'mensajes' && suyas.length === 1 ? 'Todos los mensajes' : e.nombre,
-          href: href(e),
-          ...(NOTAS_FIJAS[e.slug] ? { nota: NOTAS_FIJAS[e.slug] } : {}),
-        })),
+        items: suyas.flatMap((e) => [
+          {
+            // Mensajes es una sola lista: en su ventana va como en el boceto
+            nombre: a.clave === 'mensajes' && suyas.length === 1 ? 'Todos los mensajes' : e.nombre,
+            href: href(e),
+            ...(NOTAS_FIJAS[e.slug] ? { nota: NOTAS_FIJAS[e.slug] } : {}),
+          },
+          ...(a.extras ?? [])
+            .filter((x) => x.coleccion === e.slug && e.puedeCrear)
+            .map((x) => ({ nombre: x.nombre, href: `${href(e)}${x.ruta}` })),
+        ]),
         ...(paraCrear && a.nuevo
-          ? { nuevo: { nombre: a.nuevo.nombre, href: `${href(paraCrear)}/create` } }
+          ? {
+              nuevo: {
+                nombre: a.nuevo.nombre,
+                href: `${href(paraCrear)}${a.nuevo.ruta ?? '/create'}`,
+              },
+            }
           : {}),
       },
     ]

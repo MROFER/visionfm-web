@@ -52,3 +52,10 @@ export function lecturaPublicadoOArea(area: Area): Access {
     tienePermiso(usuarioDe(req), area, 'ver') ||
     ({ _status: { equals: 'published' } } satisfies Where)
 }
+
+/** Lectura de colecciones con un campo `borrador`: el público no ve los borradores; quien tiene "Ver" en el área ve todo. */
+export function lecturaSinBorradorOArea(area: Area): Access {
+  return ({ req }) =>
+    tienePermiso(usuarioDe(req), area, 'ver') ||
+    ({ borrador: { not_equals: true } } satisfies Where)
+}

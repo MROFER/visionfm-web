@@ -11,7 +11,11 @@ export async function peliculasEnCartelera(req: PayloadRequest, hoy = hoyEnMonte
   const hasta = new Date(new Date(desde).getTime() + 7 * 24 * 3600_000).toISOString()
   const { docs } = await req.payload.find({
     collection: 'funciones',
-    where: { fechaHora: { greater_than_equal: desde, less_than: hasta } },
+    // Los borradores no salen en la cartelera
+    where: {
+      fechaHora: { greater_than_equal: desde, less_than: hasta },
+      borrador: { not_equals: true },
+    },
     limit: 500,
     depth: 0,
     pagination: false,

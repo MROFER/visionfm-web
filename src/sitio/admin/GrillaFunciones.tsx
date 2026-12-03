@@ -2,12 +2,12 @@
 
 import { toast, useConfig } from '@payloadcms/ui'
 import Link from 'next/link'
-import { usePathname, useRouter, useSearchParams } from 'next/navigation'
-import { useEffect, useRef, useState } from 'react'
+import { usePathname, useSearchParams } from 'next/navigation'
+import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 
 import { diaEnMontevideo, sumarDias } from '../publicidad/fechas'
-import { etiquetaSemana, lunesActual, rangoSemana } from '../cinevision/semana'
+import { etiquetaSemana, lunesActual, lunesDe, rangoSemana } from '../cinevision/semana'
 import { Icono } from './panel/Iconos'
 
 type Funcion = {
@@ -15,6 +15,7 @@ type Funcion = {
   fechaHora: string
   idioma: string
   formato: string
+  borrador?: boolean | null
   pelicula: { id: number; titulo?: string } | number
 }
 
@@ -59,26 +60,25 @@ const SOLO_SEMANA = `.collection-list--funciones .list-controls,
 /**
  * Funciones (boceto del panel nuevo): se abre en la semana, de lunes a domingo, con una tarjeta por
  * función. "Ver como lista" muestra la tabla de Payload con sus columnas y filtros. Arriba a la derecha
- * van "Copiar semana" (copia la semana anterior a la que se está viendo) y "Programar funciones".
+ * van "Copiar semana" y "Programar funciones", que llevan a la pantalla de Programar funciones.
  */
 export function GrillaFunciones() {
   const {
     config: { routes, serverURL },
   } = useConfig()
-  const router = useRouter()
   const ruta = usePathname()
   const params = useSearchParams()
   const enLista = params.get('vista') === 'lista'
-  const [lunes, setLunes] = useState(() => lunesActual())
+  const [lunes, setLunes] = useState(() => {
+    const pedida = params.get('semana')
+    return pedida && /^\d{4}-\d{2}-\d{2}$/.test(pedida) ? lunesDe(pedida) : lunesActual()
+  })
   const [funciones, setFunciones] = useState<Funcion[]>([])
   const [cargando, setCargando] = useState(true)
-  const [copiando, setCopiando] = useState(false)
-  const [confirmar, setConfirmar] = useState(false)
-  const [recargas, setRecargas] = useState(0)
   const [lugar, setLugar] = useState<HTMLElement | null>(null)
-  const reloj = useRef<ReturnType<typeof setTimeout>>(undefined)
   const api = `${serverURL ?? ''}${routes.api}/funciones`
-  const nueva = `${routes.admin}/collections/funciones/create`
+  const programar = `${routes.admin}/collections/funciones/programar`
+  const copiar = `${programar}?copiar=${lunes}#pf-copiar`
   const hoy = diaEnMontevideo(new Date())
 
   // Los botones van en el encabezado que arma Payload, y se vuelven a poner si lo reemplaza
@@ -131,75 +131,22 @@ export function GrillaFunciones() {
     return () => {
       vigente = false
     }
-  }, [api, lunes, recargas, enLista])
-
-  useEffect(() => () => clearTimeout(reloj.current), [])
+  }, [api, lunes, enLista])
 
   const irA = (nuevoLunes: string) => {
     setCargando(true)
-    setConfirmar(false)
     setLunes(nuevoLunes)
-  }
-
-  // El primer toque pide confirmar en el mismo botón; si no se confirma, vuelve solo a como estaba
-  const copiar = async () => {
-    clearTimeout(reloj.current)
-    if (!confirmar) {
-      setConfirmar(true)
-      reloj.current = setTimeout(() => setConfirmar(false), 4000)
-      return
-    }
-    setConfirmar(false)
-    setCopiando(true)
-    try {
-      const respuesta = await fetch(`${api}/copiar-semana`, {
-        method: 'POST',
-        credentials: 'include',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ semana: lunes }),
-      })
-      const cuerpo = (await respuesta.json()) as {
-        creadas?: number
-        omitidas?: number
-        error?: string
-      }
-      if (!respuesta.ok) {
-        toast.error(cuerpo.error ?? 'No se pudo copiar la semana.')
-        return
-      }
-      const omitidas = cuerpo.omitidas
-        ? ` (${cuerpo.omitidas} ya estaban o no se pudieron copiar)`
-        : ''
-      toast.success(
-        cuerpo.creadas
-          ? `Se copiaron ${cuerpo.creadas} funciones de la semana anterior${omitidas}.`
-          : `No había funciones nuevas para copiar${omitidas}.`,
-      )
-      setCargando(true)
-      setRecargas((n) => n + 1)
-      router.refresh()
-    } finally {
-      setCopiando(false)
-    }
   }
 
   const otraVista = enLista ? ruta : `${ruta}?vista=lista`
 
   const botones = (
     <>
-      {!enLista && (
-        <button
-          type="button"
-          className={`fs-btn fs-btn-linea${confirmar ? ' fs-confirmar' : ''}`}
-          onClick={copiar}
-          disabled={copiando}
-          aria-live="polite"
-        >
-          <Icono nombre="copiar" />
-          {copiando ? 'Copiando…' : confirmar ? '¿Copiar la semana anterior?' : 'Copiar semana'}
-        </button>
-      )}
-      <Link href={nueva} className="fs-btn fs-btn-negro">
+      <Link href={copiar} className="fs-btn fs-btn-linea">
+        <Icono nombre="copiar" />
+        Copiar semana
+      </Link>
+      <Link href={programar} className="fs-btn fs-btn-negro">
         <Icono nombre="mas" />
         Programar funciones
       </Link>
@@ -269,19 +216,14 @@ export function GrillaFunciones() {
           <div className="fs-vacio">
             <p>
               <b>Esta semana todavía no tiene funciones.</b>
-              Podés programarlas o copiar las de la semana anterior.
+              Podés programarlas o copiar otra semana entera.
             </p>
             <div className="fs-vacio-acciones">
-              <button
-                type="button"
-                className={`fs-btn fs-btn-linea${confirmar ? ' fs-confirmar' : ''}`}
-                onClick={copiar}
-                disabled={copiando}
-              >
+              <Link href={copiar} className="fs-btn fs-btn-linea">
                 <Icono nombre="copiar" />
-                {confirmar ? '¿Copiar la semana anterior?' : 'Copiar la semana anterior'}
-              </button>
-              <Link href={nueva} className="fs-btn fs-btn-negro">
+                Copiar otra semana
+              </Link>
+              <Link href={programar} className="fs-btn fs-btn-negro">
                 <Icono nombre="mas" />
                 Programar funciones
               </Link>
@@ -301,17 +243,18 @@ export function GrillaFunciones() {
                       <Link
                         key={f.id}
                         href={`${routes.admin}/collections/funciones/${f.id}`}
-                        className="fs-fn"
+                        className={`fs-fn${f.borrador ? ' fs-borrador' : ''}`}
                         style={
                           {
                             '--c': COLORES_PELICULA[idPelicula(f) % COLORES_PELICULA.length],
                           } as React.CSSProperties
                         }
-                        aria-label={`${tituloPelicula(f)}, ${DIAS_LARGO[i]} ${numeroDia(dia)} a las ${horaDe(f.fechaHora)}, ${f.idioma} ${f.formato.toUpperCase()}`}
+                        aria-label={`${tituloPelicula(f)}, ${DIAS_LARGO[i]} ${numeroDia(dia)} a las ${horaDe(f.fechaHora)}, ${f.idioma} ${f.formato.toUpperCase()}${f.borrador ? ', borrador sin publicar' : ''}`}
                       >
                         <b>{horaDe(f.fechaHora)}</b>
                         <span>{tituloPelicula(f)}</span>
                         <small>
+                          {f.borrador ? 'Borrador · ' : ''}
                           {ABREV[f.idioma] ?? f.idioma} {f.formato.toUpperCase()}
                         </small>
                       </Link>

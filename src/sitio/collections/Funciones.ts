@@ -1,7 +1,9 @@
 import type { CollectionConfig, PayloadRequest } from 'payload'
 
-import { accesoPorArea } from '@/base/permisos'
+import { accesoPorArea, lecturaSinBorradorOArea } from '@/base/permisos'
 import { endpointCopiarSemana } from '../cinevision/copiarSemana'
+import { controlarSuperposicion } from '../cinevision/ocupacion'
+import { endpointProgramar } from '../cinevision/programar'
 import { FORMATOS, IDIOMAS } from './Peliculas'
 
 type Datos = { pelicula?: unknown }
@@ -29,12 +31,23 @@ export const Funciones: CollectionConfig = {
   labels: { singular: 'Función', plural: 'Funciones' },
   admin: {
     group: 'Cinevisión',
-    defaultColumns: ['pelicula', 'fechaHora', 'idioma', 'formato'],
-    components: { beforeListTable: ['@/sitio/admin/GrillaFunciones#GrillaFunciones'] },
+    defaultColumns: ['pelicula', 'fechaHora', 'idioma', 'formato', 'borrador'],
+    components: {
+      beforeListTable: ['@/sitio/admin/GrillaFunciones#GrillaFunciones'],
+      // Programar funciones (boceto del panel nuevo): varias funciones de una película de una vez
+      views: {
+        programar: {
+          Component: '@/sitio/admin/funciones/Programar#Programar',
+          path: '/programar',
+        },
+      },
+    },
   },
-  endpoints: [endpointCopiarSemana],
+  endpoints: [endpointCopiarSemana, endpointProgramar],
   defaultSort: 'fechaHora',
-  access: accesoPorArea('cinevision', { lecturaPublica: true }),
+  // Los borradores no salen en el sitio: solo los ve quien tiene acceso a Cinevisión
+  access: { ...accesoPorArea('cinevision'), read: lecturaSinBorradorOArea('cinevision') },
+  hooks: { beforeChange: [controlarSuperposicion] },
   indexes: [{ fields: ['pelicula', 'fechaHora'] }],
   fields: [
     {
@@ -65,6 +78,18 @@ export const Funciones: CollectionConfig = {
       required: true,
       options: FORMATOS,
       validate: deLaPelicula('formatos', 'formato'),
+    },
+    {
+      name: 'borrador',
+      label: 'Borrador, sin publicar',
+      type: 'checkbox',
+      defaultValue: false,
+      index: true,
+      admin: {
+        position: 'sidebar',
+        description:
+          'No sale en la cartelera. Una función que se superpone con otra publicada queda en borrador hasta que se corrija.',
+      },
     },
   ],
 }

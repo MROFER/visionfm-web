@@ -25,6 +25,7 @@ import * as migration_20261108_021634_tu_musica from './20261108_021634_tu_music
 import * as migration_20261202_205932_pelicula_destacada_cinevision from './20261202_205932_pelicula_destacada_cinevision';
 import * as migration_20261202_221812_avisos_vistos from './20261202_221812_avisos_vistos';
 import * as migration_20261202_232557_anuncios_clics_hora from './20261202_232557_anuncios_clics_hora';
+import * as migration_20261203_013346_funciones_borrador from './20261203_013346_funciones_borrador';
 
 export const migrations = [
   {
@@ -160,6 +161,11 @@ export const migrations = [
   {
     up: migration_20261202_232557_anuncios_clics_hora.up,
     down: migration_20261202_232557_anuncios_clics_hora.down,
-    name: '20261202_232557_anuncios_clics_hora'
+    name: '20261202_232557_anuncios_clics_hora',
+  },
+  {
+    up: migration_20261203_013346_funciones_borrador.up,
+    down: migration_20261203_013346_funciones_borrador.down,
+    name: '20261203_013346_funciones_borrador'
   },
 ];
