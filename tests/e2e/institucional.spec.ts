@@ -26,9 +26,10 @@ test('Institucional muestra seis tarjetas y cada una lleva a su página', async 
   const cajas = await tarjetas.evaluateAll((as) => as.map((a) => a.getBoundingClientRect().top))
   expect(new Set(cajas).size).toBe(2)
 
-  for (const [titulo, href] of TARJETAS) {
+  // Se toca la tarjeta, no otro link con el mismo nombre (el aviso de publicidad lleva a Publicidad)
+  for (const [i, [, href]] of TARJETAS.entries()) {
     await page.goto('/institucional')
-    await page.locator('main').getByRole('link', { name: new RegExp(`^${titulo}`) }).click()
+    await tarjetas.nth(i).click()
     await expect(page).toHaveURL(new RegExp(`${href}$`))
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
   }
