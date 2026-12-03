@@ -222,11 +222,32 @@ html[data-theme='dark'] {
   display: none;
 }
 
-/* Fichas: la barra de guardar va sobre el fondo gris, sin franja blanca (al bajar, un velo del mismo gris) */
+/* Fichas: la barra de guardar sigue a la barra de arriba con el mismo vidrio borroso, sin franja blanca.
+   El borroso que se va apagando va debajo de esta barra y no debajo de la de arriba (encabezado.scss) */
 .doc-controls::before {
-  background:
-    radial-gradient(1100px 680px at 22% -8%, var(--mp-fondo-luz), transparent 72%), var(--mp-fondo);
-  background-attachment: fixed;
+  background: color-mix(in srgb, var(--mp-fondo) 62%, transparent);
+  opacity: 1;
+  -webkit-backdrop-filter: blur(18px) saturate(170%);
+  backdrop-filter: blur(18px) saturate(170%);
+}
+.doc-controls::after {
+  content: '';
+  position: absolute;
+  inset: 100% 0 auto;
+  height: 22px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--mp-fondo) 55%, transparent),
+    transparent
+  );
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent);
+  mask-image: linear-gradient(to bottom, #000, transparent);
+}
+body:has(.doc-controls) .app-header::after {
+  display: none;
 }
 .doc-controls__divider {
   display: none;
