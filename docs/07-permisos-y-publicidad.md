@@ -22,6 +22,8 @@ Los permisos se dan por **área** y, dentro de cada área, por **acción**. Las 
 | **Institucional** | Quiénes somos, historia, ser parte, textos legales, mensajes de formularios |
 | **Publicidad** | Anuncios, ubicaciones, métricas |
 | **Sistema** | Usuarios, roles, ajustes generales, redirecciones, registro de cambios |
+| **Entradas** | Módulo de entradas de Cinevisión: salas, precios, ventas, devoluciones y caja ([docs/11](11-modulo-entradas.md)) |
+| **Puerta** | Módulo de entradas: validar entradas y la lista de cada función |
 
 | Acción | Qué permite |
 |---|---|
@@ -51,6 +53,10 @@ Un rol es un conjunto de permisos con nombre. El panel trae estos de fábrica y 
 | **Colaborador** | Noticias: crear y editar lo propio en las secciones asignadas, sin publicar. Pensado para columnistas externos. |
 | **Cinevisión** | Cinevisión completo. |
 | **Comercial** | Publicidad completo. Ve los mensajes de "Publicidad". |
+| **Boletería** | Entradas: vender en el mostrador y anular una venta propia del día. Puerta: validar entradas. No ve el resto del panel. |
+| **Puerta** | Puerta: validar entradas y ver la lista de la función. Nada más. |
+
+Cinevisión y Manager suman Entradas completo salvo borrar, y Puerta. En Entradas nadie borra: una venta se anula o se devuelve. Prender o apagar la venta en general es de Sistema → Editar todo, así que queda para Owner y administradores. Boletería y Puerta no suben archivos.
 
 ### Permisos por usuario
 
@@ -88,6 +94,7 @@ Se registran: crear, editar, enviar a revisión, aprobar, devolver, publicar, de
 - **Conservación:** 2 años; después se archiva en R2.
 - **Copia inmutable:** cada noche el registro del día se exporta a un bucket de R2 con bloqueo de objetos, donde no se puede modificar ni borrar durante el plazo de conservación, ni siquiera con acceso al servidor. Es lo que lo hace válido como auditoría.
 - **Privacidad:** el registro guarda IP y dispositivo del personal. La política de privacidad interna lo informa (Ley 18.331).
+- **Sin datos de compradores:** una colección puede pedir en `custom.registroActividad` que no se registre (las butacas reservadas y los avisos de pago, que escribe el sistema por miles) o que de ciertos campos se anote solo que cambiaron, sin el valor (el nombre, el email y el teléfono de quien compra una entrada). Así un pedido de borrado se puede cumplir sin tocar el registro.
 
 ### Cómo se aplica
 

@@ -10,6 +10,9 @@ export const AREAS = [
   'institucional',
   'publicidad',
   'sistema',
+  // Módulo de entradas de Cinevisión (docs/11-modulo-entradas.md, sección 8)
+  'entradas',
+  'puerta',
 ] as const
 export type Area = (typeof AREAS)[number]
 
@@ -35,6 +38,8 @@ export const ROLES = [
   'colaborador',
   'cinevision',
   'comercial',
+  'boleteria',
+  'puerta',
 ] as const
 export type Rol = (typeof ROLES)[number]
 
@@ -47,6 +52,8 @@ export const NOMBRES_ROL: Record<Rol, string> = {
   colaborador: 'Colaborador',
   cinevision: 'Cinevisión',
   comercial: 'Comercial',
+  boleteria: 'Boletería',
+  puerta: 'Puerta',
 }
 
 const TODO: readonly Accion[] = ACCIONES
@@ -60,6 +67,8 @@ const GESTION: readonly Accion[] = [
   'aprobar',
 ]
 const PROPIO: readonly Accion[] = ['ver', 'crear', 'editarPropio']
+/** En Puerta, ver es la lista de la función y crear es marcar un ingreso: no hay más acciones. */
+const PUERTA: readonly Accion[] = ['ver', 'crear']
 
 const todasLasAreas = (acciones: readonly Accion[]): Permisos =>
   Object.fromEntries(AREAS.map((area) => [area, acciones])) as Permisos
@@ -67,7 +76,7 @@ const todasLasAreas = (acciones: readonly Accion[]): Permisos =>
 export const PERMISOS_DE_FABRICA: Record<Rol, Permisos> = {
   owner: todasLasAreas(TODO),
   administrador: todasLasAreas(TODO),
-  manager: { ...todasLasAreas(GESTION), sistema: NADA },
+  manager: { ...todasLasAreas(GESTION), sistema: NADA, puerta: PUERTA },
   editor: {
     ...todasLasAreas(NADA),
     noticias: TODO,
@@ -77,8 +86,12 @@ export const PERMISOS_DE_FABRICA: Record<Rol, Permisos> = {
   },
   periodista: { ...todasLasAreas(NADA), noticias: PROPIO, radio: PROPIO },
   colaborador: { ...todasLasAreas(NADA), noticias: PROPIO },
-  cinevision: { ...todasLasAreas(NADA), cinevision: TODO },
+  // Todo lo del módulo de entradas salvo borrar, que no existe: una orden se anula o se devuelve
+  cinevision: { ...todasLasAreas(NADA), cinevision: TODO, entradas: GESTION, puerta: PUERTA },
   comercial: { ...todasLasAreas(NADA), publicidad: TODO, institucional: ['ver'] },
+  // Vende en el mostrador, anula una venta propia del día y valida entradas. No ve el resto de Cinevisión
+  boleteria: { ...todasLasAreas(NADA), entradas: PROPIO, puerta: PUERTA },
+  puerta: { ...todasLasAreas(NADA), puerta: PUERTA },
 }
 
 /** Roles que se pueden asignar desde el panel. Owner solo se obtiene por transferencia de titularidad. */
