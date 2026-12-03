@@ -26,7 +26,7 @@ function Columna({ grupo }: { grupo: GrupoMenu }) {
         {grupo.etiqueta}
       </h2>
       {grupo.enlaces.slice(0, visibles).map((e) => (
-        <Link key={e.href} href={e.href} className={claseEnlace}>
+        <Link key={e.href} href={e.href} className={`${claseEnlace} ${e.soloCelular ? 'lg:hidden' : ''}`}>
           {e.etiqueta}
         </Link>
       ))}

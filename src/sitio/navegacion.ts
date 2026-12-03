@@ -1,7 +1,12 @@
 // Menú principal y pie (design/LEEME.md, sección 5) con las rutas del sitio (docs/02-trd.md y la página
 // de arquitectura). Los links que el diseño dejaba apuntando a anclas del Inicio van a las páginas reales.
 
-export type Enlace = { etiqueta: string; href: string }
+export type Enlace = {
+  etiqueta: string
+  href: string
+  /** Solo en el celular: En vivo es el reproductor a pantalla completa, que en web no existe (3/12/2026). */
+  soloCelular?: boolean
+}
 export type GrupoMenu = {
   clave: 'radio' | 'noticias' | 'cinevision' | 'institucional'
   etiqueta: string
@@ -17,9 +22,9 @@ export function menuPrincipal(secciones: SeccionMenu[]): GrupoMenu[] {
     {
       clave: 'radio',
       etiqueta: 'Radio',
-      href: '/radio/en-vivo',
+      href: '/radio/programacion',
       enlaces: [
-        { etiqueta: 'En vivo', href: '/radio/en-vivo' },
+        { etiqueta: 'En vivo', href: '/radio/en-vivo', soloCelular: true },
         { etiqueta: 'Programación', href: '/radio/programacion' },
         { etiqueta: 'Entrevistas', href: '/radio/entrevistas' },
       ],
@@ -57,6 +62,23 @@ export function menuPrincipal(secciones: SeccionMenu[]): GrupoMenu[] {
     },
   ]
 }
+
+/**
+ * Menú de web (3/12/2026): cinco links directos, sin desplegables. Programación y Entrevistas salen de
+ * Radio, y cada página muestra sus propias opciones (las secciones de Noticias, las anclas de Cinevisión y
+ * las páginas de Institucional). En web no hay página En vivo: el play está en el encabezado y en el Inicio.
+ */
+export const MENU_WEB: Enlace[] = [
+  { etiqueta: 'Programación', href: '/radio/programacion' },
+  { etiqueta: 'Entrevistas', href: '/radio/entrevistas' },
+  { etiqueta: 'Noticias', href: '/noticias' },
+  { etiqueta: 'Cinevisión', href: '/cinevision' },
+  { etiqueta: 'Institucional', href: '/institucional' },
+]
+
+/** El link del menú de web que va subrayado: el de la página o cualquiera de las de adentro. */
+export const enlaceWebActual = (ruta: string) =>
+  MENU_WEB.find((e) => ruta === e.href || ruta.startsWith(`${e.href}/`))?.href ?? null
 
 /**
  * Menú del celular (27/11/2026): estos van directo a su página, sin desplegar. Después va Institucional,
