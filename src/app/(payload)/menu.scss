@@ -41,6 +41,15 @@
   html[data-menu-abierto] .template-default {
     grid-template-columns: var(--mp-riel-abierto) minmax(0, 1fr);
   }
+  // El logo va alineado a la izquierda con los íconos del menú, como en el boceto, y no con el
+  // contenido: se corre hacia la columna del menú lo que ocupa esa columna más el margen de Payload
+  .step-nav__home {
+    margin-left: calc((var(--mp-riel) - var(--mp-circ)) / 2 - var(--mp-riel) - var(--gutter-h));
+    transition: margin-left 0.32s var(--mp-curva);
+  }
+  html[data-menu-abierto] .step-nav__home {
+    margin-left: calc((var(--mp-riel) - var(--mp-circ)) / 2 - var(--mp-riel-abierto) - var(--gutter-h));
+  }
   .template-default .template-default__wrap {
     min-width: 0;
   }

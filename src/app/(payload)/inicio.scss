@@ -590,6 +590,14 @@ html[data-theme='dark'] {
   }
 }
 
+// Con el menú expandido queda menos ancho: la tarjeta de la derecha se achica para no tapar el título
+@media (min-width: 1101px) {
+  html[data-menu-abierto] .ini-visual {
+    right: 4%;
+    width: min(28vw, 420px);
+  }
+}
+
 @media (max-width: 1100px) {
   .ini-visual {
     position: relative;
