@@ -1,8 +1,13 @@
 import { describe, expect, it } from 'vitest'
 
-import { funcionesACopiar, lunesDe, rangoSemana } from '@/sitio/cinevision/semana'
+import { etiquetaSemana, funcionesACopiar, lunesDe, rangoSemana } from '@/sitio/cinevision/semana'
 
 describe('semanas de la cartelera', () => {
+  it('el título de la semana nombra el mes una vez si no cambia', () => {
+    expect(etiquetaSemana('2026-11-30')).toBe('Semana del 30 de noviembre al 6 de diciembre')
+    expect(etiquetaSemana('2026-12-07')).toBe('Semana del 7 al 13 de diciembre')
+  })
+
   it('el lunes de la semana, también desde un domingo', () => {
     expect(lunesDe('2026-10-15')).toBe('2026-10-12') // jueves
     expect(lunesDe('2026-10-12')).toBe('2026-10-12')

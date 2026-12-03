@@ -3,7 +3,7 @@ import type { ReactNode } from 'react'
 import type { ClaveIcono } from './areas'
 
 // Íconos de trazo del boceto del panel (24×24, 1,8 de grosor)
-type Extra = 'menu' | 'x' | 'expandir' | 'chev' | 'mas' | 'salir' | 'campana' | 'abajo' | 'volver' | 'check' | 'reloj' | 'diagonal' | 'ticket'
+type Extra = 'menu' | 'x' | 'expandir' | 'chev' | 'mas' | 'salir' | 'campana' | 'abajo' | 'volver' | 'check' | 'reloj' | 'diagonal' | 'ticket' | 'copiar'
 const TRAZOS: Record<ClaveIcono | Extra, ReactNode> =
   {
     inicio: (
@@ -86,6 +86,12 @@ const TRAZOS: Record<ClaveIcono | Extra, ReactNode> =
       </>
     ),
     chev: <path d="m9 18 6-6-6-6" />,
+    copiar: (
+      <>
+        <rect x="8" y="8" width="14" height="14" rx="2" />
+        <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+      </>
+    ),
     mas: (
       <>
         <path d="M5 12h14" />

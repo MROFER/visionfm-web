@@ -1,0 +1,362 @@
+// Funciones de Cinevisión (boceto del panel nuevo): la semana en una tarjeta, de lunes a domingo, y arriba
+// a la derecha "Copiar semana" y "Programar funciones". "Ver como lista" muestra la tabla de Payload.
+
+:root {
+  --fs-sup-3: var(--theme-elevation-100);
+  --fs-sombra: 0 26px 60px -42px rgba(20, 20, 20, 0.4), 0 1px 3px rgba(20, 20, 20, 0.04);
+}
+html[data-theme='dark'] {
+  --fs-sombra: 0 26px 60px -42px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+// "Programar funciones" reemplaza al "Crear" de Payload
+.collection-list--funciones .list-create-new-doc__create-new-button {
+  display: none;
+}
+
+.collection-list--funciones .list-header__content {
+  align-items: flex-end;
+}
+
+.fs-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.fs-acciones.fs-acciones-movil {
+  display: none;
+}
+
+.fs-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  height: 56px;
+  padding: 0 26px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font: inherit;
+  font-weight: 600;
+  font-size: 16px;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s,
+    opacity 0.2s;
+
+  .mp-i {
+    width: 20px;
+    height: 20px;
+  }
+  &:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+}
+.fs-btn-negro {
+  background: var(--mp-negro);
+  color: var(--mp-sobre-negro);
+
+  &:hover {
+    opacity: 0.88;
+  }
+}
+.fs-btn-linea {
+  background: transparent;
+  border-color: var(--mp-linea);
+  color: var(--mp-tinta);
+
+  &:hover:not(:disabled) {
+    border-color: var(--mp-tinta);
+  }
+}
+// El segundo toque confirma: el botón se oscurece mientras espera
+.fs-btn.fs-confirmar {
+  background: var(--mp-negro);
+  border-color: var(--mp-negro);
+  color: var(--mp-sobre-negro);
+}
+
+.fs-tarjeta {
+  margin: 8px 0 var(--base);
+  padding: 26px;
+  border-radius: 34px;
+  background: var(--mp-sup);
+  box-shadow: var(--fs-sombra);
+  min-width: 0;
+}
+
+.fs-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin-bottom: 20px;
+
+  h2 {
+    margin: 0 0 0 4px;
+    font-weight: 600;
+    font-size: 18px;
+    line-height: 1.3;
+    letter-spacing: 0;
+  }
+}
+
+.fs-redondo {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid var(--mp-linea);
+  background: transparent;
+  color: var(--mp-tinta);
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0;
+  cursor: pointer;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--mp-tinta);
+  }
+  .mp-i {
+    width: 20px;
+    height: 20px;
+  }
+}
+.fs-izq {
+  transform: scaleX(-1);
+}
+
+.fs-cuenta {
+  margin-left: auto;
+  color: var(--mp-meta);
+  font-size: 15px;
+}
+
+.fs-cambiar {
+  margin: 0 0 14px;
+  text-align: right;
+}
+.fs-cambiar-link {
+  color: var(--mp-tinta);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--mp-linea);
+
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.fs-grilla {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 12px;
+  transition: opacity 0.2s;
+}
+.fs-cargando {
+  opacity: 0.5;
+}
+
+.fs-dia {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  min-width: 0;
+}
+.fs-dia-cab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding-bottom: 6px;
+
+  small {
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mp-meta);
+  }
+  span {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    font-weight: 400;
+  }
+}
+.fs-hoy .fs-dia-cab span {
+  background: var(--mp-negro);
+  color: var(--mp-sobre-negro);
+}
+
+.fs-fns {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+
+.fs-fn {
+  display: grid;
+  gap: 1px;
+  padding: 12px 14px;
+  border-radius: 20px;
+  background: var(--mp-sup-2);
+  color: var(--mp-tinta);
+  text-decoration: none;
+  min-width: 0;
+  transition:
+    background-color 0.15s,
+    transform 0.15s;
+
+  &:hover {
+    background: var(--fs-sup-3);
+    transform: translateY(-1px);
+  }
+  b {
+    font-weight: 600;
+    font-size: 17px;
+    font-variant-numeric: tabular-nums;
+  }
+  span {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+    font-size: 14px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--c);
+      flex: none;
+      transform: translateY(-1px);
+    }
+  }
+  small {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--mp-meta);
+  }
+}
+
+.fs-sin {
+  margin: 0;
+  padding: 12px 4px;
+  text-align: center;
+  color: var(--mp-meta);
+  font-size: 14px;
+}
+
+.fs-vacio {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 40px 16px;
+  text-align: center;
+
+  p {
+    margin: 0;
+    max-width: 44ch;
+    font-size: 17px;
+    color: var(--mp-meta);
+  }
+  b {
+    display: block;
+    margin-bottom: 4px;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--mp-tinta);
+  }
+}
+.fs-vacio-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+@media (max-width: 1100px) {
+  .fs-grilla {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .fs-dia {
+    grid-template-columns: 62px minmax(0, 1fr);
+    align-items: start;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--mp-linea);
+
+    &:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+  .fs-dia-cab {
+    padding: 2px 0 0;
+  }
+  .fs-fns {
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .fs-fn {
+    flex: 1 1 150px;
+  }
+  .fs-sin {
+    text-align: left;
+    padding: 12px 0;
+  }
+}
+
+// Celular: los dos botones a lo ancho, debajo del título, en vez de en el encabezado
+@media (max-width: 760px) {
+  .list-header .fs-acciones {
+    display: none;
+  }
+  .fs-acciones.fs-acciones-movil {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 4px 0 18px;
+  }
+  .fs-btn {
+    width: 100%;
+    height: 52px;
+  }
+  .fs-tarjeta {
+    padding: 20px;
+    border-radius: 28px;
+  }
+  .fs-cuenta {
+    margin-left: 0;
+  }
+  .fs-nav h2 {
+    flex-basis: 100%;
+    margin-left: 0;
+    order: 3;
+  }
+  .fs-cuenta,
+  .fs-nav .fs-cambiar-link {
+    order: 4;
+  }
+  .fs-nav .fs-cambiar-link {
+    margin-left: auto;
+  }
+}
