@@ -23,18 +23,55 @@ html[data-theme='dark'] {
   --mp-sombra-pop: 0 30px 70px -28px rgba(0, 0, 0, 0.7), 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
-body {
-  font-family: var(--font-body);
+// El fondo va en toda la página: Payload le da al body el alto de la pantalla y pinta de blanco el
+// resto, así que al bajar aparecía blanco debajo del gris
+html {
   background:
     radial-gradient(1100px 680px at 22% -8%, var(--mp-fondo-luz), transparent 72%), var(--mp-fondo);
   background-attachment: fixed;
 }
+body {
+  font-family: var(--font-body);
+  background: transparent;
+}
+
+// Compu: la barra de arriba (logo, campana y perfil) queda fija al bajar, sobre el mismo fondo gris.
+// En el celular se esconde al bajar, como hasta ahora
+@media (min-width: 761px) {
+  .app-header {
+    position: sticky;
+    top: 0;
+  }
+  .app-header__bg {
+    opacity: 1;
+    background:
+      radial-gradient(1100px 680px at 22% -8%, var(--mp-fondo-luz), transparent 72%), var(--mp-fondo);
+    background-attachment: fixed;
+  }
+  // Lo que Payload deja fijo arriba (Guardar y Publicar, la columna de la derecha) va debajo de la barra
+  .doc-controls {
+    top: var(--app-header-height);
+  }
+  .document-fields {
+    --sidebar-wrap-top: calc(var(--app-header-height) + var(--doc-controls-height));
+    --sidebar-wrap-height: calc(100vh - var(--app-header-height) - var(--doc-controls-height));
+  }
+}
+@media (min-width: 761px) and (max-width: 1024px) {
+  .doc-controls {
+    top: calc(var(--app-header-height) + var(--base) * -2.8);
+  }
+}
 
 // El fondo gris se ve detrás de todo; la barra de arriba no tapa con blanco
 .template-default,
-.template-default__wrap,
-.app-header__bg {
+.template-default__wrap {
   background: transparent;
+}
+@media (max-width: 760px) {
+  .app-header__bg {
+    background: transparent;
+  }
 }
 
 // En la compu el riel de íconos va sobre el mismo fondo gris
@@ -105,6 +142,50 @@ header.list-header.mp-con-volver {
 }
 .doc-header .mp-volver {
   left: var(--gutter-h);
+}
+
+// Editar y Versiones de una ficha: una píldora chica con las dos opciones a la misma altura, la que se
+// está viendo en negro. Payload deja el enlace como bloque y su texto quedaba más arriba que el otro
+.doc-tabs__tabs {
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  border: 1px solid var(--mp-linea);
+  background: var(--mp-sup);
+}
+.doc-tab.btn--style-tab {
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  min-height: 0;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--mp-tinta);
+  font-size: 14px;
+  font-weight: 500;
+
+  .btn__content,
+  .doc-tab__label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 1;
+  }
+  &:hover {
+    background: var(--mp-sup-2);
+  }
+  &.doc-tab--active {
+    background: var(--mp-negro);
+    color: var(--mp-sobre-negro);
+    opacity: 1;
+  }
+  .pill-version-count {
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 12px;
+    line-height: 16px;
+  }
 }
 .mp-sobre {
   margin: 0 0 2px;
@@ -512,6 +593,20 @@ button.mp-pronto {
   .mp-volver {
     width: 44px;
     height: 44px;
+  }
+  // En una ficha las pestañas bajan debajo del título: la flecha va a la altura del título, no en el
+  // medio de los dos renglones
+  .doc-header .mp-volver {
+    top: calc(var(--mp-sobre-alto, 23px) + (var(--mp-titulo-alto, 34px) - 44px) / 2);
+    transform: none;
+  }
+  .doc-tabs {
+    margin-top: 8px;
+  }
+  // Payload pone un degradé blanco a la derecha de las pestañas por si no entran: con la píldora entran y
+  // el degradé quedaba como un recuadro blanco sobre el gris
+  .doc-tabs::after {
+    display: none;
   }
   .mp-redondo:not(.mp-redondo-chico) {
     width: 44px;
