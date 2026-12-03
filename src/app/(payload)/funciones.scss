@@ -382,5 +382,10 @@ html[data-theme='dark'] {
   }
   .fs-nav .fs-vistas {
     margin-left: auto;
+
+    a {
+      height: 36px;
+      padding: 0 14px;
+    }
   }
 }

@@ -56,8 +56,17 @@ export async function Programar({ initPageResult, searchParams }: AdminViewServe
   const hasta = Date.parse(`${sumarDias(lunes, 7 * SEMANAS_ADELANTE)}T00:00:00${DESFASAJE}`)
   const existentes = await funcionesEntre(req, desde, hasta)
 
+  const texto = (k: string) =>
+    typeof searchParams?.[k] === 'string' ? (searchParams[k] as string) : ''
   const elegida = Number(searchParams?.pelicula)
-  const semanaCopia = typeof searchParams?.copiar === 'string' ? searchParams.copiar : undefined
+  const semanaCopia = texto('copiar') || undefined
+  // "Duplicar en otros días" desde una función: la misma hora los seis días siguientes
+  const diaBase = texto('desde')
+  const hora = texto('hora')
+  const duplicar =
+    /^\d{4}-\d{2}-\d{2}$/.test(diaBase) && /^([01]\d|2[0-3]):[0-5]\d$/.test(hora)
+      ? { desde: diaBase, hora, idioma: texto('idioma'), formato: texto('formato') }
+      : undefined
 
   return (
     <ProgramarCliente
@@ -72,6 +81,7 @@ export async function Programar({ initPageResult, searchParams }: AdminViewServe
       inicial={{
         pelicula: peliculas.some((p) => p.id === elegida) ? elegida : undefined,
         copiar: semanaCopia && /^\d{4}-\d{2}-\d{2}$/.test(semanaCopia) ? semanaCopia : undefined,
+        duplicar,
       }}
     />
   )

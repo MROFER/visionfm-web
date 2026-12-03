@@ -121,7 +121,11 @@ describe('Programar funciones en el menú', () => {
       'Películas',
       'Funciones',
       'Programar funciones',
+      'Salas',
+      'Boletería',
     ])
+    // Salas y Boletería todavía no llevan a ninguna pantalla: avisan que llegan con la boletería
+    expect(cine?.items.find((i) => i.nombre === 'Salas')).toMatchObject({ nota: 'Pronto' })
     expect(cine?.nuevo).toEqual({
       nombre: 'Programar funciones',
       href: '/admin/collections/funciones/programar',
@@ -132,7 +136,12 @@ describe('Programar funciones en el menú', () => {
     const cine = armarAreas(entidades.map((e) => ({ ...e, puedeCrear: false }))).find(
       (a) => a.clave === 'cine',
     )
-    expect(cine?.items.map((i) => i.nombre)).toEqual(['Películas', 'Funciones'])
+    expect(cine?.items.map((i) => i.nombre)).toEqual([
+      'Películas',
+      'Funciones',
+      'Salas',
+      'Boletería',
+    ])
     expect(cine?.nuevo).toBeUndefined()
   })
 

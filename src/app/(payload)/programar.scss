@@ -6,6 +6,8 @@
   --pf-peligro-suave: #fbe5e2;
   --pf-sobre-peligro: #ffffff;
   --pf-aviso: #6a4f00;
+  --pf-ok: #1d7347;
+  --pf-ok-suave: #dcf0e3;
   --pf-linea-suave: var(--theme-elevation-100);
   --pf-sombra: 0 26px 60px -42px rgba(20, 20, 20, 0.4), 0 1px 3px rgba(20, 20, 20, 0.04);
   --pf-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b67' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -15,6 +17,8 @@ html[data-theme='dark'] {
   --pf-peligro-suave: #3d1c19;
   --pf-sobre-peligro: #141414;
   --pf-aviso: #f2dc92;
+  --pf-ok: #7fd4a6;
+  --pf-ok-suave: #173a29;
   --pf-sombra: 0 26px 60px -42px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -896,6 +900,212 @@ select.pf-entrada {
       grid-column: 2;
       width: 84px;
     }
+  }
+}
+
+/* Una función */
+.pf-cab-fn {
+  position: relative;
+  padding-right: 240px;
+}
+.pf-sub-titulo {
+  margin: 8px 0 0;
+  font-size: 17px;
+  color: var(--mp-meta);
+}
+.pf-estado-chip {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--pf-ok-suave);
+  color: var(--pf-ok);
+  font-weight: 600;
+  font-size: 15px;
+
+  .mp-i {
+    width: 17px;
+    height: 17px;
+  }
+  &.pf-es-borrador {
+    background: var(--pf-peligro-suave);
+    color: var(--pf-peligro);
+  }
+}
+.pf-funcion {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 22px;
+  align-items: start;
+  margin-top: 26px;
+}
+.pf-plegable .pf-t-cab {
+  flex-wrap: nowrap;
+}
+.pf-plegar .mp-i {
+  transition: transform 0.2s;
+}
+.pf-plegada {
+  .pf-t-cab {
+    margin-bottom: 0;
+  }
+  .pf-plegar .mp-i {
+    transform: rotate(-90deg);
+  }
+}
+.pf-fn-estado {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0 0 18px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: var(--pf-peligro-suave);
+  color: var(--pf-peligro);
+  font-size: 15px;
+  line-height: 1.4;
+
+  .mp-i {
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+  }
+  &.pf-listo {
+    background: var(--pf-ok-suave);
+    color: var(--pf-ok);
+  }
+}
+.pf-form-fn {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 14px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+
+  .pf-ancho {
+    grid-column: 1 / -1;
+  }
+}
+.pf-acciones-fn {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 24px;
+}
+.pf-btn.pf-confirmar {
+  background: var(--pf-peligro);
+  border-color: var(--pf-peligro);
+  color: var(--pf-sobre-peligro);
+}
+.pf-borrar {
+  margin-left: auto;
+  border: 0;
+  background: transparent;
+  color: var(--pf-peligro);
+  font: inherit;
+  font-weight: 600;
+  font-size: 15px;
+  padding: 10px 4px;
+  cursor: pointer;
+
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  &.pf-confirmar {
+    padding: 10px 18px;
+    border-radius: 999px;
+    text-decoration: none;
+  }
+}
+.pf-lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+}
+.pf-fila-dia {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border-top: 1px solid var(--pf-linea-suave);
+
+  &:first-child {
+    border-top: 0;
+  }
+  &.pf-esta {
+    border-radius: 18px;
+    background: var(--mp-sup-2);
+  }
+  &.pf-esta + & {
+    border-top: 0;
+  }
+}
+.pf-t {
+  width: 56px;
+  flex: none;
+  font-weight: 600;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+.pf-txt {
+  flex: 1;
+  min-width: 0;
+
+  b {
+    display: block;
+    font-weight: 500;
+  }
+  small {
+    color: var(--mp-meta);
+    font-size: 13.5px;
+  }
+}
+.pf-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--mp-linea);
+  color: var(--mp-tinta);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+
+  &:hover {
+    border-color: var(--mp-tinta);
+  }
+}
+@media (max-width: 1100px) {
+  .pf-funcion {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .pf-cab-fn {
+    padding-right: 0;
+  }
+  .pf-estado-chip {
+    position: static;
+    transform: none;
+    margin-top: 14px;
+  }
+  .pf-form-fn {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-borrar {
+    margin: 0 auto;
   }
 }
 

@@ -181,6 +181,8 @@ export async function datosDelInicio(
               and: [
                 { fechaHora: { greater_than_equal: inicioDelDia(lunes).toISOString() } },
                 { fechaHora: { less_than: inicioDelDia(sumarDias(lunes, 7)).toISOString() } },
+                // Los borradores no están en la cartelera
+                { borrador: { not_equals: true } },
               ],
             },
           })
@@ -215,6 +217,7 @@ export async function datosDelInicio(
               and: [
                 { fechaHora: { greater_than_equal: inicioDelDia(hoy).toISOString() } },
                 { fechaHora: { less_than: inicioDelDia(sumarDias(hoy, 1)).toISOString() } },
+                { borrador: { not_equals: true } },
               ],
             },
             sort: 'fechaHora',
@@ -307,7 +310,7 @@ export async function datosDelInicio(
       icono: 'cine',
       titulo: 'Sin funciones la semana que viene',
       detalle: `Programar desde el lunes ${d.getUTCDate()}`,
-      href: lista('funciones'),
+      href: `${lista('funciones')}/programar`,
     })
   }
 

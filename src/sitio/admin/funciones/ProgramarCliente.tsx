@@ -136,7 +136,6 @@ function apilar(tramos: Tramo[]) {
   return Math.max(1, finales.length)
 }
 
-
 export function ProgramarCliente({
   peliculas,
   existentes,
@@ -152,31 +151,40 @@ export function ProgramarCliente({
   semanas: string[]
   api: string
   admin: string
-  inicial: { pelicula?: number; copiar?: string }
+  inicial: {
+    pelicula?: number
+    copiar?: string
+    duplicar?: { desde: string; hora: string; idioma: string; formato: string }
+  }
 }) {
   const router = useRouter()
   const [peliId, setPeliId] = useState<number | undefined>(inicial.pelicula ?? peliculas[0]?.id)
   const peli = peliculas.find((p) => p.id === peliId)
   const [busca, setBusca] = useState('')
   // Cada fila con su número, el mismo en el servidor y en el navegador: la primera es la 0
-  const siguiente = useRef(1)
+  const siguiente = useRef(inicial.duplicar ? 6 : 1)
   const nuevaFila = (d: Omit<Fila, 'id'> & { id?: number }): Fila => ({
     ...d,
     id: siguiente.current++,
   })
-  const [filas, setFilas] = useState<Fila[]>(() =>
-    peli
-      ? [
-          {
-            id: 0,
-            fecha: sumarDias(hoy, 1),
-            hora: '19:00',
-            idioma: peli.idiomas[0] ?? '',
-            formato: peli.formatos[0] ?? '',
-          },
-        ]
-      : [],
-  )
+  const [filas, setFilas] = useState<Fila[]>(() => {
+    if (!peli) return []
+    const idioma = (x?: string) => (x && peli.idiomas.includes(x) ? x : (peli.idiomas[0] ?? ''))
+    const formato = (x?: string) => (x && peli.formatos.includes(x) ? x : (peli.formatos[0] ?? ''))
+    const d = inicial.duplicar
+    if (d) {
+      return [1, 2, 3, 4, 5, 6].map((k) => ({
+        id: k - 1,
+        fecha: sumarDias(d.desde, k),
+        hora: d.hora,
+        idioma: idioma(d.idioma),
+        formato: formato(d.formato),
+      }))
+    }
+    return [
+      { id: 0, fecha: sumarDias(hoy, 1), hora: '19:00', idioma: idioma(), formato: formato() },
+    ]
+  })
   const [creando, setCreando] = useState(false)
   const enfocar = useRef<string | null>(null)
 

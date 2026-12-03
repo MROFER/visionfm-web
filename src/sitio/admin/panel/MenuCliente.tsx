@@ -1,5 +1,6 @@
 'use client'
 
+import { toast } from '@payloadcms/ui'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import {
@@ -338,7 +339,28 @@ function Opciones({
   return (
     <>
       {area.items.map((it) => {
-        const esta = ruta === it.href || ruta.startsWith(`${it.href}/`)
+        // Si dos ítems coinciden (Funciones y Programar funciones), se marca el más preciso
+        const coincide = (h: string) => ruta === h || ruta.startsWith(`${h}/`)
+        const esta =
+          coincide(it.href) &&
+          !area.items.some((o) => o.href.length > it.href.length && coincide(o.href))
+        if (it.pronto) {
+          return (
+            <li key={it.href}>
+              <button
+                type="button"
+                className={`${clase} mp-pronto`}
+                onClick={() => {
+                  toast.info(it.pronto)
+                  alElegir?.()
+                }}
+              >
+                <span className="mp-txt">{it.nombre}</span>
+                <span className="mp-nota">{it.nota}</span>
+              </button>
+            </li>
+          )
+        }
         return (
           <li key={it.href}>
             <Link

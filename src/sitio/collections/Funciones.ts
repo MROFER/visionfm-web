@@ -36,6 +36,8 @@ export const Funciones: CollectionConfig = {
       beforeListTable: ['@/sitio/admin/GrillaFunciones#GrillaFunciones'],
       // Programar funciones (boceto del panel nuevo): varias funciones de una película de una vez
       views: {
+        // Una función como en el boceto: sus datos, si está en la cartelera y qué más hay ese día
+        edit: { root: { Component: '@/sitio/admin/funciones/Funcion#Funcion' } },
         programar: {
           Component: '@/sitio/admin/funciones/Programar#Programar',
           path: '/programar',

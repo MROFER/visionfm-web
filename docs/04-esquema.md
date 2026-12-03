@@ -209,7 +209,7 @@ Acceso: área Cinevisión.
 
 Índices: `(fechaHora)`, `(pelicula, fechaHora)`, `(borrador)`.
 Las funciones con `fechaHora` pasada no se consultan en el sitio. Se conservan 90 días y después se borran solas.
-Acceso: área Cinevisión; el público no ve los borradores. Vistas de panel propias: la semana (con "Ver como lista") y Programar funciones (`/admin/collections/funciones/programar`: varias funciones de una película de una vez y Copiar una semana, cualquier semana y repetida en las siguientes).
+Acceso: área Cinevisión; el público no ve los borradores. Vistas de panel propias: la semana (con el selector Semana / Lista), una función (datos, Publicar, Duplicar en otros días y lo que hay ese día; crear lleva a Programar funciones) y Programar funciones (`/admin/collections/funciones/programar`: varias funciones de una película de una vez y Copiar una semana, cualquier semana y repetida en las siguientes).
 
 > **Módulo de entradas.** Con el módulo instalado, cada función suma su sala, su lista de precios, si vende por la web y si está suspendida. Una función con entradas vendidas no se edita ni se borra: se suspende o se reprograma. Las colecciones del módulo (cines, salas, tipos de entrada, listas de precios, butacas tomadas, órdenes, entradas y avisos de pago) viven en su plugin y se describen en [`11-modulo-entradas.md`](11-modulo-entradas.md).
 
