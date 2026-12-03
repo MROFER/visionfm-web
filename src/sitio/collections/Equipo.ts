@@ -38,6 +38,7 @@ export const Equipo: CollectionConfig = {
     {
       name: 'redes',
       type: 'array',
+      labels: { singular: 'Red', plural: 'Redes' },
       fields: [
         {
           name: 'red',

@@ -17,6 +17,7 @@ export const Ajustes: GlobalConfig = {
     {
       name: 'redes',
       type: 'array',
+      labels: { singular: 'Red', plural: 'Redes' },
       fields: [
         {
           name: 'red',

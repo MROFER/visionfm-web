@@ -161,6 +161,20 @@ export function ProgramarCliente({
   const [peliId, setPeliId] = useState<number | undefined>(inicial.pelicula ?? peliculas[0]?.id)
   const peli = peliculas.find((p) => p.id === peliId)
   const [busca, setBusca] = useState('')
+  // Cada tarjeta se puede plegar, como en el boceto
+  const [plegadas, setPlegadas] = useState<Record<string, boolean>>({})
+  const plegable = (k: string) => `pf-tarjeta pf-plegable${plegadas[k] ? ' pf-plegada' : ''}`
+  const botonPlegar = (k: string, titulo: string) => (
+    <button
+      type="button"
+      className="pf-mini pf-plegar"
+      aria-expanded={!plegadas[k]}
+      aria-label={plegadas[k] ? `Mostrar ${titulo}` : `Plegar ${titulo}`}
+      onClick={() => setPlegadas((x) => ({ ...x, [k]: !x[k] }))}
+    >
+      <Icono nombre="abajo" />
+    </button>
+  )
   // Cada fila con su número, el mismo en el servidor y en el navegador: la primera es la 0
   const siguiente = useRef(inicial.duplicar ? 6 : 1)
   const nuevaFila = (d: Omit<Fila, 'id'> & { id?: number }): Fila => ({
@@ -492,7 +506,7 @@ export function ProgramarCliente({
       </p>
 
       <div className="pf-prog">
-        <section className="pf-tarjeta" aria-labelledby="pf-t-peli">
+        <section className={plegable('peli')} aria-labelledby="pf-t-peli">
           <div className="pf-t-cab">
             <h2 className="pf-t-tit" id="pf-t-peli">
               Película
@@ -502,6 +516,7 @@ export function ProgramarCliente({
                 ? `${listaPelis.length} de ${peliculas.length}`
                 : plural(peliculas.length, 'película', 'películas')}
             </p>
+            {botonPlegar('peli', 'Película')}
           </div>
           <div className="pf-buscar">
             <Icono nombre="lupa" />
@@ -551,7 +566,7 @@ export function ProgramarCliente({
           <p className="pf-pelis-pie">Arriba, las últimas que se cargaron.</p>
         </section>
 
-        <section className="pf-tarjeta" aria-labelledby="pf-t-filas">
+        <section className={plegable('filas')} aria-labelledby="pf-t-filas">
           <div className="pf-t-cab">
             <div>
               <h2 className="pf-t-tit" id="pf-t-filas">
@@ -563,6 +578,7 @@ export function ProgramarCliente({
                 {peli.formatos.map((x) => FORMATO[x] ?? x).join(' y ')}.
               </p>
             </div>
+            {botonPlegar('filas', `Funciones de ${peli.titulo}`)}
           </div>
           <div className="pf-filas-zona">
             {filas.length > 0 && (
@@ -685,7 +701,7 @@ export function ProgramarCliente({
         </section>
       </div>
 
-      <section className="pf-tarjeta pf-previa" aria-labelledby="pf-t-previa">
+      <section className={`${plegable('previa')} pf-previa`} aria-labelledby="pf-t-previa">
         <div className="pf-previa-cab">
           <div>
             <h2 className="pf-t-tit" id="pf-t-previa">
@@ -709,6 +725,7 @@ export function ProgramarCliente({
               Se superpone
             </span>
           </p>
+          {botonPlegar('previa', 'Vista previa')}
         </div>
         <p className="pf-total" aria-live="polite">
           <b>{n}</b>
@@ -872,12 +889,13 @@ export function ProgramarCliente({
         </div>
       </section>
 
-      <section className="pf-tarjeta" id="pf-copiar" aria-labelledby="pf-t-copiar">
+      <section className={plegable('copiar')} id="pf-copiar" aria-labelledby="pf-t-copiar">
         <div className="pf-t-cab">
           <h2 className="pf-t-tit" id="pf-t-copiar">
             Copiar una semana
           </h2>
           <p className="pf-ayuda">Cualquier semana, no solo la anterior</p>
+          {botonPlegar('copiar', 'Copiar una semana')}
         </div>
         <div className="pf-copiar-fila">
           <div className="pf-campo">

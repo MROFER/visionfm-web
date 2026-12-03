@@ -114,6 +114,10 @@ export const Noticias: CollectionConfig = {
       // Además del texto, fotos sueltas con su epígrafe y galerías, donde la redacción quiera ponerlas.
       // Todo queda dentro del texto de la nota: no hay tablas nuevas en la base.
       editor: lexicalEditor({
+        admin: {
+          hideGutter: true,
+          placeholder: 'Empezá a escribir, o escribí "/" para sumar fotos y galerías…',
+        },
         features: ({ defaultFeatures }) => [
           ...defaultFeatures.filter((f) => f.key !== 'upload'),
           UploadFeature({ collections: { medios: { fields: [epigrafe] } } }),

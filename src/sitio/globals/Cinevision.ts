@@ -38,6 +38,7 @@ export const Cinevision: GlobalConfig = {
     {
       name: 'precios',
       type: 'array',
+      labels: { singular: 'Precio', plural: 'Precios' },
       fields: [
         { name: 'concepto', type: 'text', required: true },
         { name: 'precio', type: 'text', required: true },
@@ -46,6 +47,7 @@ export const Cinevision: GlobalConfig = {
     {
       name: 'promociones',
       type: 'array',
+      labels: { singular: 'Promoción', plural: 'Promociones' },
       fields: [
         { name: 'titulo', label: 'Título', type: 'text', required: true },
         { name: 'detalle', type: 'textarea' },
