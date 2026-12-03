@@ -28,6 +28,7 @@ import * as migration_20261202_232557_anuncios_clics_hora from './20261202_23255
 import * as migration_20261203_013346_funciones_borrador from './20261203_013346_funciones_borrador';
 import * as migration_20261203_125052_entradas_roles from './20261203_125052_entradas_roles';
 import * as migration_20261203_130219_entradas_salas from './20261203_130219_entradas_salas';
+import * as migration_20261203_132132_entradas_precios from './20261203_132132_entradas_precios';
 
 export const migrations = [
   {
@@ -179,5 +180,10 @@ export const migrations = [
     up: migration_20261203_130219_entradas_salas.up,
     down: migration_20261203_130219_entradas_salas.down,
     name: '20261203_130219_entradas_salas'
+  },
+  {
+    up: migration_20261203_132132_entradas_precios.up,
+    down: migration_20261203_132132_entradas_precios.down,
+    name: '20261203_132132_entradas_precios'
   },
 ];

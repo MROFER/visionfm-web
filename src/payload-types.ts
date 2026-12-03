@@ -88,6 +88,8 @@ export interface Config {
     salas: Sala;
     cines: Cine;
     planosSala: PlanosSala;
+    tiposEntrada: TipoEntrada;
+    listasPrecios: ListaPrecios;
     'payload-kv': PayloadKv;
     'payload-jobs': PayloadJob;
     'payload-locked-documents': PayloadLockedDocument;
@@ -117,6 +119,8 @@ export interface Config {
     salas: SalasSelect<false> | SalasSelect<true>;
     cines: CinesSelect<false> | CinesSelect<true>;
     planosSala: PlanosSalaSelect<false> | PlanosSalaSelect<true>;
+    tiposEntrada: TiposEntradaSelect<false> | TiposEntradaSelect<true>;
+    listasPrecios: ListasPreciosSelect<false> | ListasPreciosSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-jobs': PayloadJobsSelect<false> | PayloadJobsSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
@@ -609,6 +613,10 @@ export interface Funcione {
    * Con una sola sala posible se elige sola.
    */
   sala?: (number | null) | Sala;
+  /**
+   * Con una sola lista posible se elige sola.
+   */
+  listaPrecios?: (number | null) | ListaPrecios;
   updatedAt: string;
   createdAt: string;
 }
@@ -658,6 +666,68 @@ export interface Cine {
    * Va en la entrada y en "Tu compra". Opcional.
    */
   comoLlegar?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * Cada función usa una lista. El suplemento de 3D o un día con descuento son otra lista. Cambiar un precio no cambia lo ya vendido.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "listasPrecios".
+ */
+export interface ListaPrecios {
+  id: number;
+  nombre: string;
+  /**
+   * Con una sola lista posible para el formato de una función, se elige sola.
+   */
+  formatos: ('2d' | '3d')[];
+  precios: {
+    tipo: number | TipoEntrada;
+    precio: number;
+    id?: string | null;
+  }[];
+  /**
+   * Una lista que no está en uso no aparece al programar funciones.
+   */
+  enUso?: boolean | null;
+  /**
+   * Así se ordenan en la página del cine.
+   */
+  orden?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * General, Menores, Jubilados, 2x1… El precio de cada uno se carga en las listas de precios.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tiposEntrada".
+ */
+export interface TipoEntrada {
+  id: number;
+  nombre: string;
+  /**
+   * Una entrada General cubre una butaca. Un 2x1 cubre dos con un solo precio.
+   */
+  butacas: number;
+  canales?: {
+    web?: boolean | null;
+    mostrador?: boolean | null;
+  };
+  pideCodigo?: boolean | null;
+  /**
+   * Uno por renglón. Al comprar se pide uno de estos, sin importar mayúsculas ni espacios.
+   */
+  codigos?: string | null;
+  /**
+   * Un tipo que no está en venta no se ofrece, pero lo ya vendido sigue igual.
+   */
+  enVenta?: boolean | null;
+  /**
+   * El de número más chico va primero.
+   */
+  orden?: number | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1161,6 +1231,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'planosSala';
         value: number | PlanosSala;
+      } | null)
+    | ({
+        relationTo: 'tiposEntrada';
+        value: number | TipoEntrada;
+      } | null)
+    | ({
+        relationTo: 'listasPrecios';
+        value: number | ListaPrecios;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -1393,6 +1471,7 @@ export interface FuncionesSelect<T extends boolean = true> {
   formato?: T;
   borrador?: T;
   sala?: T;
+  listaPrecios?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1698,6 +1777,45 @@ export interface PlanosSalaSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "tiposEntrada_select".
+ */
+export interface TiposEntradaSelect<T extends boolean = true> {
+  nombre?: T;
+  butacas?: T;
+  canales?:
+    | T
+    | {
+        web?: T;
+        mostrador?: T;
+      };
+  pideCodigo?: T;
+  codigos?: T;
+  enVenta?: T;
+  orden?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "listasPrecios_select".
+ */
+export interface ListasPreciosSelect<T extends boolean = true> {
+  nombre?: T;
+  formatos?: T;
+  precios?:
+    | T
+    | {
+        tipo?: T;
+        precio?: T;
+        id?: T;
+      };
+  enUso?: T;
+  orden?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv_select".
  */
 export interface PayloadKvSelect<T extends boolean = true> {
@@ -1798,6 +1916,9 @@ export interface Cinevision {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Con listas de precios cargadas en Cinevisión → Listas de precios, la página muestra esas en lugar de estas.
+   */
   precios?:
     | {
         concepto: string;

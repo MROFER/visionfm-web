@@ -1,3 +1,5 @@
+import { formatoPesos } from '@mrofer/entradas-cine/reglas'
+import { preciosPublicos } from '@mrofer/entradas-cine'
 import { unstable_cache } from 'next/cache'
 
 import { aImagen, aTarjetaPelicula } from './formas'
@@ -8,17 +10,25 @@ import { payload } from './index'
 
 const publico = { overrideAccess: false } as const
 
-/** El carrusel, los precios y "Cómo llegar" que carga la radio en Cinevisión. */
+/**
+ * El carrusel, los precios y "Cómo llegar" que carga la radio en Cinevisión. Los precios salen de las
+ * listas del módulo de entradas cuando hay alguna cargada; si no, del texto de la ficha.
+ */
 export const obtenerCinevision = unstable_cache(
   async () => {
     const p = await payload()
-    const c = await p.findGlobal({ slug: 'cinevision', depth: 1, ...publico })
+    const [c, numeros] = await Promise.all([
+      p.findGlobal({ slug: 'cinevision', depth: 1, ...publico }),
+      preciosPublicos(p),
+    ])
     return {
       carrusel: [...(c.carrusel ?? [])]
         .sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0))
         .map((s) => ({ web: aImagen(s.imagenWeb), movil: aImagen(s.imagenMovil), alt: s.alt, link: s.link ?? '' }))
         .filter((s): s is DiapositivaCine => Boolean(s.web && s.movil)),
-      precios: (c.precios ?? []).map(({ concepto, precio }) => ({ concepto, precio })),
+      precios: numeros.length
+        ? numeros.map(({ concepto, precio }) => ({ concepto, precio: formatoPesos(precio) }))
+        : (c.precios ?? []).map(({ concepto, precio }) => ({ concepto, precio })),
       promociones: (c.promociones ?? []).map(({ titulo, detalle }) => ({ titulo, detalle: detalle ?? '' })),
       comoSeCompran: c.comoSeCompran ?? '',
       comoLlegar: {
