@@ -187,6 +187,42 @@ html[data-theme='dark'] {
   .doc-controls__controls-wrapper {
     position: static;
     transform: none;
+    // Sobre el mismo gris del velo, sin la franja blanca de Payload
+    background: transparent;
+  }
+  // Guardar borrador y Publicar se reparten el ancho y se achican juntos cuando se abre el menú, sin el
+  // degradé blanco que Payload pone a la derecha por si no entran (tapaba "Publicar cambios")
+  .doc-controls__controls {
+    gap: 10px;
+    overflow: visible;
+
+    &::after {
+      display: none;
+    }
+    > * {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+    .btn {
+      width: 100%;
+      margin: 0;
+      --btn-padding-inline-start: 12px;
+      --btn-padding-inline-end: 12px;
+      font-size: 14px;
+    }
+    .btn__label {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+  }
+  // El menú de los tres puntos (Crear, Duplicar, Eliminar): del ancho de sus opciones, pegado a los puntos
+  .popup__content:has(#action-duplicate, #action-delete) {
+    min-width: 0;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter-h));
+    border-radius: 20px;
+    box-shadow: var(--mp-sombra);
   }
   .doc-controls__content {
     width: calc(100% - 52px);
@@ -220,9 +256,15 @@ html[data-theme='dark'] {
 /* Listas: "Crear" a la derecha del título, negro como la acción principal del boceto */
 .list-header__title-and-actions {
   flex: 1;
+  align-items: center;
 }
+// "Crear" va centrado con el título sin hacer más alto el encabezado: así el título queda pegado a la
+// línea gris de arriba, como en Funciones, y la flecha a su altura
 .list-header__title-actions {
-  margin-left: auto;
+  margin: 0 0 0 auto;
+  align-self: center;
+  align-items: center;
+  margin-block: min(0px, calc((var(--mp-tit-lh) - var(--mp-cab-btn)) / 2));
 }
 .list-create-new-doc__create-new-button.btn--style-pill {
   --bg-color: var(--mp-negro);
@@ -239,6 +281,26 @@ html[data-theme='dark'] {
 
   &:hover:not(.btn--disabled) {
     border: 0;
+  }
+}
+
+// Los otros botones al lado de "Crear" (Subida en lotes en Imágenes): del mismo alto, con borde
+.list-header__title-actions .btn--style-pill:not(.list-create-new-doc__create-new-button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  // Si no entran al lado del título, bajan juntos a un renglón propio, alineados con el título
+  .list-header__title-and-actions {
+    flex-wrap: wrap;
+  }
+  .list-header__title-actions:has(> :nth-child(2)) {
+    margin: 12px 0 0;
+    flex-basis: 100%;
   }
 }
 

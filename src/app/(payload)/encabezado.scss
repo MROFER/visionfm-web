@@ -45,7 +45,8 @@ body {
   .app-header__bg {
     opacity: 1;
     background:
-      radial-gradient(1100px 680px at 22% -8%, var(--mp-fondo-luz), transparent 72%), var(--mp-fondo);
+      radial-gradient(1100px 680px at 22% -8%, var(--mp-fondo-luz), transparent 72%),
+      var(--mp-fondo);
     background-attachment: fixed;
   }
   // Lo que Payload deja fijo arriba (Guardar y Publicar, la columna de la derecha) va debajo de la barra
@@ -55,6 +56,18 @@ body {
   .document-fields {
     --sidebar-wrap-top: calc(var(--app-header-height) + var(--doc-controls-height));
     --sidebar-wrap-height: calc(100vh - var(--app-header-height) - var(--doc-controls-height));
+  }
+}
+// La columna de la derecha de una ficha (Slug, Fecha de estreno, SEO) baja con la página en vez de tener
+// su propia barra de desplazamiento al lado de la de la página
+@media (min-width: 1025px) {
+  .document-fields {
+    --sidebar-wrap-position: static;
+    --sidebar-wrap-height: auto;
+  }
+  .document-fields__sidebar {
+    height: auto;
+    overflow: visible;
   }
 }
 @media (min-width: 761px) and (max-width: 1024px) {
@@ -95,13 +108,32 @@ body {
   display: none;
 }
 
-.list-header__title {
-  font-size: clamp(36px, 4.2vw, 62px);
+/* Un solo criterio para el encabezado de todas las pantallas (listas, fichas, Programar, una función): la
+   línea gris arriba, el título del mismo tamaño, la flecha a la altura del título y el botón de la derecha
+   centrado con el título. Todo cuelga de estas medidas */
+:root {
+  --mp-tit-fs: clamp(36px, 4.2vw, 62px);
+  --mp-tit-lh: calc(var(--mp-tit-fs) * 1.08);
+  --mp-sobre-h: 23px; // la línea gris: 16px × 1,3 más 2px de margen
+  --mp-volver-t: 62px;
+  // Lo que se le suma o resta arriba y abajo a un botón para que quede centrado con el título sin hacer
+  // más alto el renglón
+  --mp-cab-btn: 48px;
+}
+@media (max-width: 760px) {
+  :root {
+    --mp-volver-t: 44px;
+  }
+}
+.list-header__title,
+.doc-header__title {
+  font-size: var(--mp-tit-fs);
   line-height: 1.08;
 }
-.doc-header__title {
-  font-size: clamp(30px, 3.6vw, 54px);
-  line-height: 1.12;
+// Todas empiezan pegadas a la barra de arriba (Payload les deja 8px a las fichas y 5px a las listas en celular)
+.doc-header,
+.collection-list {
+  margin-top: 0;
 }
 
 // Flecha para volver y área en gris, arriba del título de cada pantalla
@@ -130,6 +162,12 @@ header.list-header.mp-con-volver {
   place-items: center;
   color: var(--mp-tinta);
   transition: border-color 0.2s;
+  // A la altura del título, debajo de la línea gris
+  .mp-con-volver > .mp-cab-extra > &,
+  .mp-con-volver & {
+    top: calc(var(--mp-sobre-h) + (var(--mp-tit-lh) - var(--mp-volver-t)) / 2);
+    transform: none;
+  }
 
   &:hover,
   &:focus-visible {
@@ -594,14 +632,16 @@ button.mp-pronto {
     width: 44px;
     height: 44px;
   }
-  // En una ficha las pestañas bajan debajo del título: la flecha va a la altura del título, no en el
-  // medio de los dos renglones
-  .doc-header .mp-volver {
-    top: calc(var(--mp-sobre-alto, 23px) + (var(--mp-titulo-alto, 34px) - 44px) / 2);
-    transform: none;
-  }
   .doc-tabs {
     margin-top: 8px;
+  }
+  // La línea de abajo del encabezado de una ficha se achica con el menú abierto, como la de la franja de
+  // Estado, en vez de seguir de borde a borde por debajo del menú
+  .doc-header::after {
+    transition: right 0.45s var(--mp-curva);
+  }
+  html[data-menu-cajon] .doc-header::after {
+    right: calc(var(--mp-riel) + 12px);
   }
   // Payload pone un degradé blanco a la derecha de las pestañas por si no entran: con la píldora entran y
   // el degradé quedaba como un recuadro blanco sobre el gris
