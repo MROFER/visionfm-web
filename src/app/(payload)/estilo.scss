@@ -181,6 +181,34 @@ html[data-theme='dark'] {
     height: var(--app-header-height);
   }
 }
+/* Celular: los tres puntos (Crear otra, Duplicar, Eliminar) suben a la fila de "Estado", que se va al
+   bajar. Así al bajar quedan solo Guardar borrador y Publicar, y nada queda debajo de la hamburguesa */
+@media (max-width: 760px) {
+  .doc-controls__controls-wrapper {
+    position: static;
+    transform: none;
+  }
+  .doc-controls__content {
+    width: calc(100% - 52px);
+  }
+  .doc-controls__meta::after {
+    display: none;
+  }
+  .doc-controls__popup {
+    position: absolute;
+    top: 10px;
+    right: var(--gutter-h);
+  }
+  .doc-controls__dots {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: 1px solid var(--mp-linea);
+    background: var(--mp-sup);
+    display: grid;
+    place-content: center;
+  }
+}
 .doc-controls__content {
   color: var(--mp-meta);
 }
