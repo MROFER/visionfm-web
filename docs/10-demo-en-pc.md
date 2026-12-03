@@ -69,11 +69,11 @@ La primera vez baja las imágenes y tarda un rato según la conexión. Cuando `a
 Con la demo ya levantada:
 
 ```powershell
-docker compose run --rm --build semilla
+docker compose run --rm semilla
 docker compose up -d --force-recreate app
 ```
 
-La primera vez prepara las herramientas que hacen falta, sin compilar el sitio, y tarda varios minutos en una PC lenta. Termina con `Datos de ejemplo: … creados`. Si se corre de nuevo no duplica nada y solo suma lo que falte. `--build` hace que tome la última versión de staging.
+Cada vez descarga la última versión de staging de la semilla, que publica GitHub Actions: la PC no compila nada. Termina con `Datos de ejemplo: … creados`. Si se corre de nuevo no duplica nada y solo suma lo que falte.
 
 El segundo comando reinicia el sitio: el sitio guarda en memoria lo que lee de la base y la semilla no lo renueva, así que sin reiniciar se siguen viendo los datos de antes.
 
@@ -84,7 +84,7 @@ No crea usuarios: la primera cuenta del panel, en `/admin`, es la del Owner y la
 Para no cargar película por película: una carpeta `importar` dentro de `C:\visionfm-demo`, con los afiches (JPG) y un `peliculas.json` con los datos de cada una (título, afiche, género, sinopsis, créditos, fecha de estreno si es próxima). Con la demo levantada:
 
 ```powershell
-docker compose run --rm --build -v "${PWD}/importar:/importar" semilla node_modules/.bin/payload run src/seed/importar-peliculas.ts
+docker compose run --rm -v "${PWD}/importar:/importar" semilla node_modules/.bin/payload run src/seed/importar-peliculas.ts
 ```
 
 Las películas entran como **borradores**: en el panel, **Cinevisión → Películas**, se completa lo que falte (duración, calificación, idiomas, formatos), se publican y se cargan sus funciones. Si se corre de nuevo, las que ya están no se tocan.
@@ -94,7 +94,7 @@ Las películas entran como **borradores**: en el panel, **Cinevisión → Pelíc
 Para pasar a la programación de los datos de ejemplo (la grilla real de lunes a viernes) sin tocar notas, cine, publicidad ni nada de lo cargado en el panel. Con la demo levantada:
 
 ```powershell
-docker compose run --rm --build semilla node_modules/.bin/payload run src/seed/cargar-grilla.ts
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-grilla.ts
 docker compose up -d --force-recreate app
 ```
 
@@ -105,14 +105,14 @@ docker compose up -d --force-recreate app
 Para ver cómo se ven Noticias y sus páginas con muchas notas: carga 84 noticias inventadas, 14 por sección, con fecha de los días anteriores a las de ejemplo y una foto de color cada una. "Todas" pasa a tener 8 páginas y cada sección 2. Con la demo levantada:
 
 ```powershell
-docker compose run --rm --build semilla node_modules/.bin/payload run src/seed/cargar-noticias.ts
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-noticias.ts
 docker compose up -d --force-recreate app
 ```
 
 Termina con `Noticias de prueba: 84 cargadas.` Si se corre de nuevo no duplica nada. Cada nota dice en el texto que es de prueba. Para sacarlas sin tocar las demás notas:
 
 ```powershell
-docker compose run --rm --build semilla node_modules/.bin/payload run src/seed/borrar-noticias.ts
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/borrar-noticias.ts
 docker compose up -d --force-recreate app
 ```
 
@@ -123,14 +123,14 @@ docker compose up -d --force-recreate app
 Para ver cómo queda la página de una entrevista con su transcripción, y para probar el filtro por fechas de Entrevistas: carga 24 entrevistas inventadas, repartidas en los últimos cuatro meses, con el audio de ejemplo y una transcripción de prueba cada una. Las transcripciones ya vienen escritas, así que no se mandan a AssemblyAI ni gastan nada. Con la demo levantada:
 
 ```powershell
-docker compose run --rm --build semilla node_modules/.bin/payload run src/seed/cargar-entrevistas.ts
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-entrevistas.ts
 docker compose up -d --force-recreate app
 ```
 
 Termina con `Entrevistas de prueba: 24 cargadas.` Si se corre de nuevo no duplica nada. Cada una dice en el resumen que es de prueba. Para sacarlas sin tocar las demás entrevistas:
 
 ```powershell
-docker compose run --rm --build semilla node_modules/.bin/payload run src/seed/borrar-entrevistas.ts
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/borrar-entrevistas.ts
 docker compose up -d --force-recreate app
 ```
 
@@ -156,7 +156,7 @@ Desde ahí, al subir el audio de una entrevista nueva se transcribe sola en unos
 Para las que ya estaban antes de la clave (las de ejemplo o el archivo de WordPress):
 
 ```powershell
-docker compose run --rm --build semilla node_modules/.bin/payload run src/seed/transcribir-entrevistas.ts
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/transcribir-entrevistas.ts
 ```
 
 Dice cuántas mandó y cuántas horas de audio suman. El sitio las transcribe en los minutos siguientes; las que ya tienen texto no se tocan.
@@ -178,6 +178,7 @@ Al guardar, el sitio lo toma solo, sin reiniciar. Si un día cambia, el enlace n
 | Ver si anda | `docker compose ps` |
 | Ver qué pasa | `docker compose logs -f app` (Ctrl+C para salir) |
 | Pasar a la última versión de staging | `docker compose pull` y después `docker compose up -d` |
+| Traer el archivo de la demo actualizado (cuando cambia `compose.demo.yml`) | `Invoke-WebRequest https://raw.githubusercontent.com/MROFER/visionfm-web/staging/compose.demo.yml -OutFile compose.yml` y después `docker compose up -d` |
 | Apagarla (los datos quedan) | `docker compose down` |
 | Volver a prenderla | `docker compose up -d` |
 

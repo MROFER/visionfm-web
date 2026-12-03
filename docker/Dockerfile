@@ -1,3 +1,4 @@
+# syntax=docker/dockerfile:1
 # Imagen de producción. La construye GitHub Actions y la publica en GHCR; el VPS solo la descarga (docs/02-trd.md).
 FROM node:22.17.0-alpine AS base
 RUN apk add --no-cache libc6-compat && corepack enable
@@ -5,7 +6,9 @@ WORKDIR /app
 
 FROM base AS deps
 COPY package.json pnpm-lock.yaml .npmrc ./
-RUN pnpm install --frozen-lockfile
+# El módulo de entradas sale de GitHub Packages, que es privado: la clave de lectura entra solo mientras se
+# instala y no queda guardada en la imagen
+RUN --mount=type=secret,id=npm_token,env=NODE_AUTH_TOKEN pnpm install --frozen-lockfile
 
 FROM base AS builder
 COPY --from=deps /app/node_modules ./node_modules
@@ -14,7 +17,8 @@ ENV NEXT_TELEMETRY_DISABLED=1
 # El build no se conecta a la base; estos valores solo evitan que la configuración falle al cargarse
 RUN DATABASE_URL=postgres://build:build@localhost:5432/build PAYLOAD_SECRET=build pnpm build
 
-# Datos de ejemplo para la demo, sin compilar el sitio (docs/10-demo-en-pc.md):
+# Datos de ejemplo para la demo, sin compilar el sitio (docs/10-demo-en-pc.md). La publica GitHub Actions
+# junto con la del sitio, y la PC la descarga:
 #   docker compose -f compose.demo.yml run --rm semilla
 FROM base AS semilla
 # Fuentes para el texto de las imágenes de ejemplo: sin ellas sale en cuadraditos
