@@ -339,9 +339,19 @@ export interface Usuario {
   id: number;
   nombre: string;
   /**
-   * Se pueden asignar: Administrador, Manager, Editor, Periodista, Colaborador, Cinevisión, Comercial. Owner solo por transferencia.
+   * Se pueden asignar: Administrador, Manager, Editor, Periodista, Colaborador, Cinevisión, Comercial, Boletería, Puerta. Owner solo por transferencia.
    */
-  rol: 'owner' | 'administrador' | 'manager' | 'editor' | 'periodista' | 'colaborador' | 'cinevision' | 'comercial';
+  rol:
+    | 'owner'
+    | 'administrador'
+    | 'manager'
+    | 'editor'
+    | 'periodista'
+    | 'colaborador'
+    | 'cinevision'
+    | 'comercial'
+    | 'boleteria'
+    | 'puerta';
   /**
    * Ajuste propio sobre el rol. Exige un motivo.
    */

@@ -16,8 +16,14 @@ const IGNORADOS = new Set([
 
 type Doc = Record<string, unknown> | null | undefined
 
-/** Solo los campos que cambiaron, con su valor anterior y el nuevo. */
-export function diferencias(antes: Doc, despues: Doc) {
+/** Lo que se anota en lugar del valor de un campo oculto. */
+export const VALOR_OCULTO = '(dato personal, no se copia)'
+
+/**
+ * Solo los campos que cambiaron, con su valor anterior y el nuevo. De los `ocultos` se anota que
+ * cambiaron, pero no su valor: así el registro no copia datos personales que después haya que borrar.
+ */
+export function diferencias(antes: Doc, despues: Doc, ocultos: readonly string[] = []) {
   const claves = new Set([...Object.keys(antes ?? {}), ...Object.keys(despues ?? {})])
   const campos: string[] = []
   const a: Record<string, unknown> = {}
@@ -29,8 +35,9 @@ export function diferencias(antes: Doc, despues: Doc) {
     const valorDespues = normalizar(despues?.[clave])
     if (JSON.stringify(valorAntes) === JSON.stringify(valorDespues)) continue
     campos.push(clave)
-    a[clave] = valorAntes ?? null
-    d[clave] = valorDespues ?? null
+    const oculto = ocultos.includes(clave)
+    a[clave] = oculto ? VALOR_OCULTO : (valorAntes ?? null)
+    d[clave] = oculto ? VALOR_OCULTO : (valorDespues ?? null)
   }
 
   return { campos, antes: a, despues: d }

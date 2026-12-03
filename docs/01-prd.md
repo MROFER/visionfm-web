@@ -41,7 +41,7 @@ Un sitio que trate por igual a las tres partes del medio (radio, redacción y Ci
 - Cuatro formularios (contacto, sumarse, tarifas y Enviá tu música; todos con adjunto menos tarifas) con protección contra spam.
 
 **Panel** (Payload, en español):
-- Usuarios por invitación con 8 roles de fábrica (Owner, Administrador, Manager, Editor, Periodista, Colaborador, Cinevisión, Comercial), permisos por área y acción, y registro de actividad completo (quién, qué, cuándo) con copia inmutable. Roles editables y delegación llegan en la etapa 2, al mes del lanzamiento.
+- Usuarios por invitación con 8 roles de fábrica (Owner, Administrador, Manager, Editor, Periodista, Colaborador, Cinevisión, Comercial; el módulo de entradas suma Boletería y Puerta), permisos por área y acción, y registro de actividad completo (quién, qué, cuándo) con copia inmutable. Roles editables y delegación llegan en la etapa 2, al mes del lanzamiento.
 - Noticias con flujo editorial: subir y publicar son pasos separados; quien tiene el permiso Noticias → Publicar publica directo; el resto envía a revisión (aprobar, programar o devolver con comentario).
 - Borradores, programación de publicación, vista previa y campos obligatorios.
 - Entrevistas con audio, programas y grilla con excepciones (partidos, feriados), equipo, películas y funciones con "Copiar semana anterior", anuncios con impresiones y clics, mensajes de formularios, ajustes generales.

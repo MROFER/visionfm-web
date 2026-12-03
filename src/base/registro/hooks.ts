@@ -1,5 +1,6 @@
 import type {
   CollectionAfterChangeHook,
+  CollectionConfig,
   CollectionAfterDeleteHook,
   CollectionAfterLoginHook,
   CollectionAfterLogoutHook,
@@ -55,8 +56,21 @@ async function registrar(req: PayloadRequest, entrada: Entrada) {
   })
 }
 
-const tituloDe = (doc: Record<string, unknown>) =>
-  doc.titulo ?? doc.nombre ?? doc.email ?? doc.alt ?? doc.filename
+/**
+ * Cómo se registra una colección o ficha, en su `custom.registroActividad`:
+ * - `false`: no se registra. Para lo que escribe el sistema por miles, como las butacas reservadas.
+ * - `titulo`: el campo que nombra al documento en el resumen, en vez de título, nombre o email.
+ * - `ocultos`: campos de los que se anota que cambiaron, pero no su valor (datos de compradores).
+ */
+export type OpcionesRegistro = false | { titulo?: string; ocultos?: string[] }
+
+const opcionesDe = (config: { custom?: Record<string, unknown> }) =>
+  config.custom?.registroActividad as OpcionesRegistro | undefined
+
+const tituloDe = (doc: Record<string, unknown>, opciones?: OpcionesRegistro) =>
+  opciones && opciones.titulo
+    ? doc[opciones.titulo]
+    : (doc.titulo ?? doc.nombre ?? doc.email ?? doc.alt ?? doc.filename)
 
 const alCambiar: CollectionAfterChangeHook = async ({
   collection,
@@ -67,7 +81,12 @@ const alCambiar: CollectionAfterChangeHook = async ({
   context,
 }) => {
   if (context?.[SIN_REGISTRO]) return doc
-  const cambios = diferencias(operation === 'create' ? null : previousDoc, doc)
+  const opciones = opcionesDe(collection)
+  const cambios = diferencias(
+    operation === 'create' ? null : previousDoc,
+    doc,
+    (opciones && opciones.ocultos) || [],
+  )
   // Guardados sin cambios reales (por ejemplo, un ingreso que actualiza la sesión) no se registran
   if (operation === 'update' && cambios.campos.length === 0) return doc
 
@@ -76,19 +95,20 @@ const alCambiar: CollectionAfterChangeHook = async ({
     accion: operation === 'create' ? 'crear' : esPermiso ? 'cambiar-permisos' : 'editar',
     coleccion: collection.slug,
     documentoId: doc.id,
-    titulo: tituloDe(doc),
+    titulo: tituloDe(doc, opciones),
     cambios,
   })
   return doc
 }
 
 const alBorrar: CollectionAfterDeleteHook = async ({ collection, doc, req }) => {
+  const opciones = opcionesDe(collection)
   await registrar(req, {
     accion: 'borrar',
     coleccion: collection.slug,
     documentoId: doc.id,
-    titulo: tituloDe(doc),
-    cambios: diferencias(doc, null),
+    titulo: tituloDe(doc, opciones),
+    cambios: diferencias(doc, null, (opciones && opciones.ocultos) || []),
   })
 }
 
@@ -108,7 +128,8 @@ const alSalir: CollectionAfterLogoutHook = async ({ collection, req }) => {
 }
 
 const alCambiarFicha: GlobalAfterChangeHook = async ({ global, doc, previousDoc, req }) => {
-  const cambios = diferencias(previousDoc, doc)
+  const opciones = opcionesDe(global)
+  const cambios = diferencias(previousDoc, doc, (opciones && opciones.ocultos) || [])
   if (cambios.campos.length > 0) {
     await registrar(req, {
       accion: 'editar',
@@ -122,13 +143,14 @@ const alCambiarFicha: GlobalAfterChangeHook = async ({ global, doc, previousDoc,
 
 /**
  * Suma el registro de actividad a todas las colecciones y fichas de la configuración,
- * así ninguna nueva queda sin registrar por olvido.
+ * así ninguna nueva queda sin registrar por olvido. Solo se saltea lo que lo pide en
+ * `custom.registroActividad` (ver `OpcionesRegistro`).
  */
 export function conRegistroDeActividad(config: Config): Config {
   return {
     ...config,
-    collections: (config.collections ?? []).map((coleccion) => {
-      if (coleccion.slug === SLUG_REGISTRO) return coleccion
+    collections: (config.collections ?? []).map((coleccion: CollectionConfig) => {
+      if (coleccion.slug === SLUG_REGISTRO || opcionesDe(coleccion) === false) return coleccion
       const hooks = coleccion.hooks ?? {}
       return {
         ...coleccion,
@@ -145,9 +167,16 @@ export function conRegistroDeActividad(config: Config): Config {
         },
       }
     }),
-    globals: (config.globals ?? []).map((ficha) => ({
-      ...ficha,
-      hooks: { ...ficha.hooks, afterChange: [...(ficha.hooks?.afterChange ?? []), alCambiarFicha] },
-    })),
+    globals: (config.globals ?? []).map((ficha) =>
+      opcionesDe(ficha) === false
+        ? ficha
+        : {
+            ...ficha,
+            hooks: {
+              ...ficha.hooks,
+              afterChange: [...(ficha.hooks?.afterChange ?? []), alCambiarFicha],
+            },
+          },
+    ),
   }
 }

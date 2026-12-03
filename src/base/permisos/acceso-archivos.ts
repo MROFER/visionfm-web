@@ -5,9 +5,12 @@ import { tienePermiso, type UsuarioConPermisos } from './permisos'
 
 const usuarioDe = (req: PayloadRequest) => req.user as unknown as UsuarioConPermisos | null
 
+/** Entradas y Puerta no cargan contenido: crear ahí es vender o marcar un ingreso, no subir fotos. */
+const AREAS_CON_ARCHIVOS = AREAS.filter((area) => area !== 'entradas' && area !== 'puerta')
+
 /** Cualquier usuario que pueda cargar contenido en alguna área puede subir archivos. */
 export const puedeSubir: Access = ({ req }) =>
-  AREAS.some((area) => tienePermiso(usuarioDe(req), area, 'crear'))
+  AREAS_CON_ARCHIVOS.some((area) => tienePermiso(usuarioDe(req), area, 'crear'))
 
 export const puedeBorrarArchivos: Access = ({ req }) =>
   tienePermiso(usuarioDe(req), 'noticias', 'borrar') ||
