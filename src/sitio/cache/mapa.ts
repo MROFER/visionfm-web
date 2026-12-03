@@ -66,6 +66,9 @@ export const mapaDeCache: MapaDeCache = {
         rutas: ['/', '/cinevision', '/llms.txt', ...(pelicula ? [`/cinevision/${pelicula}`] : [])],
       }
     },
+    // Los precios del módulo de entradas salen en la página de Cinevisión y en la de cada película
+    tiposEntrada: () => ({ etiquetas: ['cinevision'], rutas: ['/cinevision'] }),
+    listasPrecios: () => ({ etiquetas: ['cinevision'], rutas: ['/cinevision'] }),
     anuncios: () => ({ etiquetas: ['anuncios'], rutas: ['/api/anuncios'] }),
     paginas: (doc) => ({
       etiquetas: ['paginas', `pagina:${doc.slug}`],

@@ -9,6 +9,8 @@ Nuevo sitio de Visión 96.5 FM (Fray Bentos): web pública y panel de gestión c
 
 Requisitos: Node 22, pnpm 10 y Docker.
 
+El módulo de entradas (`@mrofer/entradas-cine`) es privado y se instala desde GitHub Packages. Antes de `pnpm install`, la variable `NODE_AUTH_TOKEN` tiene que tener un token de GitHub (classic) con permiso **solo** `read:packages`, creado por quien tenga acceso al paquete. El token va en la variable de entorno de la máquina, nunca en el repo.
+
 ```bash
 cp .env.example .env          # completar PAYLOAD_SECRET con cualquier texto largo
 docker compose up -d db       # Postgres 16

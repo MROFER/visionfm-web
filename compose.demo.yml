@@ -1,9 +1,9 @@
 # La demo en una PC con Docker Desktop, publicada con un túnel de Cloudflare (docs/10-demo-en-pc.md).
 # La PC no compila el sitio: descarga la imagen que publica GitHub Actions.
 #   Levantar:                     docker compose up -d
-#   Datos de ejemplo:             docker compose run --rm --build semilla
+#   Datos de ejemplo:             docker compose run --rm semilla
 #   y después, para verlos:       docker compose up -d --force-recreate app
-#   Solo la programación:         docker compose run --rm --build semilla node_modules/.bin/payload run src/seed/cargar-grilla.ts
+#   Solo la programación:         docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-grilla.ts
 #   (y también reiniciar app)
 #   Actualizar a la última:       docker compose pull && docker compose up -d
 # En la PC va en su propia carpeta, como compose.yml, junto a un .env con las claves (ver .env.demo.example).
@@ -59,10 +59,9 @@ services:
 
   semilla:
     <<: *app
-    build:
-      context: https://github.com/MROFER/visionfm-web.git#staging
-      dockerfile: docker/Dockerfile
-      target: semilla
+    # La publica GitHub Actions junto con la del sitio. Cada vez baja la última de staging
+    image: ghcr.io/mrofer/visionfm-web:semilla-staging
+    pull_policy: always
     profiles: [semilla]
 
 volumes:

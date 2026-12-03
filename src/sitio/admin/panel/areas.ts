@@ -70,12 +70,6 @@ export const AREAS: DefArea[] = [
       { coleccion: 'funciones', nombre: 'Programar funciones', ruta: '/programar' },
       {
         coleccion: 'funciones',
-        nombre: 'Salas',
-        pronto:
-          'Llega con el módulo de boletería: ahí se crean las salas y sus asientos, y Programar funciones las toma de ahí.',
-      },
-      {
-        coleccion: 'funciones',
         nombre: 'Boletería',
         pronto:
           'Llega con el módulo de boletería: la venta en la boletería y el control en la puerta, dentro de este panel.',

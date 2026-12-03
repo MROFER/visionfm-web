@@ -14,6 +14,10 @@ jobs:
     name: Lint, tipos, tests y build
     # Fijo en 24.04: ubuntu-latest pasó a 26.04 y Playwright 1.56 no instala Chromium ahí
     runs-on: ubuntu-24.04
+    # packages: read, para instalar el módulo de entradas desde GitHub Packages
+    permissions:
+      contents: read
+      packages: read
     services:
       postgres:
         image: postgres:16-alpine
@@ -31,6 +35,7 @@ jobs:
       PAYLOAD_SECRET: ci-secreto
       NEXT_PUBLIC_SITE_URL: http://localhost:3000
       NEXT_TELEMETRY_DISABLED: 1
+      NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -106,14 +111,19 @@ jobs:
           tags: |
             ghcr.io/mrofer/visionfm-web:${{ github.event_name == 'push' && github.ref_name || 'pr' }}
             ghcr.io/mrofer/visionfm-web:${{ github.sha }}
+          # El módulo de entradas se instala desde GitHub Packages con esta clave, que no queda en la imagen
+          secrets: npm_token=${{ secrets.GITHUB_TOKEN }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
-      # La semilla de la demo se construye en la PC (docs/10-demo-en-pc.md); acá solo se comprueba que construye
+      # La semilla de la demo también se publica, así la PC la descarga sin compilar (docs/10-demo-en-pc.md)
       - name: Semilla de la demo
         uses: docker/build-push-action@v6
         with:
           context: .
           file: docker/Dockerfile
           target: semilla
-          push: false
+          push: ${{ github.event_name == 'push' }}
+          tags: |
+            ghcr.io/mrofer/visionfm-web:semilla-${{ github.event_name == 'push' && github.ref_name || 'pr' }}
+          secrets: npm_token=${{ secrets.GITHUB_TOKEN }}
           cache-from: type=gha

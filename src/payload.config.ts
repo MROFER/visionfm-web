@@ -1,3 +1,4 @@
+import { cobroSimulado, entradasCine } from '@mrofer/entradas-cine'
 import { postgresAdapter } from '@payloadcms/db-postgres'
 import { nodemailerAdapter } from '@payloadcms/email-nodemailer'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
@@ -28,7 +29,7 @@ import { ExcepcionesGrilla } from './sitio/collections/ExcepcionesGrilla'
 import { Funciones } from './sitio/collections/Funciones'
 import { Mensajes } from './sitio/collections/Mensajes'
 import { Noticias } from './sitio/collections/Noticias'
-import { Peliculas } from './sitio/collections/Peliculas'
+import { FORMATOS, Peliculas } from './sitio/collections/Peliculas'
 import { Programas } from './sitio/collections/Programas'
 import { Secciones } from './sitio/collections/Secciones'
 import { mapaDeCache } from './sitio/cache/mapa'
@@ -43,148 +44,172 @@ import { migrations } from './migrations'
 
 const dirname = path.dirname(fileURLToPath(import.meta.url))
 
-// La pestaña API del panel no la ve nadie (src/base/admin/sinPestanaApi.ts)
-export default buildConfig(
-  sinPestanaApi(conRegistroDeActividad(
-    conRevalidacion(
-      {
-        admin: {
-          user: Usuarios.slug,
-          // Sin Gravatar: no mandamos los emails del equipo (ni su hash) a un servicio externo
-          avatar: 'default',
-          // Las fechas de las listas y fichas como se dicen acá: "9 de diciembre 2026, 19:30"
-          dateFormat: "d 'de' MMMM yyyy, HH:mm",
-          importMap: {
-            baseDir: path.resolve(dirname),
-          },
-          meta: {
-            titleSuffix: ' · Visión FM 96.5',
-            // El mismo favicon que el sitio
-            icons: [
-              { rel: 'icon', url: '/favicon.ico', sizes: 'any' },
-              { rel: 'apple-touch-icon', url: '/marca/icono-180.png' },
-            ],
-          },
-          components: {
-            // Menú del panel nuevo: tira de íconos por área (src/sitio/admin/panel)
-            Nav: '@/sitio/admin/panel/Menu#Menu',
-            // Arriba a la derecha: campana de avisos y perfil (reemplazan el círculo de cuenta de Payload)
-            actions: ['@/sitio/admin/panel/Acciones#Acciones'],
-            // Inicio del panel: "Panel de control" del boceto (src/sitio/admin/inicio)
-            views: {
-              dashboard: { Component: '@/sitio/admin/inicio/Inicio#Inicio' },
-            },
-            graphics: {
-              Logo: '@/sitio/admin/Marca#Logo',
-              Icon: '@/sitio/admin/Marca#Icono',
-            },
-          },
-        },
-        // La API de Payload vive en /cms-api, detrás de Cloudflare Access igual que /admin.
-        // /api queda para las rutas públicas propias del sitio (docs/02-trd.md, sección 4).
-        routes: {
-          admin: '/admin',
-          api: '/cms-api',
-        },
-        // Tope para cualquier subida; cada colección aplica su propio máximo por tipo
-        upload: {
-          limits: { fileSize: LIMITE_GLOBAL },
-          responseOnLimit: 'El archivo supera el máximo de 90 MB.',
-        },
-        graphQL: {
-          disable: true,
-        },
-        i18n: {
-          supportedLanguages: { es },
-          fallbackLanguage: 'es',
-          // Textos de Payload que en el panel quedaban raros: "verdadero/falso" en las tablas, "<Sin Crédito>"
-          // en las celdas vacías, mayúsculas de más y "1 seleccionados"
-          translations: {
-            es: {
-              general: {
-                true: 'Sí',
-                false: 'No',
-                noLabel: '—',
-                noResultsDescription: 'Todavía no hay ninguno, o ninguno coincide con los filtros.',
-                selectedCount: 'Seleccionados: {{count}}',
-              },
-              fields: { collapseAll: 'Contraer todo', showAll: 'Mostrar todo' },
-              authentication: { forceUnlock: 'Forzar desbloqueo' },
-              upload: { previewSizes: 'Tamaños de vista previa' },
-            },
-          },
-        },
-        collections: [
-          Noticias,
-          Secciones,
-          Entrevistas,
-          Programas,
-          ExcepcionesGrilla,
-          Equipo,
-          Peliculas,
-          Funciones,
-          Anuncios,
-          AnunciosMetricas,
-          AnunciosClicsHora,
-          Mensajes,
-          Paginas,
-          Medios,
-          Archivos,
-          Usuarios,
-          Redirecciones,
-          RegistroActividad,
-        ],
-        globals: [Portada, Cinevision, PortadaCinevision, Institucional, Ajustes],
-        // Sin la línea gris de la izquierda: el texto arranca donde arranca el de los demás campos
-        editor: lexicalEditor({
-          admin: { hideGutter: true, placeholder: 'Empezá a escribir, o escribí "/" para ver las opciones…' },
-        }),
-        secret: process.env.PAYLOAD_SECRET || '',
-        typescript: {
-          outputFile: path.resolve(dirname, 'payload-types.ts'),
-        },
-        db: postgresAdapter({
-          pool: {
-            connectionString: process.env.DATABASE_URL || '',
-          },
-          // Nunca `push` fuera de desarrollo: producción aplica las migraciones versionadas al arrancar
-          push: false,
-          prodMigrations: migrations,
-        }),
-        // Sin SMTP configurado (desarrollo y tests), los emails se escriben en el log
-        email: process.env.SMTP_HOST
-          ? nodemailerAdapter({
-              defaultFromAddress: process.env.EMAIL_FROM || 'no-responder@visionfm.uy',
-              defaultFromName: 'Visión FM 96.5',
-              transportOptions: {
-                host: process.env.SMTP_HOST,
-                port: Number(process.env.SMTP_PORT || 587),
-                secure: Number(process.env.SMTP_PORT) === 465,
-                auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
-              },
-            })
-          : undefined,
-        // Cola de tareas: publicaciones programadas, aviso de vencimientos y reporte mensual.
-        // Corre dentro del mismo proceso, cada minuto, solo en producción (en desarrollo y tests
-        // las tareas se disparan a mano).
-        jobs: {
-          tasks: [tareaSincronizarAccess, ...tareasPublicidad, tareaTranscribirEntrevista],
-          autoRun: [{ cron: '* * * * *', queue: 'default' }],
-          shouldAutoRun: () => process.env.NODE_ENV === 'production',
-          access: {
-            queue: ({ req }) =>
-              tienePermiso(req.user as unknown as UsuarioConPermisos, 'sistema', 'editarTodo'),
-            run: ({ req }) =>
-              tienePermiso(req.user as unknown as UsuarioConPermisos, 'sistema', 'editarTodo'),
-            cancel: ({ req }) =>
-              tienePermiso(req.user as unknown as UsuarioConPermisos, 'sistema', 'editarTodo'),
-          },
-        },
-        plugins: almacenamientoR2(),
-        sharp,
-        telemetry: false,
+export default buildConfig({
+  admin: {
+    user: Usuarios.slug,
+    // Sin Gravatar: no mandamos los emails del equipo (ni su hash) a un servicio externo
+    avatar: 'default',
+    // Las fechas de las listas y fichas como se dicen acá: "9 de diciembre 2026, 19:30"
+    dateFormat: "d 'de' MMMM yyyy, HH:mm",
+    importMap: {
+      baseDir: path.resolve(dirname),
+    },
+    meta: {
+      titleSuffix: ' · Visión FM 96.5',
+      // El mismo favicon que el sitio
+      icons: [
+        { rel: 'icon', url: '/favicon.ico', sizes: 'any' },
+        { rel: 'apple-touch-icon', url: '/marca/icono-180.png' },
+      ],
+    },
+    components: {
+      // Menú del panel nuevo: tira de íconos por área (src/sitio/admin/panel)
+      Nav: '@/sitio/admin/panel/Menu#Menu',
+      // Arriba a la derecha: campana de avisos y perfil (reemplazan el círculo de cuenta de Payload)
+      actions: ['@/sitio/admin/panel/Acciones#Acciones'],
+      // Inicio del panel: "Panel de control" del boceto (src/sitio/admin/inicio)
+      views: {
+        dashboard: { Component: '@/sitio/admin/inicio/Inicio#Inicio' },
       },
-      mapaDeCache,
-    ),
-  )),
-)
+      graphics: {
+        Logo: '@/sitio/admin/Marca#Logo',
+        Icon: '@/sitio/admin/Marca#Icono',
+      },
+    },
+  },
+  // La API de Payload vive en /cms-api, detrás de Cloudflare Access igual que /admin.
+  // /api queda para las rutas públicas propias del sitio (docs/02-trd.md, sección 4).
+  routes: {
+    admin: '/admin',
+    api: '/cms-api',
+  },
+  // Tope para cualquier subida; cada colección aplica su propio máximo por tipo
+  upload: {
+    limits: { fileSize: LIMITE_GLOBAL },
+    responseOnLimit: 'El archivo supera el máximo de 90 MB.',
+  },
+  graphQL: {
+    disable: true,
+  },
+  i18n: {
+    supportedLanguages: { es },
+    fallbackLanguage: 'es',
+    // Textos de Payload que en el panel quedaban raros: "verdadero/falso" en las tablas, "<Sin Crédito>"
+    // en las celdas vacías, mayúsculas de más y "1 seleccionados"
+    translations: {
+      es: {
+        general: {
+          true: 'Sí',
+          false: 'No',
+          noLabel: '—',
+          noResultsDescription: 'Todavía no hay ninguno, o ninguno coincide con los filtros.',
+          selectedCount: 'Seleccionados: {{count}}',
+        },
+        fields: { collapseAll: 'Contraer todo', showAll: 'Mostrar todo' },
+        authentication: { forceUnlock: 'Forzar desbloqueo' },
+        upload: { previewSizes: 'Tamaños de vista previa' },
+      },
+    },
+  },
+  collections: [
+    Noticias,
+    Secciones,
+    Entrevistas,
+    Programas,
+    ExcepcionesGrilla,
+    Equipo,
+    Peliculas,
+    Funciones,
+    Anuncios,
+    AnunciosMetricas,
+    AnunciosClicsHora,
+    Mensajes,
+    Paginas,
+    Medios,
+    Archivos,
+    Usuarios,
+    Redirecciones,
+    RegistroActividad,
+  ],
+  globals: [Portada, Cinevision, PortadaCinevision, Institucional, Ajustes],
+  // Sin la línea gris de la izquierda: el texto arranca donde arranca el de los demás campos
+  editor: lexicalEditor({
+    admin: { hideGutter: true, placeholder: 'Empezá a escribir, o escribí "/" para ver las opciones…' },
+  }),
+  secret: process.env.PAYLOAD_SECRET || '',
+  typescript: {
+    outputFile: path.resolve(dirname, 'payload-types.ts'),
+  },
+  db: postgresAdapter({
+    pool: {
+      connectionString: process.env.DATABASE_URL || '',
+    },
+    // Nunca `push` fuera de desarrollo: producción aplica las migraciones versionadas al arrancar
+    push: false,
+    prodMigrations: migrations,
+  }),
+  // Sin SMTP configurado (desarrollo y tests), los emails se escriben en el log
+  email: process.env.SMTP_HOST
+    ? nodemailerAdapter({
+        defaultFromAddress: process.env.EMAIL_FROM || 'no-responder@visionfm.uy',
+        defaultFromName: 'Visión FM 96.5',
+        transportOptions: {
+          host: process.env.SMTP_HOST,
+          port: Number(process.env.SMTP_PORT || 587),
+          secure: Number(process.env.SMTP_PORT) === 465,
+          auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
+        },
+      })
+    : undefined,
+  // Cola de tareas: publicaciones programadas, aviso de vencimientos y reporte mensual.
+  // Corre dentro del mismo proceso, cada minuto, solo en producción (en desarrollo y tests
+  // las tareas se disparan a mano).
+  jobs: {
+    tasks: [tareaSincronizarAccess, ...tareasPublicidad, tareaTranscribirEntrevista],
+    autoRun: [{ cron: '* * * * *', queue: 'default' }],
+    shouldAutoRun: () => process.env.NODE_ENV === 'production',
+    access: {
+      queue: ({ req }) =>
+        tienePermiso(req.user as unknown as UsuarioConPermisos, 'sistema', 'editarTodo'),
+      run: ({ req }) =>
+        tienePermiso(req.user as unknown as UsuarioConPermisos, 'sistema', 'editarTodo'),
+      cancel: ({ req }) =>
+        tienePermiso(req.user as unknown as UsuarioConPermisos, 'sistema', 'editarTodo'),
+    },
+  },
+  plugins: [
+    ...almacenamientoR2(),
+    // Módulo de entradas de Cinevisión (docs/11-modulo-entradas.md): se instala apagado
+    entradasCine({
+      puede: (usuario, area, accion) =>
+        tienePermiso(usuario as unknown as UsuarioConPermisos, area, accion),
+      funciones: {
+        slug: 'funciones',
+        campoFormato: 'formato',
+        campoInicio: 'fechaHora',
+        titulo: (f) => String((f.pelicula as { titulo?: string } | null)?.titulo ?? 'Función'),
+        vendible: (f) => !f.borrador,
+      },
+      formatos: FORMATOS,
+      grupo: 'Cinevisión',
+      // Por ahora solo el cobro de prueba (ENTRADAS_COBRO=simulado). Mercado Pago llega en el PR 7
+      cobro:
+        process.env.ENTRADAS_COBRO === 'simulado' && process.env.PAYLOAD_SECRET
+          ? cobroSimulado({
+              secreto: process.env.PAYLOAD_SECRET,
+              pagina: `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/api/entradas/simulado`,
+            })
+          : null,
+      // Lo que abre el QR de cada entrada con la cámara del teléfono: la página de la entrada en el sitio
+      enlaceEntrada: (codigo) =>
+        `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/cinevision/entrada/${codigo}`,
+    }),
+    // Últimos, así alcanzan también a lo que suman los plugins: la caché, el registro de actividad
+    // y la pestaña API, que no la ve nadie (src/base/admin/sinPestanaApi.ts)
+    (config) => conRevalidacion(config, mapaDeCache),
+    conRegistroDeActividad,
+    sinPestanaApi,
+  ],
+  sharp,
+  telemetry: false,
+})

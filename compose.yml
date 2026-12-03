@@ -21,6 +21,8 @@ services:
     build:
       context: .
       dockerfile: docker/Dockerfile
+      # El módulo de entradas sale de GitHub Packages: la clave de NODE_AUTH_TOKEN entra solo para instalar
+      secrets: [npm_token]
     environment:
       DATABASE_URL: postgres://visionfm:visionfm@db:5432/visionfm
       PAYLOAD_SECRET: dev-secreto-local-no-usar-en-produccion
@@ -33,3 +35,7 @@ services:
 
 volumes:
   pgdata:
+
+secrets:
+  npm_token:
+    environment: NODE_AUTH_TOKEN

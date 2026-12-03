@@ -44,7 +44,7 @@ Así ninguna butaca se vende dos veces, y el cine ve cuánto vendió cada funci�
 - **Funciones con entradas vendidas.** Ya no cambian de hora ni de sala, y no se borran: se suspenden o se reprograman, y eso avisa a los compradores.
 - **Funciones en general.** Cada función suma su sala, su lista de precios, si vende por la web y si está suspendida. "Copiar semana anterior" también copia la sala y la lista.
 - **Cartelera.** Además de la hora, el idioma y el formato, le pasa al sitio el id de cada función, para armar el link de compra.
-- **Precios de Cinevisión.** Hoy son texto ("$ 300"). Con el módulo prendido, la lista que se muestra sale de los tipos de entrada.
+- **Precios de Cinevisión.** Hoy son texto ("$ 300"). Con alguna lista de precios en uso, el sitio muestra cada tipo en venta con su precio en cada lista ("General · 3D  $ 380"), aunque la venta esté apagada. Sin listas, sigue mostrando el texto de la ficha Cinevisión.
 - **Caché.** Las páginas de compra y la de cada entrada van sin caché y sin indexar.
 - **Aviso de pago.** Entra por una ruta pública de `/api`, porque `/admin` y `/cms-api` están detrás de Access. Esa ruta acepta solo avisos con la firma correcta.
 - **Pie del sitio.** Con la venta prendida lleva el link "Botón de arrepentimiento". Con la venta apagada no aparece.

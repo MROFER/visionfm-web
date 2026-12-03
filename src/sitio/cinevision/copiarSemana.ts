@@ -26,7 +26,27 @@ async function funcionesDeLaSemana(payload: Payload, lunes: string, req?: Payloa
     fechaHora: f.fechaHora,
     idioma: f.idioma,
     formato: f.formato,
+    sala: f.sala == null ? null : idDe(f.sala),
+    listaPrecios: f.listaPrecios == null ? null : idDe(f.listaPrecios),
   })) satisfies FuncionACopiar[]
+}
+
+/**
+ * Las salas y listas de precios en uso. La copia lleva la misma sala y la misma lista que la función
+ * original solo si siguen en uso; si no, va sin ellas y se elige sola, como una función nueva.
+ */
+async function enUso(payload: Payload, coleccion: 'salas' | 'listasPrecios', req?: PayloadRequest) {
+  if (!payload.collections[coleccion]) return new Set<string>()
+  const { docs } = await payload.find({
+    collection: coleccion,
+    where: { enUso: { equals: true } },
+    depth: 0,
+    limit: 0,
+    pagination: false,
+    select: { enUso: true },
+    req,
+  })
+  return new Set(docs.map((d) => String(d.id)))
 }
 
 const semanasEntre = (desde: string, a: string) =>
@@ -39,7 +59,17 @@ const semanasEntre = (desde: string, a: string) =>
  */
 export async function copiarSemana(req: PayloadRequest, desde: string, a: string, veces = 1) {
   const { payload } = req
-  const origen = await funcionesDeLaSemana(payload, desde, req)
+  const [anteriores, salas, listas] = await Promise.all([
+    funcionesDeLaSemana(payload, desde, req),
+    enUso(payload, 'salas', req),
+    enUso(payload, 'listasPrecios', req),
+  ])
+  const origen = anteriores.map(({ sala, listaPrecios, ...f }) => ({
+    ...f,
+    ...(sala != null && salas.has(String(sala)) && { sala: Number(sala) }),
+    ...(listaPrecios != null &&
+      listas.has(String(listaPrecios)) && { listaPrecios: Number(listaPrecios) }),
+  }))
 
   let creadas = 0
   let borradores = 0
@@ -56,7 +86,7 @@ export async function copiarSemana(req: PayloadRequest, desde: string, a: string
           collection: 'funciones',
           data: { ...f, pelicula: Number(f.pelicula) } as Pick<
             Funcione,
-            'pelicula' | 'fechaHora' | 'idioma' | 'formato'
+            'pelicula' | 'fechaHora' | 'idioma' | 'formato' | 'sala' | 'listaPrecios'
           >,
           overrideAccess: false,
           user: req.user,
