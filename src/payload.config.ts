@@ -203,6 +203,8 @@ export default buildConfig({
       // Lo que abre el QR de cada entrada con la cámara del teléfono: la página de la entrada en el sitio
       enlaceEntrada: (codigo) =>
         `${process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'}/cinevision/entrada/${codigo}`,
+      // Hay un solo cine: el panel no muestra Cines y toda sala va a este
+      cineUnico: 'Cinevisión',
     }),
     // Últimos, así alcanzan también a lo que suman los plugins: la caché, el registro de actividad
     // y la pestaña API, que no la ve nadie (src/base/admin/sinPestanaApi.ts)

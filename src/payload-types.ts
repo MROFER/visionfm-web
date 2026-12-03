@@ -667,7 +667,7 @@ export interface Sala {
 export interface Cine {
   id: number;
   nombre: string;
-  direccion: string;
+  direccion?: string | null;
   /**
    * Va en la entrada y en "Tu compra". Opcional.
    */
