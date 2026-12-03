@@ -58,7 +58,7 @@ const SOLO_SEMANA = `.collection-list--funciones .list-controls,
 
 /**
  * Funciones (boceto del panel nuevo): se abre en la semana, de lunes a domingo, con una tarjeta por
- * función. "Ver como lista" muestra la tabla de Payload con sus columnas y filtros. Arriba a la derecha
+ * función. "Lista" muestra la tabla de Payload con sus columnas y filtros. Arriba a la derecha
  * van "Copiar semana" (copia la semana anterior a la que se está viendo) y "Programar funciones".
  */
 export function GrillaFunciones() {
@@ -183,7 +183,19 @@ export function GrillaFunciones() {
     }
   }
 
-  const otraVista = enLista ? ruta : `${ruta}?vista=lista`
+  // Semana o lista, como un selector de dos opciones. Payload guarda los parámetros de la lista y los
+  // vuelve a poner si la dirección queda sin ellos: por eso la semana también se pide con `vista`, así
+  // cambia con un solo toque
+  const vistas = (
+    <nav className="fs-vistas" aria-label="Cómo ver las funciones">
+      <Link href={`${ruta}?vista=semana`} aria-current={enLista ? undefined : 'page'}>
+        Semana
+      </Link>
+      <Link href={`${ruta}?vista=lista`} aria-current={enLista ? 'page' : undefined}>
+        Lista
+      </Link>
+    </nav>
+  )
 
   const botones = (
     <>
@@ -217,11 +229,7 @@ export function GrillaFunciones() {
     return (
       <>
         {acciones}
-        <p className="fs-cambiar">
-          <Link href={otraVista} className="fs-cambiar-link">
-            Ver la semana
-          </Link>
-        </p>
+        <div className="fs-cambiar">{vistas}</div>
       </>
     )
   }
@@ -261,9 +269,7 @@ export function GrillaFunciones() {
                 ? `${funciones.length} ${funciones.length === 1 ? 'función' : 'funciones'}`
                 : 'Sin funciones'}
           </span>
-          <Link href={otraVista} className="fs-cambiar-link">
-            Ver como lista
-          </Link>
+          {vistas}
         </div>
         {!cargando && !funciones.length ? (
           <div className="fs-vacio">

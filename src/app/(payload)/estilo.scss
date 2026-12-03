@@ -221,6 +221,32 @@ html[data-theme='dark'] {
 .search-bar__actions {
   gap: 6px;
 }
+// La lupa y el texto del buscador, del tamaño y el gris de los campos del boceto
+.search-bar {
+  --icon-width: 50px;
+
+  .icon--search {
+    width: 50px;
+    height: 22px;
+    color: var(--mp-meta);
+
+    .stroke {
+      stroke-width: 1.4px;
+    }
+  }
+  .search-filter input {
+    font-size: 16px;
+    color: var(--mp-tinta);
+
+    // Payload le pone al texto de ejemplo una letra más chica, con el prefijo de WebKit
+    &::placeholder,
+    &::-webkit-input-placeholder {
+      font-size: 16px;
+      color: var(--mp-meta);
+      opacity: 1;
+    }
+  }
+}
 // Columnas y Filtros (y los demás "pills" claros de Payload): píldoras con borde, sin gris
 .pill--style-light {
   background: transparent;
@@ -255,8 +281,13 @@ html[data-theme='dark'] {
     color: var(--mp-meta);
     font-weight: 500;
   }
+  // Sin las filas intercaladas de Payload ni sus esquinas redondeadas
   tbody tr:nth-child(odd) {
     background: transparent;
+    border-radius: 0;
+  }
+  td {
+    font-size: 15px;
   }
   tbody tr + tr td {
     border-top: 1px solid var(--theme-elevation-100);
