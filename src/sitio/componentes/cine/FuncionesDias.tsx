@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 
 import { diasConFunciones, horaDeFuncion, nombreFormato, nombreIdioma, pestanaDeDia } from '../../lib/cine'
 import { hoyEnMontevideo } from '../../lib/fecha'
@@ -8,10 +8,15 @@ import { PestanasDias } from './PestanasDias'
 
 export type Funcion = { fechaHora: string; idioma: string; formato: string }
 
+const sinCambios = () => () => {}
+
 /** Pestañas por día y los horarios de ese día con chips de idioma y formato. */
 export function FuncionesDias({ funciones }: { funciones: Funcion[] }) {
   const dias = diasConFunciones(funciones.map((f) => f.fechaHora))
-  const [dia, setDia] = useState(dias[0])
+  // Desde Compra rápida se llega con ?dia=2026-12-04: arranca en ese día si tiene funciones
+  const pedido = useSyncExternalStore(sinCambios, () => new URLSearchParams(window.location.search).get('dia'), () => null)
+  const [elegido, setDia] = useState<string | null>(null)
+  const dia = elegido ?? (pedido && dias.includes(pedido) ? pedido : dias[0])
   const delDia = funciones.filter((f) => hoyEnMontevideo(new Date(f.fechaHora)) === dia)
 
   return (

@@ -40,8 +40,7 @@ for (const ancho of [390, 1440]) {
       .evaluate((h) => getComputedStyle(h.parentElement!).borderBottomWidth)
     expect(fila).toBe('0px')
 
-    const boton = page.getByRole('link', { name: 'Compra rápida' })
-    await expect(boton).toHaveAttribute('href', '#como-llegar')
+    const boton = page.getByRole('button', { name: 'Compra rápida' })
     const b = (await boton.boundingBox())!
     expect(Math.abs(b.y + 2 - t.arriba)).toBeLessThanOrEqual(1.5)
     expect(Math.abs(b.y + b.height - 2 - t.abajo)).toBeLessThanOrEqual(1.5)
