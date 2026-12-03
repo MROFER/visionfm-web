@@ -52,6 +52,8 @@ export default buildConfig(
           user: Usuarios.slug,
           // Sin Gravatar: no mandamos los emails del equipo (ni su hash) a un servicio externo
           avatar: 'default',
+          // Las fechas de las listas y fichas como se dicen acá: "9 de diciembre 2026, 19:30"
+          dateFormat: "d 'de' MMMM yyyy, HH:mm",
           importMap: {
             baseDir: path.resolve(dirname),
           },

@@ -141,20 +141,44 @@ html[data-theme='dark'] {
 }
 
 .fs-cambiar {
+  display: flex;
+  justify-content: flex-end;
   margin: 0 0 14px;
-  text-align: right;
 }
-.fs-cambiar-link {
-  color: var(--mp-tinta);
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: var(--mp-linea);
+// Semana o Lista: dos opciones en una píldora, la elegida en negro
+.fs-vistas {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 999px;
+  border: 1px solid var(--mp-linea);
+  background: var(--mp-sup);
 
-  &:hover {
-    text-decoration-color: currentColor;
+  a {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 999px;
+    color: var(--mp-tinta);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      background-color 0.15s,
+      color 0.15s;
+
+    &:hover {
+      background: var(--mp-sup-2);
+    }
+    &[aria-current='page'] {
+      background: var(--mp-negro);
+      color: var(--mp-sobre-negro);
+    }
   }
+}
+.fs-nav .fs-vistas {
+  margin-left: 4px;
 }
 
 .fs-grilla {
@@ -353,10 +377,10 @@ html[data-theme='dark'] {
     order: 3;
   }
   .fs-cuenta,
-  .fs-nav .fs-cambiar-link {
+  .fs-nav .fs-vistas {
     order: 4;
   }
-  .fs-nav .fs-cambiar-link {
+  .fs-nav .fs-vistas {
     margin-left: auto;
   }
 }

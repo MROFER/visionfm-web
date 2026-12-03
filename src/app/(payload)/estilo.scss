@@ -1,0 +1,350 @@
+// Estilo general del panel (boceto del panel nuevo) para las pantallas que arma Payload: listas, fichas y
+// formularios. Botones redondos, campos con forma de píldora, la tabla dentro de una tarjeta blanca y las
+// etiquetas en gris. Los estilos de Payload van en una capa propia, así que estos los reemplazan.
+
+:root {
+  --style-radius-s: 14px;
+  --style-radius-m: 18px;
+  --style-radius-l: 28px;
+  --ee-sombra: 0 26px 60px -42px rgba(20, 20, 20, 0.4), 0 1px 3px rgba(20, 20, 20, 0.04);
+  --theme-input-bg: var(--mp-sup);
+}
+html[data-theme='dark'] {
+  --ee-sombra: 0 26px 60px -42px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Botones: negro para la acción principal, con borde para las demás, siempre redondos */
+.btn {
+  border-radius: 999px;
+  font-weight: 600;
+}
+.btn--style-primary,
+.btn--style-primary:not(.btn--disabled) {
+  --bg-color: var(--mp-negro);
+  --hover-bg: var(--theme-elevation-700);
+  --color: var(--mp-sobre-negro);
+  --hover-color: var(--mp-sobre-negro);
+}
+.btn--style-secondary {
+  --btn-border: 1px solid var(--mp-linea);
+  --hover-btn-border: 1px solid var(--mp-tinta);
+  --hover-color: var(--mp-tinta);
+}
+.btn--style-pill {
+  --bg-color: transparent;
+  --hover-bg: transparent;
+  --btn-border: 1px solid var(--mp-linea);
+  border: 1px solid var(--mp-linea);
+  font-weight: 500;
+
+  &:hover:not(.btn--disabled) {
+    border-color: var(--mp-tinta);
+  }
+}
+.btn--size-medium,
+.btn--size-large {
+  --btn-padding-inline-start: 22px;
+  --btn-padding-inline-end: 22px;
+  min-height: 46px;
+}
+.btn--size-small {
+  --btn-padding-inline-start: 14px;
+  --btn-padding-inline-end: 14px;
+}
+// Botón con menú (Publicar con la flecha al lado): las dos mitades siguen siendo una píldora
+.btn--withPopup .popup-button {
+  border-radius: 0 999px 999px 0;
+}
+
+/* Campos: píldoras con borde fino, etiqueta gris arriba */
+.field-label {
+  color: var(--mp-meta);
+  font-size: 15px;
+  font-weight: 500;
+}
+.field-description {
+  color: var(--mp-meta);
+}
+
+.field-type {
+  input:not([type='checkbox']):not([type='radio']):not([type='color']),
+  .rs__control,
+  .react-datepicker__input-container input {
+    min-height: 50px;
+    padding-inline: 20px;
+    border-radius: 999px;
+    border-color: var(--mp-linea);
+    background: var(--mp-sup);
+    box-shadow: none;
+
+    &:hover {
+      border-color: var(--theme-elevation-300);
+    }
+    &:focus,
+    &:focus-within {
+      border-color: var(--mp-tinta);
+      box-shadow: none;
+    }
+  }
+  .rs__control {
+    padding: 0 10px 0 14px;
+
+    .rs__value-container {
+      padding-block: 0;
+    }
+    // El texto que se escribe adentro del selector no es otro campo
+    input {
+      min-height: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+    }
+  }
+  // Un campo de relación con el "+" al costado: la píldora abarca los dos
+  .relationship-add-new + *,
+  .relationship__wrap .rs__control {
+    border-radius: 999px;
+  }
+  textarea {
+    border-radius: 22px;
+    border-color: var(--mp-linea);
+    background: var(--mp-sup);
+    padding: 14px 20px;
+    box-shadow: none;
+
+    &:focus {
+      border-color: var(--mp-tinta);
+    }
+  }
+  // Los que no se pueden editar, en gris
+  input:not([type='checkbox']):not([type='radio']):read-only,
+  input:not([type='checkbox']):not([type='radio']):disabled,
+  .rs--is-disabled .rs__control {
+    background: var(--mp-sup-2);
+  }
+}
+.relationship-add-new__add-button {
+  border-radius: 50%;
+}
+
+// Las listas que se abren de los selectores
+.rs__menu {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: var(--mp-sombra);
+}
+
+// El texto con formato (las notas): la caja también redondeada
+.rich-text-lexical .editor-container,
+.rich-text-lexical .lexical-editor {
+  border-radius: 22px;
+}
+
+// Subir un archivo o elegir uno de los que ya están
+.dropzone {
+  border-radius: 24px;
+  border: 1px dashed var(--mp-linea);
+  background: color-mix(in srgb, var(--mp-sup) 60%, transparent);
+}
+.file-field__upload {
+  border-radius: 24px;
+}
+
+// Grupos, pestañas y bloques: tarjetas suaves
+.collapsible,
+.blocks-field__row,
+.array-field__row {
+  border-radius: 22px;
+}
+.collapsible__toggle-wrap {
+  border-radius: 22px 22px 0 0;
+}
+.collapsible--collapsed .collapsible__toggle-wrap {
+  border-radius: 22px;
+}
+
+/* Fichas: la barra de guardar va sobre el fondo gris, sin franja blanca (al bajar, un velo del mismo gris) */
+.doc-controls::before {
+  background:
+    radial-gradient(1100px 680px at 22% -8%, var(--mp-fondo-luz), transparent 72%), var(--mp-fondo);
+  background-attachment: fixed;
+}
+.doc-controls__divider {
+  display: none;
+}
+.doc-controls__content {
+  color: var(--mp-meta);
+}
+.document-fields__sidebar-wrap,
+.document-fields__sidebar {
+  border-color: var(--mp-linea);
+}
+
+/* Listas: "Crear" a la derecha del título, negro como la acción principal del boceto */
+.list-header__title-and-actions {
+  flex: 1;
+}
+.list-header__title-actions {
+  margin-left: auto;
+}
+.list-create-new-doc__create-new-button.btn--style-pill {
+  --bg-color: var(--mp-negro);
+  --hover-bg: var(--theme-elevation-700);
+  --color: var(--mp-sobre-negro);
+  --hover-color: var(--mp-sobre-negro);
+  border: 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  font-weight: 600;
+
+  &:hover:not(.btn--disabled) {
+    border: 0;
+  }
+}
+
+/* Listas: buscador redondo, Columnas y Filtros como píldoras y la tabla en una tarjeta blanca */
+.search-bar {
+  --search-bg: var(--mp-sup);
+  border: 1px solid var(--mp-linea);
+  border-radius: 999px;
+  min-height: 54px;
+  padding-inline: 8px 6px;
+
+  &:focus-within {
+    border-color: var(--mp-tinta);
+  }
+}
+.search-bar__actions {
+  gap: 6px;
+}
+// La lupa y el texto del buscador, del tamaño y el gris de los campos del boceto
+.search-bar {
+  --icon-width: 50px;
+
+  .icon--search {
+    width: 50px;
+    height: 22px;
+    color: var(--mp-meta);
+
+    .stroke {
+      stroke-width: 1.4px;
+    }
+  }
+  .search-filter input {
+    font-size: 16px;
+    color: var(--mp-tinta);
+
+    // Payload le pone al texto de ejemplo una letra más chica, con el prefijo de WebKit
+    &::placeholder,
+    &::-webkit-input-placeholder {
+      font-size: 16px;
+      color: var(--mp-meta);
+      opacity: 1;
+    }
+  }
+}
+// Columnas y Filtros (y los demás "pills" claros de Payload): píldoras con borde, sin gris
+.pill--style-light {
+  background: transparent;
+  border: 1px solid var(--mp-linea);
+  color: var(--mp-tinta);
+
+  &.pill--size-small {
+    height: 38px;
+    padding: 0 14px;
+    font-size: 14px;
+  }
+  &:hover,
+  &.pill--has-action:hover {
+    background: transparent;
+    border-color: var(--mp-tinta);
+  }
+}
+.list-controls__wrap,
+.where-builder,
+.column-selector {
+  border-radius: 24px;
+}
+
+.collection-list__tables .table {
+  padding: 8px 14px;
+  border-radius: 28px;
+  background: var(--mp-sup);
+  box-shadow: var(--ee-sombra);
+}
+.table {
+  th {
+    color: var(--mp-meta);
+    font-weight: 500;
+  }
+  // Sin las filas intercaladas de Payload ni sus esquinas redondeadas
+  tbody tr:nth-child(odd) {
+    background: transparent;
+    border-radius: 0;
+  }
+  td {
+    font-size: 15px;
+  }
+  tbody tr + tr td {
+    border-top: 1px solid var(--theme-elevation-100);
+  }
+  tbody tr:hover {
+    background: var(--mp-sup-2);
+  }
+  // Sí/no y otros valores cortos: texto común, no letra de código
+  td code {
+    padding: 0;
+    background: none;
+    font-family: inherit;
+    font-size: inherit;
+  }
+  td a {
+    color: var(--mp-tinta);
+    font-weight: 500;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+  }
+}
+
+// Las páginas de abajo
+.paginator__page,
+.clickable-arrow {
+  border-radius: 999px;
+}
+.paginator__page--is-current {
+  background: var(--mp-negro);
+  color: var(--mp-sobre-negro);
+}
+
+// Las casillas de selección y los "pills" de estado
+.checkbox-input__input {
+  border-radius: 7px;
+}
+.pill {
+  border-radius: 999px;
+}
+
+// Avisos de Payload (guardado, errores): negros como en el boceto
+[data-sonner-toast] {
+  border-radius: 20px;
+}
+
+// Celular: el buscador queda arriba de Columnas y Filtros, así que la caja ya no es una píldora
+@media (max-width: 760px) {
+  .search-bar {
+    border-radius: 26px;
+    padding: 6px;
+  }
+  .collection-list__tables .table {
+    border-radius: 22px;
+    padding: 6px 8px;
+  }
+}
