@@ -7,6 +7,8 @@ export const PAGINAS_FIJAS = [
   '/radio/programacion',
   '/cinevision',
   '/institucional',
+  '/institucional/nosotros',
+  '/institucional/equipo',
   '/institucional/sumarse',
   '/institucional/musica',
   '/institucional/publicidad',

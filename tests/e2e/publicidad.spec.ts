@@ -41,6 +41,9 @@ for (const [nombre, tamano] of [
         // En el celular, la del reproductor a pantalla completa. En web no hay página En vivo (3/12/2026)
         ...(nombre === 'en web' ? [] : ([['/radio/en-vivo', 1]] as [string, number][])),
         ['/institucional', 1],
+        // Quiénes somos y Equipo, en su página desde el 3/12/2026
+        ['/institucional/nosotros', 1],
+        ['/institucional/equipo', 1],
       ]
       for (const [ruta, cuantas] of esperadas) {
         await page.goto(ruta)

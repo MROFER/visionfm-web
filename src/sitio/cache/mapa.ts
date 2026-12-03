@@ -42,7 +42,7 @@ export const mapaDeCache: MapaDeCache = {
     }),
     equipo: () => ({
       etiquetas: ['programas', 'institucional'],
-      rutas: ['/radio/programacion', '/institucional'],
+      rutas: ['/radio/programacion', '/institucional/equipo'],
     }),
     peliculas: (doc) => ({
       etiquetas: ['cartelera', `pelicula:${doc.id}`],
@@ -88,7 +88,7 @@ export const mapaDeCache: MapaDeCache = {
     institucional: {
       etiquetas: ['institucional'],
       rutas: [
-        '/institucional',
+        '/institucional/nosotros',
         '/institucional/sumarse',
         '/institucional/musica',
         '/institucional/publicidad',

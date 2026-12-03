@@ -1,7 +1,5 @@
-import Link from 'next/link'
-
 import type { AjustesSitio } from '../../datos'
-import { Publicidad } from '../globales/Publicidad'
+import { CabeceraInstitucional } from '../institucional/CabeceraInstitucional'
 
 /**
  * Armazón de Quiero sumarme, Enviá tu música, Pedir tarifas y Contacto (design/LEEME.md, sección 7):
@@ -27,31 +25,8 @@ export function PaginaFormulario({
 }) {
   return (
     <main className="pb-10 md:pb-20">
-      <div className="contenedor pt-4 md:pt-7">
-        <Publicidad ubicacion="institucional-formularios" aviso={ajustes.avisoPropio} />
-      </div>
+      <CabeceraInstitucional ajustes={ajustes} miga={miga} kicker={kicker} titulo={titulo} bajada={bajada} />
       <div className="contenedor">
-        {miga ? (
-          <nav aria-label="Ruta" className="pt-5 text-[13px] text-meta md:pt-8">
-            <Link href="/institucional" className="text-meta md:hidden">
-              ← Institucional
-            </Link>
-            <span className="hidden gap-2 md:flex">
-              <Link href="/institucional" className="text-meta">
-                Institucional
-              </Link>
-              <span aria-hidden>/</span>
-              <span aria-current="page">{miga}</span>
-            </span>
-          </nav>
-        ) : null}
-        <div className={`flex flex-col gap-2 md:max-w-[760px] md:gap-2.5 ${miga ? 'pt-5 md:pt-8' : 'pt-5 md:pt-9'}`}>
-          <span className="text-[11px] font-extrabold tracking-[0.12em] text-acento uppercase md:text-xs">{kicker}</span>
-          <h1 className="m-0 font-titulos text-[34px] leading-[1.05] font-extrabold tracking-[-0.01em] md:text-[64px] md:leading-none md:tracking-[-0.02em]">
-            {titulo}
-          </h1>
-          <div className="mt-1 text-[17px] leading-[1.6] text-texto-2 md:mt-2 md:text-lg [&_p]:m-0">{bajada}</div>
-        </div>
         <div className="mt-6 flex flex-col gap-7 border-t border-linea pt-6 md:mt-11 md:grid md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-x-10 md:border-t-[3px] md:border-tinta md:pt-9 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-x-14">
           <div className="flex flex-col gap-6">{lateral}</div>
           <div className="min-w-0">{children}</div>

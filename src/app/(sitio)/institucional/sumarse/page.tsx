@@ -1,8 +1,10 @@
+import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 
 import { Adjunto, Casillas, Fila, Formulario, Texto } from '@/sitio/componentes/formularios/Formulario'
 import { PaginaFormulario, Pasos } from '@/sitio/componentes/formularios/PaginaFormulario'
 import { obtenerAjustes } from '@/sitio/datos'
+import { obtenerInstitucional } from '@/sitio/datos/institucional'
 import { AREAS_SUMARSE } from '@/sitio/formularios/campos'
 
 export const metadata: Metadata = {
@@ -12,14 +14,21 @@ export const metadata: Metadata = {
 
 // Quiero sumarme (design/LEEME.md, sección 7)
 export default async function Sumarse() {
-  const ajustes = await obtenerAjustes()
+  const [ajustes, inst] = await Promise.all([obtenerAjustes(), obtenerInstitucional()])
   return (
     <PaginaFormulario
       ajustes={ajustes}
       miga="Ser parte"
       kicker="Ser parte"
       titulo="Quiero sumarme"
-      bajada={<p>Buscamos voces, ideas y manos para hacer radio, noticias y cine en Fray Bentos.</p>}
+      // El texto de «Ser parte» que se carga en el panel; antes iba en Institucional (3/12/2026)
+      bajada={
+        inst.serParte ? (
+          <RichText data={inst.serParte} />
+        ) : (
+          <p>Buscamos voces, ideas y manos para hacer radio, noticias y cine en Fray Bentos.</p>
+        )
+      }
       lateral={
         <Pasos
           pasos={[
