@@ -62,16 +62,20 @@ const clave = (f: Pick<FuncionACopiar, 'pelicula' | 'fechaHora'>) =>
   `${f.pelicula}|${new Date(f.fechaHora).getTime()}`
 
 /**
- * Las funciones de la semana anterior corridas 7 días, sin las que ya existen en la semana
- * de destino (misma película a la misma hora).
+ * Las funciones de una semana corridas `semanas` semanas (una, por defecto: de la anterior a la que
+ * sigue), sin las que ya existen en la semana de destino (misma película a la misma hora).
  */
-export function funcionesACopiar(anteriores: FuncionACopiar[], existentes: FuncionACopiar[]) {
+export function funcionesACopiar(
+  anteriores: FuncionACopiar[],
+  existentes: FuncionACopiar[],
+  semanas = 1,
+) {
   const ya = new Set(existentes.map(clave))
   const nuevas: FuncionACopiar[] = []
   for (const f of anteriores) {
     const copia = {
       ...f,
-      fechaHora: new Date(new Date(f.fechaHora).getTime() + UNA_SEMANA).toISOString(),
+      fechaHora: new Date(new Date(f.fechaHora).getTime() + semanas * UNA_SEMANA).toISOString(),
     }
     if (ya.has(clave(copia))) continue
     ya.add(clave(copia))

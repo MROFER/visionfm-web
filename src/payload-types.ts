@@ -583,6 +583,10 @@ export interface Funcione {
   fechaHora: string;
   idioma: 'subtitulada' | 'doblada';
   formato: '2d' | '3d';
+  /**
+   * No sale en la cartelera. Una función que se superpone con otra publicada queda en borrador hasta que se corrija.
+   */
+  borrador?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1282,6 +1286,7 @@ export interface FuncionesSelect<T extends boolean = true> {
   fechaHora?: T;
   idioma?: T;
   formato?: T;
+  borrador?: T;
   updatedAt?: T;
   createdAt?: T;
 }

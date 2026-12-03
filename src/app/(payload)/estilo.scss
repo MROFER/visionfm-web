@@ -173,6 +173,14 @@ html[data-theme='dark'] {
 .doc-controls__divider {
   display: none;
 }
+/* Tablet y celular: la fila de Guardar borrador / Publicar tiene el alto de la barra de arriba, con los
+   botones centrados. Así no quedan pegados a la línea de "Creando nota" y, al bajar, quedan a la misma
+   altura que la hamburguesa */
+@media (max-width: 1024px) {
+  .doc-controls__controls-wrapper {
+    height: var(--app-header-height);
+  }
+}
 .doc-controls__content {
   color: var(--mp-meta);
 }
@@ -221,6 +229,32 @@ html[data-theme='dark'] {
 .search-bar__actions {
   gap: 6px;
 }
+// La lupa y el texto del buscador, del tamaño y el gris de los campos del boceto
+.search-bar {
+  --icon-width: 50px;
+
+  .icon--search {
+    width: 50px;
+    height: 22px;
+    color: var(--mp-meta);
+
+    .stroke {
+      stroke-width: 1.4px;
+    }
+  }
+  .search-filter input {
+    font-size: 16px;
+    color: var(--mp-tinta);
+
+    // Payload le pone al texto de ejemplo una letra más chica, con el prefijo de WebKit
+    &::placeholder,
+    &::-webkit-input-placeholder {
+      font-size: 16px;
+      color: var(--mp-meta);
+      opacity: 1;
+    }
+  }
+}
 // Columnas y Filtros (y los demás "pills" claros de Payload): píldoras con borde, sin gris
 .pill--style-light {
   background: transparent;
@@ -255,8 +289,13 @@ html[data-theme='dark'] {
     color: var(--mp-meta);
     font-weight: 500;
   }
+  // Sin las filas intercaladas de Payload ni sus esquinas redondeadas
   tbody tr:nth-child(odd) {
     background: transparent;
+    border-radius: 0;
+  }
+  td {
+    font-size: 15px;
   }
   tbody tr + tr td {
     border-top: 1px solid var(--theme-elevation-100);
@@ -304,6 +343,18 @@ html[data-theme='dark'] {
 // Avisos de Payload (guardado, errores): negros como en el boceto
 [data-sonner-toast] {
   border-radius: 20px;
+}
+
+// Tablet y celular: Payload estira la tabla hasta los bordes de la pantalla. La tarjeta respeta los mismos
+// márgenes que el resto del contenido (como la vista Semana), también con el menú abierto
+@media (max-width: 1024px) {
+  .collection-list .table {
+    width: 100%;
+    left: 0;
+  }
+  .collection-list .table::after {
+    display: none;
+  }
 }
 
 // Celular: el buscador queda arriba de Columnas y Filtros, así que la caja ya no es una píldora

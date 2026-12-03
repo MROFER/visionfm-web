@@ -616,12 +616,13 @@
     animation-name: mp-abre-izq;
   }
 
-  // Con la tira abierta el contenido se corre para dejarle lugar, y vuelve al cerrarla
+  // Con la tira abierta el contenido se corre para dejarle lugar, y vuelve al cerrarla. Se corre un poco
+  // más que la tira para que no toque el anillo de vidrio de los íconos
   .template-default__wrap > *:not(.app-header) {
     transition: padding-right 0.45s var(--mp-curva);
   }
   html[data-menu-cajon] .template-default__wrap > *:not(.app-header) {
-    padding-right: calc(var(--mp-riel) + 4px);
+    padding-right: calc(var(--mp-riel) + 12px);
   }
 }
 

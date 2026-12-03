@@ -16,6 +16,8 @@ export type ItemMenu = {
   href: string
   /** Etiqueta chica al lado del nombre en la ventana del área, como "3 para revisar" */
   nota?: string
+  /** Lo que todavía no está: en vez de llevar a una pantalla, avisa cuándo llega */
+  pronto?: string
 }
 
 export type AreaMenu = {
@@ -36,7 +38,10 @@ type DefArea = {
   /** El grupo de Payload (`admin.group`) o, para un área de una sola colección, su slug */
   grupo?: string
   colecciones?: string[]
-  nuevo?: { coleccion: string; nombre: string }
+  /** `ruta` va después de la colección: `/create` si no se indica */
+  nuevo?: { coleccion: string; nombre: string; ruta?: string }
+  /** Pantallas propias de una colección que van en la ventana del área, después de su lista */
+  extras?: ({ coleccion: string; nombre: string } & ({ ruta: string } | { pronto: string }))[]
 }
 
 /** El orden y los íconos del boceto. Mensajes tiene su área aunque en Payload esté en Institucional. */
@@ -60,7 +65,22 @@ export const AREAS: DefArea[] = [
     nombre: 'Cinevisión',
     icono: 'cine',
     grupo: 'Cinevisión',
-    nuevo: { coleccion: 'peliculas', nombre: 'Nueva película' },
+    nuevo: { coleccion: 'funciones', nombre: 'Programar funciones', ruta: '/programar' },
+    extras: [
+      { coleccion: 'funciones', nombre: 'Programar funciones', ruta: '/programar' },
+      {
+        coleccion: 'funciones',
+        nombre: 'Salas',
+        pronto:
+          'Llega con el módulo de boletería: ahí se crean las salas y sus asientos, y Programar funciones las toma de ahí.',
+      },
+      {
+        coleccion: 'funciones',
+        nombre: 'Boletería',
+        pronto:
+          'Llega con el módulo de boletería: la venta en la boletería y el control en la puerta, dentro de este panel.',
+      },
+    ],
   },
   {
     clave: 'publi',
@@ -117,14 +137,29 @@ export function armarAreas(entidades: Entidad[], admin = '/admin'): AreaMenu[] {
         clave: a.clave,
         nombre: a.nombre,
         icono: a.icono,
-        items: suyas.map((e) => ({
-          // Mensajes es una sola lista: en su ventana va como en el boceto
-          nombre: a.clave === 'mensajes' && suyas.length === 1 ? 'Todos los mensajes' : e.nombre,
-          href: href(e),
-          ...(NOTAS_FIJAS[e.slug] ? { nota: NOTAS_FIJAS[e.slug] } : {}),
-        })),
+        items: suyas.flatMap((e) => [
+          {
+            // Mensajes es una sola lista: en su ventana va como en el boceto
+            nombre: a.clave === 'mensajes' && suyas.length === 1 ? 'Todos los mensajes' : e.nombre,
+            href: href(e),
+            ...(NOTAS_FIJAS[e.slug] ? { nota: NOTAS_FIJAS[e.slug] } : {}),
+          },
+          // Las pantallas propias solo si puede crear; lo que llega pronto, a quien ve la colección
+          ...(a.extras ?? []).flatMap((x) => {
+            if (x.coleccion !== e.slug) return []
+            if ('pronto' in x) {
+              return [{ nombre: x.nombre, href: `#${x.nombre}`, nota: 'Pronto', pronto: x.pronto }]
+            }
+            return e.puedeCrear ? [{ nombre: x.nombre, href: `${href(e)}${x.ruta}` }] : []
+          }),
+        ]),
         ...(paraCrear && a.nuevo
-          ? { nuevo: { nombre: a.nuevo.nombre, href: `${href(paraCrear)}/create` } }
+          ? {
+              nuevo: {
+                nombre: a.nuevo.nombre,
+                href: `${href(paraCrear)}${a.nuevo.ruta ?? '/create'}`,
+              },
+            }
           : {}),
       },
     ]

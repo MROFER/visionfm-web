@@ -129,6 +129,15 @@ header.list-header.mp-con-volver {
   font-weight: 600;
   white-space: nowrap;
 }
+// Lo que llega pronto (Salas, Boletería) es un botón con el mismo aspecto que los demás ítems
+button.mp-pronto {
+  width: 100%;
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  text-align: left;
+  cursor: pointer;
+}
 .mp-fly-msjs {
   list-style: none;
   margin: 0 0 6px;
@@ -482,6 +491,10 @@ header.list-header.mp-con-volver {
 
 // Celular: la campana y el avatar quedan a la izquierda de la hamburguesa; el nombre se esconde
 @media (max-width: 760px) {
+  // La campana y el perfil se abren por encima del menú abierto, como en el boceto
+  .app-header {
+    z-index: 78;
+  }
   // Payload les deja un margen a la derecha: sin él quedan pegadas a la hamburguesa
   .app-header__actions-wrapper {
     margin-left: auto;
