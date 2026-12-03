@@ -181,42 +181,72 @@ html[data-theme='dark'] {
     height: var(--app-header-height);
   }
 }
-/* Celular: los tres puntos (Crear otra, Duplicar, Eliminar) suben a la fila de "Estado", que se va al
-   bajar. Así al bajar quedan solo Guardar borrador y Publicar, y nada queda debajo de la hamburguesa */
+/* Celular: Guardar borrador, Publicar y los tres puntos (Crear, Duplicar, Eliminar) en una sola fila. Al
+   bajar la fila queda arriba, a la altura de la hamburguesa, así que deja libre su lugar; con el menú
+   abierto la hamburguesa ya está fuera del contenido y la fila usa todo el ancho */
 @media (max-width: 760px) {
   .doc-controls__controls-wrapper {
     position: static;
     transform: none;
-    // Sobre el mismo gris del velo, sin la franja blanca de Payload
-    background: transparent;
+    justify-content: flex-start;
+    gap: 8px;
+    padding-right: calc(var(--gutter-h) + 44px + 8px);
+    // El mismo gris del fondo, sin la franja blanca de Payload: al bajar tapa lo que pasa por debajo
+    background:
+      radial-gradient(1100px 680px at 22% -8%, var(--mp-fondo-luz), transparent 72%),
+      var(--mp-fondo);
+    background-attachment: fixed;
+    transition: padding-right 0.45s var(--mp-curva);
   }
-  // Guardar borrador y Publicar se reparten el ancho y se achican juntos cuando se abre el menú, sin el
-  // degradé blanco que Payload pone a la derecha por si no entran (tapaba "Publicar cambios")
+  html[data-menu-cajon] .doc-controls__controls-wrapper {
+    padding-right: var(--gutter-h);
+  }
+  // Los botones se achican juntos si no entran, sin el degradé blanco que Payload pone a la derecha por si
+  // no entran (tapaba "Publicar cambios")
   .doc-controls__controls {
-    gap: 10px;
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 8px;
     overflow: visible;
 
     &::after {
       display: none;
     }
     > * {
-      flex: 1 1 0;
+      display: flex;
+      flex: 0 1 auto;
       min-width: 0;
     }
     .btn {
-      width: 100%;
+      min-width: 0;
       margin: 0;
       --btn-padding-inline-start: 12px;
       --btn-padding-inline-end: 12px;
-      font-size: 14px;
+      font-size: 13px;
     }
     .btn__label {
-      overflow: hidden;
-      text-overflow: ellipsis;
       white-space: nowrap;
     }
   }
-  // El menú de los tres puntos (Crear, Duplicar, Eliminar): del ancho de sus opciones, pegado a los puntos
+  // Con el menú abierto no entran enteros: el texto se corta con puntos suspensivos
+  html[data-menu-cajon] .doc-controls__controls .btn__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .doc-controls__popup {
+    flex: none;
+    align-self: center;
+  }
+  .doc-controls__dots {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid var(--mp-linea);
+    background: var(--mp-sup);
+    display: grid;
+    place-content: center;
+  }
+  // El menú de los tres puntos: del ancho de sus opciones, pegado a los puntos
   .popup__content:has(#action-duplicate, #action-delete) {
     min-width: 0;
     width: max-content;
@@ -224,25 +254,8 @@ html[data-theme='dark'] {
     border-radius: 20px;
     box-shadow: var(--mp-sombra);
   }
-  .doc-controls__content {
-    width: calc(100% - 52px);
-  }
   .doc-controls__meta::after {
     display: none;
-  }
-  .doc-controls__popup {
-    position: absolute;
-    top: 10px;
-    right: var(--gutter-h);
-  }
-  .doc-controls__dots {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid var(--mp-linea);
-    background: var(--mp-sup);
-    display: grid;
-    place-content: center;
   }
 }
 .doc-controls__content {
