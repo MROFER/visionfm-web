@@ -50,7 +50,7 @@ export const Funciones: CollectionConfig = {
       type: 'date',
       required: true,
       index: true,
-      admin: { date: { pickerAppearance: 'dayAndTime' } },
+      admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: "d 'de' MMMM yyyy, HH:mm" } },
     },
     {
       name: 'idioma',

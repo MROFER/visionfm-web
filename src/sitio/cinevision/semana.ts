@@ -22,6 +22,33 @@ export function rangoSemana(lunes: string) {
   }
 }
 
+const MESES = [
+  'enero',
+  'febrero',
+  'marzo',
+  'abril',
+  'mayo',
+  'junio',
+  'julio',
+  'agosto',
+  'septiembre',
+  'octubre',
+  'noviembre',
+  'diciembre',
+]
+const numeroDia = (dia: string) => Number(dia.slice(8, 10))
+const mesDe = (dia: string) => MESES[Number(dia.slice(5, 7)) - 1]
+
+/** "Semana del 30 de noviembre al 6 de diciembre", o "Semana del 7 al 13 de diciembre" si es el mismo mes. */
+export function etiquetaSemana(lunes: string) {
+  const domingo = sumarDias(lunes, 6)
+  const desde =
+    mesDe(lunes) === mesDe(domingo)
+      ? `${numeroDia(lunes)}`
+      : `${numeroDia(lunes)} de ${mesDe(lunes)}`
+  return `Semana del ${desde} al ${numeroDia(domingo)} de ${mesDe(domingo)}`
+}
+
 const UNA_SEMANA = 7 * 24 * 60 * 60 * 1000
 
 export type FuncionACopiar = {

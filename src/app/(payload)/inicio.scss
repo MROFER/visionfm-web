@@ -46,8 +46,19 @@ html[data-theme='dark'] {
   letter-spacing: -0.025em;
 }
 
+// Los dos destacados ocupan la misma celda: la escena toma el alto del más grande y no salta al cambiar.
+// El que no se ve queda oculto, y sus animaciones corren cada vez que vuelve a mostrarse.
+.ini-slides {
+  display: grid;
+  touch-action: pan-y;
+}
 .ini-slide {
-  display: contents;
+  grid-area: 1 / 1;
+  min-width: 0;
+
+  &:not(.es-activa) {
+    visibility: hidden;
+  }
 }
 
 .ini-texto {
@@ -55,7 +66,6 @@ html[data-theme='dark'] {
   z-index: 2;
   max-width: 440px;
   margin-top: clamp(22px, 4.6vh, 60px);
-  animation: ini-sube 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 
   h2 {
     margin: 20px 0 18px;
@@ -118,6 +128,11 @@ html[data-theme='dark'] {
   top: 4%;
   width: min(33vw, 500px);
   container-type: inline-size;
+}
+.es-activa .ini-texto {
+  animation: ini-sube 0.55s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.es-activa .ini-visual {
   animation: ini-entra 0.75s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 .ini-v-diario {
@@ -672,8 +687,8 @@ html[data-theme='dark'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ini-texto,
-  .ini-visual,
+  .es-activa .ini-texto,
+  .es-activa .ini-visual,
   .ini-flota,
   .ini-grafico {
     animation: none;
