@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { useRef, useState, type KeyboardEvent } from 'react'
+import { useEffect, useRef, useState, type KeyboardEvent, type TouchEvent } from 'react'
 
 import { Icono } from '../panel/Iconos'
 import type { DatosInicio } from './datos'
@@ -29,13 +29,35 @@ const DIAS_FOTO = 'Foto de la última nota publicada'
 export function InicioCliente({ datos }: { datos: DatosInicio }) {
   const [slide, setSlide] = useState(0)
   const [sinFoto, setSinFoto] = useState(false)
+  // Si la foto falló antes de que la página respondiera, onError ya pasó: se revisa al montar
+  const foto = useRef<HTMLImageElement>(null)
+  useEffect(() => {
+    const img = foto.current
+    if (img?.complete && img.naturalWidth === 0) setSinFoto(true)
+  }, [])
   const puntos = useRef<(HTMLButtonElement | null)[]>([])
   const { pendientes, resueltasAyer, hoy, revision, clics } = datos
 
-  const ir = (i: number) => {
+  const toque = useRef<{ x: number; y: number } | null>(null)
+
+  const ir = (i: number, enfocar = true) => {
     const n = (i + 2) % 2
     setSlide(n)
-    puntos.current[n]?.focus()
+    if (enfocar) puntos.current[n]?.focus()
+  }
+  // En el celular se pasa de destacado deslizando el dedo de costado
+  const empezarToque = (e: TouchEvent) => {
+    const t = e.touches[0]
+    toque.current = t ? { x: t.clientX, y: t.clientY } : null
+  }
+  const terminarToque = (e: TouchEvent) => {
+    const inicio = toque.current
+    const t = e.changedTouches[0]
+    toque.current = null
+    if (!inicio || !t) return
+    const dx = t.clientX - inicio.x
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(t.clientY - inicio.y)) return
+    ir(slide + (dx < 0 ? 1 : -1), false)
   }
   const teclas = (e: KeyboardEvent) => {
     if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
@@ -53,8 +75,17 @@ export function InicioCliente({ datos }: { datos: DatosInicio }) {
       <div className="ini-escena">
         <h1 className="ini-titulo">Panel de control</h1>
 
-        {slide === 0 ? (
-          <article className="ini-slide" id="ini-slide-0" role="tabpanel" aria-label="Pendientes de hoy">
+        {/* Los dos destacados están siempre, uno encima del otro: así la pantalla toma el alto del más
+            grande y no salta al cambiar */}
+        <div className="ini-slides" onTouchStart={empezarToque} onTouchEnd={terminarToque}>
+          <article
+            className={`ini-slide${slide === 0 ? ' es-activa' : ''}`}
+            id="ini-slide-0"
+            role="tabpanel"
+            aria-label="Pendientes de hoy"
+            aria-hidden={slide !== 0}
+            inert={slide !== 0}
+          >
             <div className="ini-texto">
               <span className="ini-tag">Pendientes de hoy</span>
               <h2>{datos.titular}</h2>
@@ -95,8 +126,14 @@ export function InicioCliente({ datos }: { datos: DatosInicio }) {
               </section>
             </div>
           </article>
-        ) : (
-          <article className="ini-slide" id="ini-slide-1" role="tabpanel" aria-label="Hoy en el sitio">
+          <article
+            className={`ini-slide${slide === 1 ? ' es-activa' : ''}`}
+            id="ini-slide-1"
+            role="tabpanel"
+            aria-label="Hoy en el sitio"
+            aria-hidden={slide !== 1}
+            inert={slide !== 1}
+          >
             <div className="ini-texto">
               <span className="ini-tag ini-tag-2">Hoy en el sitio</span>
               <h2>{hoy.titulo}</h2>
@@ -111,7 +148,11 @@ export function InicioCliente({ datos }: { datos: DatosInicio }) {
             </div>
             {hoy.nota && (
               <div className="ini-visual ini-v-diario">
-                <Link href={hoy.nota.href} className="ini-diario" aria-label={`Abrir la nota ${hoy.nota.titulo}`}>
+                <Link
+                  href={hoy.nota.href}
+                  className="ini-diario"
+                  aria-label={`Abrir la nota ${hoy.nota.titulo}`}
+                >
                   <span className="ini-hoja ini-hoja-atras" aria-hidden="true" />
                   <span className="ini-hoja">
                     <span className="ini-diario-cab">
@@ -122,7 +163,12 @@ export function InicioCliente({ datos }: { datos: DatosInicio }) {
                     <span className="ini-diario-foto">
                       {hoy.nota.foto && !sinFoto ? (
                         // eslint-disable-next-line @next/next/no-img-element
-                        <img src={hoy.nota.foto} alt={DIAS_FOTO} onError={() => setSinFoto(true)} />
+                        <img
+                          ref={foto}
+                          src={hoy.nota.foto}
+                          alt={DIAS_FOTO}
+                          onError={() => setSinFoto(true)}
+                        />
                       ) : (
                         <span className="ini-diario-sin-foto" />
                       )}
@@ -145,9 +191,14 @@ export function InicioCliente({ datos }: { datos: DatosInicio }) {
               </div>
             )}
           </article>
-        )}
+        </div>
 
-        <div className="ini-puntos" role="tablist" aria-label="Destacados" aria-orientation="vertical">
+        <div
+          className="ini-puntos"
+          role="tablist"
+          aria-label="Destacados"
+          aria-orientation="vertical"
+        >
           {['Pendientes de hoy', 'Hoy en el sitio'].map((nombre, i) => (
             <button
               key={nombre}
@@ -193,9 +244,7 @@ function Revision({
           <h2 id="ini-t-revisar">Notas para revisar</h2>
           <p>
             <Icono nombre="reloj" />
-            {pendientes === 0
-              ? 'No hay ninguna esperando'
-              : `La más vieja espera ${espera}`}
+            {pendientes === 0 ? 'No hay ninguna esperando' : `La más vieja espera ${espera}`}
           </p>
         </div>
         <Link href={href} className="ini-flecha" aria-label="Ver las notas para revisar">
