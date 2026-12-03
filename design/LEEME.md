@@ -122,7 +122,7 @@ URLs sugeridas:
 /noticias/{slug}          Nota
 /cinevision               Cinevisión (#cartelera, #estrenos, #entradas)
 /cinevision/{slug}        Película
-/institucional            Institucional (#nosotros, #equipo, #ser-parte, #musica, #publicidad, #contacto)
+/institucional            Institucional (seis tarjetas: /nosotros, /equipo, /sumarse, /musica, /publicidad, /contacto)
 /sumarse                  Quiero sumarme
 /musica                   Enviá tu música (en el sitio, /institucional/musica)
 /tarifas                  Pedir tarifas (publicidad)
@@ -133,7 +133,7 @@ URLs sugeridas:
 - **Radio:** En vivo · Programación · Entrevistas · Conductores
 - **Noticias:** Últimas noticias · Locales · Nacionales · Policiales · Deportes · Cultura · Opinión
 - **Cinevisión:** Cartelera · Estrenos · Entradas y precios · Cómo llegar
-- **Institucional:** Quiénes somos · Equipo · Ser parte · Enviá tu música · Publicidad · Contacto
+- **Institucional:** Quiénes somos · Equipo · Ser parte · Enviá tu música · Publicidad · Contacto (cada uno con su página)
 
 En web (3/12/2026) el menú son **cinco links directos, sin desplegables**: **Programación**, **Entrevistas**, **Noticias**, **Cinevisión** e **Institucional**. Cada página muestra sus propias opciones (las secciones de Noticias, las anclas de Cinevisión y las páginas de Institucional). El link de la página actual, o de una de las de adentro, va subrayado en `accent`. En web **no hay página En vivo**: `/radio/en-vivo` lleva al Inicio, y el pie la muestra solo en el celular. En mobile es un menú hamburguesa (27/11/2026) con cuatro accesos directos, **Noticias**, **Programación**, **Entrevistas** y **Cinevisión**, que llevan a su página sin desplegar; después **Institucional**, el único grupo que se abre con + / −, y al final "Llamá a la radio: 099 318 578". "En vivo" no va: el play está en el header.
 
@@ -206,7 +206,11 @@ En mobile el orden es el mismo; la película destacada **debe mostrar género, d
 - **Web:** fila de dos columnas de igual alto: **Tráiler** (video 16:9) a la izquierda y **Funciones** a la derecha. Funciones tiene pestañas por día (repartidas a lo ancho cuando son 5 o más; con menos, una al lado de la otra como en mobile, 8/11/2026), horarios con chips de idioma y formato, y al pie los precios y "Las entradas se compran en boletería…". **No** lleva botón "Cómo llegar". Debajo, la **Ficha técnica** a todo el ancho en 2 columnas, y después "También en cartelera". **No** hay sección "Sinopsis" aparte.
 - **Mobile:** Funciones (pestañas, horarios, precios y cómo se compran) → Tráiler → **Sinopsis** → Ficha técnica → También en cartelera.
 
-**Institucional:** hero, Quiénes somos, **Nuestra historia** (línea de tiempo de hitos), **Equipo**, Ser parte, **Tu música**, Publicidad, Contacto. El Equipo va en este orden:
+**Institucional** (3/12/2026): ya no es una página larga con anclas. Debajo del título van **seis tarjetas**, una por página: **Quiénes somos** (`/institucional/nosotros`), **Equipo** (`/institucional/equipo`), **Ser parte** (`/institucional/sumarse`), **Tu música** (`/institucional/musica`), **Publicidad** (`/institucional/publicidad`) y **Contacto** (`/institucional/contacto`). Van de a tres por fila en computadora, de a dos en tablet y una debajo de la otra en el celular. Cada tarjeta lleva el número en `accent`, el título, una línea que dice qué hay adentro y "Entrar →", con borde `ink` y una línea `accent` corta arriba. Al pasar el mouse (o llegar con Tab) se pone `ink` con texto blanco, sube 4 px con sombra, la línea de arriba se completa y la flecha avanza. Con "reducir movimiento" solo cambia el color.
+
+Las páginas de adentro comparten la cabecera de los formularios: publicidad, ruta "Institucional / …", kicker, título y bajada. **Quiénes somos** lleva el texto de la radio y **Nuestra historia** (línea de tiempo de hitos). Los textos de Ser parte, Tu música y Publicidad que se cargan en el panel van como bajada de su página.
+
+**Equipo** va en este orden:
 1. **Dirección.**
 2. **Producción general.**
 3. **Conducción.**
@@ -215,11 +219,9 @@ En mobile el orden es el mismo; la película destacada **debe mostrar género, d
 
 Cada área lleva su título y arranca su propia fila, y todas usan la **misma tarjeta** (8/11/2026): la foto llena un cuadro 4:5, recortada hacia arriba para no cortar la cara, y el nombre y el puesto van en una **franja oscura** (`ink`, con un filete `accent` arriba) sobre la parte de abajo de la foto. Van cuatro tarjetas por fila en computadora, tres en tablet y dos en el celular.
 
-Los botones de Ser parte ("Quiero sumarme →"), Tu música ("Enviar mi música →"), Publicidad ("Pedir tarifas →") y Contacto ("Escribinos →") son iguales: fondo `ink` y naranja al pasar el mouse (8/11/2026). En computadora, los tres de la derecha (Quiero sumarme, Enviar mi música y Pedir tarifas) miden lo mismo para que no queden escalonados.
-
 **Quiero sumarme:** formulario con área de interés, datos personales, mensaje y adjunto (CV, audio o video), más los pasos de "Cómo funciona". Es para trabajar en la radio.
 
-**Enviá tu música:** la puerta de los artistas y las bandas, aparte de Ser parte (8/11/2026). En Institucional va su propia sección, **Tu música**, entre Ser parte y Publicidad, con el botón "Enviar mi música →" igual a los otros, y en el menú va "Enviá tu música" después de Ser parte. La página repite el armazón de Quiero sumarme: pasos de "Cómo funciona" y formulario con artista o banda, nombre, email, teléfono, ciudad y género (estos tres opcionales), **link para escucharla** (obligatorio), el tema en MP3 (opcional), un mensaje (opcional) y la casilla con la que el artista autoriza a pasarlo en la radio. Los envíos llegan a Mensajes con el tipo Música.
+**Enviá tu música:** la puerta de los artistas y las bandas, aparte de Ser parte (8/11/2026). En Institucional va su propia tarjeta, **Tu música**, entre Ser parte y Publicidad, y en el menú va "Enviá tu música" después de Ser parte. La página repite el armazón de Quiero sumarme: pasos de "Cómo funciona" y formulario con artista o banda, nombre, email, teléfono, ciudad y género (estos tres opcionales), **link para escucharla** (obligatorio), el tema en MP3 (opcional), un mensaje (opcional) y la casilla con la que el artista autoriza a pasarlo en la radio. Los envíos llegan a Mensajes con el tipo Música.
 
 **Pedir tarifas:** formulario comercial que pregunta dónde se quiere anunciar (Radio, Web o Cine, multiselección), datos de la empresa, presupuesto y plazo. Ofrece la **descarga del kit comercial en PDF**. Los pedidos van a un email o planilla comercial.
 

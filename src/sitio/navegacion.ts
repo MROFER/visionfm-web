@@ -53,7 +53,8 @@ export function menuPrincipal(secciones: SeccionMenu[]): GrupoMenu[] {
       etiqueta: 'Institucional',
       href: '/institucional',
       enlaces: [
-        { etiqueta: 'Quiénes somos', href: '/institucional#nosotros' },
+        { etiqueta: 'Quiénes somos', href: '/institucional/nosotros' },
+        { etiqueta: 'Equipo', href: '/institucional/equipo' },
         { etiqueta: 'Ser parte', href: '/institucional/sumarse' },
         { etiqueta: 'Enviá tu música', href: '/institucional/musica' },
         { etiqueta: 'Publicidad', href: '/institucional/publicidad' },

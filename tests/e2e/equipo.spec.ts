@@ -1,9 +1,9 @@
 import { expect, test } from '@playwright/test'
 
-// El Equipo de Institucional va por áreas, con tarjetas iguales: la foto llena el cuadro y el nombre y el
+// El Equipo (su página desde el 3/12/2026) va por áreas, con tarjetas iguales: la foto llena el cuadro y el nombre y el
 // puesto van en una franja oscura sobre la parte de abajo (8/11/2026)
 test('el equipo va por áreas, en el orden del diseño', async ({ page }) => {
-  await page.goto('/institucional')
+  await page.goto('/institucional/equipo')
   await expect(page.locator('#equipo h3')).toHaveText([
     'Dirección',
     'Producción general',
@@ -15,7 +15,7 @@ test('el equipo va por áreas, en el orden del diseño', async ({ page }) => {
 
 test('en web, todas las tarjetas son iguales y la franja va sobre la parte de abajo de la foto', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
-  await page.goto('/institucional')
+  await page.goto('/institucional/equipo')
   const tarjetas = page.locator('#equipo li')
   const cajas = await tarjetas.evaluateAll((lis) =>
     lis.map((li) => {
@@ -40,7 +40,7 @@ test('en web, todas las tarjetas son iguales y la franja va sobre la parte de ab
 
 test('en el celular, las tarjetas son todas iguales y van de a dos', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
-  await page.goto('/institucional')
+  await page.goto('/institucional/equipo')
   const cajas = await page
     .locator('#equipo li')
     .evaluateAll((lis) => lis.map((li) => li.getBoundingClientRect().toJSON()))

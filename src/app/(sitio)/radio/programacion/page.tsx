@@ -61,7 +61,7 @@ export default async function Programacion() {
         {voces.length > 0 && (
           <section id="conductores" aria-labelledby="titulo-voces" className="mt-8 scroll-mt-4 md:mt-16">
             <TituloSeccion titulo="Las voces de Visión" id="titulo-voces">
-              <Link href="/institucional#equipo" className="etiqueta hidden text-[11px] md:block">
+              <Link href="/institucional/equipo" className="etiqueta hidden text-[11px] md:block">
                 Todo el equipo <span aria-hidden>→</span>
               </Link>
             </TituloSeccion>

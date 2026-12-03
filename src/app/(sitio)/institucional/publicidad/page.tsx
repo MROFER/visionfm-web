@@ -1,3 +1,4 @@
+import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Metadata } from 'next'
 
 import { Casillas, Fila, Formulario, Seleccion, Texto } from '@/sitio/componentes/formularios/Formulario'
@@ -20,11 +21,16 @@ export default async function PedirTarifas() {
       miga="Publicidad"
       kicker="Publicidad"
       titulo="Pedir tarifas"
+      // El texto de «Publicidad» que se carga en el panel; antes iba en Institucional (3/12/2026)
       bajada={
-        <p>
-          Tu marca en la radio, en el sitio y en el cine de Fray Bentos. Contanos qué necesitás y te mandamos el kit
-          comercial.
-        </p>
+        inst.publicidad ? (
+          <RichText data={inst.publicidad} />
+        ) : (
+          <p>
+            Tu marca en la radio, en el sitio y en el cine de Fray Bentos. Contanos qué necesitás y te mandamos el kit
+            comercial.
+          </p>
+        )
       }
       lateral={
         <>
