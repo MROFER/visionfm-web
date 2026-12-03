@@ -173,6 +173,14 @@ html[data-theme='dark'] {
 .doc-controls__divider {
   display: none;
 }
+/* Tablet y celular: la fila de Guardar borrador / Publicar tiene el alto de la barra de arriba, con los
+   botones centrados. Así no quedan pegados a la línea de "Creando nota" y, al bajar, quedan a la misma
+   altura que la hamburguesa */
+@media (max-width: 1024px) {
+  .doc-controls__controls-wrapper {
+    height: var(--app-header-height);
+  }
+}
 .doc-controls__content {
   color: var(--mp-meta);
 }
