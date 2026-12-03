@@ -397,6 +397,18 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
     }
   }
 
+  // Clics por hora de ayer y de hoy hasta ahora, para el gráfico del inicio del panel
+  const desdeAyer = new Date(`${sumarDias(dia, -1)}T03:00:00.000Z`).getTime()
+  for (let t = desdeAyer, h = 0; t <= hoy.getTime(); t += 3_600_000, h++) {
+    const hora = new Date(t).toISOString()
+    const local = h % 24
+    const curva = Math.round(2 + 6 * Math.sin(((local - 7) / 17) * Math.PI))
+    const clics = local < 7 ? 0 : curva + (h < 24 ? 0 : 1)
+    await buscarOCrear('anunciosClicsHora', { hora: { equals: hora } }, () =>
+      payload.create({ collection: 'anunciosClicsHora', data: { hora, clics } }),
+    )
+  }
+
   // Mensajes de los formularios
   for (const m of [
     {

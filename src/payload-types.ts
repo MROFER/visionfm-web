@@ -77,6 +77,7 @@ export interface Config {
     funciones: Funcione;
     anuncios: Anuncio;
     anunciosMetricas: AnunciosMetrica;
+    anunciosClicsHora: AnunciosClicsHora;
     mensajes: Mensaje;
     paginas: Pagina;
     medios: Medio;
@@ -102,6 +103,7 @@ export interface Config {
     funciones: FuncionesSelect<false> | FuncionesSelect<true>;
     anuncios: AnunciosSelect<false> | AnunciosSelect<true>;
     anunciosMetricas: AnunciosMetricasSelect<false> | AnunciosMetricasSelect<true>;
+    anunciosClicsHora: AnunciosClicsHoraSelect<false> | AnunciosClicsHoraSelect<true>;
     mensajes: MensajesSelect<false> | MensajesSelect<true>;
     paginas: PaginasSelect<false> | PaginasSelect<true>;
     medios: MediosSelect<false> | MediosSelect<true>;
@@ -696,6 +698,17 @@ export interface AnunciosMetrica {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "anunciosClicsHora".
+ */
+export interface AnunciosClicsHora {
+  id: number;
+  hora: string;
+  clics: number;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "mensajes".
  */
 export interface Mensaje {
@@ -1009,6 +1022,10 @@ export interface PayloadLockedDocument {
         value: number | AnunciosMetrica;
       } | null)
     | ({
+        relationTo: 'anunciosClicsHora';
+        value: number | AnunciosClicsHora;
+      } | null)
+    | ({
         relationTo: 'mensajes';
         value: number | Mensaje;
       } | null)
@@ -1302,6 +1319,16 @@ export interface AnunciosMetricasSelect<T extends boolean = true> {
   ubicacion?: T;
   fecha?: T;
   impresiones?: T;
+  clics?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "anunciosClicsHora_select".
+ */
+export interface AnunciosClicsHoraSelect<T extends boolean = true> {
+  hora?: T;
   clics?: T;
   updatedAt?: T;
   createdAt?: T;
