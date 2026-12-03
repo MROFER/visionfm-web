@@ -468,10 +468,11 @@ select.pf-entrada {
     display: none;
   }
   .pf-fila {
-    grid-template-columns: 44px minmax(0, 1.25fr) minmax(0, 1fr) minmax(0, 1fr) 44px 44px;
+    // La fecha y la hora con lugar de sobra: así el texto no queda debajo del ícono ni de la cruz
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 44px 44px;
     grid-template-areas:
-      'dia fecha fecha hora dup quitar'
-      '. idioma formato formato formato formato'
+      'dia fecha fecha fecha dup quitar'
+      '. hora idioma formato formato formato'
       'aviso aviso aviso aviso aviso aviso';
     row-gap: 8px;
     margin: 0;
@@ -516,12 +517,12 @@ select.pf-entrada {
 }
 @container pf-filas (max-width: 520px) {
   .pf-fila {
-    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) 44px 44px;
+    grid-template-columns: 44px minmax(0, 1fr) minmax(0, 1fr) 44px;
     grid-template-areas:
-      'dia fecha fecha fecha quitar'
-      'hora hora idioma idioma idioma'
-      'formato formato formato formato dup'
-      'aviso aviso aviso aviso aviso';
+      'dia fecha fecha quitar'
+      'hora hora idioma idioma'
+      'formato formato formato dup'
+      'aviso aviso aviso aviso';
 
     .pf-entrada {
       padding-left: 12px;
@@ -890,6 +891,10 @@ select.pf-entrada {
     padding: 20px;
     border-radius: 28px;
   }
+  .pf-previa.pf-plegable .pf-plegar {
+    top: 20px;
+    right: 20px;
+  }
   .pf-btn {
     width: 100%;
   }
@@ -916,7 +921,7 @@ select.pf-entrada {
 .pf-estado-chip {
   position: absolute;
   right: 0;
-  top: 50%;
+  top: calc(var(--mp-sobre-h) + var(--mp-tit-lh) / 2);
   transform: translateY(-50%);
   display: inline-flex;
   align-items: center;
@@ -947,12 +952,39 @@ select.pf-entrada {
 }
 .pf-plegable .pf-t-cab {
   flex-wrap: nowrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 12px;
+
+  > :first-child {
+    margin-right: auto;
+  }
+}
+.pf-plegar {
+  flex: none;
 }
 .pf-plegar .mp-i {
   transition: transform 0.2s;
 }
+// En la vista previa el botón va arriba a la derecha, porque la leyenda baja de renglón en el celular
+.pf-previa.pf-plegable {
+  position: relative;
+
+  .pf-previa-cab {
+    padding-right: 56px;
+  }
+  .pf-plegar {
+    position: absolute;
+    top: 26px;
+    right: 26px;
+  }
+}
 .pf-plegada {
-  .pf-t-cab {
+  > :not(:first-child) {
+    display: none;
+  }
+  .pf-t-cab,
+  .pf-previa-cab {
     margin-bottom: 0;
   }
   .pf-plegar .mp-i {

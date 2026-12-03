@@ -38,6 +38,7 @@ export const Cinevision: GlobalConfig = {
     {
       name: 'precios',
       type: 'array',
+      labels: { singular: 'Precio', plural: 'Precios' },
       admin: {
         description:
           'Con listas de precios cargadas en Cinevisión → Listas de precios, la página muestra esas en lugar de estas.',
@@ -50,6 +51,7 @@ export const Cinevision: GlobalConfig = {
     {
       name: 'promociones',
       type: 'array',
+      labels: { singular: 'Promoción', plural: 'Promociones' },
       fields: [
         { name: 'titulo', label: 'Título', type: 'text', required: true },
         { name: 'detalle', type: 'textarea' },

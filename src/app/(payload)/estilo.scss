@@ -51,9 +51,32 @@ html[data-theme='dark'] {
   --btn-padding-inline-start: 14px;
   --btn-padding-inline-end: 14px;
 }
-// Botón con menú (Publicar con la flecha al lado): las dos mitades siguen siendo una píldora
-.btn--withPopup .popup-button {
-  border-radius: 0 999px 999px 0;
+// Botón con menú (Publicar con la flecha al lado): una sola píldora negra, con una línea fina entre el
+// texto y la flecha
+.btn--withPopup {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: 999px;
+
+  > .btn {
+    border-radius: 999px 0 0 999px;
+    --btn-padding-inline-end: 16px;
+  }
+  .popup,
+  .popup__trigger-wrap {
+    display: flex;
+    align-self: stretch;
+    height: auto;
+  }
+  .popup-button {
+    display: grid;
+    place-content: center;
+    width: 40px;
+    height: auto;
+    padding: 0 4px 0 0;
+    border-radius: 0 999px 999px 0;
+    border-left: 1px solid color-mix(in srgb, var(--mp-sobre-negro) 25%, transparent);
+  }
 }
 
 /* Campos: píldoras con borde fino, etiqueta gris arriba */
@@ -88,6 +111,8 @@ html[data-theme='dark'] {
   }
   .rs__control {
     padding: 0 10px 0 14px;
+    // Con un valor largo la cruz y la flecha quedan en el mismo renglón: el texto se corta
+    flex-wrap: nowrap;
 
     .rs__value-container {
       padding-block: 0;
@@ -135,8 +160,25 @@ html[data-theme='dark'] {
   box-shadow: var(--mp-sombra);
 }
 
-// El texto con formato (las notas): la caja también redondeada
-.rich-text-lexical .editor-container,
+// El texto con formato (el cuerpo de las notas y las páginas): una caja como los demás campos, con la misma
+// letra del panel (Payload la trae con letra de imprenta y sin borde)
+.rich-text-lexical .editor-container {
+  min-height: 120px;
+  padding: 4px 20px;
+  border: 1px solid var(--mp-linea);
+  border-radius: 22px;
+  background: var(--mp-sup);
+  font-family: var(--font-body);
+  letter-spacing: normal;
+  transition: border-color 0.2s;
+
+  &:hover {
+    border-color: var(--theme-elevation-300);
+  }
+  &:focus-within {
+    border-color: var(--mp-tinta);
+  }
+}
 .rich-text-lexical .lexical-editor {
   border-radius: 22px;
 }
@@ -164,6 +206,22 @@ html[data-theme='dark'] {
   border-radius: 22px;
 }
 
+/* Los tres puntos (Crear, Duplicar, Eliminar): un botón redondo con borde, como los del encabezado */
+.doc-controls__dots {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--mp-linea);
+  background: var(--mp-sup);
+  display: grid;
+  place-content: center;
+}
+
+/* Fichas sin versiones (equipo, anuncios, ajustes...): la pestaña "Editar" sola no lleva a ningún lado */
+.doc-tabs:not(:has(.doc-tab + .doc-tab)) {
+  display: none;
+}
+
 /* Fichas: la barra de guardar va sobre el fondo gris, sin franja blanca (al bajar, un velo del mismo gris) */
 .doc-controls::before {
   background:
@@ -179,34 +237,105 @@ html[data-theme='dark'] {
 @media (max-width: 1024px) {
   .doc-controls__controls-wrapper {
     height: var(--app-header-height);
+    // Los tres puntos al lado de Publicar, no en la otra punta
+    justify-content: flex-start;
+    gap: 8px;
+    // Sin la franja blanca de Payload: va sobre el velo gris de la barra
+    background: transparent;
+  }
+  // Sin el degradé blanco que Payload pone a la derecha de los botones por si no entran
+  .doc-controls__controls::after {
+    display: none;
+  }
+  // La fila de Estado y fechas se desliza de costado: se esfuma en el gris del fondo en vez de cortarse
+  .doc-controls__meta::after {
+    background: linear-gradient(to right, transparent, var(--mp-fondo));
+    width: 32px;
+  }
+  // Ajustes, Portada y las demás páginas sueltas no tienen estado ni fechas: sin esa fila vacía
+  .doc-controls__content:has(.doc-controls__meta:empty) {
+    display: none;
+  }
+  // Payload pone un degradé blanco a la derecha de Editar / Versiones por si no entran: con la píldora
+  // entran, y el degradé quedaba como un recuadro blanco sobre el gris
+  .doc-tabs::after {
+    display: none;
   }
 }
-/* Celular: los tres puntos (Crear otra, Duplicar, Eliminar) suben a la fila de "Estado", que se va al
-   bajar. Así al bajar quedan solo Guardar borrador y Publicar, y nada queda debajo de la hamburguesa */
+/* Celular: Guardar borrador, Publicar y los tres puntos (Crear, Duplicar, Eliminar) en una sola fila. Al
+   bajar la fila queda arriba, a la altura de la hamburguesa, así que deja libre su lugar; con el menú
+   abierto la hamburguesa ya está fuera del contenido y la fila usa todo el ancho */
 @media (max-width: 760px) {
   .doc-controls__controls-wrapper {
     position: static;
     transform: none;
+    padding-right: calc(var(--gutter-h) + 44px + 8px);
+    transition: padding-right 0.45s var(--mp-curva);
+    // En el celular la fila queda sola arriba al bajar: lleva el mismo gris del fondo para tapar lo de abajo
+    background:
+      radial-gradient(1100px 680px at 22% -8%, var(--mp-fondo-luz), transparent 72%),
+      var(--mp-fondo);
+    background-attachment: fixed;
   }
-  .doc-controls__content {
-    width: calc(100% - 52px);
+  html[data-menu-cajon] .doc-controls__controls-wrapper {
+    padding-right: var(--gutter-h);
   }
-  .doc-controls__meta::after {
-    display: none;
+  // Los botones se achican juntos si no entran, sin el degradé blanco que Payload pone a la derecha por si
+  // no entran (tapaba "Publicar cambios")
+  .doc-controls__controls {
+    flex: 0 1 auto;
+    min-width: 0;
+    gap: 8px;
+    overflow: visible;
+
+    &::after {
+      display: none;
+    }
+    > * {
+      display: flex;
+      flex: 0 1 auto;
+      min-width: 0;
+    }
+    .btn {
+      min-width: 0;
+      margin: 0;
+      --btn-padding-inline-start: 12px;
+      --btn-padding-inline-end: 12px;
+      font-size: 13px;
+    }
+    .btn__label {
+      white-space: nowrap;
+    }
+  }
+  // Cuando Publicar trae la flecha (programar la publicación) no entra todo: "Guardar borrador" pasa a
+  // decir "Borrador"
+  .doc-controls__controls:has(.btn--withPopup) .save-draft .btn__label {
+    font-size: 0;
+
+    &::before {
+      content: 'Borrador';
+      font-size: 13px;
+    }
+  }
+  .btn--withPopup .popup-button {
+    width: 34px;
+  }
+  // Con el menú abierto no entran enteros: el texto se corta con puntos suspensivos
+  html[data-menu-cajon] .doc-controls__controls .btn__label {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
   .doc-controls__popup {
-    position: absolute;
-    top: 10px;
-    right: var(--gutter-h);
+    flex: none;
+    align-self: center;
   }
-  .doc-controls__dots {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    border: 1px solid var(--mp-linea);
-    background: var(--mp-sup);
-    display: grid;
-    place-content: center;
+  // El menú de los tres puntos: del ancho de sus opciones, pegado a los puntos
+  .popup__content:has(#action-duplicate, #action-delete) {
+    min-width: 0;
+    width: max-content;
+    max-width: calc(100vw - 2 * var(--gutter-h));
+    border-radius: 20px;
+    box-shadow: var(--mp-sombra);
   }
 }
 .doc-controls__content {
@@ -220,9 +349,16 @@ html[data-theme='dark'] {
 /* Listas: "Crear" a la derecha del título, negro como la acción principal del boceto */
 .list-header__title-and-actions {
   flex: 1;
+  align-items: center;
 }
+// "Crear" va centrado con el título sin hacer más alto el encabezado: así el título queda pegado a la
+// línea gris de arriba, como en Funciones, y la flecha a su altura
 .list-header__title-actions {
-  margin-left: auto;
+  margin: 0 0 0 auto;
+  align-self: flex-start;
+  align-items: center;
+  // Centrado con el primer renglón del título, aunque el título ocupe dos
+  margin-block: calc((var(--mp-tit-lh) - var(--mp-cab-btn)) / 2);
 }
 .list-create-new-doc__create-new-button.btn--style-pill {
   --bg-color: var(--mp-negro);
@@ -240,6 +376,73 @@ html[data-theme='dark'] {
   &:hover:not(.btn--disabled) {
     border: 0;
   }
+}
+
+// Los otros botones al lado de "Crear" (Subida en lotes en Imágenes): del mismo alto, con borde
+.list-header__title-actions .btn--style-pill:not(.list-create-new-doc__create-new-button) {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 22px;
+  font-size: 15px;
+  font-weight: 500;
+}
+@media (max-width: 760px) {
+  // Si no entran al lado del título bajan a un renglón propio, alineados con el título (con un solo
+  // elemento en el renglón, "space-between" lo deja a la izquierda)
+  .list-header__title-and-actions {
+    flex-wrap: wrap;
+    justify-content: space-between;
+    row-gap: 12px;
+  }
+  .list-header__title-actions {
+    margin-left: 0;
+  }
+  .list-header__title-actions:has(> :nth-child(2)) {
+    flex-basis: 100%;
+    margin-block: 0;
+  }
+  // La barra de "Seleccionados" de abajo: no aparece hasta que se marca una fila, y entonces flota como
+  // una tarjeta en vez de una franja blanca pegada al borde
+  .collection-list__list-selection:has(
+    > .collection-list__list-selection-actions:only-child:empty
+  ) {
+    display: none;
+  }
+  .collection-list__list-selection {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    width: auto;
+    padding: 10px 16px;
+    border-radius: 22px;
+    background: var(--mp-sup);
+    box-shadow: var(--mp-sombra);
+  }
+}
+
+// Una lista sin nada (Redirecciones al principio): el aviso en una tarjeta, como la tabla
+.collection-list .no-results {
+  padding: 32px;
+  border-radius: 28px;
+  background: var(--mp-sup);
+  box-shadow: var(--ee-sombra);
+
+  h3 {
+    margin: 0 0 6px;
+    font-weight: 500;
+  }
+  p {
+    margin: 0 0 20px;
+    color: var(--mp-meta);
+  }
+}
+
+// Los campos de código (los "Datos" de un mensaje): la caja también redondeada
+.json-field .code-editor,
+.code-field .code-editor {
+  border-radius: 22px;
+  overflow: hidden;
 }
 
 /* Listas: buscador redondo, Columnas y Filtros como píldoras y la tabla en una tarjeta blanca */
