@@ -11,8 +11,9 @@ import { payload } from './index'
 const publico = { overrideAccess: false } as const
 
 /**
- * El carrusel, los precios y "Cómo llegar" que carga la radio en Cinevisión. Los precios salen de las
- * listas del módulo de entradas cuando hay alguna cargada; si no, del texto de la ficha.
+ * El carrusel, los precios y "Cómo llegar" que carga la radio en Cinevisión. Los precios salen de los
+ * tipos de entrada del módulo cuando hay alguno en venta; si no, del texto de la ficha. Una promo lleva
+ * sus días: "Miércoles · 2D (Mié)".
  */
 export const obtenerCinevision = unstable_cache(
   async () => {
@@ -27,7 +28,10 @@ export const obtenerCinevision = unstable_cache(
         .map((s) => ({ web: aImagen(s.imagenWeb), movil: aImagen(s.imagenMovil), alt: s.alt, link: s.link ?? '' }))
         .filter((s): s is DiapositivaCine => Boolean(s.web && s.movil)),
       precios: numeros.length
-        ? numeros.map(({ concepto, precio }) => ({ concepto, precio: formatoPesos(precio) }))
+        ? numeros.map(({ concepto, precio, dias }) => ({
+            concepto: dias ? `${concepto} (${dias})` : concepto,
+            precio: formatoPesos(precio),
+          }))
         : (c.precios ?? []).map(({ concepto, precio }) => ({ concepto, precio })),
       promociones: (c.promociones ?? []).map(({ titulo, detalle }) => ({ titulo, detalle: detalle ?? '' })),
       comoSeCompran: c.comoSeCompran ?? '',

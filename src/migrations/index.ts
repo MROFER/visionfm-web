@@ -34,6 +34,7 @@ import * as migration_20261203_171923_entradas_ordenes from './20261203_171923_e
 import * as migration_20261203_193126_entradas_emitidas from './20261203_193126_entradas_emitidas';
 import * as migration_20261203_214818_cine_unico from './20261203_214818_cine_unico';
 import * as migration_20261204_014625_historial_avisos from './20261204_014625_historial_avisos';
+import * as migration_20261204_170436_precio_en_tipo from './20261204_170436_precio_en_tipo';
 
 export const migrations = [
   {
@@ -214,6 +215,11 @@ export const migrations = [
   {
     up: migration_20261204_014625_historial_avisos.up,
     down: migration_20261204_014625_historial_avisos.down,
-    name: '20261204_014625_historial_avisos'
+    name: '20261204_014625_historial_avisos',
+  },
+  {
+    up: migration_20261204_170436_precio_en_tipo.up,
+    down: migration_20261204_170436_precio_en_tipo.down,
+    name: '20261204_170436_precio_en_tipo'
   },
 ];

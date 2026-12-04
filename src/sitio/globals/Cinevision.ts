@@ -41,7 +41,7 @@ export const Cinevision: GlobalConfig = {
       labels: { singular: 'Precio', plural: 'Precios' },
       admin: {
         description:
-          'Con listas de precios cargadas en Cinevisión → Listas de precios, la página muestra esas en lugar de estas.',
+          'Con tipos de entrada cargados en Cinevisión → Tipos de entrada, la página muestra esos precios en lugar de estos.',
       },
       fields: [
         { name: 'concepto', type: 'text', required: true },

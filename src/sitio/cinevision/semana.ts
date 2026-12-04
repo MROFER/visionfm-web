@@ -56,9 +56,8 @@ export type FuncionACopiar = {
   fechaHora: string
   idioma: string
   formato: string
-  /** Del módulo de entradas: la copia va a la misma sala y con la misma lista de precios */
+  /** Del módulo de entradas: la copia va a la misma sala */
   sala?: number | string | null
-  listaPrecios?: number | string | null
 }
 
 const clave = (f: Pick<FuncionACopiar, 'pelicula' | 'fechaHora'>) =>
