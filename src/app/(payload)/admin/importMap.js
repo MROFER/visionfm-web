@@ -36,7 +36,9 @@ import { ReenviarInvitacion as ReenviarInvitacion_513e173976849075225103fcb47a4c
 import { GuardarCuenta as GuardarCuenta_578336ce1d49882ca028017cd28f1780 } from '@/base/admin/acciones/Acciones'
 import { EditorPlano as EditorPlano_14058d8fc17fb6fee12335dce8d64b35 } from '@mrofer/entradas-cine/cliente'
 import { VersionesPlano as VersionesPlano_a466c89c3a89c7acfce0e78eced96d86 } from '@mrofer/entradas-cine/servidor'
-import { FilaPrecio as FilaPrecio_14058d8fc17fb6fee12335dce8d64b35 } from '@mrofer/entradas-cine/cliente'
+import { CeldaPrecio as CeldaPrecio_14058d8fc17fb6fee12335dce8d64b35 } from '@mrofer/entradas-cine/cliente'
+import { CeldaDias as CeldaDias_14058d8fc17fb6fee12335dce8d64b35 } from '@mrofer/entradas-cine/cliente'
+import { DiasDeVenta as DiasDeVenta_14058d8fc17fb6fee12335dce8d64b35 } from '@mrofer/entradas-cine/cliente'
 import { EstadoDeLaVenta as EstadoDeLaVenta_a466c89c3a89c7acfce0e78eced96d86 } from '@mrofer/entradas-cine/servidor'
 import { Menu as Menu_ad3d4ea72f0f01a8aacbddd3aaec8f0d } from '@/sitio/admin/panel/Menu'
 import { Icono as Icono_8538064caaf122a8936d7a1bebceba12 } from '@/sitio/admin/Marca'
@@ -87,7 +89,9 @@ export const importMap = {
   "@/base/admin/acciones/Acciones#GuardarCuenta": GuardarCuenta_578336ce1d49882ca028017cd28f1780,
   "@mrofer/entradas-cine/cliente#EditorPlano": EditorPlano_14058d8fc17fb6fee12335dce8d64b35,
   "@mrofer/entradas-cine/servidor#VersionesPlano": VersionesPlano_a466c89c3a89c7acfce0e78eced96d86,
-  "@mrofer/entradas-cine/cliente#FilaPrecio": FilaPrecio_14058d8fc17fb6fee12335dce8d64b35,
+  "@mrofer/entradas-cine/cliente#CeldaPrecio": CeldaPrecio_14058d8fc17fb6fee12335dce8d64b35,
+  "@mrofer/entradas-cine/cliente#CeldaDias": CeldaDias_14058d8fc17fb6fee12335dce8d64b35,
+  "@mrofer/entradas-cine/cliente#DiasDeVenta": DiasDeVenta_14058d8fc17fb6fee12335dce8d64b35,
   "@mrofer/entradas-cine/servidor#EstadoDeLaVenta": EstadoDeLaVenta_a466c89c3a89c7acfce0e78eced96d86,
   "@/sitio/admin/panel/Menu#Menu": Menu_ad3d4ea72f0f01a8aacbddd3aaec8f0d,
   "@/sitio/admin/Marca#Icono": Icono_8538064caaf122a8936d7a1bebceba12,

@@ -87,11 +87,6 @@ beforeAll(async () => {
 afterAll(async () => {
   await payload.delete({ collection: 'funciones', where: { pelicula: { equals: pelicula.id } } })
   await payload.delete({ collection: 'peliculas', id: pelicula.id })
-  await payload.delete({ collection: 'listasPrecios', where: { nombre: { like: 'Copia ' } } })
-  await payload.delete({
-    collection: 'tiposEntrada',
-    where: { nombre: { equals: 'Copia general' } },
-  })
 })
 
 describe('copiar semana anterior', () => {
@@ -118,45 +113,5 @@ describe('copiar semana anterior', () => {
 
   it('pide la semana como fecha', async () => {
     expect((await copiar(cine, 'marzo')).status).toBe(400)
-  })
-})
-
-describe('copiar semana anterior con el módulo de entradas', () => {
-  const ORIGEN = '2027-04-05'
-  const DESTINO = '2027-04-12'
-
-  it('la copia lleva la misma lista de precios, si sigue en uso', async () => {
-    const tipo = await payload.create({
-      collection: 'tiposEntrada',
-      data: { nombre: 'Copia general', butacas: 1 },
-    })
-    const lista = (nombre: string) =>
-      payload.create({
-        collection: 'listasPrecios',
-        data: { nombre, formatos: ['2d'], precios: [{ tipo: tipo.id, precio: 300 }] },
-      })
-    const a = await lista('Copia A')
-    const b = await lista('Copia B')
-    await payload.create({
-      collection: 'funciones',
-      data: {
-        pelicula: pelicula.id,
-        fechaHora: `${ORIGEN}T19:00:00-03:00`,
-        idioma: 'subtitulada',
-        formato: '2d',
-        listaPrecios: b.id,
-      },
-    })
-    await copiar(cine, DESTINO)
-    expect((await funcionesDe(DESTINO)).map((f) => f.listaPrecios)).toEqual([b.id])
-
-    // Con B fuera de uso, la copia va sin ella y elige sola la única que queda
-    await payload.update({ collection: 'listasPrecios', id: b.id, data: { enUso: false } })
-    await payload.delete({
-      collection: 'funciones',
-      where: { fechaHora: { greater_than_equal: rangoSemana(DESTINO).desde } },
-    })
-    await copiar(cine, DESTINO)
-    expect((await funcionesDe(DESTINO)).map((f) => f.listaPrecios)).toEqual([a.id])
   })
 })

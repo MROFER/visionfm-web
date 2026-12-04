@@ -27,18 +27,17 @@ async function funcionesDeLaSemana(payload: Payload, lunes: string, req?: Payloa
     idioma: f.idioma,
     formato: f.formato,
     sala: f.sala == null ? null : idDe(f.sala),
-    listaPrecios: f.listaPrecios == null ? null : idDe(f.listaPrecios),
   })) satisfies FuncionACopiar[]
 }
 
 /**
- * Las salas y listas de precios en uso. La copia lleva la misma sala y la misma lista que la función
- * original solo si siguen en uso; si no, va sin ellas y se elige sola, como una función nueva.
+ * Las salas en uso. La copia lleva la misma sala que la función original solo si sigue en uso; si no,
+ * va sin sala y se elige sola, como una función nueva. El precio sale de cada tipo de entrada.
  */
-async function enUso(payload: Payload, coleccion: 'salas' | 'listasPrecios', req?: PayloadRequest) {
-  if (!payload.collections[coleccion]) return new Set<string>()
+async function salasEnUso(payload: Payload, req?: PayloadRequest) {
+  if (!payload.collections.salas) return new Set<string>()
   const { docs } = await payload.find({
-    collection: coleccion,
+    collection: 'salas',
     where: { enUso: { equals: true } },
     depth: 0,
     limit: 0,
@@ -59,16 +58,13 @@ const semanasEntre = (desde: string, a: string) =>
  */
 export async function copiarSemana(req: PayloadRequest, desde: string, a: string, veces = 1) {
   const { payload } = req
-  const [anteriores, salas, listas] = await Promise.all([
+  const [anteriores, salas] = await Promise.all([
     funcionesDeLaSemana(payload, desde, req),
-    enUso(payload, 'salas', req),
-    enUso(payload, 'listasPrecios', req),
+    salasEnUso(payload, req),
   ])
-  const origen = anteriores.map(({ sala, listaPrecios, ...f }) => ({
+  const origen = anteriores.map(({ sala, ...f }) => ({
     ...f,
     ...(sala != null && salas.has(String(sala)) && { sala: Number(sala) }),
-    ...(listaPrecios != null &&
-      listas.has(String(listaPrecios)) && { listaPrecios: Number(listaPrecios) }),
   }))
 
   let creadas = 0
@@ -86,7 +82,7 @@ export async function copiarSemana(req: PayloadRequest, desde: string, a: string
           collection: 'funciones',
           data: { ...f, pelicula: Number(f.pelicula) } as Pick<
             Funcione,
-            'pelicula' | 'fechaHora' | 'idioma' | 'formato' | 'sala' | 'listaPrecios'
+            'pelicula' | 'fechaHora' | 'idioma' | 'formato' | 'sala'
           >,
           overrideAccess: false,
           user: req.user,

@@ -32,7 +32,7 @@ Así ninguna butaca se vende dos veces, y el cine ve cuánto vendió cada funci�
 | Butacas | Numeradas. Cada sala tiene su mapa, que se dibuja en el panel y guarda sus versiones |
 | Salas y formatos | Hoy hay una sala. El cine suma salas o cambia las que tiene desde el panel. Los formatos y los idiomas pasan a ser una lista del panel, y cada sala dice qué formatos admite |
 | Hasta cuándo se vende | La web vende hasta 15 minutos antes de la función. El mostrador sigue vendiendo con la película empezada, hasta que termina |
-| Precios | Se cargan como números en pesos enteros, por tipo de entrada y lista de precios. Admiten convenios con código. Al empezar no hay cargo por servicio |
+| Precios | Se cargan como números en pesos enteros, en cada tipo de entrada y por formato (2D, 3D). Una promo es un tipo que se vende solo algunos días. Admiten convenios con código. Al empezar no hay cargo por servicio |
 | Devoluciones | Las compras web siguen la ley de arrepentimiento (Ley 20.531, que cambia el artículo 16 de la Ley 17.250 desde el 1/1/2027): se devuelven hasta que empieza la función, si no pasaron 10 días desde la compra. Las compras más viejas siguen la política del cine, de hasta 4 horas antes. Si se suspende la función, se devuelve todo |
 | Email que no llega | La boletería encuentra la compra por el número de operación de Mercado Pago o por el nombre, y reenvía la entrada |
 | Librería del QR | `qr`: es gratis, de código abierto y no tiene dependencias. Se instala recién en el PR 6 |
@@ -42,9 +42,9 @@ Así ninguna butaca se vende dos veces, y el cine ve cuánto vendió cada funci�
 ## 3. Lo que cambia en lo que ya existe
 
 - **Funciones con entradas vendidas.** Ya no cambian de hora ni de sala, y no se borran: se suspenden o se reprograman, y eso avisa a los compradores.
-- **Funciones en general.** Cada función suma su sala, su lista de precios, si vende por la web y si está suspendida. "Copiar semana anterior" también copia la sala y la lista.
+- **Funciones en general.** Cada función suma su sala, si vende por la web y si está suspendida. El precio de cada tipo sale del formato y del día de la función. "Copiar semana anterior" también copia la sala.
 - **Cartelera.** Además de la hora, el idioma y el formato, le pasa al sitio el id de cada función, para armar el link de compra.
-- **Precios de Cinevisión.** Hoy son texto ("$ 300"). Con alguna lista de precios en uso, el sitio muestra cada tipo en venta con su precio en cada lista ("General · 3D  $ 380"), aunque la venta esté apagada. Sin listas, sigue mostrando el texto de la ficha Cinevisión.
+- **Precios de Cinevisión.** Hoy son texto ("$ 300"). Con algún tipo de entrada en venta, el sitio muestra cada uno con su precio en cada formato ("General · 3D  $ 380"), y una promo con sus días, aunque la venta esté apagada. Sin tipos, sigue mostrando el texto de la ficha Cinevisión.
 - **Caché.** Las páginas de compra y la de cada entrada van sin caché y sin indexar.
 - **Aviso de pago.** Entra por una ruta pública de `/api`, porque `/admin` y `/cms-api` están detrás de Access. Esa ruta acepta solo avisos con la firma correcta.
 - **Pie del sitio.** Con la venta prendida lleva el link "Botón de arrepentimiento". Con la venta apagada no aparece.
@@ -55,8 +55,7 @@ Así ninguna butaca se vende dos veces, y el cine ve cuánto vendió cada funci�
 |---|---|
 | Cine | Nombre, dirección y sus salas |
 | Sala | Nombre, formatos que admite y el mapa con sus versiones: filas, butacas, pasillos, lugares para silla de ruedas y butacas fuera de servicio |
-| Tipo de entrada | General, Menores, Jubilados, 2x1 o los que surjan. También cuántas butacas cubre, si pide un código de convenio y por qué canal se vende |
-| Lista de precios | El precio en pesos de cada tipo de entrada. Puede haber varias, por ejemplo 2D, 3D o miércoles |
+| Tipo de entrada | General, Menores, Jubilados, 2x1, una promo de miércoles o los que surjan. Trae todo lo que la define: cuántas personas entran, su precio en pesos en cada formato (vacío, no se vende en ese formato), qué días se vende, por qué canal y si pide un código de convenio. El orden se cambia arrastrando |
 | Butaca tomada | Una fila por butaca reservada, vendida o bloqueada. Tiene un **índice único (función, butaca)** |
 | Orden | La compra: canal, comprador, renglones con el precio del momento, total, estado, pago, devolución y su copia de la película, la fecha y la sala |
 | Entrada | Una por butaca, con su código secreto, su estado (válida, usada o devuelta) y la hora en que ingresó |
@@ -152,7 +151,7 @@ Todos van a `staging` con el interruptor apagado.
 | 0 · Documentos | Este documento y los cambios en el PRD, los flujos, el esquema y el plan |
 | 1 · Base del módulo | El plugin y "Ajustes de la venta" con el interruptor apagado, las áreas y los roles nuevos, y el registro de actividad sin datos de compradores |
 | 2 · Salas | Cine, salas, el editor de mapa con versiones y los formatos por sala. Cada función elige su sala |
-| 3 · Precios | Los tipos de entrada y las listas de precios. "Copiar semana anterior" copia la sala y la lista |
+| 3 · Precios | Los tipos de entrada con su precio en cada formato y sus días. "Copiar semana anterior" copia la sala |
 | 4 · Reserva de butacas | El índice único, la reserva de 10 minutos y la ocupación |
 | 5 · Elegir butacas y pagar | Las pantallas de compra y las órdenes, con el cobrador simulado |
 | 6 · Tu compra | Las entradas, el QR, el PDF, la página "Tu compra" y el email |

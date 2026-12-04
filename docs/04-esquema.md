@@ -225,7 +225,7 @@ Acceso: área Cinevisión.
 Las funciones con `fechaHora` pasada no se consultan en el sitio. Se conservan 90 días y después se borran solas.
 Acceso: área Cinevisión; el público no ve los borradores. Vistas de panel propias: la semana (con el selector Semana / Lista), una función (datos, Publicar, Duplicar en otros días y lo que hay ese día; crear lleva a Programar funciones) y Programar funciones (`/admin/collections/funciones/programar`: varias funciones de una película de una vez y Copiar una semana, cualquier semana y repetida en las siguientes).
 
-> **Módulo de entradas.** Con el módulo instalado, cada función suma su sala, su lista de precios, si vende por la web y si está suspendida. Una función con entradas vendidas no se edita ni se borra: se suspende o se reprograma. Las colecciones del módulo (cines, salas, tipos de entrada, listas de precios, butacas tomadas, órdenes, entradas y avisos de pago) viven en su plugin y se describen en [`11-modulo-entradas.md`](11-modulo-entradas.md).
+> **Módulo de entradas.** Con el módulo instalado, cada función suma su sala, si vende por la web y si está suspendida. Una función con entradas vendidas no se edita ni se borra: se suspende o se reprograma. Las colecciones del módulo (cines, salas, tipos de entrada, butacas tomadas, órdenes, entradas y avisos de pago) viven en su plugin y se describen en [`11-modulo-entradas.md`](11-modulo-entradas.md).
 
 ## anuncios
 
@@ -303,7 +303,7 @@ Se cargan en la migración de WordPress y las crean los hooks de noticias. Acces
 `peliculaDestacada` (→ peliculas, solo publicadas con funciones de hoy a 7 días; vacía = automática: la primera de la cartelera). Acceso: área Cinevisión (Editar todo).
 
 ### cinevision
-`carrusel` (array: `imagenWeb` 2480×768 (se muestra a 1240×384 como máximo, el doble para pantallas retina), `imagenMovil` 390×240, `alt`*, `link`, `orden`), `precios` (array: `concepto`, `precio`; con el módulo de entradas y alguna lista de precios en uso, el sitio muestra esas en su lugar), `promociones` (array), `comoSeCompran` (textarea), `comoLlegar` (`direccion`, `mapaImagen`, `mapaLink`, `telefono`). Acceso: área Cinevisión.
+`carrusel` (array: `imagenWeb` 2480×768 (se muestra a 1240×384 como máximo, el doble para pantallas retina), `imagenMovil` 390×240, `alt`*, `link`, `orden`), `precios` (array: `concepto`, `precio`; con el módulo de entradas y algún tipo de entrada en venta, el sitio muestra esos precios en su lugar), `promociones` (array), `comoSeCompran` (textarea), `comoLlegar` (`direccion`, `mapaImagen`, `mapaLink`, `telefono`). Acceso: área Cinevisión.
 
 ### institucional
 `quienesSomos` (rich text), `hitos` (array: `anio`, `titulo`, `texto`), `serParte` (rich text), `tuMusica` (rich text), `publicidad` (rich text), `kitComercial` (→ archivos, PDF). Acceso: área Institucional.
