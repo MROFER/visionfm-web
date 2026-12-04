@@ -85,6 +85,7 @@ export interface Config {
     usuarios: Usuario;
     redirecciones: Redireccione;
     registroActividad: RegistroActividad;
+    historialAvisos: HistorialAviso;
     salas: Sala;
     cines: Cine;
     planosSala: PlanosSala;
@@ -119,6 +120,7 @@ export interface Config {
     usuarios: UsuariosSelect<false> | UsuariosSelect<true>;
     redirecciones: RedireccionesSelect<false> | RedireccionesSelect<true>;
     registroActividad: RegistroActividadSelect<false> | RegistroActividadSelect<true>;
+    historialAvisos: HistorialAvisosSelect<false> | HistorialAvisosSelect<true>;
     salas: SalasSelect<false> | SalasSelect<true>;
     cines: CinesSelect<false> | CinesSelect<true>;
     planosSala: PlanosSalaSelect<false> | PlanosSalaSelect<true>;
@@ -994,6 +996,25 @@ export interface RegistroActividad {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "historialAvisos".
+ */
+export interface HistorialAviso {
+  id: number;
+  usuario: number | Usuario;
+  clave: string;
+  area: 'noticias' | 'publi' | 'mensajes';
+  antes: string;
+  destacado?: string | null;
+  despues?: string | null;
+  etiqueta: string;
+  href: string;
+  fecha: string;
+  resuelto?: string | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "planosSala".
  */
 export interface PlanosSala {
@@ -1308,6 +1329,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'registroActividad';
         value: number | RegistroActividad;
+      } | null)
+    | ({
+        relationTo: 'historialAvisos';
+        value: number | HistorialAviso;
       } | null)
     | ({
         relationTo: 'salas';
@@ -1834,6 +1859,24 @@ export interface RegistroActividadSelect<T extends boolean = true> {
   despues?: T;
   ip?: T;
   dispositivo?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "historialAvisos_select".
+ */
+export interface HistorialAvisosSelect<T extends boolean = true> {
+  usuario?: T;
+  clave?: T;
+  area?: T;
+  antes?: T;
+  destacado?: T;
+  despues?: T;
+  etiqueta?: T;
+  href?: T;
+  fecha?: T;
+  resuelto?: T;
   updatedAt?: T;
   createdAt?: T;
 }

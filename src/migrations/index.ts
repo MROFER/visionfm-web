@@ -33,6 +33,7 @@ import * as migration_20261203_133800_entradas_reservas from './20261203_133800_
 import * as migration_20261203_171923_entradas_ordenes from './20261203_171923_entradas_ordenes';
 import * as migration_20261203_193126_entradas_emitidas from './20261203_193126_entradas_emitidas';
 import * as migration_20261203_214818_cine_unico from './20261203_214818_cine_unico';
+import * as migration_20261204_014625_historial_avisos from './20261204_014625_historial_avisos';
 
 export const migrations = [
   {
@@ -208,6 +209,11 @@ export const migrations = [
   {
     up: migration_20261203_214818_cine_unico.up,
     down: migration_20261203_214818_cine_unico.down,
-    name: '20261203_214818_cine_unico'
+    name: '20261203_214818_cine_unico',
+  },
+  {
+    up: migration_20261204_014625_historial_avisos.up,
+    down: migration_20261204_014625_historial_avisos.down,
+    name: '20261204_014625_historial_avisos'
   },
 ];

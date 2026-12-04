@@ -37,6 +37,7 @@ import { Icono as Icono_8538064caaf122a8936d7a1bebceba12 } from '@/sitio/admin/M
 import { Logo as Logo_8538064caaf122a8936d7a1bebceba12 } from '@/sitio/admin/Marca'
 import { Acciones as Acciones_e5bdf5177578164830264d81eba80ae1 } from '@/sitio/admin/panel/Acciones'
 import { Inicio as Inicio_b6cc8c69a583706bcbab304c6d10298e } from '@/sitio/admin/inicio/Inicio'
+import { TodosLosAvisos as TodosLosAvisos_b97d0ae6d7f28e6185f50f020862293b } from '@/sitio/admin/avisos/TodosLosAvisos'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
 
@@ -81,6 +82,7 @@ export const importMap = {
   "@/sitio/admin/Marca#Logo": Logo_8538064caaf122a8936d7a1bebceba12,
   "@/sitio/admin/panel/Acciones#Acciones": Acciones_e5bdf5177578164830264d81eba80ae1,
   "@/sitio/admin/inicio/Inicio#Inicio": Inicio_b6cc8c69a583706bcbab304c6d10298e,
+  "@/sitio/admin/avisos/TodosLosAvisos#TodosLosAvisos": TodosLosAvisos_b97d0ae6d7f28e6185f50f020862293b,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

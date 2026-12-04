@@ -56,6 +56,20 @@ Solo lectura para todos, incluido el Owner. Lo escribe un hook global `afterChan
 
 Índices: `(quien, fecha)`, `(objetivo, fecha)`, `fecha`.
 
+## historialAvisos
+
+Los avisos de la campana del panel, para la página "Todos los avisos". Los avisos se calculan con lo pendiente en el momento; esta colección guarda cada uno la primera vez que le aparece a un usuario y anota cuándo dejó de estar pendiente. Cada uno lee solo los suyos y lo escribe solo el servidor. No va al registro de actividad.
+
+| Campo | Tipo | Notas |
+|---|---|---|
+| `usuario`* | relación → `usuarios` | |
+| `clave`* | texto | qué es: `nota-12`, `anuncio-4`, `mensaje-3` |
+| `area`* | opción | noticias, publi, mensajes |
+| `antes`* / `destacado` / `despues` | texto | el texto del aviso tal como se vio |
+| `etiqueta`* / `href`* | texto | |
+| `fecha`* | fecha y hora | desde cuándo está pendiente |
+| `resuelto` | fecha y hora | vacío mientras sigue pendiente |
+
 ## medios (upload)
 
 | Campo | Tipo | Notas |

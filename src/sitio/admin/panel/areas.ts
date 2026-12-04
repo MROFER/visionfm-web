@@ -203,7 +203,7 @@ export type Ubicacion = { sobre: string; volver: string }
  */
 export function ubicar(areas: AreaMenu[], ruta: string, admin = '/admin'): Ubicacion | null {
   const limpia = ruta.replace(/\/+$/, '')
-  if (limpia === `${admin}/account`) return { sobre: 'Tu cuenta', volver: admin }
+  if (limpia === `${admin}/account` || limpia === `${admin}/avisos`) return { sobre: 'Tu cuenta', volver: admin }
   for (const a of areas) {
     for (const i of a.items) {
       if (limpia === i.href) {
