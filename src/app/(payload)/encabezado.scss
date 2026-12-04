@@ -37,10 +37,12 @@ body {
 
 // La barra de arriba (logo, campana, perfil y, en el celular, la hamburguesa) queda fija al bajar, en
 // la compu y en el celular. Lo que pasa por detrás se ve borroso, como detrás del menú abierto, y abajo
-// lo borroso se va apagando sin una línea dura. Toma el color del modo claro u oscuro
+// lo borroso se va apagando en una franja finita, sin una línea dura. Toma el color del modo claro u
+// oscuro. Un poco de aire abajo para que la etiqueta de posición (Cinevisión, Radio) no quede pegada
 .app-header {
   position: sticky;
   top: 0;
+  margin-bottom: 8px;
 }
 .app-header__bg {
   opacity: 1;
@@ -54,7 +56,7 @@ body {
   left: 0;
   right: 0;
   top: 100%;
-  height: 22px;
+  height: 6px;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
@@ -679,5 +681,30 @@ button.mp-pronto {
     right: 12px;
     width: auto;
     max-width: none;
+  }
+}
+
+/* Todos los avisos (src/sitio/admin/avisos): las mismas filas de la campana, en dos tarjetas */
+.mp-todos {
+  padding-bottom: 48px;
+}
+.mp-todos-correo {
+  margin: 14px 0 20px;
+  font-size: 14px;
+}
+.mp-todos-bloque {
+  max-width: 760px;
+  margin-bottom: 20px;
+  padding: 14px 10px;
+  border: 1px solid var(--mp-linea);
+  border-radius: 22px;
+  background: var(--mp-sup);
+
+  h2 {
+    margin: 0 0 6px;
+    padding: 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mp-meta);
   }
 }

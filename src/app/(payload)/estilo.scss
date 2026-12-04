@@ -234,7 +234,7 @@ html[data-theme='dark'] {
   content: '';
   position: absolute;
   inset: 100% 0 auto;
-  height: 22px;
+  height: 6px;
   pointer-events: none;
   background: linear-gradient(
     to bottom,
@@ -714,4 +714,20 @@ body:has(.doc-controls) .app-header::after {
 // Mi cuenta: el Guardar de arriba lo pone Payload; el que se ve es el del final
 body:has(#action-save-cuenta) .doc-controls__controls-wrapper {
   display: none;
+}
+
+/* Mi cuenta: Payload dibuja las líneas de "Configuración de Payload" 92 px más anchas que la columna. En el
+   celular estiran la página y la barra de arriba queda corta, con un hueco al lado de la hamburguesa */
+.payload-settings::before,
+.payload-settings::after {
+  width: calc(100% + var(--gutter-h) * 2);
+}
+
+/* Ventanas de Payload (Programar publicación, elegir una foto...): tapan la página entera, así que en el
+   celular la hamburguesa y el riel se esconden para no quedar encima de la cruz de cerrar */
+@media (max-width: 760px) {
+  body:has(.payload__modal-item) .mp-hamburguesa,
+  body:has(.payload__modal-item) .mp-riel {
+    display: none;
+  }
 }

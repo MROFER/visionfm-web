@@ -18,7 +18,6 @@ import {
 import { obtenerClima } from '@/sitio/datos/clima'
 import { OPEN_GRAPH, urlDelSitio } from '@/sitio/lib/compartir'
 import { marcaDeTiempo } from '@/sitio/lib/fecha'
-import { menuPrincipal } from '@/sitio/navegacion'
 import { sePuedeIndexar } from '@/sitio/seo/indexacion'
 
 import './estilos.css'
@@ -102,7 +101,6 @@ export default async function SitioLayout({ children }: { children: React.ReactN
           <div className="sticky top-0 z-40">
             <BarraSuperior telefono={ajustes.telefono} cinta={{ notas: notasCinta, clima }} />
             <Encabezado
-              menu={menuPrincipal(secciones)}
               telefono={ajustes.telefono}
               cinta={{ notas: notasCinta, clima }}
             />

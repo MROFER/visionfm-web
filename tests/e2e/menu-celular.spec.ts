@@ -1,9 +1,7 @@
 import { expect, test } from '@playwright/test'
 
-// Menú del celular: cuatro accesos directos y solo Institucional se despliega con "+".
-test('el menú del celular va directo a cada página y solo Institucional se despliega', async ({
-  page,
-}) => {
+// Menú del celular: todos van directo a su página, sin desplegar. Institucional también (4/12/2026)
+test('el menú del celular va directo a cada página, Institucional incluido', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   await page.getByRole('button', { name: 'Menú' }).click()
@@ -14,19 +12,15 @@ test('el menú del celular va directo a cada página y solo Institucional se des
     ['Programación', '/radio/programacion'],
     ['Entrevistas', '/radio/entrevistas'],
     ['Cinevisión', '/cinevision'],
+    ['Institucional', '/institucional'],
   ]) {
     await expect(menu.getByRole('link', { name: nombre, exact: true })).toHaveAttribute(
       'href',
       href,
     )
   }
-  await expect(menu.getByRole('button')).toHaveText([/Institucional/])
-
-  await menu.getByRole('button', { name: /Institucional/ }).click()
-  await expect(menu.getByRole('link', { name: 'Contacto' })).toHaveAttribute(
-    'href',
-    '/institucional/contacto',
-  )
+  await expect(menu.getByRole('button')).toHaveCount(0)
+  await expect(menu.getByRole('link', { name: 'Contacto' })).toHaveCount(0)
 
   await menu.getByRole('link', { name: 'Programación', exact: true }).click()
   await expect(page).toHaveURL(/\/radio\/programacion$/)

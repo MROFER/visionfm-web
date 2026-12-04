@@ -131,8 +131,8 @@ export function AccionesCliente({ avisos, vistosHasta, usuario, admin, api }: Pr
           )}
           <div className="mp-pop-pie">
             <span>Te avisa solo de lo que te toca según tu rol.</span>
-            <Link href={`${admin}/account`} className="mp-link" onClick={cerrar}>
-              Preferencias
+            <Link href={`${admin}/avisos`} className="mp-link" onClick={cerrar}>
+              Ver todos los avisos
             </Link>
           </div>
         </div>
@@ -158,11 +158,6 @@ export function AccionesCliente({ avisos, vistosHasta, usuario, admin, api }: Pr
             <li>
               <Link href={`${admin}/account`} onClick={cerrar}>
                 Mi cuenta <Icono nombre="chev" />
-              </Link>
-            </li>
-            <li>
-              <Link href={`${admin}/account#field-avisosEmail`} onClick={cerrar}>
-                Preferencias de avisos <Icono nombre="chev" />
               </Link>
             </li>
             <li>
