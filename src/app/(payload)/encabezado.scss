@@ -683,3 +683,28 @@ button.mp-pronto {
     max-width: none;
   }
 }
+
+/* Todos los avisos (src/sitio/admin/avisos): las mismas filas de la campana, en dos tarjetas */
+.mp-todos {
+  padding-bottom: 48px;
+}
+.mp-todos-correo {
+  margin: 14px 0 20px;
+  font-size: 14px;
+}
+.mp-todos-bloque {
+  max-width: 760px;
+  margin-bottom: 20px;
+  padding: 14px 10px;
+  border: 1px solid var(--mp-linea);
+  border-radius: 22px;
+  background: var(--mp-sup);
+
+  h2 {
+    margin: 0 0 6px;
+    padding: 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--mp-meta);
+  }
+}

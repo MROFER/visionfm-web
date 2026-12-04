@@ -28,6 +28,7 @@ import { Equipo } from './sitio/collections/Equipo'
 import { ExcepcionesGrilla } from './sitio/collections/ExcepcionesGrilla'
 import { Funciones } from './sitio/collections/Funciones'
 import { Mensajes } from './sitio/collections/Mensajes'
+import { HistorialAvisos } from './sitio/collections/HistorialAvisos'
 import { Noticias } from './sitio/collections/Noticias'
 import { FORMATOS, Peliculas } from './sitio/collections/Peliculas'
 import { Programas } from './sitio/collections/Programas'
@@ -70,6 +71,8 @@ export default buildConfig({
       // Inicio del panel: "Panel de control" del boceto (src/sitio/admin/inicio)
       views: {
         dashboard: { Component: '@/sitio/admin/inicio/Inicio#Inicio' },
+        // Todos los avisos de la campana, también los vistos y los resueltos (src/sitio/admin/avisos)
+        avisos: { Component: '@/sitio/admin/avisos/TodosLosAvisos#TodosLosAvisos', path: '/avisos' },
       },
       graphics: {
         Logo: '@/sitio/admin/Marca#Logo',
@@ -130,6 +133,7 @@ export default buildConfig({
     Usuarios,
     Redirecciones,
     RegistroActividad,
+    HistorialAvisos,
   ],
   globals: [Portada, Cinevision, PortadaCinevision, Institucional, Ajustes],
   // Sin la línea gris de la izquierda: el texto arranca donde arranca el de los demás campos
