@@ -262,5 +262,11 @@ export const Usuarios: CollectionConfig = {
       access: { create: () => false, update: () => false },
       admin: { hidden: true },
     },
+    {
+      // Mi cuenta no usa los botones de la colección: este pone Guardar cambios al final (acciones/Acciones.tsx)
+      name: 'guardarCuenta',
+      type: 'ui',
+      admin: { components: { Field: '@/base/admin/acciones/Acciones#GuardarCuenta' } },
+    },
   ],
 }

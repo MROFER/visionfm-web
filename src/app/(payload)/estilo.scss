@@ -635,6 +635,101 @@ body:has(.doc-controls) .app-header::after {
   }
 }
 
+/* Guardar, publicar y la zona de despublicar y eliminar van al final de cada pantalla (acciones/Acciones.tsx):
+   arriba quedan solo el estado y las fechas. Los tres puntos se esconden: lo que traían está abajo */
+.doc-controls__popup,
+.doc-controls__controls-wrapper:not(:has(.doc-controls__controls > :not([hidden]))) {
+  display: none;
+}
+.mp-final {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 32px;
+  padding-bottom: 48px;
+}
+.mp-final__guardar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+
+  .btn {
+    margin: 0;
+  }
+  .save-draft {
+    order: 1;
+  }
+  .mp-final__publicar {
+    order: 2;
+  }
+}
+.mp-final__guardar:empty,
+.mp-final__zona:empty {
+  display: none;
+}
+// Ya publicado no se programa: sin la flecha de "Programar publicación" y con las dos puntas redondas
+.mp-final__publicar[data-publicado] {
+  .popup-button,
+  .btn__popup,
+  .popup {
+    display: none;
+  }
+  .btn {
+    border-radius: var(--style-radius-l, 999px);
+  }
+}
+// Despublicar y eliminar: aparte, en una tarjeta con su aviso
+.mp-final__zona {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 20px;
+  padding: 16px 20px;
+  border: 1px solid var(--mp-linea);
+  border-radius: 22px;
+  background: var(--mp-sup);
+}
+.mp-final__aviso {
+  margin: 0;
+  flex: 1 1 260px;
+  color: var(--mp-meta);
+  font-size: 13px;
+}
+.mp-final__botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+
+  .btn {
+    margin: 0;
+  }
+  .mp-final__boton,
+  .popup-button-list__button {
+    display: inline-flex;
+    align-items: center;
+    width: auto;
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--mp-linea);
+    border-radius: 999px;
+    background: var(--mp-sup);
+    color: var(--theme-text);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .mp-final__boton--peligro {
+    border-color: color-mix(in srgb, var(--theme-error-500) 45%, transparent);
+    color: var(--theme-error-500);
+  }
+}
+// Mi cuenta: el Guardar de arriba lo pone Payload; el que se ve es el del final
+body:has(#action-save-cuenta) .doc-controls__controls-wrapper {
+  display: none;
+}
+
 /* Mi cuenta: Payload dibuja las líneas de "Configuración de Payload" 92 px más anchas que la columna. En el
    celular estiran la página y la barra de arriba queda corta, con un hueco al lado de la hamburguesa */
 .payload-settings::before,
