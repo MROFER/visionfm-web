@@ -9,6 +9,7 @@ import sharp from 'sharp'
 import { fileURLToPath } from 'url'
 
 import { tareaSincronizarAccess } from './base/acceso/sincronizar'
+import { accionesAlFinal } from './base/admin/acciones'
 import { sinPestanaApi } from './base/admin/sinPestanaApi'
 import { almacenamientoR2 } from './base/almacenamiento'
 import { conRevalidacion } from './base/cache'
@@ -207,10 +208,12 @@ export default buildConfig({
       cineUnico: 'Cinevisión',
     }),
     // Últimos, así alcanzan también a lo que suman los plugins: la caché, el registro de actividad
-    // y la pestaña API, que no la ve nadie (src/base/admin/sinPestanaApi.ts)
+    // y la pestaña API, que no la ve nadie (src/base/admin/sinPestanaApi.ts). Guardar y los demás botones
+    // van al final de cada pantalla (src/base/admin/acciones)
     (config) => conRevalidacion(config, mapaDeCache),
     conRegistroDeActividad,
     sinPestanaApi,
+    accionesAlFinal,
   ],
   sharp,
   telemetry: false,
