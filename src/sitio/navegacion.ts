@@ -82,23 +82,16 @@ export const enlaceWebActual = (ruta: string) =>
   MENU_WEB.find((e) => ruta === e.href || ruta.startsWith(`${e.href}/`))?.href ?? null
 
 /**
- * Menú del celular (27/11/2026): estos van directo a su página, sin desplegar. Después va Institucional,
- * el único grupo que se abre con "+". "En vivo" no hace falta: el play está en el encabezado.
+ * Menú del celular: todos van directo a su página, sin desplegar (Institucional también desde el
+ * 4/12/2026, a la página de las seis tarjetas). "En vivo" no hace falta: el play está en el encabezado.
  */
 export const DIRECTOS_CELULAR: Enlace[] = [
   { etiqueta: 'Noticias', href: '/noticias' },
   { etiqueta: 'Programación', href: '/radio/programacion' },
   { etiqueta: 'Entrevistas', href: '/radio/entrevistas' },
   { etiqueta: 'Cinevisión', href: '/cinevision' },
+  { etiqueta: 'Institucional', href: '/institucional' },
 ]
-
-/** El grupo del menú que va subrayado: sale del primer tramo de la URL. */
-export function grupoActual(ruta: string): GrupoMenu['clave'] | null {
-  const tramo = ruta.split('/')[1]
-  if (tramo === 'radio' || tramo === 'noticias' || tramo === 'cinevision' || tramo === 'institucional')
-    return tramo
-  return null
-}
 
 export const LEGALES: Enlace[] = [
   { etiqueta: 'Aviso legal', href: '/legal/aviso-legal' },

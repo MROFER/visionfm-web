@@ -40,7 +40,17 @@ function diaCorto(dia: string) {
  * Mientras no estén las pantallas de compra, "Elegir butacas" lleva a la página de la película, en el día
  * elegido. Después va a llevar al mapa de butacas de esa función.
  */
-export function CompraRapida({ peliculas }: { peliculas: PeliculaCompra[] }) {
+export function CompraRapida({
+  peliculas,
+  elegida: preelegida,
+  etiqueta: textoBoton = 'Compra rápida',
+}: {
+  peliculas: PeliculaCompra[]
+  /** En la página de una película: la ventana abre con esa película ya elegida (se puede cambiar) */
+  elegida?: string
+  /** Lo que dice el botón: "Compra rápida" en la cartelera, "Comprar entrada" en la película */
+  etiqueta?: string
+}) {
   const ventana = useRef<HTMLDialogElement>(null)
   const router = useRouter()
   const id = useId()
@@ -74,7 +84,7 @@ export function CompraRapida({ peliculas }: { peliculas: PeliculaCompra[] }) {
 
   function abrir() {
     setAhora(Date.now())
-    setSlug('')
+    setSlug(preelegida ?? '')
     setDia('')
     setFuncion('')
     ventana.current?.showModal()
@@ -112,7 +122,7 @@ export function CompraRapida({ peliculas }: { peliculas: PeliculaCompra[] }) {
         className="relative mt-[calc(min(28px,(100vw-32px)/11.5)*0.0944-2px)] flex h-[calc(min(28px,(100vw-32px)/11.5)*0.7656+4px)] cursor-pointer items-stretch border-2 border-tinta bg-blanco p-0 text-tinta before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento md:mt-[3px] md:h-11"
       >
         <span className="flex items-center pr-[7px] pl-[9px] text-[10.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase md:pr-3.5 md:pl-4 md:text-[13px] md:tracking-[0.08em]">
-          Compra rápida
+          {textoBoton}
         </span>
         <span
           aria-hidden
