@@ -409,19 +409,33 @@ body:has(.doc-controls) .app-header::after {
   font-weight: 500;
 }
 @media (max-width: 760px) {
-  // Si no entran al lado del título bajan a un renglón propio, alineados con el título (con un solo
-  // elemento en el renglón, "space-between" lo deja a la izquierda)
+  // "Crear" va siempre en el renglón del título, a la derecha: el título se achica un poco para dejarle
+  // lugar y, si igual no entra, pasa a dos renglones (Tipos de entrada, Excepciones de grilla)
   .list-header__title-and-actions {
-    flex-wrap: wrap;
-    justify-content: space-between;
+    container-type: inline-size;
+    flex-wrap: nowrap;
+    column-gap: 12px;
     row-gap: 12px;
+
+    > * {
+      --mp-tit-fs: min(clamp(36px, 4.2vw, 62px), 11cqi);
+    }
+  }
+  .list-header__title {
+    min-width: 0;
+    overflow-wrap: break-word;
   }
   .list-header__title-actions {
-    margin-left: 0;
+    flex: none;
+  }
+  // Con dos botones (Imágenes: Crear y Subida en lotes) no entran al lado: bajan a un renglón propio,
+  // alineados con el título
+  .list-header__title-and-actions:has(.list-header__title-actions > :nth-child(2)) {
+    flex-wrap: wrap;
   }
   .list-header__title-actions:has(> :nth-child(2)) {
     flex-basis: 100%;
-    margin-block: 0;
+    margin: 0;
   }
   // La barra de "Seleccionados" de abajo: no aparece hasta que se marca una fila, y entonces flota como
   // una tarjeta en vez de una franja blanca pegada al borde
