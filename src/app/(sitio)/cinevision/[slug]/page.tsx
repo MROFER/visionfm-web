@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
+import { CompraRapida } from '@/sitio/componentes/cine/CompraRapida'
 import { FuncionesDias } from '@/sitio/componentes/cine/FuncionesDias'
 import { Precios } from '@/sitio/componentes/cine/Precios'
 import { Trailer } from '@/sitio/componentes/cine/Trailer'
@@ -105,15 +106,25 @@ export default async function Pelicula({ params }: Parametros) {
 
       <div className="contenedor flex flex-col gap-7 pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-12 lg:gap-y-14 lg:pt-12">
         <section id="funciones" aria-labelledby="titulo-funciones" className="flex scroll-mt-4 flex-col gap-4 lg:col-start-2 lg:row-start-1">
-          <div className="flex items-baseline justify-between gap-4 border-b-[3px] border-tinta pb-2 lg:pb-2.5">
+          {/* Como CARTELERA: a la derecha, Comprar entrada abre la Compra rápida con esta película ya elegida,
+              y la fecha va chica debajo del botón. Sin la línea gruesa de abajo (4/12/2026) */}
+          <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pb-2 lg:pb-2.5">
             <h2 id="titulo-funciones" className="m-0 font-titulos text-[26px] leading-none font-extrabold lg:text-[32px]">
               Funciones
             </h2>
-            {rango && (
-              <span className="text-[11px] font-extrabold lg:text-xs lg:tracking-[0.1em] lg:text-meta lg:uppercase">
-                <span className="hidden lg:inline">Del </span>
-                {rango}
-              </span>
+            {funciones.length > 0 && (
+              <div className="ml-auto flex flex-col items-end text-right">
+                <CompraRapida
+                  peliculas={cartelera.map((p) => ({ slug: p.slug, titulo: p.titulo, funciones: p.funciones }))}
+                  elegida={pelicula.slug}
+                  etiqueta="Comprar entrada"
+                />
+                {rango && (
+                  <span className="mt-1.5 text-xs font-medium tracking-[0.01em] text-meta md:mt-2 md:text-sm">
+                    Del {rango}
+                  </span>
+                )}
+              </div>
             )}
           </div>
           <div className="-mt-4">
