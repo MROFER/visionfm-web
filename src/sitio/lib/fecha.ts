@@ -21,6 +21,12 @@ export function fechaCorta(iso: string) {
   return `${p.day} ${p.month.replace('.', '')}`
 }
 
+/** "11 oct. 2026": la fecha de las entrevistas en el Inicio del celular. */
+export function fechaCortaConAnio(iso: string) {
+  const p = partes(new Date(iso), { day: 'numeric', month: 'short', year: 'numeric' })
+  return `${p.day} ${p.month.replace('.', '')}. ${p.year}`
+}
+
 /** "11 de octubre" */
 export function fechaDia(iso: string) {
   const p = partes(new Date(iso), { day: 'numeric', month: 'long' })

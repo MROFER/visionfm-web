@@ -3,6 +3,7 @@ import Link from 'next/link'
 import type { TarjetaNota as Nota } from '../../datos/formas'
 import { fechaCorta, fechaDia } from '../../lib/fecha'
 import { Foto } from './Foto'
+import { IconoCalendarioFino } from './iconos'
 
 const Seccion = ({ nota, chica }: { nota: Nota; chica?: boolean }) =>
   nota.seccion ? (
@@ -13,55 +14,74 @@ const Seccion = ({ nota, chica }: { nota: Nota; chica?: boolean }) =>
     </span>
   ) : null
 
+/**
+ * Toda la nota es un solo enlace, del tamaño justo de la foto y el texto: en el celular el toque marca las
+ * dos cosas juntas (el titular en naranja y la foto un poco más clara), y lo que queda entre una nota y la
+ * otra no abre nada (boceto del Inicio, 8/12/2026).
+ */
+const enlaceNota = 'group block no-underline [-webkit-tap-highlight-color:transparent]'
+const tituloNota = 'group-hover:text-acento-hover group-active:text-acento'
+const fotoNota = 'transition-opacity duration-150 group-active:opacity-85'
+
 /** Nota destacada: foto grande arriba, sección, titular y fecha. */
 export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boolean }) {
   return (
-    <article className="flex flex-col gap-2.5 lg:gap-3">
-      <Link href={nota.href} aria-hidden tabIndex={-1} className="block lg:flex lg:flex-1">
+    <article className="lg:flex lg:flex-col">
+      <Link href={nota.href} className={`${enlaceNota} flex flex-col gap-2.5 lg:flex-1 lg:gap-3`}>
         <Foto
           imagen={nota.foto}
           sizes="(min-width: 1024px) 600px, 100vw"
           prioridad={prioridad}
-          className="aspect-[16/10] h-auto max-h-[420px] w-full lg:max-h-none lg:min-h-80 lg:flex-1"
+          className={`${fotoNota} aspect-[21/9] h-auto w-full rounded-[4px] lg:aspect-auto lg:min-h-80 lg:flex-1 lg:rounded-none`}
         />
+        <span className="mt-0.5 flex flex-col gap-[5px] lg:mt-0 lg:gap-3">
+          <Seccion nota={nota} />
+          <h3
+            className={`${tituloNota} m-0 font-titulos text-2xl leading-[1.15] font-extrabold tracking-[-0.015em] lg:text-4xl lg:leading-[1.08] lg:font-bold lg:tracking-normal`}
+          >
+            {nota.titulo}
+          </h3>
+          {nota.fecha && (
+            <span className="mt-[3px] flex items-center gap-1 text-[11px] text-meta lg:mt-0 lg:text-[13px]">
+              <IconoCalendarioFino className="lg:hidden" />
+              {fechaDia(nota.fecha)}
+            </span>
+          )}
+        </span>
       </Link>
-      <Seccion nota={nota} />
-      <h3 className="m-0 font-titulos text-[28px] leading-[1.1] font-bold lg:text-4xl lg:leading-[1.08]">
-        <Link href={nota.href} className="no-underline hover:text-acento-hover">
-          {nota.titulo}
-        </Link>
-      </h3>
-      {nota.fecha && (
-        <span className="text-xs text-meta lg:text-[13px]">{fechaDia(nota.fecha)}</span>
-      )}
     </article>
   )
 }
 
 /**
- * Nota chica. En web, foto arriba; en el celular, fila con la foto a la derecha en 128×96 (4:3), igual que
- * en la sección Noticias (8/11/2026).
+ * Nota chica. En web, foto arriba. En el celular, fila con el texto a la izquierda (7/12 del ancho) y la
+ * foto a la derecha (5/12), tan alta como el texto (boceto del Inicio, 8/12/2026).
  */
 export function NotaChica({ nota }: { nota: Nota }) {
   return (
-    <article className="flex gap-3.5 border-b border-linea py-4 lg:flex-col-reverse lg:justify-end lg:gap-2.5 lg:border-0 lg:py-0">
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 lg:flex-none lg:gap-2.5">
-        <Seccion nota={nota} chica />
-        <h3 className="m-0 font-titulos text-[19px] leading-[1.22] font-semibold lg:text-[22px] lg:leading-[1.2]">
-          <Link href={nota.href} className="no-underline hover:text-acento-hover">
-            {nota.titulo}
-          </Link>
-        </h3>
-        {nota.fecha && (
-          <span className="text-xs text-meta lg:text-[13px]">{fechaCorta(nota.fecha)}</span>
-        )}
-      </div>
-      <Link href={nota.href} aria-hidden tabIndex={-1} className="block shrink-0">
-        <Foto
-          imagen={nota.foto}
-          sizes="(min-width: 1024px) 280px, 128px"
-          className="h-24 w-32 lg:h-40 lg:w-full"
-        />
+    <article className="border-b border-linea py-3.5 last:border-b-0 last:pb-1 lg:border-0 lg:py-0 lg:last:pb-0">
+      <Link
+        href={nota.href}
+        className={`${enlaceNota} grid grid-cols-[7fr_5fr] gap-4 lg:flex lg:flex-col-reverse lg:justify-end lg:gap-2.5`}
+      >
+        <span className="flex min-w-0 flex-col justify-between gap-1.5 lg:justify-start lg:gap-2.5">
+          <span className="flex flex-col gap-[5px] lg:gap-2.5">
+            <Seccion nota={nota} chica />
+            <h3
+              className={`${tituloNota} m-0 font-titulos text-[15px] leading-[1.25] font-bold text-pretty lg:text-[22px] lg:leading-[1.2] lg:font-semibold`}
+            >
+              {nota.titulo}
+            </h3>
+          </span>
+          {nota.fecha && <span className="text-[11px] text-meta lg:text-[13px]">{fechaCorta(nota.fecha)}</span>}
+        </span>
+        <span className="relative block min-h-[86px] lg:static lg:min-h-0">
+          <Foto
+            imagen={nota.foto}
+            sizes="(min-width: 1024px) 280px, 42vw"
+            className={`${fotoNota} absolute inset-0 h-full w-full rounded-[4px] lg:static lg:h-40 lg:rounded-none`}
+          />
+        </span>
       </Link>
     </article>
   )
