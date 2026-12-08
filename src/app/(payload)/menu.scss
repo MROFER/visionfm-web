@@ -83,6 +83,17 @@
   }
 }
 
+/* Compu: el menú arranca debajo de la barra de arriba. Al bajar dentro del menú expandido, sus botones
+   se cortan ahí y no pasan por encima del logo */
+@media (min-width: 761px) {
+  .mp-riel {
+    top: var(--app-header-height);
+    margin-top: var(--app-header-height);
+    height: calc(100vh - var(--app-header-height));
+    padding-top: 8px;
+  }
+}
+
 .mp-lista {
   list-style: none;
   margin: auto 0;
