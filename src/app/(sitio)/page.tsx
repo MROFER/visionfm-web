@@ -46,9 +46,14 @@ export default async function Inicio() {
       <div id="despues-del-hero" className="contenedor hidden py-8 md:block">
         <Publicidad ubicacion="inicio" aviso={ajustes.avisoPropio} />
       </div>
-      <NoticiasInicio destacada={noticias.destacada} resto={noticias.resto} secciones={secciones} />
+      <NoticiasInicio
+        destacada={noticias.destacada}
+        resto={noticias.resto}
+        secciones={secciones}
+        whatsapp={ajustes.whatsapp}
+      />
       <div className="contenedor py-7 md:py-12">
-        <Publicidad ubicacion="inicio-noticias" aviso={ajustes.avisoPropio} />
+        <Publicidad ubicacion="inicio-noticias" aviso={ajustes.avisoPropio} anchoCelular />
       </div>
       <CinevisionInicio
         cartelera={cartelera}
@@ -56,11 +61,11 @@ export default async function Inicio() {
         direccion={ajustes.direccion}
       />
       <div className="contenedor py-7 md:py-12">
-        <Publicidad ubicacion="inicio-cine" aviso={ajustes.avisoPropio} />
+        <Publicidad ubicacion="inicio-cine" aviso={ajustes.avisoPropio} anchoCelular />
       </div>
       <EntrevistasInicio entrevistas={entrevistas} />
       <div className="contenedor py-7 md:py-12">
-        <Publicidad ubicacion="inicio-participa" aviso={ajustes.avisoPropio} />
+        <Publicidad ubicacion="inicio-participa" aviso={ajustes.avisoPropio} anchoCelular />
       </div>
       <div className="contenedor mt-2 mb-8 lg:mt-12 lg:mb-20">
         <Participa whatsapp={ajustes.whatsapp} />

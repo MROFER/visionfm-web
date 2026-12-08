@@ -137,3 +137,40 @@ export const IconoVolumenMas = ({ tamano = 20, className }: Props) => (
     <path d="M19 6a8 8 0 0 1 0 12" />
   </svg>
 )
+
+/** Flecha gruesa de los botones naranjas del Inicio en el celular ("Ver todas las noticias →"). */
+export const IconoFlecha = ({ tamano = 16, className }: Props) => (
+  <svg {...base(tamano)} className={className} fill="none" stroke="currentColor" strokeWidth={3.4} strokeLinecap="square">
+    <path d="M5 12h14M13 6l6 6-6 6" />
+  </svg>
+)
+
+export const IconoChevron = ({ tamano = 18, className }: Props) => (
+  <svg {...base(tamano)} className={className} fill="none" stroke="currentColor" strokeWidth={2.2}>
+    <path d="M9 6l6 6-6 6" />
+  </svg>
+)
+
+/** Micrófono: duración de las entrevistas y botón "Escuchá de nuevo todas las entrevistas". */
+export const IconoMicrofono = ({ tamano = 16, className }: Props) => (
+  <svg {...base(tamano)} className={className} fill="none" stroke="currentColor" strokeWidth={2}>
+    <rect x="9" y="3" width="6" height="11" rx="3" />
+    <path d="M5 11a7 7 0 0 0 14 0M12 18v3" />
+  </svg>
+)
+
+/** Calendario de líneas finas: la fecha de la nota principal del Inicio. */
+export const IconoCalendarioFino = ({ tamano = 12, className }: Props) => (
+  <svg {...base(tamano)} className={className} fill="none" stroke="currentColor" strokeWidth={2}>
+    <rect x="3" y="5" width="18" height="16" />
+    <path d="M3 10h18M8 3v4M16 3v4" />
+  </svg>
+)
+
+/** Logo de WhatsApp a color (globo verde), para el aviso "Recibí las noticias en tu WhatsApp". */
+export const IconoWhatsappColor = ({ tamano = 38, className }: Props) => (
+  <svg width={tamano} height={tamano} viewBox="0 0 32 32" aria-hidden className={className}>
+    <path fill="#15803D" d="M16 2.5C8.55 2.5 2.5 8.55 2.5 16c0 2.54.7 4.92 1.93 6.95L2.5 29.5l6.73-1.77A13.43 13.43 0 0 0 16 29.5c7.45 0 13.5-6.05 13.5-13.5S23.45 2.5 16 2.5z" />
+    <path fill="#fff" d="M21.45 18.85c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.95 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.59-.49-.51-.67-.52h-.57c-.2 0-.52.07-.8.37-.27.3-1.05 1.02-1.05 2.5s1.07 2.9 1.22 3.1c.15.2 2.11 3.22 5.11 4.52.71.31 1.27.49 1.7.63.72.23 1.37.2 1.89.12.58-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z" />
+  </svg>
+)

@@ -1,35 +1,43 @@
 import Link from 'next/link'
 
 import type { TarjetaNota } from '../../datos/formas'
-import type { SeccionMenu } from '../../navegacion'
+import { linkWhatsapp, type SeccionMenu } from '../../navegacion'
+import { IconoChevron, IconoFlecha, IconoWhatsappColor } from '../ui/iconos'
 import { NotaChica, NotaDestacada } from '../ui/TarjetaNota'
 import { TiraSecciones } from '../ui/TiraSecciones'
 import { BotonOscuro, TituloSeccion } from '../ui/TituloSeccion'
 
-/** Noticias del Inicio: destacada grande y cuatro chicas (2×2 en web, lista en el celular). */
+const MENSAJE_WHATSAPP = 'Hola, quiero recibir las noticias de Visión FM 96.5 en mi WhatsApp.'
+
+/**
+ * Noticias del Inicio: destacada grande y cuatro chicas (2×2 en web, lista en el celular). En el celular,
+ * según el boceto del 8/12/2026: título con bajada y sin la tira de secciones, botón naranja "Ver todas las
+ * noticias" y debajo el aviso para recibirlas por WhatsApp.
+ */
 export function NoticiasInicio({
   destacada,
   resto,
   secciones,
+  whatsapp,
 }: {
   destacada: TarjetaNota | null
   resto: TarjetaNota[]
   secciones: SeccionMenu[]
+  whatsapp: string
 }) {
   return (
     <section className="contenedor pt-7 pb-6 lg:border-b lg:border-linea lg:pt-14 lg:pb-10">
-      <TituloSeccion titulo="Noticias">
+      <TituloSeccion titulo="Noticias" bajada="Las noticias más relevantes en un solo lugar." limpioEnCelular>
         <BotonOscuro href="/noticias" className="hidden lg:flex">
           Todas las noticias
         </BotonOscuro>
-        <Link href="/noticias" className="etiqueta tracking-[0.08em] lg:hidden">
-          Ver todas
-        </Link>
       </TituloSeccion>
-      <TiraSecciones secciones={secciones} />
+      <div className="hidden lg:block">
+        <TiraSecciones secciones={secciones} />
+      </div>
       {destacada ? (
         <div className="lg:mt-7 lg:grid lg:grid-cols-4 lg:gap-8">
-          <div className="border-b border-linea py-[18px] lg:col-span-2 lg:row-span-2 lg:flex lg:border-0 lg:py-0 [&>article]:flex-1">
+          <div className="mt-[18px] border-b border-linea pb-4 lg:col-span-2 lg:row-span-2 lg:mt-0 lg:flex lg:border-0 lg:pb-0 [&>article]:flex-1">
             <NotaDestacada nota={destacada} prioridad />
           </div>
           {resto.slice(0, 4).map((n) => (
@@ -39,9 +47,26 @@ export function NoticiasInicio({
       ) : (
         <p className="py-8 text-texto-2">Todavía no hay noticias publicadas.</p>
       )}
-      <BotonOscuro href="/noticias" className="mt-5 min-h-12 lg:hidden">
-        Todas las noticias
-      </BotonOscuro>
+      <Link
+        href="/noticias"
+        className="etiqueta mt-4 flex min-h-[46px] items-center justify-center gap-2 rounded-[6px] bg-acento text-blanco no-underline hover:bg-acento-hover lg:hidden"
+      >
+        Ver todas las noticias
+        <IconoFlecha />
+      </Link>
+      {whatsapp && (
+        <a
+          href={`${linkWhatsapp(whatsapp)}?text=${encodeURIComponent(MENSAJE_WHATSAPP)}`}
+          className="mt-3 flex items-center gap-3 rounded-[8px] bg-suave p-3 no-underline hover:bg-linea lg:hidden"
+        >
+          <IconoWhatsappColor className="shrink-0" />
+          <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+            <span className="font-titulos text-[15px] leading-[1.2] font-bold">Recibí las noticias en tu WhatsApp</span>
+            <span className="text-[13px] text-texto-2">Suscribite y enterate primero.</span>
+          </span>
+          <IconoChevron className="shrink-0 text-meta" />
+        </a>
+      )}
     </section>
   )
 }

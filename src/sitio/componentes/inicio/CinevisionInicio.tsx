@@ -3,8 +3,9 @@ import Link from 'next/link'
 import type { TarjetaPelicula } from '../../datos/formas'
 import { diasDeFunciones, fechaNumerica } from '../../lib/fecha'
 import { calificacion, duracionPelicula } from '../../lib/formato'
-import { IconoPlay } from '../ui/iconos'
+import { IconoFlecha, IconoPlay } from '../ui/iconos'
 import { Foto } from '../ui/Foto'
+import { CarruselCine } from './CarruselCine'
 import { BotonOscuro, TituloSeccion } from '../ui/TituloSeccion'
 
 type PeliculaEnCartelera = TarjetaPelicula & { funciones: { fechaHora: string }[] }
@@ -28,8 +29,48 @@ export function CinevisionInicio({
   const rango = fechas.length ? `del ${fechaNumerica(fechas[0])} al ${fechaNumerica(fechas.at(-1)!)}` : ''
 
   return (
-    <section id="cine" aria-label="Cinevisión" className="border-y border-linea bg-suave">
-      <div className="contenedor flex flex-col gap-4 py-7 lg:gap-8 lg:pt-14 lg:pb-16">
+    <section
+      id="cine"
+      aria-label="Cinevisión"
+      className="bg-negativo text-blanco lg:border-y lg:border-linea lg:bg-suave lg:text-tinta"
+    >
+      <div className="contenedor flex flex-col gap-4 py-8 lg:hidden">
+        <div className="flex flex-col gap-1.5">
+          <h2 className="m-0 font-titulos text-[30px] leading-[1.05] font-extrabold tracking-[-0.02em]">Cinevisión</h2>
+          <p className="m-0 text-[13px] leading-[19px] text-oscuro-1">
+            Estrenos, cartelera, horarios de funciones y venta de entradas del cine en el edificio de Visión.
+          </p>
+        </div>
+        {destacada ? (
+          <CarruselCine peliculas={[destacada, ...cartelera.filter((p) => p !== destacada)]} />
+        ) : (
+          <p className="m-0 text-oscuro-1">La cartelera de esta semana todavía no está cargada.</p>
+        )}
+        <div className="relative overflow-hidden rounded-[4px] border border-oscuro-borde bg-[#1e1e22] p-3">
+          {/* eslint-disable-next-line @next/next/no-img-element -- imagen fija y de adorno, ya en WebP */}
+          <img
+            src="/inicio/cartelera-fondo.webp"
+            alt=""
+            aria-hidden
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-right"
+          />
+          <div className="relative z-10 flex flex-col items-start gap-3">
+            <p className="m-0 max-w-[165px] font-titulos text-[15px] leading-[1.3] font-bold">
+              Consultá todas las películas, horarios y comprá tus entradas desde acá
+            </p>
+            <Link
+              href="/cinevision"
+              className="flex min-h-[42px] items-center gap-2 rounded-[6px] bg-acento px-3.5 text-[12px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover"
+            >
+              Ver cartelera
+              <IconoFlecha />
+            </Link>
+          </div>
+        </div>
+      </div>
+      <div className="contenedor hidden flex-col gap-4 py-7 lg:flex lg:gap-8 lg:pt-14 lg:pb-16">
         <TituloSeccion titulo="El cine de Fray Bentos" kicker="Cinevisión · Cine" tamano="enorme">
           {/* En web, arriba del botón no va la línea "Cartelera del … al …" (7/11/2026) */}
           <div className="hidden flex-col items-end gap-2.5 lg:flex">
@@ -148,3 +189,4 @@ const Datos = ({ pelicula }: { pelicula: TarjetaPelicula }) => (
     {pelicula.genero} · {duracionPelicula(pelicula.duracion)} · {calificacion(pelicula.calificacion)}
   </span>
 )
+
