@@ -47,8 +47,16 @@ export function CinevisionInicio({
           <p className="m-0 text-oscuro-1">La cartelera de esta semana todavía no está cargada.</p>
         )}
         <div className="relative overflow-hidden rounded-[4px] border border-oscuro-borde bg-[#1e1e22] p-3">
-          <Afiches peliculas={cartelera} />
-          {/* Brillo azul detrás del texto, como en la tarjeta que pasó Maximiliano (8/12/2026) */}
+          {/* eslint-disable-next-line @next/next/no-img-element -- imagen fija y de adorno, ya en WebP */}
+          <img
+            src="/inicio/cartelera-fondo.webp"
+            alt=""
+            aria-hidden
+            loading="lazy"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover object-right"
+          />
+          {/* Fondo y brillo azul detrás del texto, como en la tarjeta que pasó Maximiliano (8/12/2026) */}
           <div
             aria-hidden
             className="pointer-events-none absolute top-1/2 -left-8 h-56 w-60 -translate-y-1/2 rounded-full blur-2xl"
@@ -191,25 +199,3 @@ const Datos = ({ pelicula }: { pelicula: TarjetaPelicula }) => (
   </span>
 )
 
-/** Afiches de la cartelera, de adorno a la derecha de "Ver cartelera" (celular). */
-const LUGARES = [
-  'left-[34%] top-[10%]',
-  'left-[55%] top-[5%]',
-  'left-[76%] top-[13%]',
-  'left-[44%] top-[55%]',
-  'left-[65%] top-[52%]',
-]
-
-const Afiches = ({ peliculas }: { peliculas: TarjetaPelicula[] }) => (
-  <div aria-hidden className="absolute inset-0">
-    {peliculas.slice(0, LUGARES.length).map((p, i) => (
-      <Foto
-        key={p.id}
-        imagen={p.afiche}
-        sizes="48px"
-        className={`absolute aspect-[2/3] w-[19%] max-w-[64px] ${LUGARES[i]}`}
-      />
-    ))}
-    <div className="absolute inset-0 bg-gradient-to-r from-[#1e1e22] from-40% to-[#1e1e22]/0" />
-  </div>
-)
