@@ -46,9 +46,18 @@ export function CinevisionInicio({
         ) : (
           <p className="m-0 text-oscuro-1">La cartelera de esta semana todavía no está cargada.</p>
         )}
-        <div className="relative overflow-hidden border border-oscuro-borde bg-[#25262b] p-3.5">
+        <div className="relative overflow-hidden rounded-[4px] border border-oscuro-borde bg-[#1e1e22] p-3">
           <Afiches peliculas={cartelera} />
-          <div className="relative flex flex-col items-start gap-3">
+          {/* Brillo azul detrás del texto, como en la tarjeta que pasó Maximiliano (8/12/2026) */}
+          <div
+            aria-hidden
+            className="pointer-events-none absolute top-1/2 -left-8 h-56 w-60 -translate-y-1/2 rounded-full blur-2xl"
+            style={{
+              background:
+                'radial-gradient(circle at 42% 50%, rgba(56,189,248,0.34) 0%, rgba(37,99,235,0.20) 45%, transparent 75%)',
+            }}
+          />
+          <div className="relative z-10 flex flex-col items-start gap-3">
             <p className="m-0 max-w-[165px] font-titulos text-[15px] leading-[1.3] font-bold">
               Consultá todas las películas, horarios y comprá tus entradas desde acá
             </p>
@@ -201,6 +210,6 @@ const Afiches = ({ peliculas }: { peliculas: TarjetaPelicula[] }) => (
         className={`absolute aspect-[2/3] w-[19%] max-w-[64px] ${LUGARES[i]}`}
       />
     ))}
-    <div className="absolute inset-0 bg-gradient-to-r from-[#25262b] from-40% to-[#25262b]/0" />
+    <div className="absolute inset-0 bg-gradient-to-r from-[#1e1e22] from-40% to-[#1e1e22]/0" />
   </div>
 )

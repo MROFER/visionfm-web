@@ -86,6 +86,7 @@ export function Publicidad({
   segunAnuncio = false,
   costado,
   anchoXl,
+  anchoCelular = false,
 }: {
   ubicacion: Ubicacion
   /** En Noticias · Sección y Nota: la sección, para los anuncios que se limitan a algunas. */
@@ -102,6 +103,11 @@ export function Publicidad({
   costado?: number
   /** Desde 1280 px, la tira va a lo ancho de su caja, que mide estos px (para pedir la imagen justa). */
   anchoXl?: number
+  /**
+   * En el celular la tira va a todo el ancho de su caja, con la misma proporción de 320×100: un poco más
+   * grande (Inicio, boceto del 8/12/2026).
+   */
+  anchoCelular?: boolean
 }) {
   // undefined mientras carga; sin principal si no hay anuncios para esta ubicación
   const [eleccion, setEleccion] = useState<Eleccion | undefined>(undefined)
@@ -165,7 +171,11 @@ export function Publicidad({
   // Al final de la nota, el anuncio cuadrado también sale cuadrado en el celular
   const cuadradoMovil =
     cuadradoMedio || Boolean(cuadrados && pieza?.pago && pieza.formato === 'cuadrado')
-  const tamanoMovil = cuadradoMovil ? 'h-[250px] w-[300px] max-w-full' : 'h-[100px] w-[320px] max-w-full'
+  const tamanoMovil = cuadradoMovil
+    ? 'h-[250px] w-[300px] max-w-full'
+    : anchoCelular
+      ? 'aspect-[320/100] h-auto w-full'
+      : 'h-[100px] w-[320px] max-w-full'
   const tamanoWeb = `h-[90px] max-w-full ${ancho}${anchoXl ? ' xl:h-auto xl:aspect-[970/90]' : ''}`
   const fotoMovil = pieza && (cuadradoMovil ? (pieza.rectangulo ?? pieza.movil) : pieza.movil)
   const anchaWeb = Boolean(cuadrados && pieza?.pago && pieza.formato === 'ancho' && pieza.ancha)
@@ -202,14 +212,18 @@ export function Publicidad({
       data-ubicacion={ubicacion}
       className="flex flex-col items-center gap-2"
     >
-      <div className="md:hidden" data-aviso data-anuncio={pieza?.id ?? undefined}>
+      <div
+        className={`md:hidden ${anchoCelular && !cuadradoMovil ? 'w-full' : ''}`}
+        data-aviso
+        data-anuncio={pieza?.id ?? undefined}
+      >
         {!pieza ? (
           <Reservado clase={`${colores} ${tamanoMovil}`} />
         ) : fotoMovil ? (
           <Enlace pieza={pieza}>
             <Foto
               imagen={fotoMovil}
-              sizes={cuadradoMovil && pieza.rectangulo ? '300px' : '320px'}
+              sizes={cuadradoMovil && pieza.rectangulo ? '300px' : anchoCelular ? '100vw' : '320px'}
               className={tamanoMovil}
             />
           </Enlace>

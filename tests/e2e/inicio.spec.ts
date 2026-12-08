@@ -15,7 +15,7 @@ test('en web, el cine del Inicio no repite «Cartelera del … al …» arriba d
 test('en el Inicio, el nombre de cada entrevista lleva a su página', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
-  const enlace = page.locator('section#radio ol li a').first()
+  const enlace = page.locator('section#radio ol li a').filter({ visible: true }).first()
   const href = await enlace.getAttribute('href')
   expect(href).toMatch(/^\/radio\/entrevistas\/[a-z0-9-]+$/)
   await enlace.click()
@@ -23,28 +23,49 @@ test('en el Inicio, el nombre de cada entrevista lleva a su página', async ({ p
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
 })
 
-// En el celular, las noticias chicas del Inicio usan la foto 4:3 de la sección Noticias y "Todas las
-// entrevistas" es el mismo botón oscuro que "Todas las noticias" (8/11/2026)
-test('en el celular, las noticias chicas van en 128×96 y Todas las entrevistas es un botón', async ({
+// En el celular, según el boceto del 8/12/2026: cada noticia es un solo enlace del tamaño justo de la foto
+// y el texto, con la foto a la derecha tan alta como el texto; "Ver todas las noticias" es naranja y
+// "Escuchá de nuevo todas las entrevistas" lleva sus dos renglones del mismo largo
+test('en el celular, cada noticia es un solo enlace y los botones del Inicio siguen el boceto', async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
-  const fotos = page.locator('article a[tabindex="-1"] > *').filter({ visible: true })
-  const cajas = await fotos.evaluateAll((els) =>
-    els.slice(1).map((e) => e.getBoundingClientRect().toJSON()),
-  )
-  expect(cajas.length).toBeGreaterThan(0)
-  for (const c of cajas.slice(0, 4)) {
-    expect(c.width).toBe(128)
-    expect(c.height).toBe(96)
+  const notas = await page
+    .locator('section', { has: page.getByRole('heading', { name: 'Noticias', level: 2 }) })
+    .locator('article')
+    .evaluateAll((arts) =>
+      arts.map((a) => {
+        const enlaces = a.querySelectorAll('a')
+        const enlace = enlaces[0].getBoundingClientRect()
+        const foto = a.querySelector('img, [aria-hidden]')!.getBoundingClientRect()
+        return { enlaces: enlaces.length, enlace: enlace.toJSON(), foto: foto.toJSON() }
+      }),
+    )
+  expect(notas).toHaveLength(5)
+  for (const n of notas) expect(n.enlaces).toBe(1)
+  for (const n of notas.slice(1)) {
+    // La foto ocupa el alto del enlace y llega a su borde derecho
+    expect(Math.abs(n.foto.height - n.enlace.height)).toBeLessThan(1)
+    expect(Math.abs(n.foto.right - n.enlace.right)).toBeLessThan(1)
+    expect(n.foto.width).toBeGreaterThan(120)
   }
-  const fondo = (nombre: RegExp) =>
-    page
-      .getByRole('link', { name: nombre })
-      .filter({ visible: true })
-      .evaluate((a) => getComputedStyle(a).backgroundColor)
-  expect(await fondo(/^Todas las entrevistas/)).toBe(await fondo(/^Todas las noticias/))
+  const verTodas = page.getByRole('link', { name: /^Ver todas las noticias/ }).filter({ visible: true })
+  expect(await verTodas.evaluate((a) => getComputedStyle(a).backgroundColor)).toBe('rgb(192, 58, 11)')
+  const renglones = await page
+    .getByRole('link', { name: /^Escuchá de nuevo todas las entrevistas/ })
+    .filter({ visible: true })
+    .evaluate((a) => [...a.querySelectorAll('.inline-flex > span')].map((s) => s.getBoundingClientRect().width))
+  expect(renglones).toHaveLength(2)
+  expect(Math.abs(renglones[0] - renglones[1])).toBeLessThan(4)
+  // Entre bloques, la tira de publicidad va a todo el ancho, con la proporción de 320×100
+  for (const ubicacion of ['inicio-noticias', 'inicio-cine', 'inicio-participa']) {
+    const tira = page.locator(`aside[data-ubicacion="${ubicacion}"] [data-aviso] > *`).filter({ visible: true })
+    await expect(tira).toHaveCount(1)
+    const caja = (await tira.boundingBox())!
+    expect(Math.round(caja.width)).toBe(358)
+    expect(Math.abs(caja.height - 358 / 3.2)).toBeLessThan(1.5)
+  }
 })
 
 // El dibujo del hero se mueve con el video lento, el de web o el chico del celular, y nunca con "reducir
