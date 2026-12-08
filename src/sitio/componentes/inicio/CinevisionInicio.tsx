@@ -56,15 +56,6 @@ export function CinevisionInicio({
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-right"
           />
-          {/* Fondo y brillo azul detrás del texto, como en la tarjeta que pasó Maximiliano (8/12/2026) */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute top-1/2 -left-8 h-56 w-60 -translate-y-1/2 rounded-full blur-2xl"
-            style={{
-              background:
-                'radial-gradient(circle at 42% 50%, rgba(56,189,248,0.34) 0%, rgba(37,99,235,0.20) 45%, transparent 75%)',
-            }}
-          />
           <div className="relative z-10 flex flex-col items-start gap-3">
             <p className="m-0 max-w-[165px] font-titulos text-[15px] leading-[1.3] font-bold">
               Consultá todas las películas, horarios y comprá tus entradas desde acá
