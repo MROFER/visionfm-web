@@ -20,44 +20,55 @@ export function TituloSeccion({
   /** Línea gris debajo del título, solo en el celular (Inicio). */
   bajada?: string
   /**
-   * Inicio en el celular (boceto del 8/12/2026): sin la línea de abajo ni el kicker, título de 30 px extra
-   * negrita y la bajada debajo. En web queda como siempre.
+   * Inicio en el celular: sin el kicker, título de 34 px extra negrita, la bajada de 17 px debajo y una línea
+   * fina gris abajo. En web queda como siempre.
    */
   limpioEnCelular?: boolean
   children?: React.ReactNode
 }) {
   const Etiqueta = nivel
-  return (
-    <div
-      className={`flex flex-wrap items-end justify-between gap-4 ${
-        limpioEnCelular ? 'lg:border-b-[3px] lg:border-tinta lg:pb-3' : 'border-b-[3px] border-tinta pb-2 md:pb-3'
-      }`}
+  const clasesTitulo = `m-0 font-titulos ${
+    limpioEnCelular
+      ? `text-[34px] leading-[1.02] font-extrabold tracking-[-0.025em] lg:leading-none lg:font-bold ${
+          tamano === 'enorme' ? 'lg:text-[64px] lg:leading-[0.95] lg:tracking-[-0.02em]' : 'lg:text-5xl lg:tracking-normal'
+        }`
+      : `leading-none font-bold ${
+          tamano === 'enorme'
+            ? 'text-[38px] md:text-[64px] md:leading-[0.95] md:tracking-[-0.02em]'
+            : 'text-[34px] md:text-5xl'
+        }`
+  }`
+  const etiquetaArriba = kicker && (
+    <span
+      className={`text-[11px] font-extrabold tracking-[0.12em] text-acento uppercase md:text-xs ${limpioEnCelular ? 'hidden lg:inline' : ''}`}
     >
-      <div className={`flex flex-col ${limpioEnCelular ? 'gap-1.5 lg:gap-2' : 'gap-1 md:gap-2'}`}>
-        {kicker && (
-          <span
-            className={`text-[11px] font-extrabold tracking-[0.12em] text-acento uppercase md:text-xs ${limpioEnCelular ? 'hidden lg:inline' : ''}`}
-          >
-            {kicker}
-          </span>
-        )}
-        <Etiqueta
-          id={id}
-          className={`m-0 font-titulos ${
-            limpioEnCelular
-              ? `text-[30px] leading-[1.05] font-extrabold tracking-[-0.02em] lg:leading-none lg:font-bold ${
-                  tamano === 'enorme' ? 'lg:text-[64px] lg:leading-[0.95]' : 'lg:text-5xl lg:tracking-normal'
-                }`
-              : `leading-none font-bold ${
-                  tamano === 'enorme'
-                    ? 'text-[38px] md:text-[64px] md:leading-[0.95] md:tracking-[-0.02em]'
-                    : 'text-[34px] md:text-5xl'
-                }`
-          }`}
-        >
+      {kicker}
+    </span>
+  )
+
+  // Inicio en el celular: el título y lo que venga al lado ("Ver todas") en una fila, la bajada debajo a todo
+  // el ancho y una línea fina gris que lo separa del contenido (comparador de títulos, 9/12/2026)
+  if (limpioEnCelular)
+    return (
+      <div className="flex flex-col gap-2 border-b border-linea pb-[18px] lg:border-b-[3px] lg:border-tinta lg:pb-3">
+        {etiquetaArriba}
+        <div className="flex items-end justify-between gap-3 lg:flex-wrap lg:gap-4">
+          <Etiqueta id={id} className={clasesTitulo}>
+            {titulo}
+          </Etiqueta>
+          {children}
+        </div>
+        {bajada && <p className="m-0 text-[17px] leading-[1.45] text-texto-2 lg:hidden">{bajada}</p>}
+      </div>
+    )
+
+  return (
+    <div className="flex flex-wrap items-end justify-between gap-4 border-b-[3px] border-tinta pb-2 md:pb-3">
+      <div className="flex flex-col gap-1 md:gap-2">
+        {etiquetaArriba}
+        <Etiqueta id={id} className={clasesTitulo}>
           {titulo}
         </Etiqueta>
-        {bajada && <p className="m-0 text-[13px] leading-[19px] text-texto-2 lg:hidden">{bajada}</p>}
       </div>
       {children}
     </div>
