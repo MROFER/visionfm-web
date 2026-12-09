@@ -10,7 +10,7 @@ import { IconoChevron } from '../ui/iconos'
 
 // El afiche se va haciendo transparente arriba y abajo hasta fundirse con el fondo de la banda
 const fundido =
-  '[mask-image:linear-gradient(to_bottom,transparent_0%,#000_22%,#000_70%,transparent_100%)]'
+  '[mask-image:linear-gradient(to_bottom,transparent_0%,#000_10%,#000_70%,transparent_100%)]'
 
 /**
  * El cine en el celular: una película por vez, en cuadrado y de borde a borde, sin líneas alrededor. El afiche
@@ -52,12 +52,12 @@ export function CarruselCine({ peliculas }: { peliculas: TarjetaPelicula[] }) {
             <Foto
               imagen={p.afiche}
               sizes="100vw"
-              className={`absolute inset-0 h-full w-full object-[center_20%] transition-opacity duration-150 group-active:opacity-85 ${fundido}`}
+              className={`absolute inset-0 h-full w-full object-[center_10%] transition-opacity duration-150 group-active:opacity-85 ${fundido}`}
               textoSinFoto="Afiche"
             />
             <span
               aria-hidden
-              className="absolute inset-x-0 top-0 h-[24%] bg-gradient-to-b from-negativo to-transparent"
+              className="absolute inset-x-0 top-0 h-[12%] bg-gradient-to-b from-negativo/60 to-transparent"
             />
             <span
               aria-hidden
@@ -67,7 +67,7 @@ export function CarruselCine({ peliculas }: { peliculas: TarjetaPelicula[] }) {
               <span className="inline-block bg-acento px-[7px] py-1 text-[10px] font-extrabold tracking-[0.1em] uppercase">
                 {p.esEstreno ? 'Estreno' : 'En cartelera'}
               </span>
-              <h3 className="m-0 mt-2 font-titulos text-[28px] leading-[1.05] font-extrabold tracking-[-0.015em] group-hover:text-acento-hover group-active:text-acento">
+              <h3 className="m-0 mt-2 font-titulos text-[28px] leading-[1.05] font-extrabold tracking-[-0.015em]">
                 {p.titulo}
               </h3>
               <span className="mt-1 text-xs text-[#e4e5e9]">
