@@ -31,6 +31,9 @@ export function NoticiasInicio({
         <BotonOscuro href="/noticias" className="hidden lg:flex">
           Todas las noticias
         </BotonOscuro>
+        <Link href="/noticias" className="etiqueta pb-1 tracking-[0.08em] whitespace-nowrap no-underline lg:hidden">
+          Ver todas
+        </Link>
       </TituloSeccion>
       <div className="hidden lg:block">
         <TiraSecciones secciones={secciones} />

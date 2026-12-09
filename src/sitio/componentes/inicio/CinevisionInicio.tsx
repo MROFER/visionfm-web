@@ -35,9 +35,12 @@ export function CinevisionInicio({
       className="bg-negativo text-blanco lg:border-y lg:border-linea lg:bg-suave lg:text-tinta"
     >
       <div className="contenedor flex flex-col gap-4 py-8 lg:hidden">
-        <div className="flex flex-col gap-1.5">
-          <h2 className="m-0 font-titulos text-[30px] leading-[1.05] font-extrabold tracking-[-0.02em]">Cinevisión</h2>
-          <p className="m-0 text-[13px] leading-[19px] text-oscuro-1">
+        {/* Misma cabeza que Noticias y Entrevistas en el celular (comparador de títulos, 9/12/2026) */}
+        <div className="mb-0.5 flex flex-col gap-2 border-b border-oscuro-borde pb-[18px]">
+          <h2 className="m-0 font-titulos text-[34px] leading-[1.02] font-extrabold tracking-[-0.025em]">
+            El cine de Fray Bentos
+          </h2>
+          <p className="m-0 text-[17px] leading-[1.45] text-oscuro-1">
             Estrenos, cartelera, horarios de funciones y venta de entradas del cine en el edificio de Visión.
           </p>
         </div>

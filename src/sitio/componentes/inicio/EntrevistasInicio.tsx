@@ -33,7 +33,7 @@ export function EntrevistasInicio({ entrevistas }: { entrevistas: TarjetaEntrevi
         </Link>
       </TituloSeccion>
       {entrevistas.length ? (
-        <ol className="m-0 mt-4 flex list-none flex-col gap-2 p-0 lg:mt-2 lg:block">
+        <ol className="m-0 mt-[18px] flex list-none flex-col gap-2 p-0 lg:mt-2 lg:block">
           {entrevistas.map((e) => {
             const href = `/radio/entrevistas/${e.slug}`
             const titulo = `${e.entrevistado}: ${e.tema}`
