@@ -54,32 +54,33 @@ export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boo
 }
 
 /**
- * Nota chica. En web, foto arriba. En el celular, fila con el texto a la izquierda (7/12 del ancho) y la
- * foto a la derecha (5/12), tan alta como el texto (boceto del Inicio, 8/12/2026).
+ * Nota chica. En web, foto arriba. En el celular, fila con el texto a la izquierda y la foto a la derecha,
+ * de 136 px de ancho y tan alta como el texto (96 px como mínimo), así la fecha queda a ras del borde de
+ * abajo de la foto. Medidas elegidas en el comparador de noticias (9/12/2026).
  */
 export function NotaChica({ nota }: { nota: Nota }) {
   return (
     <article className="border-b border-linea py-3.5 last:border-b-0 last:pb-1 lg:border-0 lg:py-0 lg:last:pb-0">
       <Link
         href={nota.href}
-        className={`${enlaceNota} grid grid-cols-[7fr_5fr] gap-4 lg:flex lg:flex-col-reverse lg:justify-end lg:gap-2.5`}
+        className={`${enlaceNota} grid grid-cols-[minmax(0,1fr)_136px] gap-[6px] lg:flex lg:flex-col-reverse lg:justify-end lg:gap-2.5`}
       >
         <span className="flex min-w-0 flex-col justify-between gap-1.5 lg:justify-start lg:gap-2.5">
           <span className="flex flex-col gap-[5px] lg:gap-2.5">
             <Seccion nota={nota} chica />
             <h3
-              className={`${tituloNota} m-0 font-titulos text-[15px] leading-[1.25] font-bold text-pretty lg:text-[22px] lg:leading-[1.2] lg:font-semibold`}
+              className={`${tituloNota} m-0 font-titulos text-[16px] leading-[1.25] font-bold text-pretty lg:text-[22px] lg:leading-[1.2] lg:font-semibold`}
             >
               {nota.titulo}
             </h3>
           </span>
           {nota.fecha && <span className="text-[11px] text-meta lg:text-[13px]">{fechaCorta(nota.fecha)}</span>}
         </span>
-        <span className="relative block min-h-[86px] lg:static lg:min-h-0">
+        <span className="relative block min-h-[96px] lg:static lg:min-h-0">
           <Foto
             imagen={nota.foto}
-            sizes="(min-width: 1024px) 280px, 42vw"
-            className={`${fotoNota} absolute inset-0 h-full w-full rounded-[4px] lg:static lg:h-40 lg:rounded-none`}
+            sizes="(min-width: 1024px) 280px, 136px"
+            className={`${fotoNota} absolute inset-0 h-full w-full rounded-[2px] lg:static lg:h-40 lg:rounded-none`}
           />
         </span>
       </Link>
