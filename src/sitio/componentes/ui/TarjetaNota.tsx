@@ -3,7 +3,6 @@ import Link from 'next/link'
 import type { TarjetaNota as Nota } from '../../datos/formas'
 import { fechaCorta, fechaDia } from '../../lib/fecha'
 import { Foto } from './Foto'
-import { IconoCalendarioFino } from './iconos'
 
 const Seccion = ({ nota, chica }: { nota: Nota; chica?: boolean }) =>
   nota.seccion ? (
@@ -23,7 +22,10 @@ const enlaceNota = 'group block no-underline [-webkit-tap-highlight-color:transp
 const tituloNota = 'group-hover:text-acento-hover group-active:text-acento'
 const fotoNota = 'transition-opacity duration-150 group-active:opacity-85'
 
-/** Nota destacada: foto grande arriba, sección, titular y fecha. */
+/**
+ * Nota destacada: foto grande arriba, sección, titular y fecha. En el celular, foto 2:1 y titular de 26 px en
+ * negrita 700, que las chicas van en 600 (comparador de la destacada, 9/12/2026).
+ */
 export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boolean }) {
   return (
     <article className="lg:flex lg:flex-col">
@@ -32,18 +34,17 @@ export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boo
           imagen={nota.foto}
           sizes="(min-width: 1024px) 600px, 100vw"
           prioridad={prioridad}
-          className={`${fotoNota} aspect-[21/9] h-auto w-full rounded-[4px] lg:aspect-auto lg:min-h-80 lg:flex-1 lg:rounded-none`}
+          className={`${fotoNota} aspect-[2/1] h-auto w-full rounded-[2px] lg:aspect-auto lg:min-h-80 lg:flex-1 lg:rounded-none`}
         />
-        <span className="mt-0.5 flex flex-col gap-[5px] lg:mt-0 lg:gap-3">
+        <span className="flex flex-col gap-[5px] lg:gap-3">
           <Seccion nota={nota} />
           <h3
-            className={`${tituloNota} m-0 font-titulos text-2xl leading-[1.15] font-extrabold tracking-[-0.015em] lg:text-4xl lg:leading-[1.08] lg:font-bold lg:tracking-normal`}
+            className={`${tituloNota} m-0 font-titulos text-[26px] leading-[1.12] font-bold tracking-[-0.015em] lg:text-4xl lg:leading-[1.08] lg:tracking-normal`}
           >
             {nota.titulo}
           </h3>
           {nota.fecha && (
-            <span className="mt-[3px] flex items-center gap-1 text-[11px] text-meta lg:mt-0 lg:text-[13px]">
-              <IconoCalendarioFino className="lg:hidden" />
+            <span className="mt-[3px] text-[11px] text-meta lg:mt-0 lg:text-[13px]">
               {fechaDia(nota.fecha)}
             </span>
           )}
@@ -69,7 +70,7 @@ export function NotaChica({ nota }: { nota: Nota }) {
           <span className="flex flex-col gap-[5px] lg:gap-2.5">
             <Seccion nota={nota} chica />
             <h3
-              className={`${tituloNota} m-0 font-titulos text-[16px] leading-[1.25] font-bold text-pretty lg:text-[22px] lg:leading-[1.2] lg:font-semibold`}
+              className={`${tituloNota} m-0 font-titulos text-[16px] leading-[1.25] font-semibold text-pretty lg:text-[22px] lg:leading-[1.2]`}
             >
               {nota.titulo}
             </h3>
