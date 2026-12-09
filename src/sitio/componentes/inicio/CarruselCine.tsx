@@ -67,7 +67,7 @@ export function CarruselCine({ peliculas }: { peliculas: TarjetaPelicula[] }) {
               <span className="inline-block bg-acento px-[7px] py-1 text-[10px] font-extrabold tracking-[0.1em] uppercase">
                 {p.esEstreno ? 'Estreno' : 'En cartelera'}
               </span>
-              <h3 className="m-0 mt-2 font-titulos text-[28px] leading-[1.05] font-extrabold tracking-[-0.015em] group-hover:text-acento-hover group-active:text-acento">
+              <h3 className="m-0 mt-2 font-titulos text-[28px] leading-[1.05] font-extrabold tracking-[-0.015em]">
                 {p.titulo}
               </h3>
               <span className="mt-1 text-xs text-[#e4e5e9]">
