@@ -131,7 +131,7 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
         </div>
         {/* La crema termina en el panel: la publicidad ya va sobre blanco */}
         {children && (
-          <div className="-mx-4 w-[calc(100%+32px)] bg-blanco px-4 pt-5 pb-8 md:-mx-6 md:w-[calc(100%+48px)] md:px-6 lg:hidden">
+          <div data-fin-crema className="-mx-4 w-[calc(100%+32px)] bg-blanco px-4 pt-5 pb-8 md:-mx-6 md:w-[calc(100%+48px)] md:px-6 lg:hidden">
             {children}
           </div>
         )}

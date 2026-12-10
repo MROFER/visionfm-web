@@ -39,17 +39,24 @@ export function Encabezado({
   const enInicio = ruta === '/'
   // Cuando la página ya bajó y el contenido pasa por debajo: en el celular, fuera del Inicio, el encabezado
   // toma una sombra suave (en lugar de la línea, que ya no va). En tablet (9/12/2026), en todas las páginas,
-  // el último píxel del encabezado se vuelve vidrio y lleva la sombra suave; y en el Inicio el encabezado es
-  // crema solo mientras tiene el hero debajo, y blanco después, como el resto del sitio
+  // el último píxel del encabezado se vuelve vidrio y lleva la sombra suave. En celular y tablet, en el
+  // Inicio, el encabezado es crema solo mientras tiene la crema del hero debajo, y blanco después, como el
+  // resto del sitio; el menú abierto toma el mismo color que tenga el encabezado en ese momento
   const [bajo, setBajo] = useState(false)
   const [sobreHero, setSobreHero] = useState(true)
   useEffect(() => {
     const medir = () => {
       setBajo(window.scrollY > 4)
-      const hero = enInicio ? document.querySelector('[data-hero-inicio]') : null
+      // La crema del hero termina donde empieza la publicidad (blanca) o, si no hay, donde termina el hero
+      const finCrema = enInicio
+        ? (document.querySelector('[data-fin-crema]') ?? document.querySelector('[data-hero-inicio]'))
+        : null
       const encabezado = document.querySelector('header')
+      const limite = finCrema?.hasAttribute('data-fin-crema')
+        ? finCrema.getBoundingClientRect().top
+        : finCrema?.getBoundingClientRect().bottom
       setSobreHero(
-        !!hero && !!encabezado && hero.getBoundingClientRect().bottom > encabezado.getBoundingClientRect().bottom,
+        limite !== undefined && !!encabezado && limite > encabezado.getBoundingClientRect().bottom,
       )
     }
     medir()
@@ -99,7 +106,9 @@ export function Encabezado({
       <header
         className={`relative z-20 border-b-[3px] border-marino bg-blanco transition-[box-shadow,background-color] duration-200 max-lg:border-b-transparent ${
           enInicio
-            ? `max-md:bg-crema ${sobreHero ? 'md:max-lg:bg-crema' : ''}`
+            ? sobreHero
+              ? 'max-lg:bg-crema'
+              : ''
             : bajo
               ? 'max-md:shadow-[0_6px_18px_rgb(1_16_35/0.09)]'
               : ''
@@ -157,8 +166,9 @@ export function Encabezado({
           </div>
           <Cinta notas={cinta.notas} clima={cinta.clima} />
           {menuAbierto && (
-            // Encima de la página, sin empujarla: tapa la línea del encabezado y la repite abajo
-            <div className="absolute inset-x-0 top-full z-10 border-b-[3px] border-marino bg-blanco px-4 pb-3 shadow-[0_16px_24px_rgb(1_16_35/0.18)] md:px-6">
+            // Encima de la página, sin empujarla: tapa la línea del encabezado y la repite abajo. Toma el color
+            // que tenga el encabezado en ese momento (crema sobre el hero del Inicio, blanco en el resto)
+            <div className={`absolute inset-x-0 top-full z-10 border-b-[3px] border-marino px-4 pb-3 shadow-[0_16px_24px_rgb(1_16_35/0.18)] md:px-6 ${enInicio && sobreHero ? 'bg-crema' : 'bg-blanco'}`}>
               <nav
                 id="menu-movil"
                 aria-label="Principal"
