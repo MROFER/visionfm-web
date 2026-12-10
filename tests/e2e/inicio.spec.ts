@@ -58,8 +58,8 @@ test('en el celular, cada noticia es un solo enlace y los botones del Inicio sig
     .evaluate((a) => [...a.querySelectorAll('.inline-flex > span')].map((s) => s.getBoundingClientRect().width))
   expect(renglones).toHaveLength(2)
   expect(Math.abs(renglones[0] - renglones[1])).toBeLessThan(4)
-  // Entre bloques, la tira de publicidad va a todo el ancho, con la proporción de 320×100
-  for (const ubicacion of ['inicio-noticias', 'inicio-cine', 'inicio-participa']) {
+  // Entre bloques, también la de abajo del hero, la tira de publicidad va a todo el ancho, con la proporción de 320×100
+  for (const ubicacion of ['inicio', 'inicio-noticias', 'inicio-cine', 'inicio-participa']) {
     const tira = page.locator(`aside[data-ubicacion="${ubicacion}"] [data-aviso] > *`).filter({ visible: true })
     await expect(tira).toHaveCount(1)
     const caja = (await tira.boundingBox())!
