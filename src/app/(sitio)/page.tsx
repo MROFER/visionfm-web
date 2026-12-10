@@ -58,7 +58,6 @@ export default async function Inicio() {
       <CinevisionInicio
         cartelera={cartelera}
         destacadaId={portada.peliculaDestacada}
-        direccion={ajustes.direccion}
       />
       <div className="contenedor py-7 md:py-12">
         <Publicidad ubicacion="inicio-cine" aviso={ajustes.avisoPropio} anchoCelular />

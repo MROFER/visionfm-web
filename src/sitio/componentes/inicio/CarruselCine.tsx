@@ -9,7 +9,7 @@ import { Foto } from '../ui/Foto'
 import { IconoChevron } from '../ui/iconos'
 
 // El afiche se va haciendo transparente arriba y abajo hasta fundirse con el fondo de la banda
-const fundido =
+export const fundido =
   '[mask-image:linear-gradient(to_bottom,transparent_0%,#000_10%,#000_70%,transparent_100%)]'
 
 /**
