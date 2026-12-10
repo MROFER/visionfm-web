@@ -44,10 +44,12 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
       data-hero-inicio
       className="relative isolate overflow-hidden bg-blanco text-marino max-lg:bg-crema"
     >
-      {/* Web: el dibujo del Anglo en movimiento lento, con más agua abajo para llenar el hueco debajo de los botones */}
+      {/* Web: el dibujo del Anglo en movimiento lento, con más agua abajo para llenar el hueco debajo de los botones.
+          Corrido 11 px más allá del margen porque el dibujo trae un margen blanco propio: así sus líneas más largas
+          llegan justo al borde derecho del botón "Escuchar en vivo" (10/12/2026) */}
       <div
         aria-hidden
-        className="pointer-events-none absolute top-16 right-[max(24px,calc(50%-620px))] hidden w-[907px] [mask-image:linear-gradient(90deg,transparent,#000_3%),linear-gradient(0deg,transparent,#000_3%)] [mask-composite:intersect] lg:block"
+        className="pointer-events-none absolute top-16 right-[calc(max(24px,50%-620px)-11px)] hidden w-[907px] [mask-image:linear-gradient(90deg,transparent,#000_3%),linear-gradient(0deg,transparent,#000_3%)] [mask-composite:intersect] lg:block"
       >
         <AngloEnMovimiento variante="web" prioridad />
       </div>
@@ -131,7 +133,7 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
         </div>
         {/* La crema termina en el panel: la publicidad ya va sobre blanco */}
         {children && (
-          <div className="-mx-4 w-[calc(100%+32px)] bg-blanco px-4 pt-5 pb-8 md:-mx-6 md:w-[calc(100%+48px)] md:px-6 lg:hidden">
+          <div data-fin-crema className="-mx-4 w-[calc(100%+32px)] bg-blanco px-4 py-7 md:-mx-6 md:w-[calc(100%+48px)] md:px-6 md:py-12 lg:hidden">
             {children}
           </div>
         )}

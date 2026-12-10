@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import type { TarjetaEntrevista } from '../../datos/formas'
-import { fechaCortaConAnio, fechaDia } from '../../lib/fecha'
+import { fechaCortaConAnio } from '../../lib/fecha'
 import { duracionAudio } from '../../lib/formato'
 import { BotonEntrevista } from '../radio/BotonEntrevista'
 import { Foto } from '../ui/Foto'
@@ -12,38 +12,33 @@ import { TituloSeccion } from '../ui/TituloSeccion'
  * Últimas entrevistas. El play las pasa con el mismo audio de la radio y el nombre lleva a la página de
  * cada una. Sin buscador: para buscar se entra por "Todas las entrevistas", que en web va al lado del
  * título y en el celular al final. En el celular, según el boceto del 8/12/2026: tarjetas con la foto y
- * el play encima, y el programa, la fecha y la duración en una línea.
+ * el play encima, y el programa, la fecha y la duración en una línea. Desde el 10/12/2026 la misma tarjeta va en
+ * tablet y web, con la foto del tamaño del celular y letras más grandes.
  */
 export function EntrevistasInicio({ entrevistas }: { entrevistas: TarjetaEntrevista[] }) {
   return (
     <section id="radio" className="contenedor pt-6 pb-6 lg:border-b lg:border-linea lg:pt-12 lg:pb-10">
       <TituloSeccion
-        titulo={
-          <>
-            <span className="lg:hidden">Últimas entrevistas</span>
-            <span className="hidden lg:inline">Entrevistas</span>
-          </>
-        }
+        titulo="Últimas entrevistas"
         kicker="Escuchá de nuevo"
-        bajada="Charlas, análisis y protagonistas de la región. Escuchalas en la radio y acá."
+        bajada="Charlas, análisis y voces en primera persona."
         limpioEnCelular
+        grandeEnTablet
       >
         <Link href="/radio/entrevistas" className="etiqueta hidden tracking-[0.08em] lg:inline">
           Todas las entrevistas →
         </Link>
       </TituloSeccion>
       {entrevistas.length ? (
-        <ol className="m-0 mt-[18px] flex list-none flex-col gap-2 p-0 lg:mt-2 lg:block">
+        <ol className="m-0 mt-[18px] flex list-none flex-col gap-2 p-0 md:mt-6 md:gap-3">
           {entrevistas.map((e) => {
             const href = `/radio/entrevistas/${e.slug}`
             const titulo = `${e.entrevistado}: ${e.tema}`
             return (
-              <li
-                key={e.id}
-                className="lg:flex lg:flex-wrap lg:items-center lg:gap-x-6 lg:gap-y-3 lg:border-b lg:border-linea lg:py-[18px]"
-              >
-                {/* Celular */}
-                <div className="grid grid-cols-[27%_1fr] items-center gap-3 rounded-[6px] border border-linea p-2 lg:hidden">
+              <li key={e.id}>
+                {/* La misma tarjeta en celular, tablet y web: la foto con el play queda del tamaño del celular
+                    (92 × 69, play de 40 px) y en tablet y web crecen las letras (boceto del 10/12/2026) */}
+                <div className="grid grid-cols-[27%_1fr] items-center gap-3 rounded-[6px] border border-linea p-2 md:grid-cols-[92px_1fr] md:gap-4">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[4px]">
                     <Foto imagen={e.foto} sizes="120px" className="h-full w-full" />
                     <BotonEntrevista
@@ -53,10 +48,13 @@ export function EntrevistasInicio({ entrevistas }: { entrevistas: TarjetaEntrevi
                     />
                   </div>
                   <div className="flex min-w-0 flex-col gap-[5px]">
-                    <Link href={href} className="font-titulos text-sm leading-[1.25] font-bold text-pretty no-underline">
+                    <Link
+                      href={href}
+                      className="font-titulos text-sm leading-[1.25] font-bold text-pretty no-underline md:text-[20px] md:leading-[1.2] md:font-semibold lg:text-[22px]"
+                    >
                       {titulo}
                     </Link>
-                    <span className="flex flex-wrap items-center gap-x-[3px] text-[11px] text-meta">
+                    <span className="flex flex-wrap items-center gap-x-[3px] text-[11px] text-meta md:gap-x-1 md:text-[13px]">
                       <span>{e.programa ? `En ${e.programa.nombre}` : 'Visión FM 96.5'}</span>
                       <span aria-hidden>·</span>
                       <span>{fechaCortaConAnio(e.fecha)}</span>
@@ -71,23 +69,6 @@ export function EntrevistasInicio({ entrevistas }: { entrevistas: TarjetaEntrevi
                       ) : null}
                     </span>
                   </div>
-                </div>
-
-                {/* Web */}
-                <div className="hidden lg:contents">
-                  <BotonEntrevista
-                    entrevista={e}
-                    tamano={14}
-                    className="flex size-12 shrink-0 items-center justify-center border-2 border-tinta bg-blanco hover:bg-tinta hover:text-blanco"
-                  />
-                  <span className="w-40 text-[13px] font-bold text-meta">{fechaDia(e.fecha)}</span>
-                  <Link href={href} className="min-w-60 flex-1 font-titulos text-[22px] leading-[1.2] font-semibold no-underline">
-                    {titulo}
-                  </Link>
-                  <span className="text-[13px] text-meta">
-                    {e.programa ? `En ${e.programa.nombre}` : 'Visión FM 96.5'}
-                    {e.duracion ? ` · ${duracionAudio(e.duracion)}` : ''}
-                  </span>
                 </div>
               </li>
             )

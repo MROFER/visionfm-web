@@ -1,13 +1,14 @@
 import { expect, test } from '@playwright/test'
 
-// En web, a la derecha del título de Cinevisión va solo "Cartelera completa" (7/11/2026)
-test('en web, el cine del Inicio no repite «Cartelera del … al …» arriba del botón', async ({
-  page,
-}) => {
+// En web, el cine del Inicio es un carrusel de afiches y termina en el recuadro "Ver cartelera", sin
+// "Cartelera del … al …" (opción B del boceto del 10/12/2026)
+test('en web, el cine del Inicio termina en el recuadro para ver la cartelera', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   const cine = page.locator('section#cine')
-  await expect(cine.getByRole('link', { name: 'Cartelera completa' }).first()).toBeVisible()
+  const recuadro = cine.getByRole('link', { name: 'Ver cartelera' }).filter({ visible: true })
+  await expect(recuadro).toHaveCount(1)
+  await expect(recuadro).toHaveAttribute('href', '/cinevision')
   await expect(cine.getByText(/^Cartelera del /)).toHaveCount(0)
 })
 
@@ -58,8 +59,8 @@ test('en el celular, cada noticia es un solo enlace y los botones del Inicio sig
     .evaluate((a) => [...a.querySelectorAll('.inline-flex > span')].map((s) => s.getBoundingClientRect().width))
   expect(renglones).toHaveLength(2)
   expect(Math.abs(renglones[0] - renglones[1])).toBeLessThan(4)
-  // Entre bloques, la tira de publicidad va a todo el ancho, con la proporción de 320×100
-  for (const ubicacion of ['inicio-noticias', 'inicio-cine', 'inicio-participa']) {
+  // Entre bloques, también la de abajo del hero, la tira de publicidad va a todo el ancho, con la proporción de 320×100
+  for (const ubicacion of ['inicio', 'inicio-noticias', 'inicio-cine', 'inicio-participa']) {
     const tira = page.locator(`aside[data-ubicacion="${ubicacion}"] [data-aviso] > *`).filter({ visible: true })
     await expect(tira).toHaveCount(1)
     const caja = (await tira.boundingBox())!

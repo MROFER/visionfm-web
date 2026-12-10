@@ -10,7 +10,6 @@ import {
   obtenerAjustes,
   obtenerCartelera,
   obtenerPortada,
-  obtenerSecciones,
   ultimasEntrevistas,
   ultimasNoticias,
 } from '@/sitio/datos'
@@ -27,11 +26,7 @@ export const metadata: Metadata = {
 // Inicio (design/LEEME.md, sección 7): hero en vivo, publicidad, noticias, Cinevisión, entrevistas y Participá,
 // con una publicidad entre cada bloque (docs/07-permisos-y-publicidad.md, sección 3)
 export default async function Inicio() {
-  const [ajustes, portada, secciones] = await Promise.all([
-    obtenerAjustes(),
-    obtenerPortada(),
-    obtenerSecciones(),
-  ])
+  const [ajustes, portada] = await Promise.all([obtenerAjustes(), obtenerPortada()])
   const [noticias, cartelera, entrevistas] = await Promise.all([
     ultimasNoticias(5, portada.notaDestacada),
     obtenerCartelera(hoyEnMontevideo()),
@@ -41,7 +36,7 @@ export default async function Inicio() {
   return (
     <main>
       <HeroInicio>
-        <Publicidad ubicacion="inicio" aviso={ajustes.avisoPropio} oscuro />
+        <Publicidad ubicacion="inicio" aviso={ajustes.avisoPropio} anchoCelular />
       </HeroInicio>
       <div id="despues-del-hero" className="contenedor hidden py-8 lg:block">
         <Publicidad ubicacion="inicio" aviso={ajustes.avisoPropio} />
@@ -49,7 +44,6 @@ export default async function Inicio() {
       <NoticiasInicio
         destacada={noticias.destacada}
         resto={noticias.resto}
-        secciones={secciones}
         whatsapp={ajustes.whatsapp}
       />
       <div className="contenedor py-7 md:py-12">
@@ -58,7 +52,6 @@ export default async function Inicio() {
       <CinevisionInicio
         cartelera={cartelera}
         destacadaId={portada.peliculaDestacada}
-        direccion={ajustes.direccion}
       />
       <div className="contenedor py-7 md:py-12">
         <Publicidad ubicacion="inicio-cine" aviso={ajustes.avisoPropio} anchoCelular />

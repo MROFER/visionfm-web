@@ -1,33 +1,32 @@
 import Link from 'next/link'
 
 import type { TarjetaNota } from '../../datos/formas'
-import { linkWhatsapp, type SeccionMenu } from '../../navegacion'
+import { linkWhatsapp } from '../../navegacion'
 import { IconoChevron, IconoFlecha, IconoWhatsappColor } from '../ui/iconos'
 import { NotaChica, NotaDestacada } from '../ui/TarjetaNota'
-import { TiraSecciones } from '../ui/TiraSecciones'
 import { BotonOscuro, TituloSeccion } from '../ui/TituloSeccion'
 
 const MENSAJE_WHATSAPP = 'Hola, quiero recibir las noticias de Visión FM 96.5 en mi WhatsApp.'
 
 /**
- * Noticias del Inicio: destacada grande y cuatro chicas (2×2 en web, lista en el celular). En el celular,
+ * Noticias del Inicio: destacada grande y cuatro chicas (2×2 en web, lista en el celular). En web, sin la tira
+ * de secciones, y la foto de la destacada termina a la altura de las fotos de abajo (boceto del 10/12/2026). En tablet, como
+ * la página de Noticias: la destacada a todo el ancho y las otras de a dos (boceto del 10/12/2026). En el celular,
  * según el boceto del 8/12/2026: título con bajada y sin la tira de secciones, botón naranja "Ver todas las
  * noticias" y debajo el aviso para recibirlas por WhatsApp.
  */
 export function NoticiasInicio({
   destacada,
   resto,
-  secciones,
   whatsapp,
 }: {
   destacada: TarjetaNota | null
   resto: TarjetaNota[]
-  secciones: SeccionMenu[]
   whatsapp: string
 }) {
   return (
     <section className="contenedor pt-7 pb-6 lg:border-b lg:border-linea lg:pt-14 lg:pb-10">
-      <TituloSeccion titulo="Noticias" bajada="Las noticias más relevantes en un solo lugar." limpioEnCelular>
+      <TituloSeccion titulo="Noticias" bajada="Las noticias más relevantes en un solo lugar." limpioEnCelular grandeEnTablet>
         <BotonOscuro href="/noticias" className="hidden lg:flex">
           Todas las noticias
         </BotonOscuro>
@@ -35,12 +34,9 @@ export function NoticiasInicio({
           Ver todas
         </Link>
       </TituloSeccion>
-      <div className="hidden lg:block">
-        <TiraSecciones secciones={secciones} />
-      </div>
       {destacada ? (
-        <div className="lg:mt-7 lg:grid lg:grid-cols-4 lg:gap-8">
-          <div className="mt-[18px] border-b border-linea pb-4 lg:col-span-2 lg:row-span-2 lg:mt-0 lg:flex lg:border-0 lg:pb-0 [&>article]:flex-1">
+        <div className="md:grid md:grid-cols-2 md:max-lg:gap-x-6 md:max-lg:gap-y-8 lg:mt-8 lg:grid-cols-[minmax(0,1fr)_calc((100%-96px)/4)_calc((100%-96px)/4)] lg:gap-x-3 lg:gap-y-0 lg:[&>article:nth-of-type(n+3)]:mt-6">
+          <div className="mt-[18px] border-b border-linea pb-4 md:col-span-2 md:pb-6 lg:col-span-1 lg:row-span-4 lg:mt-0 lg:grid lg:grid-rows-subgrid lg:border-0 lg:pb-0">
             <NotaDestacada nota={destacada} prioridad />
           </div>
           {resto.slice(0, 4).map((n) => (
@@ -52,7 +48,7 @@ export function NoticiasInicio({
       )}
       <Link
         href="/noticias"
-        className="etiqueta mt-4 flex min-h-[46px] items-center justify-center gap-2 rounded-[6px] bg-acento text-blanco no-underline hover:bg-acento-hover lg:hidden"
+        className="etiqueta mt-4 flex min-h-[46px] items-center justify-center gap-2 rounded-[6px] bg-acento text-blanco no-underline hover:bg-acento-hover md:mt-8 lg:hidden"
       >
         Ver todas las noticias
         <IconoFlecha />
