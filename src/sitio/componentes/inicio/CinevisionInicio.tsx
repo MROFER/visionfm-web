@@ -35,13 +35,15 @@ export function CinevisionInicio({
       className="bg-negativo text-blanco lg:border-y lg:border-linea lg:bg-suave lg:text-tinta"
     >
       <div className="contenedor flex flex-col gap-4 py-8 md:gap-[22px] md:py-12 lg:hidden">
-        {/* Misma cabeza que Noticias en el celular y en tablet (50 y 23 px), sin la línea de abajo (10/12/2026) */}
-        <div className="mb-0.5 flex flex-col gap-2 md:mb-0 md:gap-2.5">
-          <h2 className="m-0 font-titulos text-[34px] leading-[1.02] font-extrabold tracking-[-0.025em] md:text-[50px]">
+        {/* Sin la línea de abajo (10/12/2026). En el celular, título y bajada en una línea cada uno, centrados y
+            del mismo ancho de margen a margen: la letra sigue al ancho de la pantalla (35,7 y 18,9 px a 390), hasta
+            el de un celular grande. En tablet, 50 y 23 px como Noticias, y la bajada dice "pantalla grande". */}
+        <div className="mb-0.5 flex flex-col gap-2 text-center whitespace-nowrap md:mb-0 md:gap-2.5 md:text-left md:whitespace-normal">
+          <h2 className="m-0 font-titulos text-[length:calc(min(100vw-32px,398px)*0.099)] leading-[1.02] font-extrabold tracking-[-0.025em] md:text-[50px]">
             El cine de Fray Bentos
           </h2>
-          <p className="m-0 text-[17px] leading-[1.45] text-oscuro-1 md:text-[23px] md:leading-[1.35]">
-            Esta semana en la pantalla grande de Cinevisión.
+          <p className="m-0 text-[length:calc(min(100vw-32px,398px)*0.0522)] leading-[1.45] text-oscuro-1 md:text-[23px] md:leading-[1.35]">
+            Esta semana en la pantalla <span className="hidden md:inline">grande </span>de Cinevisión.
           </p>
         </div>
         {destacada ? (
