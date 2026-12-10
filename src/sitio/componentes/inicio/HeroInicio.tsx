@@ -41,6 +41,7 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
   return (
     <section
       aria-label="Visión FM 96.5"
+      data-hero-inicio
       className="relative isolate overflow-hidden bg-blanco text-marino max-lg:bg-crema"
     >
       {/* Web: el dibujo del Anglo en movimiento lento, con más agua abajo para llenar el hueco debajo de los botones */}
