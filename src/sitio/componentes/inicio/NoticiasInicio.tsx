@@ -10,7 +10,8 @@ import { BotonOscuro, TituloSeccion } from '../ui/TituloSeccion'
 const MENSAJE_WHATSAPP = 'Hola, quiero recibir las noticias de Visión FM 96.5 en mi WhatsApp.'
 
 /**
- * Noticias del Inicio: destacada grande y cuatro chicas (2×2 en web, lista en el celular). En el celular,
+ * Noticias del Inicio: destacada grande y cuatro chicas (2×2 en web, lista en el celular). En tablet, como
+ * la página de Noticias: la destacada a todo el ancho y las otras de a dos (boceto del 10/12/2026). En el celular,
  * según el boceto del 8/12/2026: título con bajada y sin la tira de secciones, botón naranja "Ver todas las
  * noticias" y debajo el aviso para recibirlas por WhatsApp.
  */
@@ -27,7 +28,7 @@ export function NoticiasInicio({
 }) {
   return (
     <section className="contenedor pt-7 pb-6 lg:border-b lg:border-linea lg:pt-14 lg:pb-10">
-      <TituloSeccion titulo="Noticias" bajada="Las noticias más relevantes en un solo lugar." limpioEnCelular>
+      <TituloSeccion titulo="Noticias" bajada="Las noticias más relevantes en un solo lugar." limpioEnCelular grandeEnTablet>
         <BotonOscuro href="/noticias" className="hidden lg:flex">
           Todas las noticias
         </BotonOscuro>
@@ -39,8 +40,8 @@ export function NoticiasInicio({
         <TiraSecciones secciones={secciones} />
       </div>
       {destacada ? (
-        <div className="lg:mt-7 lg:grid lg:grid-cols-4 lg:gap-8">
-          <div className="mt-[18px] border-b border-linea pb-4 lg:col-span-2 lg:row-span-2 lg:mt-0 lg:flex lg:border-0 lg:pb-0 [&>article]:flex-1">
+        <div className="md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-8 lg:mt-7 lg:grid-cols-4 lg:gap-8">
+          <div className="mt-[18px] border-b border-linea pb-4 md:col-span-2 md:pb-6 lg:row-span-2 lg:mt-0 lg:flex lg:border-0 lg:pb-0 [&>article]:flex-1">
             <NotaDestacada nota={destacada} prioridad />
           </div>
           {resto.slice(0, 4).map((n) => (
@@ -52,7 +53,7 @@ export function NoticiasInicio({
       )}
       <Link
         href="/noticias"
-        className="etiqueta mt-4 flex min-h-[46px] items-center justify-center gap-2 rounded-[6px] bg-acento text-blanco no-underline hover:bg-acento-hover lg:hidden"
+        className="etiqueta mt-4 flex min-h-[46px] items-center justify-center gap-2 rounded-[6px] bg-acento text-blanco no-underline hover:bg-acento-hover md:mt-8 lg:hidden"
       >
         Ver todas las noticias
         <IconoFlecha />

@@ -7,7 +7,7 @@ import { Foto } from './Foto'
 const Seccion = ({ nota, chica }: { nota: Nota; chica?: boolean }) =>
   nota.seccion ? (
     <span
-      className={`font-extrabold tracking-[0.1em] text-acento uppercase ${chica ? 'text-[10px] lg:text-[11px]' : 'text-[11px] lg:text-xs'}`}
+      className={`font-extrabold tracking-[0.1em] text-acento uppercase ${chica ? 'text-[10px] md:max-lg:text-xs lg:text-[11px]' : 'text-[11px] md:max-lg:text-[13px] lg:text-xs'}`}
     >
       {nota.seccion.nombre}
     </span>
@@ -39,12 +39,15 @@ export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boo
         <span className="flex flex-col gap-[5px] lg:gap-3">
           <Seccion nota={nota} />
           <h3
-            className={`${tituloNota} m-0 font-titulos text-[26px] leading-[1.12] font-bold tracking-[-0.015em] lg:text-4xl lg:leading-[1.08] lg:tracking-normal`}
+            className={`${tituloNota} m-0 font-titulos text-[26px] leading-[1.12] font-bold tracking-[-0.015em] md:max-lg:text-[34px] md:max-lg:leading-[1.1] lg:text-4xl lg:leading-[1.08] lg:tracking-normal`}
           >
             {nota.titulo}
           </h3>
+          {nota.bajada && (
+            <p className="m-0 hidden text-[21px] leading-normal text-texto-2 md:max-lg:block">{nota.bajada}</p>
+          )}
           {nota.fecha && (
-            <span className="mt-[3px] text-[11px] text-meta lg:mt-0 lg:text-[13px]">
+            <span className="mt-[3px] text-[11px] text-meta md:max-lg:text-[14px] lg:mt-0 lg:text-[13px]">
               {fechaDia(nota.fecha)}
             </span>
           )}
@@ -61,27 +64,30 @@ export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boo
  */
 export function NotaChica({ nota }: { nota: Nota }) {
   return (
-    <article className="border-b border-linea py-3.5 last:border-b-0 last:pb-1 lg:border-0 lg:py-0 lg:last:pb-0">
+    <article className="border-b border-linea py-3.5 last:border-b-0 last:pb-1 md:border-0 md:py-0 md:last:pb-0">
       <Link
         href={nota.href}
-        className={`${enlaceNota} grid grid-cols-[minmax(0,1fr)_136px] gap-[6px] lg:flex lg:flex-col-reverse lg:justify-end lg:gap-2.5`}
+        className={`${enlaceNota} grid grid-cols-[minmax(0,1fr)_136px] gap-[6px] md:flex md:flex-col-reverse md:justify-end md:gap-2.5`}
       >
-        <span className="flex min-w-0 flex-col justify-between gap-1.5 lg:justify-start lg:gap-2.5">
+        <span className="flex min-w-0 flex-col justify-between gap-1.5 md:justify-start md:gap-2 lg:gap-2.5">
           <span className="flex flex-col gap-[5px] lg:gap-2.5">
             <Seccion nota={nota} chica />
             <h3
-              className={`${tituloNota} m-0 font-titulos text-[16px] leading-[1.25] font-semibold text-pretty lg:text-[22px] lg:leading-[1.2]`}
+              className={`${tituloNota} m-0 font-titulos text-[16px] leading-[1.25] font-semibold text-pretty md:max-lg:text-[20px] md:max-lg:leading-[1.2] lg:text-[22px] lg:leading-[1.2]`}
             >
               {nota.titulo}
             </h3>
+            {nota.bajada && (
+              <p className="m-0 hidden text-[15px] leading-normal text-texto-2 md:max-lg:line-clamp-2">{nota.bajada}</p>
+            )}
           </span>
-          {nota.fecha && <span className="text-[11px] text-meta lg:text-[13px]">{fechaCorta(nota.fecha)}</span>}
+          {nota.fecha && <span className="text-[11px] text-meta md:text-[13px]">{fechaCorta(nota.fecha)}</span>}
         </span>
-        <span className="relative block min-h-[96px] lg:static lg:min-h-0">
+        <span className="relative block min-h-[96px] md:static md:min-h-0">
           <Foto
             imagen={nota.foto}
-            sizes="(min-width: 1024px) 280px, 136px"
-            className={`${fotoNota} absolute inset-0 h-full w-full rounded-[2px] lg:static lg:h-40 lg:rounded-none`}
+            sizes="(min-width: 1024px) 280px, (min-width: 768px) 360px, 136px"
+            className={`${fotoNota} absolute inset-0 h-full w-full rounded-[2px] md:static md:aspect-[16/9] md:h-auto lg:aspect-auto lg:h-40 lg:rounded-none`}
           />
         </span>
       </Link>

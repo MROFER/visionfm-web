@@ -9,6 +9,7 @@ export function TituloSeccion({
   id,
   bajada,
   limpioEnCelular = false,
+  grandeEnTablet = false,
   children,
 }: {
   titulo: React.ReactNode
@@ -24,12 +25,14 @@ export function TituloSeccion({
    * fina gris abajo. En web queda como siempre.
    */
   limpioEnCelular?: boolean
+  /** Noticias del Inicio en tablet: título de 50 px y bajada de 23 px (boceto del 9/12/2026). */
+  grandeEnTablet?: boolean
   children?: React.ReactNode
 }) {
   const Etiqueta = nivel
   const clasesTitulo = `m-0 font-titulos ${
     limpioEnCelular
-      ? `text-[34px] leading-[1.02] font-extrabold tracking-[-0.025em] lg:leading-none lg:font-bold ${
+      ? `text-[34px] leading-[1.02] font-extrabold tracking-[-0.025em] ${grandeEnTablet ? 'md:max-lg:text-[50px]' : ''} lg:leading-none lg:font-bold ${
           tamano === 'enorme' ? 'lg:text-[64px] lg:leading-[0.95] lg:tracking-[-0.02em]' : 'lg:text-5xl lg:tracking-normal'
         }`
       : `leading-none font-bold ${
@@ -58,7 +61,7 @@ export function TituloSeccion({
           </Etiqueta>
           {children}
         </div>
-        {bajada && <p className="m-0 text-[17px] leading-[1.45] text-texto-2 lg:hidden">{bajada}</p>}
+        {bajada && <p className={`m-0 text-[17px] leading-[1.45] text-texto-2 lg:hidden ${grandeEnTablet ? 'md:text-[23px] md:leading-[1.35]' : ''}`}>{bajada}</p>}
       </div>
     )
 
