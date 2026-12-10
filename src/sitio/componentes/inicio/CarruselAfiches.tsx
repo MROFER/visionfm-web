@@ -73,27 +73,35 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
             </span>
           </Link>
         ))}
-        <div className="relative aspect-[2/3] w-[calc((100%-72px)/4)] shrink-0 snap-start overflow-hidden rounded-[4px] border border-oscuro-borde bg-[#1e1e22]">
-          {/* eslint-disable-next-line @next/next/no-img-element -- imagen fija y de adorno, ya en WebP */}
-          <img
-            src="/inicio/cartelera-fondo.webp"
-            alt=""
-            aria-hidden
-            loading="lazy"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover object-[75%_center] opacity-90"
-          />
-          <span
-            aria-hidden
-            className="absolute inset-0 bg-[linear-gradient(to_bottom,rgb(30_30_34/0.95)_0%,rgb(30_30_34/0.6)_45%,transparent_70%)]"
-          />
-          <div className="relative z-10 flex flex-col items-start gap-4 px-[22px] py-[26px]">
-            <p className="m-0 font-titulos text-[22px] leading-[1.3] font-bold">
-              Consultá todas las películas, horarios y comprá tus entradas desde acá
-            </p>
+        {/* Recuadro de la cartelera: el texto arriba, la butaca entera en el medio fundida con el fondo (que toma
+            el azul oscuro de la foto) y el botón abajo, a todo el ancho (boceto del 10/12/2026) */}
+        <div className="flex aspect-[2/3] w-[calc((100%-72px)/4)] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-oscuro-borde bg-[linear-gradient(to_bottom,rgb(26_34_52),rgb(20_22_30))]">
+          <p className="relative z-10 m-0 px-[22px] pt-[26px] font-titulos text-[22px] leading-[1.3] font-bold">
+            Consultá todas las películas, horarios y comprá tus entradas desde acá
+          </p>
+          <div className="flex min-h-0 flex-1 items-end">
+            {/* eslint-disable-next-line @next/next/no-img-element -- imagen fija y de adorno, ya en WebP */}
+            <img
+              src="/inicio/cartelera-fondo.webp"
+              alt=""
+              aria-hidden
+              loading="lazy"
+              decoding="async"
+              className="aspect-[470/419] w-full object-cover object-right"
+              style={{
+                maskImage:
+                  'linear-gradient(to right, transparent 0%, #000 12%), linear-gradient(to bottom, transparent 0%, #000 18%)',
+                maskComposite: 'intersect',
+                WebkitMaskImage:
+                  'linear-gradient(to right, transparent 0%, #000 12%), linear-gradient(to bottom, transparent 0%, #000 18%)',
+                WebkitMaskComposite: 'source-in',
+              }}
+            />
+          </div>
+          <div className="px-[22px] pb-[22px]">
             <Link
               href="/cinevision"
-              className="flex min-h-[46px] items-center gap-2 rounded-[6px] bg-acento px-[18px] text-[13px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[6px] bg-acento text-[13px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover"
             >
               Ver cartelera
               <IconoFlecha />
