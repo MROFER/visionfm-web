@@ -41,7 +41,7 @@ export function CinevisionInicio({
             El cine de Fray Bentos
           </h2>
           <p className="m-0 text-[17px] leading-[1.45] text-oscuro-1 md:text-[23px] md:leading-[1.35]">
-            Esta semana en la pantalla grande, a pasos de tu casa.
+            Esta semana en la pantalla grande de Cinevisión.
           </p>
         </div>
         {destacada ? (
