@@ -52,10 +52,11 @@ export function TituloSeccion({
   )
 
   // Inicio en el celular: el título y lo que venga al lado ("Ver todas") en una fila, la bajada debajo a todo
-  // el ancho y una línea fina gris que lo separa del contenido (comparador de títulos, 9/12/2026)
+  // el ancho y una línea fina gris que lo separa del contenido (comparador de títulos, 9/12/2026). En web, la
+  // línea es de 1 px del color del texto (10/12/2026)
   if (limpioEnCelular)
     return (
-      <div className="flex flex-col gap-2 border-b border-linea pb-[18px] lg:border-b-[3px] lg:border-tinta lg:pb-3">
+      <div className="flex flex-col gap-2 border-b border-linea pb-[18px] lg:border-b lg:border-tinta lg:pb-3">
         {etiquetaArriba}
         <div className="flex items-end justify-between gap-3 lg:flex-wrap lg:gap-4">
           <Etiqueta id={id} className={clasesTitulo}>
