@@ -4,7 +4,6 @@ import Link from 'next/link'
 import { useRef, useState } from 'react'
 
 import type { TarjetaPelicula } from '../../datos/formas'
-import { diasDeFunciones } from '../../lib/fecha'
 import { calificacion, duracionPelicula } from '../../lib/formato'
 import { Foto } from '../ui/Foto'
 import { IconoChevron } from '../ui/iconos'
@@ -20,14 +19,10 @@ const fundido =
  * la primera.
  *
  * En tablet, la tarjeta es apaisada (460 px de alto): el afiche a la izquierda y a la derecha la etiqueta, el
- * título, los datos, la sinopsis y los días de función, sobre el mismo afiche desenfocado y oscurecido de fondo
+ * título, los datos y la sinopsis, sobre el mismo afiche desenfocado y oscurecido de fondo
  * (opción C del boceto del 10/12/2026).
  */
-export function CarruselCine({
-  peliculas,
-}: {
-  peliculas: (TarjetaPelicula & { funciones?: { fechaHora: string }[] })[]
-}) {
+export function CarruselCine({ peliculas }: { peliculas: TarjetaPelicula[] }) {
   const cinta = useRef<HTMLDivElement>(null)
   const [actual, setActual] = useState(0)
   const varias = peliculas.length > 1
@@ -111,12 +106,7 @@ export function CarruselCine({
   )
 }
 
-const TarjetaTablet = ({
-  pelicula: p,
-}: {
-  pelicula: TarjetaPelicula & { funciones?: { fechaHora: string }[] }
-}) => {
-  const dias = p.funciones?.length ? diasDeFunciones(p.funciones.map((f) => f.fechaHora)) : ''
+const TarjetaTablet = ({ pelicula: p }: { pelicula: TarjetaPelicula }) => {
   return (
     <span className="absolute inset-0 hidden md:block">
       <Foto
@@ -148,7 +138,6 @@ const TarjetaTablet = ({
           {p.sinopsis && (
             <span className="mt-1 line-clamp-4 text-[17px] leading-normal text-oscuro-1">{p.sinopsis}</span>
           )}
-          {dias && <span className="text-[14px] font-extrabold text-vivo-claro">Funciones {dias}</span>}
         </span>
       </span>
     </span>
