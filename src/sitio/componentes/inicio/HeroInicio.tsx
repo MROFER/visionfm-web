@@ -46,7 +46,7 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
       {/* Web: el dibujo del Anglo en movimiento lento, con más agua abajo para llenar el hueco debajo de los botones */}
       <div
         aria-hidden
-        className="pointer-events-none absolute top-16 left-[calc(50%-222.5px)] hidden w-[907px] [mask-image:linear-gradient(90deg,transparent,#000_3%),linear-gradient(0deg,transparent,#000_3%)] [mask-composite:intersect] lg:block"
+        className="pointer-events-none absolute top-16 right-[max(24px,calc(50%-620px))] hidden w-[907px] [mask-image:linear-gradient(90deg,transparent,#000_3%),linear-gradient(0deg,transparent,#000_3%)] [mask-composite:intersect] lg:block"
       >
         <AngloEnMovimiento variante="web" prioridad />
       </div>
