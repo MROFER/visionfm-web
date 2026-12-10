@@ -43,7 +43,7 @@ export default async function Inicio() {
       <HeroInicio>
         <Publicidad ubicacion="inicio" aviso={ajustes.avisoPropio} oscuro />
       </HeroInicio>
-      <div id="despues-del-hero" className="contenedor hidden py-8 md:block">
+      <div id="despues-del-hero" className="contenedor hidden py-8 lg:block">
         <Publicidad ubicacion="inicio" aviso={ajustes.avisoPropio} />
       </div>
       <NoticiasInicio

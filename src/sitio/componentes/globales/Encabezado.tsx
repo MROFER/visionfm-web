@@ -37,16 +37,30 @@ export function Encabezado({
   const [menuAbierto, setMenuAbierto] = useState(false)
   const [rutaAnterior, setRutaAnterior] = useState(ruta)
   const enInicio = ruta === '/'
-  // En el celular, fuera del Inicio, el encabezado toma una sombra suave cuando la página ya bajó y el
-  // contenido pasa por debajo (en lugar de la línea, que ya no va)
+  // Cuando la página ya bajó y el contenido pasa por debajo: en el celular, fuera del Inicio, el encabezado
+  // toma una sombra suave (en lugar de la línea, que ya no va). En tablet (9/12/2026), en todas las páginas,
+  // el último píxel del encabezado se vuelve vidrio y lleva la sombra suave; y en el Inicio el encabezado es
+  // crema solo mientras tiene el hero debajo, y blanco después, como el resto del sitio
   const [bajo, setBajo] = useState(false)
+  const [sobreHero, setSobreHero] = useState(true)
   useEffect(() => {
-    if (enInicio) return
-    const medir = () => setBajo(window.scrollY > 4)
+    const medir = () => {
+      setBajo(window.scrollY > 4)
+      const hero = enInicio ? document.querySelector('[data-hero-inicio]') : null
+      const encabezado = document.querySelector('header')
+      setSobreHero(
+        !!hero && !!encabezado && hero.getBoundingClientRect().bottom > encabezado.getBoundingClientRect().bottom,
+      )
+    }
     medir()
     window.addEventListener('scroll', medir, { passive: true })
-    return () => window.removeEventListener('scroll', medir)
+    window.addEventListener('resize', medir)
+    return () => {
+      window.removeEventListener('scroll', medir)
+      window.removeEventListener('resize', medir)
+    }
   }, [enInicio])
+  const vidrioAbajo = bajo && !menuAbierto
 
   // Al navegar se cierra todo
   if (ruta !== rutaAnterior) {
@@ -73,11 +87,23 @@ export function Encabezado({
           className="fixed inset-0 z-[19] bg-tinta/60 lg:hidden"
         />
       )}
-      {/* En el celular el encabezado no lleva la línea de abajo (29/11/2026). En el Inicio va sobre la crema del hero, también al bajar; en las demás páginas, al bajar toma una sombra suave */}
-      <header
-        className={`relative z-20 border-b-[3px] border-marino bg-blanco transition-shadow duration-200 max-lg:border-b-transparent ${
-          enInicio ? 'max-lg:bg-crema' : bajo ? 'max-lg:shadow-[0_6px_18px_rgb(1_16_35/0.09)]' : ''
+      {/* Tablet, al bajar: vidrio sin color (desenfoque de 18 px) en el último píxel del encabezado, y la sombra
+          suave. Va detrás del encabezado, que lo tapa arriba y lo deja ver solo en ese píxel */}
+      <div
+        aria-hidden
+        className={`pointer-events-none absolute inset-x-0 bottom-0 hidden h-[9px] shadow-[0_6px_18px_rgb(1_16_35/0.09)] backdrop-blur-[18px] transition-opacity duration-200 md:max-lg:block ${
+          vidrioAbajo ? 'opacity-100' : 'opacity-0'
         }`}
+      />
+      {/* En el celular el encabezado no lleva la línea de abajo (29/11/2026). En el celular, en el Inicio va sobre la crema del hero, también al bajar; en las demás páginas, al bajar toma una sombra suave. En tablet, ver arriba */}
+      <header
+        className={`relative z-20 border-b-[3px] border-marino bg-blanco transition-[box-shadow,background-color] duration-200 max-lg:border-b-transparent ${
+          enInicio
+            ? `max-md:bg-crema ${sobreHero ? 'md:max-lg:bg-crema' : ''}`
+            : bajo
+              ? 'max-md:shadow-[0_6px_18px_rgb(1_16_35/0.09)]'
+              : ''
+        } ${vidrioAbajo ? 'md:max-lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-2px),transparent)]' : ''}`}
       >
         {/* Web */}
         <div className="contenedor hidden items-center justify-between gap-4 py-2 lg:flex">
