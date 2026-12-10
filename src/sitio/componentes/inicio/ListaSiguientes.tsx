@@ -144,7 +144,7 @@ export function ListaSiguientes({
           data-clave={claveDe(e)}
           className={`flex gap-3.5 border-b py-3.5 transition-opacity duration-500 md:gap-4 md:py-4 lg:last:border-b-0 ${claro ? 'border-linea' : 'border-oscuro-linea lg:border-blanco/12'} ${
             i > 0 ? 'md:opacity-80' : ''
-          } ${i > 1 ? 'max-md:hidden' : ''}`}
+          } ${i > 1 ? 'max-lg:hidden' : ''}`}
         >
           <span className="flex w-20 shrink-0 flex-col gap-[3px] md:w-[92px] md:gap-1">
             <span className="text-[13px] font-extrabold tabular-nums md:text-sm">

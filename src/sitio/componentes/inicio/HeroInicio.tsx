@@ -20,7 +20,7 @@ function avance(inicio: string, fin: string, minutos: number) {
  * Hero del Inicio (design/LEEME.md, sección 7), claro: el nombre de la radio, la frase y los botones a la
  * izquierda, y detrás el dibujo del Anglo con el río, que se apaga hacia la izquierda y hacia abajo. Encima
  * del muelle flota el panel con el programa al aire (su nombre va en la cabecera) y los tres que siguen.
- * Las medidas de web salen de la pantalla de 1529 px que eligió Maximiliano. En el celular el dibujo va
+ * Las medidas de web salen de la pantalla de 1529 px que eligió Maximiliano. En el celular y la tablet el dibujo va
  * entre la frase y el panel, y no se repite el botón de play del encabezado. La página de Radio sigue con
  * HeroEnVivo, sin cambios.
  */
@@ -52,41 +52,42 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
       </div>
 
       <div
-        className={`contenedor relative flex flex-wrap items-center gap-x-14 gap-y-8 pt-10 pb-8 md:pt-16 md:pb-14 lg:min-h-[max(600px,calc(100svh-103px))] lg:items-start lg:pt-[83px] lg:pb-24 ${children ? 'max-md:pb-0' : ''}`}
+        className={`contenedor relative flex flex-wrap items-center gap-x-14 gap-y-8 pt-10 pb-8 lg:min-h-[max(600px,calc(100svh-103px))] lg:items-start lg:pt-[83px] lg:pb-24 ${children ? 'max-lg:pb-0' : ''}`}
       >
-        <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-5 md:gap-6">
-          {/* Web y tablet: "Visión FM 96.5 / la radio de / Fray Bentos" a la izquierda. Celular (28/11/2026):
+        <div className="flex min-w-0 flex-[999_1_540px] flex-col gap-5 lg:gap-6">
+          {/* Web: "Visión FM 96.5 / la radio de / Fray Bentos" a la izquierda. Celular (28/11/2026) y tablet (9/12/2026):
               "La radio de / Fray Bentos / siempre con vos" en Montserrat, con los tamaños y el interlineado de
               la imagen que eligió Maximiliano, a 37 px de cada borde (donde empieza y termina el texto del panel): "Fray Bentos" y "siempre con vos" llenan
               el ancho y "La radio de" queda más corto. "Visión FM 96.5" sigue en el título para los buscadores,
               sin verse. Cada renglón lleva su propio espaciado en em (heredado se volvería px) y se corre a la
-              izquierda lo que la letra trae de aire, para que la tinta empiece justo en el margen */}
-          <h1 className="m-0 font-[family-name:var(--fuente-destacada)] text-[44px] leading-[1.03] font-extrabold tracking-[-0.035em] max-md:mx-[21px] max-md:font-[family-name:var(--fuente-hero-celular)] max-md:leading-none max-md:font-bold md:text-[64px] lg:text-[71px]">
-            <span className="block max-md:sr-only">Visión FM 96.5</span>{' '}
-            <span className="block max-md:-ml-[0.08em] max-md:text-[length:calc(min(100vw-74px,406px)*0.1533)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap max-md:first-letter:uppercase">
+              izquierda lo que la letra trae de aire, para que la tinta empiece justo en el margen. En tablet el título
+              guarda la proporción del celular: ocupa el 88,3 % del ancho de la tarjeta y queda centrado sobre ella */}
+          <h1 className="m-0 font-[family-name:var(--fuente-destacada)] text-[44px] leading-[1.03] font-extrabold tracking-[-0.035em] max-md:mx-[21px] md:max-lg:mx-[calc((100vw-48px)*0.0585)] max-lg:font-[family-name:var(--fuente-hero-celular)] max-lg:leading-none max-lg:font-bold lg:text-[71px]">
+            <span className="block max-lg:sr-only">Visión FM 96.5</span>{' '}
+            <span className="block max-lg:-ml-[0.08em] max-md:text-[length:calc(min(100vw-74px,406px)*0.1533)] md:max-lg:text-[length:calc((100vw-48px)*0.883*0.1533)] max-lg:tracking-[-0.065em] max-lg:whitespace-nowrap max-lg:first-letter:uppercase">
               la radio de
             </span>{' '}
-            <span className="block max-md:mt-[-0.1502em] max-md:-ml-[0.08em] max-md:text-[length:calc(min(100vw-74px,406px)*0.18348)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap max-md:text-acento">
+            <span className="block max-lg:mt-[-0.1502em] max-lg:-ml-[0.08em] max-md:text-[length:calc(min(100vw-74px,406px)*0.18348)] md:max-lg:text-[length:calc((100vw-48px)*0.883*0.18348)] max-lg:tracking-[-0.065em] max-lg:whitespace-nowrap max-lg:text-acento">
               Fray Bentos
             </span>{' '}
-            <span className="hidden max-md:mt-[-0.1242em] max-md:-ml-[0.01em] max-md:block max-md:text-[length:calc(min(100vw-74px,406px)*0.13193)] max-md:tracking-[-0.065em] max-md:whitespace-nowrap">
+            <span className="hidden max-lg:mt-[-0.1242em] max-lg:-ml-[0.01em] max-lg:block max-md:text-[length:calc(min(100vw-74px,406px)*0.13193)] md:max-lg:text-[length:calc((100vw-48px)*0.883*0.13193)] max-lg:tracking-[-0.065em] max-lg:whitespace-nowrap">
               siempre con vos
             </span>
           </h1>
-          {/* En web, una idea por renglón. En el celular no va: el título queda solo */}
-          <p className="m-0 max-w-[520px] text-[17px] leading-[1.5] text-pretty text-marino [text-shadow:0_0_10px_#fff,0_0_4px_#fff] max-md:hidden md:text-xl lg:max-w-none">
+          {/* En web, una idea por renglón. En el celular y la tablet no va: el título queda solo */}
+          <p className="m-0 max-w-[520px] text-[17px] leading-[1.5] text-pretty text-marino [text-shadow:0_0_10px_#fff,0_0_4px_#fff] max-lg:hidden lg:text-xl lg:max-w-none">
             <span className="lg:block">Escuchá la radio en vivo,</span>{' '}
             <span className="lg:block">
               leé las noticias de Fray{'\u00a0'}Bentos y Río{'\u00a0'}Negro
             </span>{' '}
             <span className="lg:block">y mirá la cartelera de Cinevisión.</span>
           </p>
-          {/* En el celular el play ya está en el encabezado: acá no se repite */}
-          <div className="hidden gap-4 pt-1 md:flex md:flex-wrap">
+          {/* En el celular y la tablet el play ya está en el encabezado: acá no se repite */}
+          <div className="hidden gap-4 pt-1 lg:flex lg:flex-wrap">
             <BotonEnVivo variante="inicio" />
             <Link
               href="/radio/programacion"
-              className="apretable hidden min-h-[54px] items-center rounded-[3px] border-2 border-marino bg-blanco px-7 text-[13px] font-extrabold tracking-[0.1em] text-marino uppercase no-underline hover:bg-marino hover:text-blanco md:flex"
+              className="apretable hidden min-h-[54px] items-center rounded-[3px] border-2 border-marino bg-blanco px-7 text-[13px] font-extrabold tracking-[0.1em] text-marino uppercase no-underline hover:bg-marino hover:text-blanco lg:flex"
             >
               Programación completa
             </Link>
@@ -103,17 +104,17 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
 
         <div
           id="programacion"
-          className="relative flex min-w-0 flex-[1_1_360px] flex-col rounded-[8px] border border-marino bg-blanco px-5 pt-5 pb-1.5 shadow-[0_14px_40px_rgb(1_16_35/0.14)] md:px-6 md:pt-[22px] flotante-claro lg:absolute lg:top-[351px] lg:left-[847.5px] lg:w-[360px]"
+          className="relative flex min-w-0 flex-[1_1_360px] flex-col rounded-[8px] border border-marino bg-blanco px-5 pt-5 pb-1.5 shadow-[0_14px_40px_rgb(1_16_35/0.14)] lg:px-6 lg:pt-[22px] flotante-claro lg:absolute lg:top-[351px] lg:left-[847.5px] lg:w-[360px]"
         >
           <div className="flex items-center justify-between gap-3 pb-3">
-            <h2 className="m-0 flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] text-acento uppercase md:text-[13px]">
+            <h2 className="m-0 flex items-center gap-2 text-xs font-extrabold tracking-[0.12em] text-acento uppercase lg:text-[13px]">
               <IndicadorAlAire className="size-2" />
               {alAire ? alAire.programa.nombre : 'A continuación'}
             </h2>
-            <span className="hidden text-[13px] text-meta first-letter:uppercase md:inline">
+            <span className="hidden text-[13px] text-meta first-letter:uppercase lg:inline">
               {fechaCabecera}
             </span>
-            <Link href="/radio/programacion" className="text-xs font-bold text-marino md:hidden">
+            <Link href="/radio/programacion" className="text-xs font-bold text-marino lg:hidden">
               Ver toda
             </Link>
           </div>
@@ -129,7 +130,7 @@ export function HeroInicio({ children }: { children?: React.ReactNode }) {
         </div>
         {/* La crema termina en el panel: la publicidad ya va sobre blanco */}
         {children && (
-          <div className="-mx-4 w-[calc(100%+32px)] bg-blanco px-4 pt-5 pb-8 md:hidden">
+          <div className="-mx-4 w-[calc(100%+32px)] bg-blanco px-4 pt-5 pb-8 md:-mx-6 md:w-[calc(100%+48px)] md:px-6 lg:hidden">
             {children}
           </div>
         )}
