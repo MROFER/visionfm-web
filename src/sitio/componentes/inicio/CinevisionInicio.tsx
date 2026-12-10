@@ -34,14 +34,14 @@ export function CinevisionInicio({
       aria-label="Cinevisión"
       className="bg-negativo text-blanco lg:border-y lg:border-linea lg:bg-suave lg:text-tinta"
     >
-      <div className="contenedor flex flex-col gap-4 py-8 lg:hidden">
-        {/* Misma cabeza que Noticias y Entrevistas en el celular (comparador de títulos, 9/12/2026) */}
-        <div className="mb-0.5 flex flex-col gap-2 border-b border-oscuro-borde pb-[18px]">
-          <h2 className="m-0 font-titulos text-[34px] leading-[1.02] font-extrabold tracking-[-0.025em]">
+      <div className="contenedor flex flex-col gap-4 py-8 md:gap-[22px] md:py-12 lg:hidden">
+        {/* Misma cabeza que Noticias en el celular y en tablet (50 y 23 px), sin la línea de abajo (10/12/2026) */}
+        <div className="mb-0.5 flex flex-col gap-2 md:mb-0 md:gap-2.5">
+          <h2 className="m-0 font-titulos text-[34px] leading-[1.02] font-extrabold tracking-[-0.025em] md:text-[50px]">
             El cine de Fray Bentos
           </h2>
-          <p className="m-0 text-[17px] leading-[1.45] text-oscuro-1">
-            Estrenos, cartelera, horarios de funciones y venta de entradas del cine en el edificio de Visión.
+          <p className="m-0 text-[17px] leading-[1.45] text-oscuro-1 md:text-[23px] md:leading-[1.35]">
+            Esta semana en la pantalla grande, a pasos de tu casa.
           </p>
         </div>
         {destacada ? (
@@ -49,7 +49,7 @@ export function CinevisionInicio({
         ) : (
           <p className="m-0 text-oscuro-1">La cartelera de esta semana todavía no está cargada.</p>
         )}
-        <div className="relative overflow-hidden rounded-[4px] border border-oscuro-borde bg-[#1e1e22] p-3">
+        <div className="relative overflow-hidden rounded-[4px] border border-oscuro-borde bg-[#1e1e22] p-3 md:px-[22px] md:py-5">
           {/* eslint-disable-next-line @next/next/no-img-element -- imagen fija y de adorno, ya en WebP */}
           <img
             src="/inicio/cartelera-fondo.webp"
@@ -59,13 +59,13 @@ export function CinevisionInicio({
             decoding="async"
             className="absolute inset-0 h-full w-full object-cover object-right"
           />
-          <div className="relative z-10 flex flex-col items-start gap-3">
-            <p className="m-0 max-w-[165px] font-titulos text-[15px] leading-[1.3] font-bold">
+          <div className="relative z-10 flex flex-col items-start gap-3 md:gap-3.5">
+            <p className="m-0 max-w-[165px] font-titulos text-[15px] leading-[1.3] font-bold md:max-w-[300px] md:text-[20px]">
               Consultá todas las películas, horarios y comprá tus entradas desde acá
             </p>
             <Link
               href="/cinevision"
-              className="flex min-h-[42px] items-center gap-2 rounded-[6px] bg-acento px-3.5 text-[12px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover"
+              className="flex min-h-[42px] items-center gap-2 rounded-[6px] bg-acento px-3.5 text-[12px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover md:min-h-[46px] md:px-[18px] md:text-[13px]"
             >
               Ver cartelera
               <IconoFlecha />
