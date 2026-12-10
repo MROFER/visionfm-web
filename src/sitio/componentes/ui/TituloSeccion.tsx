@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { IconoFlecha } from './iconos'
+
 /** Título de sección con la línea de 3 px abajo (design/LEEME.md, sección 4). */
 export function TituloSeccion({
   titulo,
@@ -85,7 +87,8 @@ export function BotonOscuro({ href, children, className = '' }: { href: string; 
       href={href}
       className={`etiqueta flex min-h-11 items-center justify-center gap-2 bg-tinta px-[18px] text-blanco no-underline hover:bg-acento ${className}`}
     >
-      {children} <span aria-hidden>→</span>
+      {children}
+      <IconoFlecha />
     </Link>
   )
 }

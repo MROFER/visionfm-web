@@ -10,7 +10,6 @@ import {
   obtenerAjustes,
   obtenerCartelera,
   obtenerPortada,
-  obtenerSecciones,
   ultimasEntrevistas,
   ultimasNoticias,
 } from '@/sitio/datos'
@@ -27,11 +26,7 @@ export const metadata: Metadata = {
 // Inicio (design/LEEME.md, sección 7): hero en vivo, publicidad, noticias, Cinevisión, entrevistas y Participá,
 // con una publicidad entre cada bloque (docs/07-permisos-y-publicidad.md, sección 3)
 export default async function Inicio() {
-  const [ajustes, portada, secciones] = await Promise.all([
-    obtenerAjustes(),
-    obtenerPortada(),
-    obtenerSecciones(),
-  ])
+  const [ajustes, portada] = await Promise.all([obtenerAjustes(), obtenerPortada()])
   const [noticias, cartelera, entrevistas] = await Promise.all([
     ultimasNoticias(5, portada.notaDestacada),
     obtenerCartelera(hoyEnMontevideo()),
@@ -49,7 +44,6 @@ export default async function Inicio() {
       <NoticiasInicio
         destacada={noticias.destacada}
         resto={noticias.resto}
-        secciones={secciones}
         whatsapp={ajustes.whatsapp}
       />
       <div className="contenedor py-7 md:py-12">

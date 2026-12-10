@@ -28,15 +28,15 @@ const fotoNota = 'transition-opacity duration-150 group-active:opacity-85'
  */
 export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boolean }) {
   return (
-    <article className="lg:flex lg:flex-col">
-      <Link href={nota.href} className={`${enlaceNota} flex flex-col gap-2.5 lg:flex-1 lg:gap-3`}>
+    <article className="lg:row-span-4 lg:grid lg:grid-rows-subgrid">
+      <Link href={nota.href} className={`${enlaceNota} flex flex-col gap-2.5 lg:contents`}>
         <Foto
           imagen={nota.foto}
           sizes="(min-width: 1024px) 600px, 100vw"
           prioridad={prioridad}
-          className={`${fotoNota} aspect-[2/1] h-auto w-full rounded-[2px] lg:aspect-auto lg:min-h-80 lg:flex-1 lg:rounded-none`}
+          className={`${fotoNota} aspect-[2/1] h-auto w-full rounded-[2px] lg:row-span-3 lg:aspect-auto lg:h-full lg:min-h-0 lg:rounded-none`}
         />
-        <span className="flex flex-col gap-[5px] lg:gap-3">
+        <span className="flex flex-col gap-[5px] lg:h-full lg:gap-2.5 lg:pt-2.5">
           <Seccion nota={nota} />
           <h3
             className={`${tituloNota} m-0 font-titulos text-[26px] leading-[1.12] font-bold tracking-[-0.015em] md:max-lg:text-[34px] md:max-lg:leading-[1.1] lg:text-4xl lg:leading-[1.08] lg:tracking-normal`}
@@ -47,7 +47,7 @@ export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boo
             <p className="m-0 hidden text-[21px] leading-normal text-texto-2 md:max-lg:block">{nota.bajada}</p>
           )}
           {nota.fecha && (
-            <span className="mt-[3px] text-[11px] text-meta md:max-lg:text-[14px] lg:mt-0 lg:text-[13px]">
+            <span className="mt-[3px] text-[11px] text-meta md:max-lg:text-[14px] lg:mt-auto lg:text-[13px]">
               {fechaDia(nota.fecha)}
             </span>
           )}
@@ -64,16 +64,16 @@ export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boo
  */
 export function NotaChica({ nota }: { nota: Nota }) {
   return (
-    <article className="border-b border-linea py-3.5 last:border-b-0 last:pb-1 md:border-0 md:py-0 md:last:pb-0">
+    <article className="border-b border-linea py-3.5 last:border-b-0 last:pb-1 md:border-0 md:py-0 md:last:pb-0 lg:row-span-2 lg:grid lg:grid-rows-subgrid">
       <Link
         href={nota.href}
-        className={`${enlaceNota} grid grid-cols-[minmax(0,1fr)_136px] gap-[6px] md:flex md:flex-col-reverse md:justify-end md:gap-2.5`}
+        className={`${enlaceNota} grid grid-cols-[minmax(0,1fr)_136px] gap-[6px] md:flex md:flex-col-reverse md:justify-end md:gap-2.5 lg:contents`}
       >
-        <span className="flex min-w-0 flex-col justify-between gap-1.5 md:justify-start md:gap-2 lg:gap-2.5">
+        <span className="flex min-w-0 flex-col justify-between gap-1.5 md:justify-start md:gap-2 lg:row-start-2 lg:h-full lg:justify-between lg:gap-2.5 lg:pt-2.5">
           <span className="flex flex-col gap-[5px] lg:gap-2.5">
             <Seccion nota={nota} chica />
             <h3
-              className={`${tituloNota} m-0 font-titulos text-[16px] leading-[1.25] font-semibold text-pretty md:max-lg:text-[20px] md:max-lg:leading-[1.2] lg:text-[22px] lg:leading-[1.2]`}
+              className={`${tituloNota} m-0 font-titulos text-[16px] leading-[1.25] font-semibold text-pretty md:text-[20px] md:leading-[1.2]`}
             >
               {nota.titulo}
             </h3>
@@ -83,7 +83,7 @@ export function NotaChica({ nota }: { nota: Nota }) {
           </span>
           {nota.fecha && <span className="text-[11px] text-meta md:text-[13px]">{fechaCorta(nota.fecha)}</span>}
         </span>
-        <span className="relative block min-h-[96px] md:static md:min-h-0">
+        <span className="relative block min-h-[96px] md:static md:min-h-0 lg:row-start-1">
           <Foto
             imagen={nota.foto}
             sizes="(min-width: 1024px) 280px, (min-width: 768px) 360px, 136px"
