@@ -5,7 +5,7 @@ import { fechaCortaConAnio } from '../../lib/fecha'
 import { duracionAudio } from '../../lib/formato'
 import { BotonEntrevista } from '../radio/BotonEntrevista'
 import { Foto } from '../ui/Foto'
-import { IconoChevron, IconoMicrofono } from '../ui/iconos'
+import { IconoChevron, IconoFlecha, IconoMicrofono } from '../ui/iconos'
 import { TituloSeccion } from '../ui/TituloSeccion'
 
 /**
@@ -20,13 +20,16 @@ export function EntrevistasInicio({ entrevistas }: { entrevistas: TarjetaEntrevi
     <section id="radio" className="contenedor pt-6 pb-6 lg:border-b lg:border-linea lg:pt-12 lg:pb-10">
       <TituloSeccion
         titulo="Últimas entrevistas"
-        kicker="Escuchá de nuevo"
         bajada="Charlas, análisis y voces en primera persona."
         limpioEnCelular
         grandeEnTablet
       >
-        <Link href="/radio/entrevistas" className="etiqueta hidden tracking-[0.08em] lg:inline">
-          Todas las entrevistas →
+        <Link
+          href="/radio/entrevistas"
+          className="etiqueta hidden items-center gap-2 tracking-[0.08em] no-underline lg:flex"
+        >
+          Todas las entrevistas
+          <IconoFlecha />
         </Link>
       </TituloSeccion>
       {entrevistas.length ? (

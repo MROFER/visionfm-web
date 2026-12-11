@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import { linkWhatsapp } from '../../navegacion'
-import { IconoWhatsapp } from '../ui/iconos'
+import { IconoFlecha, IconoWhatsapp } from '../ui/iconos'
 
 /** Bloque "Participá" (design/LEEME.md, sección 6): al final del Inicio y de Noticias, en web y en el celular. */
 export function Participa({ whatsapp }: { whatsapp: string }) {
@@ -23,7 +23,7 @@ export function Participa({ whatsapp }: { whatsapp: string }) {
         {whatsapp && (
           <a
             href={linkWhatsapp(whatsapp)}
-            className="etiqueta flex min-h-12 items-center justify-center gap-2 bg-acento text-[11px] text-blanco no-underline hover:bg-acento-hover md:min-h-[52px] md:gap-2.5 md:px-[22px] md:text-xs"
+            className="etiqueta flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-acento text-[11px] text-blanco no-underline hover:bg-acento-hover md:min-h-[52px] md:gap-2.5 md:px-[22px] md:text-xs"
           >
             <IconoWhatsapp tamano={18} />
             WhatsApp
@@ -31,9 +31,10 @@ export function Participa({ whatsapp }: { whatsapp: string }) {
         )}
         <Link
           href="/institucional/contacto"
-          className="etiqueta flex min-h-12 items-center justify-center border-2 border-tinta text-[11px] no-underline hover:bg-tinta hover:text-blanco md:min-h-[52px] md:px-[22px] md:text-xs"
+          className="etiqueta flex min-h-12 items-center justify-center gap-2 rounded-[3px] border-2 border-tinta text-[11px] no-underline hover:bg-tinta hover:text-blanco md:min-h-[52px] md:px-[22px] md:text-xs"
         >
-          Escribinos →
+          Escribinos
+          <IconoFlecha />
         </Link>
       </div>
     </section>
