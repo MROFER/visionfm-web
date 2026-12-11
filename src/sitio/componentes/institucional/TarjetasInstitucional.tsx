@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { IconoFlecha } from '../ui/iconos'
 
 export type TarjetaInstitucional = { href: string; titulo: string; detalle: string }
 
@@ -39,7 +40,7 @@ export function TarjetasInstitucional({ tarjetas }: { tarjetas: TarjetaInstituci
             >
               Entrar
               <span className="inline-block transition-transform duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:translate-x-1.5 group-focus-visible:translate-x-1.5 motion-reduce:transition-none">
-                →
+                <IconoFlecha />
               </span>
             </span>
           </Link>

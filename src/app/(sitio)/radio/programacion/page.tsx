@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
 import { GrillaSemanal } from '@/sitio/componentes/radio/GrillaSemanal'
 import { Foto } from '@/sitio/componentes/ui/Foto'
+import { IconoFlecha } from '@/sitio/componentes/ui/iconos'
 import { Migas } from '@/sitio/componentes/ui/Migas'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
 import { TituloSeccion } from '@/sitio/componentes/ui/TituloSeccion'
@@ -61,8 +62,9 @@ export default async function Programacion() {
         {voces.length > 0 && (
           <section id="conductores" aria-labelledby="titulo-voces" className="mt-8 scroll-mt-4 md:mt-16">
             <TituloSeccion titulo="Las voces de Visión" id="titulo-voces">
-              <Link href="/institucional/equipo" className="etiqueta hidden text-[11px] md:block">
-                Todo el equipo <span aria-hidden>→</span>
+              <Link href="/institucional/equipo" className="etiqueta hidden items-center gap-2 text-[11px] no-underline md:flex">
+                Todo el equipo
+                <IconoFlecha />
               </Link>
             </TituloSeccion>
             <ul className="m-0 mt-3 grid list-none grid-cols-2 gap-x-2.5 gap-y-5 p-0 md:mt-6 md:grid-cols-3 md:gap-x-6 md:gap-y-8 lg:grid-cols-6">

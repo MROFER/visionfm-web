@@ -48,7 +48,7 @@ export function NoticiasInicio({
       )}
       <Link
         href="/noticias"
-        className="etiqueta mt-4 flex min-h-[46px] items-center justify-center gap-2 rounded-[6px] bg-acento text-blanco no-underline hover:bg-acento-hover md:mt-8 lg:hidden"
+        className="etiqueta mt-4 flex min-h-[46px] items-center justify-center gap-2 rounded-[3px] bg-acento text-blanco no-underline hover:bg-acento-hover md:mt-8 lg:hidden"
       >
         Ver todas las noticias
         <IconoFlecha />
@@ -56,7 +56,7 @@ export function NoticiasInicio({
       {whatsapp && (
         <a
           href={`${linkWhatsapp(whatsapp)}?text=${encodeURIComponent(MENSAJE_WHATSAPP)}`}
-          className="mt-3 flex items-center gap-3 rounded-[8px] bg-suave p-3 no-underline hover:bg-linea lg:hidden"
+          className="mt-3 flex items-center gap-3 rounded-[3px] bg-suave p-3 no-underline hover:bg-linea lg:hidden"
         >
           <IconoWhatsappColor className="shrink-0" />
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">

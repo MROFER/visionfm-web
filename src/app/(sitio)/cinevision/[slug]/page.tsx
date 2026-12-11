@@ -8,6 +8,7 @@ import { Precios } from '@/sitio/componentes/cine/Precios'
 import { Trailer } from '@/sitio/componentes/cine/Trailer'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
 import { Foto } from '@/sitio/componentes/ui/Foto'
+import { IconoFlecha } from '@/sitio/componentes/ui/iconos'
 import { obtenerAjustes, obtenerCartelera } from '@/sitio/datos'
 import { obtenerCinevision, obtenerPelicula, type PeliculaCompleta } from '@/sitio/datos/cinevision'
 import { versiones } from '@/sitio/lib/cine'
@@ -181,8 +182,10 @@ export default async function Pelicula({ params }: Parametros) {
             <h2 id="titulo-otras" className="m-0 font-titulos text-[26px] leading-none font-extrabold lg:text-[32px]">
               También en cartelera
             </h2>
-            <Link href="/cinevision#cartelera" className="hidden text-[13px] font-extrabold tracking-[0.1em] uppercase lg:inline">
-              Ver cartelera →
+            <Link href="/cinevision#cartelera" className="hidden items-center gap-2 text-[13px] font-extrabold tracking-[0.1em] uppercase no-underline lg:flex"
+            >
+              Ver cartelera
+              <IconoFlecha />
             </Link>
           </div>
           <ul className="-mx-4 m-0 flex list-none gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">

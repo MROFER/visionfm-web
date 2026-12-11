@@ -93,7 +93,7 @@ export default async function SitioLayout({ children }: { children: React.ReactN
         >
           <a
             href="#contenido"
-            className="etiqueta sr-only bg-tinta p-3 text-blanco focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
+            className="etiqueta sr-only rounded-[3px] bg-tinta p-3 text-blanco focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50"
           >
             Saltar al contenido
           </a>

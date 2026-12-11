@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+import { IconoFlecha } from '../ui/iconos'
+
 const SECCIONES = [
   { nombre: 'Radio', detalle: 'Programación y entrevistas', href: '/radio/programacion' },
   { nombre: 'Noticias', detalle: 'Lo último de Fray Bentos y la región', href: '/noticias' },
@@ -34,9 +36,10 @@ export function PaginaError({
         {accion}
         <Link
           href="/"
-          className="etiqueta flex min-h-12 items-center justify-center bg-tinta px-6 text-blanco no-underline hover:bg-acento md:min-h-[52px]"
+          className="etiqueta flex min-h-12 items-center justify-center gap-2 rounded-[3px] bg-tinta px-6 text-blanco no-underline hover:bg-acento md:min-h-[52px]"
         >
-          Ir al inicio →
+          Ir al inicio
+          <IconoFlecha />
         </Link>
       </div>
       <nav aria-label="Secciones" className="mt-10 border-t-[3px] border-tinta pt-5 md:mt-16 md:pt-6">

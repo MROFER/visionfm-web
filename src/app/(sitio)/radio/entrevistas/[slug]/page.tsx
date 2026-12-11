@@ -7,6 +7,7 @@ import { BotonEntrevista } from '@/sitio/componentes/radio/BotonEntrevista'
 import { EntrevistaDestacada } from '@/sitio/componentes/radio/ListaEntrevistas'
 import { Transcripcion } from '@/sitio/componentes/radio/Transcripcion'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
+import { IconoFlecha } from '@/sitio/componentes/ui/iconos'
 import { Migas } from '@/sitio/componentes/ui/Migas'
 import { listarEntrevistas, obtenerAjustes, obtenerEntrevista } from '@/sitio/datos'
 import { imagenParaCompartir, OPEN_GRAPH, urlDelSitio } from '@/sitio/lib/compartir'
@@ -134,8 +135,9 @@ export default async function Entrevista({ params }: Parametros) {
                     </li>
                   ))}
                 </ul>
-                <Link href={deDonde.href} className="etiqueta mt-4 inline-block text-[11px] no-underline">
-                  Ver todas <span aria-hidden>→</span>
+                <Link href={deDonde.href} className="etiqueta mt-4 inline-flex items-center gap-2 text-[11px] no-underline">
+                  Ver todas
+                  <IconoFlecha />
                 </Link>
               </aside>
             )}

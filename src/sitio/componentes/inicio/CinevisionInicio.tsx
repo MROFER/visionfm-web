@@ -56,7 +56,7 @@ export function CinevisionInicio({
             </p>
             <Link
               href="/cinevision"
-              className="flex min-h-[42px] items-center gap-2 rounded-[6px] bg-acento px-3.5 text-[12px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover md:min-h-[46px] md:px-[18px] md:text-[13px]"
+              className="flex min-h-[42px] items-center gap-2 rounded-[3px] bg-acento px-3.5 text-[12px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover md:min-h-[46px] md:px-[18px] md:text-[13px]"
             >
               Ver cartelera
               <IconoFlecha />
