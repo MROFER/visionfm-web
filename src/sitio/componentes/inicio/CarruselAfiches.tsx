@@ -60,11 +60,11 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
               aria-hidden
               className="absolute inset-x-0 bottom-0 h-[60%] bg-[linear-gradient(to_top,var(--color-negativo)_0%,rgb(28_29_33/0.85)_35%,transparent_100%)]"
             />
-            <span className="absolute inset-x-[18px] bottom-5 flex flex-col items-start">
+            <span className="absolute inset-x-4 bottom-5 flex flex-col items-start">
               <span className="inline-block bg-acento px-2 py-1 text-[12px] font-extrabold tracking-[0.1em] uppercase">
                 {p.esEstreno ? 'Estreno' : 'En cartelera'}
               </span>
-              <h3 className="m-0 mt-2.5 font-titulos text-[30px] leading-[1.05] font-extrabold tracking-[-0.015em] group-hover:text-vivo-claro">
+              <h3 className="m-0 mt-2.5 font-titulos text-[26px] leading-[1.05] font-extrabold tracking-[-0.015em]">
                 {p.titulo}
               </h3>
               <span className="mt-1.5 text-[14px] text-[#e4e5e9]">
@@ -75,7 +75,7 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
         ))}
         {/* Recuadro de la cartelera: el texto arriba, la butaca entera en el medio fundida con el fondo (que toma
             el azul oscuro de la foto) y el botón abajo, a todo el ancho (boceto del 10/12/2026) */}
-        <div className="flex aspect-[2/3] w-[calc((100%-72px)/4)] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-oscuro-borde bg-[linear-gradient(to_bottom,rgb(26_34_52),rgb(20_22_30))]">
+        <div className="group/recuadro flex aspect-[2/3] w-[calc((100%-72px)/4)] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-oscuro-borde bg-[linear-gradient(to_bottom,rgb(26_34_52),rgb(20_22_30))]">
           <p className="relative z-10 m-0 px-[22px] pt-[26px] font-titulos text-[22px] leading-[1.3] font-bold">
             Consultá todas las películas, horarios y comprá tus entradas desde acá
           </p>
@@ -87,7 +87,7 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
               aria-hidden
               loading="lazy"
               decoding="async"
-              className="aspect-[470/419] w-full object-cover object-right"
+              className="aspect-[470/419] w-full origin-bottom object-cover object-right transition-transform duration-300 ease-out group-hover/recuadro:scale-[1.06]"
               style={{
                 maskImage:
                   'linear-gradient(to right, transparent 0%, #000 12%), linear-gradient(to bottom, transparent 0%, #000 18%)',
@@ -101,7 +101,7 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
           <div className="px-[22px] pb-[22px]">
             <Link
               href="/cinevision"
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[6px] bg-acento text-[13px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover"
+              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-acento text-[13px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover"
             >
               Ver cartelera
               <IconoFlecha />

@@ -86,7 +86,7 @@ export function BotonOscuro({ href, children, className = '' }: { href: string; 
   return (
     <Link
       href={href}
-      className={`etiqueta flex min-h-11 items-center justify-center gap-2 bg-tinta px-[18px] text-blanco no-underline hover:bg-acento ${className}`}
+      className={`etiqueta flex min-h-11 items-center justify-center gap-2 rounded-[3px] bg-tinta px-[18px] text-blanco no-underline hover:bg-acento ${className}`}
     >
       {children}
       <IconoFlecha />

@@ -68,7 +68,6 @@ export function CinevisionInicio({
           (opción B del boceto del 10/12/2026) */}
       <div className="contenedor hidden flex-col gap-[22px] pt-[72px] pb-20 lg:flex">
         <div className="mb-1.5 flex flex-col gap-3">
-          <span className="text-xs font-extrabold tracking-[0.12em] text-vivo-claro uppercase">Cinevisión · Cine</span>
           <h2 className="m-0 font-titulos text-[64px] leading-[0.95] font-bold tracking-[-0.02em]">
             El cine de Fray Bentos
           </h2>

@@ -152,7 +152,7 @@ test('en el Inicio, Entrevistas lleva solo «Todas las entrevistas», sin buscad
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   const seccion = page.locator('section#radio')
-  await expect(seccion.getByRole('link', { name: 'Todas las entrevistas →' })).toBeVisible()
+  await expect(seccion.getByRole('link', { name: 'Todas las entrevistas', exact: true })).toBeVisible()
   await expect(seccion.getByRole('searchbox')).toHaveCount(0)
   await expect(seccion.locator('form')).toHaveCount(0)
 })
