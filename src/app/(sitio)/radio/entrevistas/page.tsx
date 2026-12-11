@@ -4,7 +4,8 @@ import { notFound } from 'next/navigation'
 
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
 import { FiltroFechas } from '@/sitio/componentes/radio/FiltroFechas'
-import { EntrevistaDestacada, FilaEntrevista } from '@/sitio/componentes/radio/ListaEntrevistas'
+import { EntrevistaEnFila } from '@/sitio/componentes/radio/EntrevistaEnFila'
+import { EntrevistaDestacada } from '@/sitio/componentes/radio/ListaEntrevistas'
 import { PestanasProgramas } from '@/sitio/componentes/radio/PestanasProgramas'
 import { Buscador } from '@/sitio/componentes/ui/Buscador'
 import { Migas } from '@/sitio/componentes/ui/Migas'
@@ -112,9 +113,6 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
       <div className="contenedor pt-4 md:pt-9">
         <div className="mb-2 flex flex-col gap-3 md:mb-0 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-6 md:border-b-[3px] md:border-tinta md:pb-5">
           <div className="flex flex-col gap-2 md:gap-2.5">
-            <span className="text-[11px] font-extrabold tracking-[0.12em] text-acento uppercase md:text-xs">
-              Radio · Escuchá de nuevo
-            </span>
             <h1 className="m-0 font-titulos text-[40px] leading-none font-extrabold tracking-[-0.02em] md:text-[64px]">
               Entrevistas
             </h1>
@@ -148,9 +146,11 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
           </p>
         )}
         {archivo.entrevistas.length > 0 ? (
-          <ol className="m-0 list-none p-0">
+          <ol className="m-0 flex list-none flex-col gap-2 p-0 pt-[18px] md:gap-3 md:pt-6">
             {archivo.entrevistas.map((e) => (
-              <FilaEntrevista key={e.id} entrevista={e} />
+              <li key={e.id} id={e.slug} className="scroll-mt-4">
+                <EntrevistaEnFila entrevista={e} conHora />
+              </li>
             ))}
           </ol>
         ) : (

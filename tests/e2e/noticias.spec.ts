@@ -18,7 +18,7 @@ test('el archivo de Noticias va en tarjetas y no repite la radio', async ({ page
 test('cada nota dice la hora y se comparte con los logos de las redes', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/noticias')
-  await page.getByRole('main').locator('article h3 a').first().click()
+  await page.getByRole('main').locator('article a:has(h3)').first().click()
   await expect(page).toHaveURL(/\/noticias\/[a-z0-9-]+\/[a-z0-9-]+$/)
 
   await expect(page.locator('article header').getByText(/^\d{2}:\d{2} ·$/)).toBeVisible()
@@ -31,7 +31,7 @@ test('cada nota dice la hora y se comparte con los logos de las redes', async ({
 test('en un celular angosto, copiar el enlace queda en un cuadrado con el ícono', async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 780 })
   await page.goto('/noticias')
-  await page.getByRole('main').locator('article h3 a').first().click()
+  await page.getByRole('main').locator('article a:has(h3)').first().click()
 
   // El nombre sigue estando para quien usa lector de pantalla, aunque no se vea
   const copiar = page.getByRole('button', { name: 'Copiar enlace' })

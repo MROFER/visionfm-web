@@ -136,6 +136,7 @@ Hooks: al publicar o cambiar → revalidar nota, sección, `/noticias`, `/`, RSS
 | `slug`* | slug | |
 | `programa`* | relación → `programas` | |
 | `fecha`* | fecha | |
+| `publicadaEn` | fecha y hora | se completa sola la primera vez que se publica; su hora es la del archivo de Entrevistas |
 | `audio`* | relación → `archivos` | MP3/M4A, máx. 90 MB (límite de subida de Cloudflare: 100 MB) |
 | `duracion` | número (segundos) | se calcula del archivo |
 | `foto` | relación → `medios` | |

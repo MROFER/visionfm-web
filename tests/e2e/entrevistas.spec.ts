@@ -109,9 +109,10 @@ test('en el celular, el "+" de la cinta de programas se va al llegar al final', 
 
 test('cada entrevista tiene su página, con el reproductor y más entrevistas', async ({ page }) => {
   await page.goto('/radio/entrevistas')
-  const titulo = page.locator('ol li a').first()
-  const texto = (await titulo.textContent())!.trim()
-  await titulo.click()
+  // Toda la tarjeta es el enlace (11/12/2026): el título es su primer renglón
+  const tarjeta = page.locator('ol li a').first()
+  const texto = (await tarjeta.locator('span.font-titulos').textContent())!.trim()
+  await tarjeta.click()
 
   await expect(page).toHaveURL(/\/radio\/entrevistas\/[a-z0-9-]+$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(texto)

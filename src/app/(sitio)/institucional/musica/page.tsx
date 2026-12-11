@@ -18,7 +18,6 @@ export default async function EnviarMusica() {
     <PaginaFormulario
       ajustes={ajustes}
       miga="Tu música"
-      kicker="Tu música"
       titulo="Enviá tu música"
       // El texto de «Tu música» que se carga en el panel; antes iba en Institucional (3/12/2026)
       bajada={

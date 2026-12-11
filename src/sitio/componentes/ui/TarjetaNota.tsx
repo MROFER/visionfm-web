@@ -102,6 +102,42 @@ export function NotaChica({ nota }: { nota: Nota }) {
  * recorta menos la foto de web que el cuadrado de antes sin hacer más alta la fila.
  */
 export function NotaTarjeta({ nota }: { nota: Nota }) {
+  // En el celular es la misma nota chica del Inicio (11/12/2026): un solo enlace con el texto a la izquierda y la
+  // foto de 136 px a la derecha, tan alta como el texto (96 px como mínimo), con la fecha a ras del borde de abajo
+  return (
+    <article className="border-b border-linea py-3.5 last:border-b-0 last:pb-1 md:border-0 md:py-0 md:last:pb-0">
+      <Link
+        href={nota.href}
+        className={`${enlaceNota} grid grid-cols-[minmax(0,1fr)_136px] gap-[6px] md:flex md:flex-col-reverse md:justify-end md:gap-2`}
+      >
+        <span className="flex min-w-0 flex-col justify-between gap-1.5 md:justify-start md:gap-2">
+          <span className="flex flex-col gap-[5px] md:gap-2">
+            <Seccion nota={nota} chica />
+            <h3
+              className={`${tituloNota} m-0 font-titulos text-[16px] leading-[1.25] font-semibold text-pretty md:text-xl md:leading-[1.2]`}
+            >
+              {nota.titulo}
+            </h3>
+            {nota.bajada && (
+              <p className="m-0 hidden text-[15px] leading-normal text-texto-2 md:line-clamp-2">{nota.bajada}</p>
+            )}
+          </span>
+          {nota.fecha && <span className="text-[11px] text-meta md:text-[13px]">{fechaCorta(nota.fecha)}</span>}
+        </span>
+        <span className="relative block min-h-[96px] md:static md:mb-1.5 md:min-h-0">
+          <Foto
+            imagen={nota.foto}
+            sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 136px"
+            className={`${fotoNota} absolute inset-0 h-full w-full md:static md:aspect-[16/9] md:h-auto`}
+          />
+        </span>
+      </Link>
+    </article>
+  )
+}
+
+/** "Seguí leyendo" al pie de cada nota: en el celular, la foto 4:3 de 128 × 96 a la derecha. */
+export function NotaRelacionada({ nota }: { nota: Nota }) {
   return (
     <article className="flex gap-3.5 border-b border-linea py-4 md:flex-col md:gap-2 md:border-0 md:py-0">
       <Link

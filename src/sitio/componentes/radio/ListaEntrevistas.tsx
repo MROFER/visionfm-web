@@ -1,7 +1,7 @@
 import Link from 'next/link'
 
 import type { TarjetaEntrevista } from '../../datos/formas'
-import { fechaCorta, fechaDia } from '../../lib/fecha'
+import { fechaDia } from '../../lib/fecha'
 import { reloj } from '../../lib/formato'
 import { Foto } from '../ui/Foto'
 import { AvanceEntrevista, BotonEntrevista } from './BotonEntrevista'
@@ -69,30 +69,5 @@ export function EntrevistaDestacada({
         )}
       </div>
     </article>
-  )
-}
-
-/** Fila del archivo: play, foto (solo en web), título, programa, fecha y duración. */
-export function FilaEntrevista({ entrevista: e }: { entrevista: TarjetaEntrevista }) {
-  const datos = [e.programa?.nombre, fechaCorta(e.fecha), e.duracion ? reloj(e.duracion) : null]
-  return (
-    <li id={e.slug} className="flex scroll-mt-4 items-center gap-3 border-b border-linea py-3.5 md:gap-6 md:py-[18px]">
-      <BotonEntrevista
-        entrevista={e}
-        className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-tinta bg-blanco hover:bg-tinta hover:text-blanco md:size-12"
-      />
-      <Foto imagen={e.foto} sizes="64px" className="hidden size-16 shrink-0 md:block" />
-      <span className="flex min-w-0 flex-1 flex-col gap-1">
-        <Link href={enlace(e)} className="font-titulos text-[17px] leading-[1.2] font-bold no-underline hover:text-acento-hover md:text-[21px]">
-          {e.entrevistado}: {e.tema}
-        </Link>
-        <span className="text-xs text-meta md:hidden">{datos.filter(Boolean).join(' · ')}</span>
-        {e.programa && <span className="hidden text-sm text-meta md:block">En {e.programa.nombre}</span>}
-      </span>
-      <span className="hidden w-[110px] shrink-0 text-sm text-meta md:block">{fechaDia(e.fecha)}</span>
-      <span className="hidden w-[70px] shrink-0 text-right text-sm font-bold tabular-nums md:block">
-        {e.duracion ? reloj(e.duracion) : ''}
-      </span>
-    </li>
   )
 }

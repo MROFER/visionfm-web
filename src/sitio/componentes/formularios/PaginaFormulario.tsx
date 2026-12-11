@@ -3,12 +3,11 @@ import { CabeceraInstitucional } from '../institucional/CabeceraInstitucional'
 
 /**
  * Armazón de Quiero sumarme, Enviá tu música, Pedir tarifas y Contacto (design/LEEME.md, sección 7):
- * publicidad, ruta, kicker, título y bajada; debajo de la raya, la columna lateral y el formulario.
+ * publicidad, ruta, título y bajada; debajo de la raya, la columna lateral y el formulario.
  */
 export function PaginaFormulario({
   ajustes,
   miga,
-  kicker,
   titulo,
   bajada,
   lateral,
@@ -17,7 +16,6 @@ export function PaginaFormulario({
   ajustes: AjustesSitio
   /** Nombre de la página en la ruta; sin él no hay ruta (Contacto) */
   miga?: string
-  kicker: string
   titulo: string
   bajada: React.ReactNode
   lateral: React.ReactNode
@@ -25,7 +23,7 @@ export function PaginaFormulario({
 }) {
   return (
     <main className="pb-10 md:pb-20">
-      <CabeceraInstitucional ajustes={ajustes} miga={miga} kicker={kicker} titulo={titulo} bajada={bajada} />
+      <CabeceraInstitucional ajustes={ajustes} miga={miga} titulo={titulo} bajada={bajada} />
       <div className="contenedor">
         <div className="mt-6 flex flex-col gap-7 border-t border-linea pt-6 md:mt-11 md:grid md:grid-cols-[minmax(0,300px)_minmax(0,1fr)] md:gap-x-10 md:border-t-[3px] md:border-tinta md:pt-9 lg:grid-cols-[320px_minmax(0,1fr)] lg:gap-x-14">
           <div className="flex flex-col gap-6">{lateral}</div>

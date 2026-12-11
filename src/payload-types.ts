@@ -453,6 +453,7 @@ export interface Entrevista {
   slug: string;
   programa: number | Programa;
   fecha: string;
+  publicadaEn?: string | null;
   /**
    * MP3 o M4A, hasta 90 MB.
    */
@@ -1435,6 +1436,7 @@ export interface EntrevistasSelect<T extends boolean = true> {
   slug?: T;
   programa?: T;
   fecha?: T;
+  publicadaEn?: T;
   audio?: T;
   duracion?: T;
   foto?: T;

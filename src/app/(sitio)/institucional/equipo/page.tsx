@@ -22,7 +22,6 @@ export default async function Equipo() {
         ajustes={ajustes}
         publicidad="institucional"
         miga="Equipo"
-        kicker="Institucional"
         titulo="Equipo"
         bajada={<p>Las voces y las personas que hacen Visión todos los días.</p>}
       />

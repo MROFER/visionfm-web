@@ -27,7 +27,6 @@ export default async function QuienesSomos() {
         ajustes={ajustes}
         publicidad="institucional"
         miga="Quiénes somos"
-        kicker="Institucional"
         titulo="Quiénes somos"
         bajada={
           inst.quienesSomos ? (
