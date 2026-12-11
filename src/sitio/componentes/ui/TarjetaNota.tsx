@@ -135,39 +135,3 @@ export function NotaTarjeta({ nota }: { nota: Nota }) {
     </article>
   )
 }
-
-/** "Seguí leyendo" al pie de cada nota: en el celular, la foto 4:3 de 128 × 96 a la derecha. */
-export function NotaRelacionada({ nota }: { nota: Nota }) {
-  return (
-    <article className="flex gap-3.5 border-b border-linea py-4 md:flex-col md:gap-2 md:border-0 md:py-0">
-      <Link
-        href={nota.href}
-        aria-hidden
-        tabIndex={-1}
-        className="order-last block shrink-0 md:order-first md:mb-1.5"
-      >
-        <Foto
-          imagen={nota.foto}
-          sizes="(min-width: 1024px) 400px, (min-width: 768px) 50vw, 128px"
-          className="h-24 w-32 md:aspect-[16/9] md:h-auto md:w-full"
-        />
-      </Link>
-      <div className="flex min-w-0 flex-1 flex-col gap-1.5 md:gap-2">
-        <Seccion nota={nota} chica />
-        <h3 className="m-0 font-titulos text-[19px] leading-[1.22] font-semibold md:text-xl md:leading-[1.2]">
-          <Link href={nota.href} className="no-underline hover:text-acento-hover">
-            {nota.titulo}
-          </Link>
-        </h3>
-        {nota.bajada && (
-          <p className="m-0 hidden text-[15px] leading-normal text-texto-2 md:line-clamp-2">
-            {nota.bajada}
-          </p>
-        )}
-        {nota.fecha && (
-          <span className="text-xs text-meta md:text-[13px]">{fechaCorta(nota.fecha)}</span>
-        )}
-      </div>
-    </article>
-  )
-}

@@ -21,10 +21,14 @@ test('en web, las tarjetas son las del archivo: foto 16:9, título, texto y fech
   await expect(tarjetas.first().locator('p')).toBeVisible()
 })
 
-test('en el celular, cada tarjeta lleva la foto 4:3 a la derecha', async ({ page }) => {
+// En el celular, la misma nota chica de la página de Noticias y del Inicio (11/12/2026): foto de 136 px de ancho,
+// tan alta como el texto y de 96 px como mínimo
+test('en el celular, cada tarjeta es la nota chica, con la foto a la derecha', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto(NOTA)
-  expect(await medidas(page)).toEqual([128, 96])
+  const [ancho, alto] = await medidas(page)
+  expect(ancho).toBe(136)
+  expect(alto).toBeGreaterThanOrEqual(96)
   const tarjeta = page.locator('section[aria-labelledby="segui-leyendo"] article').first()
   const titulo = (await tarjeta.locator('h3').boundingBox())!
   const foto = (await fotos(page).first().boundingBox())!
