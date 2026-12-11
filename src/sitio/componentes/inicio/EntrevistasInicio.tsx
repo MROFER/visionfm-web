@@ -41,19 +41,19 @@ export function EntrevistasInicio({ entrevistas }: { entrevistas: TarjetaEntrevi
               <li key={e.id}>
                 {/* La misma tarjeta en celular, tablet y web: la foto con el play queda del tamaño del celular
                     (92 × 69, play de 40 px) y en tablet y web crecen las letras (boceto del 10/12/2026) */}
-                <div className="grid grid-cols-[27%_1fr] items-center gap-3 rounded-[6px] border border-linea p-2 md:grid-cols-[92px_1fr] md:gap-4">
+                <div className="group relative grid grid-cols-[27%_1fr] items-center gap-3 rounded-[6px] border border-linea p-2 transition-colors duration-150 hover:border-tinta/30 hover:bg-suave has-[a:active]:bg-suave md:grid-cols-[92px_1fr] md:gap-4">
                   <div className="relative aspect-[4/3] overflow-hidden rounded-[4px]">
                     <Foto imagen={e.foto} sizes="120px" className="h-full w-full" />
                     <BotonEntrevista
                       entrevista={e}
                       tamano={18}
-                      className="absolute right-[5px] bottom-[5px] flex size-10 items-center justify-center rounded-full border-2 border-tinta bg-blanco text-tinta shadow-[0_1px_3px_rgba(0,0,0,0.25)] hover:bg-tinta hover:text-blanco"
+                      className="absolute right-[5px] bottom-[5px] z-10 flex size-10 items-center justify-center rounded-full border-2 border-tinta bg-blanco text-tinta shadow-[0_1px_3px_rgba(0,0,0,0.25)] hover:bg-tinta hover:text-blanco"
                     />
                   </div>
                   <div className="flex min-w-0 flex-col gap-[5px]">
                     <Link
                       href={href}
-                      className="font-titulos text-sm leading-[1.25] font-bold text-pretty no-underline md:text-[20px] md:leading-[1.2] md:font-semibold lg:text-[22px]"
+                      className="font-titulos text-sm leading-[1.25] font-bold text-pretty no-underline [-webkit-tap-highlight-color:transparent] group-hover:text-acento-hover after:absolute after:inset-0 after:rounded-[6px] active:text-acento md:text-[20px] md:leading-[1.2] md:font-semibold lg:text-[22px]"
                     >
                       {titulo}
                     </Link>
@@ -83,7 +83,7 @@ export function EntrevistasInicio({ entrevistas }: { entrevistas: TarjetaEntrevi
       {/* En el celular, las dos líneas miden lo mismo: la de abajo va más grande para igualar a la negrita */}
       <Link
         href="/radio/entrevistas"
-        className="mt-3.5 flex items-center gap-2.5 rounded-[8px] bg-tinta px-3 py-[13px] text-blanco no-underline hover:bg-acento lg:hidden"
+        className="mt-3.5 flex items-center gap-2.5 rounded-[3px] bg-tinta px-3 py-[13px] text-blanco no-underline hover:bg-acento lg:hidden"
       >
         <IconoMicrofono tamano={24} className="shrink-0" />
         <span className="min-w-0 flex-1">

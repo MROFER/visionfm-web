@@ -34,7 +34,7 @@ export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boo
           imagen={nota.foto}
           sizes="(min-width: 1024px) 600px, 100vw"
           prioridad={prioridad}
-          className={`${fotoNota} aspect-[2/1] h-auto w-full rounded-[2px] lg:row-span-3 lg:aspect-auto lg:h-full lg:min-h-0 lg:rounded-none`}
+          className={`${fotoNota} aspect-[2/1] h-auto w-full lg:row-span-3 lg:aspect-auto lg:h-full lg:min-h-0`}
         />
         <span className="flex flex-col gap-[5px] lg:h-full lg:gap-2.5 lg:pt-2.5">
           <Seccion nota={nota} />
@@ -87,7 +87,7 @@ export function NotaChica({ nota }: { nota: Nota }) {
           <Foto
             imagen={nota.foto}
             sizes="(min-width: 1024px) 280px, (min-width: 768px) 360px, 136px"
-            className={`${fotoNota} absolute inset-0 h-full w-full rounded-[2px] md:static md:aspect-[16/9] md:h-auto lg:aspect-auto lg:h-40 lg:rounded-none`}
+            className={`${fotoNota} absolute inset-0 h-full w-full md:static md:aspect-[16/9] md:h-auto lg:aspect-auto lg:h-40`}
           />
         </span>
       </Link>
