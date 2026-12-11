@@ -4,6 +4,7 @@ import type { AjustesSitio } from '../../datos'
 import {
   LABS_FRAY_BENTOS,
   LEGALES,
+  MENU_WEB,
   menuPrincipal,
   type GrupoMenu,
   type SeccionMenu,
@@ -17,6 +18,7 @@ const claseEnlace =
 
 /** Cuántas secciones de Noticias se ven en el celular antes del "+ Ver más". */
 const NOTICIAS_VISIBLES = 3
+
 
 function Columna({ grupo }: { grupo: GrupoMenu }) {
   const visibles = grupo.clave === 'noticias' ? NOTICIAS_VISIBLES : grupo.enlaces.length
@@ -40,8 +42,8 @@ function Columna({ grupo }: { grupo: GrupoMenu }) {
 /**
  * Pie oscuro (design/LEEME.md, sección 6). Arriba, la marca con el mismo logo del encabezado y las redes
  * (la ubicación de la radio ya la dicen los datos estructurados, src/sitio/seo/estructurados.ts).
- * Después, los grupos del menú con los mismos links y en el mismo orden que el encabezado: en web en fila; en el celular en dos columnas (Radio y Noticias, Cinevisión e Institucional),
- * con Noticias plegada para que las dos queden parejas. Al final, los legales y los créditos, centrados en
+ * Después, en web, los grupos del menú con los mismos links y en el mismo orden que el encabezado. En el celular y
+ * en tablet, solo las cinco páginas del menú de web, en una sola línea (11/12/2026). Al final, los legales y los créditos, centrados en
  * el celular.
  */
 export function Pie({ ajustes, secciones }: { ajustes: AjustesSitio; secciones: SeccionMenu[] }) {
@@ -77,9 +79,24 @@ export function Pie({ ajustes, secciones }: { ajustes: AjustesSitio; secciones: 
             </p>
             <Redes ajustes={ajustes} className="flex" />
           </div>
-          <div className="grid grid-cols-2 gap-x-5 lg:flex lg:flex-[4_1_0%] lg:gap-8 xl:gap-12">
+          {/* Celular y tablet: las cinco páginas del menú de web en una sola línea, sin los grupos (11/12/2026) */}
+          <nav
+            aria-label="Secciones"
+            className="flex justify-between gap-x-2 border-t border-oscuro-linea pt-2 md:justify-start md:gap-x-9 lg:hidden"
+          >
+            {MENU_WEB.map((e) => (
+              <Link
+                key={e.href}
+                href={e.href}
+                className="flex min-h-12 items-center text-[length:min(15px,calc((100vw-64px)/26.8))] font-semibold whitespace-nowrap text-blanco no-underline hover:text-oscuro-1 md:text-[17px]"
+              >
+                {e.etiqueta}
+              </Link>
+            ))}
+          </nav>
+          <div className="hidden lg:flex lg:flex-[4_1_0%] lg:gap-8 xl:gap-12">
             {[menu.slice(0, 2), menu.slice(2)].map((grupos, i) => (
-              <div key={i} className="flex flex-col gap-7 lg:contents">
+              <div key={i} className="contents">
                 {grupos.map((g) => (
                   <Columna key={g.clave} grupo={g} />
                 ))}

@@ -45,14 +45,14 @@ export function NoticiasPortada({
             {destacada.seccion.nombre}
           </span>
         )}
-        <h2 className="m-0 font-titulos text-[28px] leading-[1.1] font-bold md:text-[50px] md:leading-[1.05] md:tracking-[-0.02em]">
+        <h2 className="m-0 -mt-[5px] font-titulos text-[26px] leading-[1.12] font-bold tracking-[-0.015em] md:mt-0 md:text-[50px] md:leading-[1.05] md:tracking-[-0.02em]">
           <Link href={destacada.href} className="no-underline hover:text-acento-hover">
             {destacada.titulo}
           </Link>
         </h2>
         <p className="m-0 hidden text-[21px] leading-normal text-texto-2 md:block">{destacada.bajada}</p>
         {(destacada.fecha || (filtro && filtroEnWeb)) && (
-          <div className="flex items-center justify-between gap-4">
+          <div className="-mt-0.5 flex items-center justify-between gap-4 md:mt-0">
             <span className="text-xs text-meta md:text-[13px]">
               {destacada.fecha ? fechaDia(destacada.fecha) : ''}
             </span>

@@ -53,7 +53,15 @@ export const obtenerSecciones = unstable_cache(
       depth: 0,
       select: { nombre: true, slug: true },
     })
-    return docs.map((s) => ({ nombre: s.nombre, slug: s.slug }))
+    // Las secciones sin noticias publicadas no van en el menú, la tira ni el pie (11/12/2026)
+    const conNotas = await Promise.all(
+      docs.map((s) =>
+        p
+          .count({ collection: 'noticias', where: { seccion: { equals: s.id } }, ...publico })
+          .then((r) => r.totalDocs > 0),
+      ),
+    )
+    return docs.filter((_, i) => conNotas[i]).map((s) => ({ nombre: s.nombre, slug: s.slug }))
   },
   ['secciones'],
   { tags: ['noticias'] },

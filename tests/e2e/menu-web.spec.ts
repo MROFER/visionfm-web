@@ -39,5 +39,6 @@ test('en el celular, En vivo sigue siendo el reproductor a pantalla completa', a
   await page.goto('/radio/en-vivo')
   await page.waitForTimeout(500)
   expect(new URL(page.url()).pathname).toBe('/radio/en-vivo')
-  await expect(page.getByRole('contentinfo').getByRole('link', { name: 'En vivo' })).toBeVisible()
+  // Desde el 11/12/2026 el pie del celular lleva solo las cinco páginas del menú, sin En vivo
+  await expect(page.getByRole('button', { name: 'Cerrar el reproductor' })).toBeVisible()
 })

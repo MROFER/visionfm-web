@@ -54,10 +54,7 @@ export default async function Institucional() {
         <Publicidad ubicacion="institucional" aviso={ajustes.avisoPropio} />
       </div>
       <div className="contenedor pt-4 md:pt-9">
-        <span className="text-[11px] font-extrabold tracking-[0.12em] text-acento uppercase md:text-xs">
-          Institucional
-        </span>
-        <h1 className="m-0 mt-2 mb-5 font-titulos text-[34px] leading-[1.05] font-extrabold tracking-[-0.01em] md:mt-2.5 md:mb-10 md:text-[64px] md:leading-none md:tracking-[-0.02em]">
+        <h1 className="m-0 mb-5 font-titulos text-[34px] leading-[1.05] font-extrabold tracking-[-0.01em] md:mb-10 md:text-[64px] md:leading-none md:tracking-[-0.02em]">
           Radio, noticias y cine en Fray Bentos
         </h1>
         <TarjetasInstitucional tarjetas={TARJETAS} />

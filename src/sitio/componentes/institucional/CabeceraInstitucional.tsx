@@ -4,13 +4,12 @@ import type { AjustesSitio } from '../../datos'
 import { Publicidad } from '../globales/Publicidad'
 
 /**
- * Cabecera de las páginas de adentro de Institucional (3/12/2026): publicidad, ruta, kicker, título y
- * bajada. La usan Quiénes somos y Equipo, y el armazón de los formularios.
+ * Cabecera de las páginas de adentro de Institucional (3/12/2026): publicidad, ruta, título y bajada
+ * (sin kicker desde el 11/12/2026). La usan Quiénes somos y Equipo, y el armazón de los formularios.
  */
 export function CabeceraInstitucional({
   ajustes,
   miga,
-  kicker,
   titulo,
   bajada,
   publicidad = 'institucional-formularios',
@@ -18,7 +17,6 @@ export function CabeceraInstitucional({
   ajustes: AjustesSitio
   /** Nombre de la página en la ruta; sin él no hay ruta (Contacto) */
   miga?: string
-  kicker: string
   titulo: string
   bajada: React.ReactNode
   publicidad?: 'institucional' | 'institucional-formularios'
@@ -46,9 +44,6 @@ export function CabeceraInstitucional({
         <div
           className={`flex flex-col gap-2 md:max-w-[760px] md:gap-2.5 ${miga ? 'pt-5 md:pt-8' : 'pt-5 md:pt-9'}`}
         >
-          <span className="text-[11px] font-extrabold tracking-[0.12em] text-acento uppercase md:text-xs">
-            {kicker}
-          </span>
           <h1 className="m-0 font-titulos text-[34px] leading-[1.05] font-extrabold tracking-[-0.01em] md:text-[64px] md:leading-none md:tracking-[-0.02em]">
             {titulo}
           </h1>

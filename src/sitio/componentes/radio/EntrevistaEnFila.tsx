@@ -1,0 +1,84 @@
+import Link from 'next/link'
+
+import type { TarjetaEntrevista } from '../../datos/formas'
+import { fechaCortaConAnio, fechaDia, horaDelDia } from '../../lib/fecha'
+import { duracionAudio } from '../../lib/formato'
+import { Foto } from '../ui/Foto'
+import { IconoMicrofono } from '../ui/iconos'
+import { BotonEntrevista } from './BotonEntrevista'
+
+/** Columnas, relleno y espacio de la tarjeta: los comparten el enlace y la capa del play, que van encimados. */
+const rejilla = (conHora: boolean) =>
+  `grid grid-cols-[27%_1fr] items-center gap-3 border p-2 md:gap-4 md:pr-5 ${
+    conHora ? 'md:grid-cols-[92px_1fr_120px_48px]' : 'md:grid-cols-[92px_1fr_120px]'
+  }`
+
+/**
+ * Una entrevista en fila: la foto con el play a la izquierda y el nombre, el programa, la fecha y la duración a
+ * la derecha. La misma en celular, tablet y web: la foto queda del tamaño del celular (92 × 69, play de 40 px)
+ * y en tablet y web crecen las letras (boceto del 10/12/2026). En tablet y web, la fecha va en una columna a la
+ * derecha y, en el archivo de Entrevistas, la hora en otra (11/12/2026).
+ *
+ * Toda la tarjeta es un solo enlace, como las noticias: al tocarla se marca entera y, en el iPhone, al dejar
+ * el dedo apretado se levanta entera (11/12/2026). El play no puede ir adentro de un enlace, así que va en
+ * una capa encima, en el mismo lugar de la foto.
+ */
+export function EntrevistaEnFila({
+  entrevista: e,
+  conHora = false,
+}: {
+  entrevista: TarjetaEntrevista
+  /** En el archivo de Entrevistas, en tablet y web, la hora va en otra columna después de la fecha. */
+  conHora?: boolean
+}) {
+  return (
+    <div className="grid">
+      <Link
+        href={`/radio/entrevistas/${e.slug}`}
+        className={`${rejilla(conHora)} group col-start-1 row-start-1 rounded-[6px] border-linea no-underline transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:border-tinta/30 hover:bg-suave active:bg-suave`}
+      >
+        <span className="block aspect-[4/3] overflow-hidden rounded-[4px]">
+          <Foto imagen={e.foto} sizes="120px" className="h-full w-full" />
+        </span>
+        <span className="flex min-w-0 flex-col gap-[5px]">
+          <span className="font-titulos text-sm leading-[1.25] font-bold text-pretty group-hover:text-acento-hover group-active:text-acento md:text-[20px] md:leading-[1.2] md:font-semibold lg:text-[22px]">
+            {e.entrevistado}: {e.tema}
+          </span>
+          {/* Abajo del título, el programa y la duración. En el celular sigue la fecha en la misma línea; en tablet
+              y web la fecha va en una columna a la derecha (opción B del boceto del 11/12/2026) */}
+          <span className="flex flex-wrap items-center gap-x-[3px] text-[11px] text-meta md:gap-x-1 md:text-[13px]">
+            <span>{e.programa ? `En ${e.programa.nombre}` : 'Visión FM 96.5'}</span>
+            {e.duracion ? (
+              <>
+                <span aria-hidden>·</span>
+                <span className="flex items-center gap-[3px]">
+                  <IconoMicrofono tamano={11} />
+                  {duracionAudio(e.duracion)}
+                </span>
+              </>
+            ) : null}
+            <span aria-hidden className="md:hidden">
+              ·
+            </span>
+            <span className="md:hidden">{fechaCortaConAnio(e.fecha)}</span>
+          </span>
+        </span>
+        <span className={`hidden text-sm whitespace-nowrap text-meta md:block ${conHora ? '' : 'text-right'}`}>
+          {fechaDia(e.fecha)}
+        </span>
+        {conHora && (
+          <span className="hidden text-right text-sm text-meta tabular-nums md:block">{e.publicadaEn ? horaDelDia(e.publicadaEn) : ''}</span>
+        )}
+      </Link>
+      <div className={`${rejilla(conHora)} pointer-events-none col-start-1 row-start-1 border-transparent`}>
+        <div className="relative aspect-[4/3]">
+          <BotonEntrevista
+            entrevista={e}
+            tamano={18}
+            className="pointer-events-auto absolute right-[5px] bottom-[5px] flex size-10 items-center justify-center rounded-full border-2 border-tinta bg-blanco text-tinta shadow-[0_1px_3px_rgba(0,0,0,0.25)] hover:bg-tinta hover:text-blanco"
+          />
+        </div>
+      </div>
+    </div>
+  )
+}

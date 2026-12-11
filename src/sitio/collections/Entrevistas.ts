@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionBeforeChangeHook, CollectionConfig } from 'payload'
 
 import { campoSlug } from '@/base/fields/slug'
 import { campoBusqueda } from '@/sitio/busqueda/campo'
@@ -10,6 +10,16 @@ import {
   soloPublicaQuienPuede,
   anotarSiEsBorrador,
 } from '@/base/permisos'
+
+/**
+ * La primera vez que se publica, anota el momento: de ahí sale la hora del archivo de Entrevistas.
+ * El panel no la pide; la fecha sí, para poder cargar entrevistas de otros días.
+ */
+const anotarPrimeraPublicacion: CollectionBeforeChangeHook = ({ data, originalDoc }) => {
+  if (data?._status === 'published' && !data.publicadaEn && !originalDoc?.publicadaEn)
+    return { ...data, publicadaEn: new Date().toISOString() }
+  return data
+}
 
 // docs/04-esquema.md (entrevistas)
 export const Entrevistas: CollectionConfig = {
@@ -28,7 +38,7 @@ export const Entrevistas: CollectionConfig = {
   },
   hooks: {
     beforeOperation: [anotarSiEsBorrador],
-    beforeChange: [autorPorDefecto(), soloPublicaQuienPuede('radio')],
+    beforeChange: [autorPorDefecto(), soloPublicaQuienPuede('radio'), anotarPrimeraPublicacion],
     afterChange: [transcribirAlSubirAudio],
   },
   fields: [
@@ -48,6 +58,17 @@ export const Entrevistas: CollectionConfig = {
       required: true,
       index: true,
       admin: { date: { pickerAppearance: 'dayOnly' } },
+    },
+    {
+      name: 'publicadaEn',
+      label: 'Publicada',
+      type: 'date',
+      admin: {
+        position: 'sidebar',
+        readOnly: true,
+        date: { pickerAppearance: 'dayAndTime', displayFormat: 'd/M/yyyy HH:mm' },
+        description: 'Se completa sola al publicar. Su hora es la que se ve en el archivo.',
+      },
     },
     {
       name: 'audio',

@@ -19,7 +19,6 @@ export default async function Sumarse() {
     <PaginaFormulario
       ajustes={ajustes}
       miga="Ser parte"
-      kicker="Ser parte"
       titulo="Quiero sumarme"
       // El texto de «Ser parte» que se carga en el panel; antes iba en Institucional (3/12/2026)
       bajada={

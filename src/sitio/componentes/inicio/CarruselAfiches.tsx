@@ -74,12 +74,16 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
           </Link>
         ))}
         {/* Recuadro de la cartelera: el texto arriba, la butaca entera en el medio fundida con el fondo (que toma
-            el azul oscuro de la foto) y el botón abajo, a todo el ancho (boceto del 10/12/2026) */}
-        <div className="flex aspect-[2/3] w-[calc((100%-72px)/4)] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-oscuro-borde transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.04] hover:shadow-[0_18px_40px_rgb(0_0_0/0.45)] bg-[linear-gradient(to_bottom,rgb(26_34_52),rgb(20_22_30))]">
-          <p className="relative z-10 m-0 px-[22px] pt-[26px] font-titulos text-[22px] leading-[1.3] font-bold">
+            el azul oscuro de la foto) y el botón abajo, a todo el ancho (boceto del 10/12/2026). Todo el recuadro
+            lleva a la cartelera: al pasar por encima se agranda y el botón se oscurece (11/12/2026) */}
+        <Link
+          href="/cinevision"
+          className="group flex aspect-[2/3] w-[calc((100%-72px)/4)] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-oscuro-borde text-blanco no-underline transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.04] hover:shadow-[0_18px_40px_rgb(0_0_0/0.45)] active:scale-[1.01] active:duration-100 bg-[linear-gradient(to_bottom,rgb(26_34_52),rgb(20_22_30))]"
+        >
+          <span className="relative z-10 block px-[22px] pt-[26px] font-titulos text-[22px] leading-[1.3] font-bold">
             Consultá todas las películas, horarios y comprá tus entradas desde acá
-          </p>
-          <div className="flex min-h-0 flex-1 items-end">
+          </span>
+          <span className="flex min-h-0 flex-1 items-end">
             {/* eslint-disable-next-line @next/next/no-img-element -- imagen fija y de adorno, ya en WebP */}
             <img
               src="/inicio/cartelera-fondo.webp"
@@ -97,17 +101,14 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
                 WebkitMaskComposite: 'source-in',
               }}
             />
-          </div>
-          <div className="px-[22px] pb-[22px]">
-            <Link
-              href="/cinevision"
-              className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-acento text-[13px] font-extrabold tracking-[0.1em] text-blanco uppercase no-underline hover:bg-acento-hover"
-            >
+          </span>
+          <span className="block px-[22px] pb-[22px]">
+            <span className="flex min-h-12 w-full items-center justify-center gap-2 rounded-[3px] bg-acento text-[13px] font-extrabold tracking-[0.1em] text-blanco uppercase group-hover:bg-acento-hover">
               Ver cartelera
               <IconoFlecha />
-            </Link>
-          </div>
-        </div>
+            </span>
+          </span>
+        </Link>
       </div>
       {hayMas && (
         <button

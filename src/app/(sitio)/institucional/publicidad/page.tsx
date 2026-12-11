@@ -19,7 +19,6 @@ export default async function PedirTarifas() {
     <PaginaFormulario
       ajustes={ajustes}
       miga="Publicidad"
-      kicker="Publicidad"
       titulo="Pedir tarifas"
       // El texto de «Publicidad» que se carga en el panel; antes iba en Institucional (3/12/2026)
       bajada={

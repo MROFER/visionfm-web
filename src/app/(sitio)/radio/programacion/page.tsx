@@ -42,9 +42,6 @@ export default async function Programacion() {
       <div className="contenedor pt-4 md:pt-9">
         <div className="flex flex-col gap-4 md:border-b-[3px] md:border-tinta md:pb-5">
           <div className="flex flex-col gap-2 md:gap-2.5">
-            <span className="text-[11px] font-extrabold tracking-[0.12em] text-acento uppercase md:text-xs">
-              Radio · 96.5 FM
-            </span>
             <h1 className="m-0 font-titulos text-[40px] leading-none font-extrabold tracking-[-0.02em] md:text-[64px]">
               Programación
             </h1>

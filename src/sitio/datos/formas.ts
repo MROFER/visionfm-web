@@ -81,6 +81,8 @@ export type TarjetaEntrevista = {
   tema: string
   resumen: string
   fecha: string
+  /** Cuándo se publicó por primera vez: da la hora del archivo. Null en las que no la tienen. */
+  publicadaEn: string | null
   /** Segundos, o null si el panel todavía no la calculó. */
   duracion: number | null
   programa: { nombre: string; slug: string } | null
@@ -97,6 +99,7 @@ export function aTarjetaEntrevista(e: Entrevista): TarjetaEntrevista {
     tema: e.tema,
     resumen: e.resumen ?? '',
     fecha: e.fecha,
+    publicadaEn: e.publicadaEn ?? null,
     duracion: e.duracion ?? null,
     programa: typeof e.programa === 'object' && e.programa ? { nombre: e.programa.nombre, slug: e.programa.slug } : null,
     foto: aImagen(e.foto),

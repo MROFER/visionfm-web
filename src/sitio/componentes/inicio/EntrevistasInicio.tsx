@@ -1,10 +1,7 @@
 import Link from 'next/link'
 
 import type { TarjetaEntrevista } from '../../datos/formas'
-import { fechaCortaConAnio } from '../../lib/fecha'
-import { duracionAudio } from '../../lib/formato'
-import { BotonEntrevista } from '../radio/BotonEntrevista'
-import { Foto } from '../ui/Foto'
+import { EntrevistaEnFila } from '../radio/EntrevistaEnFila'
 import { IconoChevron, IconoFlecha, IconoMicrofono } from '../ui/iconos'
 import { TituloSeccion } from '../ui/TituloSeccion'
 
@@ -34,48 +31,11 @@ export function EntrevistasInicio({ entrevistas }: { entrevistas: TarjetaEntrevi
       </TituloSeccion>
       {entrevistas.length ? (
         <ol className="m-0 mt-[18px] flex list-none flex-col gap-2 p-0 md:mt-6 md:gap-3">
-          {entrevistas.map((e) => {
-            const href = `/radio/entrevistas/${e.slug}`
-            const titulo = `${e.entrevistado}: ${e.tema}`
-            return (
-              <li key={e.id}>
-                {/* La misma tarjeta en celular, tablet y web: la foto con el play queda del tamaño del celular
-                    (92 × 69, play de 40 px) y en tablet y web crecen las letras (boceto del 10/12/2026) */}
-                <div className="group relative grid grid-cols-[27%_1fr] items-center gap-3 rounded-[6px] border border-linea p-2 transition-colors duration-150 hover:border-tinta/30 hover:bg-suave has-[a:active]:bg-suave md:grid-cols-[92px_1fr] md:gap-4">
-                  <div className="relative aspect-[4/3] overflow-hidden rounded-[4px]">
-                    <Foto imagen={e.foto} sizes="120px" className="h-full w-full" />
-                    <BotonEntrevista
-                      entrevista={e}
-                      tamano={18}
-                      className="absolute right-[5px] bottom-[5px] z-10 flex size-10 items-center justify-center rounded-full border-2 border-tinta bg-blanco text-tinta shadow-[0_1px_3px_rgba(0,0,0,0.25)] hover:bg-tinta hover:text-blanco"
-                    />
-                  </div>
-                  <div className="flex min-w-0 flex-col gap-[5px]">
-                    <Link
-                      href={href}
-                      className="font-titulos text-sm leading-[1.25] font-bold text-pretty no-underline [-webkit-tap-highlight-color:transparent] group-hover:text-acento-hover after:absolute after:inset-0 after:rounded-[6px] active:text-acento md:text-[20px] md:leading-[1.2] md:font-semibold lg:text-[22px]"
-                    >
-                      {titulo}
-                    </Link>
-                    <span className="flex flex-wrap items-center gap-x-[3px] text-[11px] text-meta md:gap-x-1 md:text-[13px]">
-                      <span>{e.programa ? `En ${e.programa.nombre}` : 'Visión FM 96.5'}</span>
-                      <span aria-hidden>·</span>
-                      <span>{fechaCortaConAnio(e.fecha)}</span>
-                      {e.duracion ? (
-                        <>
-                          <span aria-hidden>·</span>
-                          <span className="flex items-center gap-[3px]">
-                            <IconoMicrofono tamano={11} />
-                            {duracionAudio(e.duracion)}
-                          </span>
-                        </>
-                      ) : null}
-                    </span>
-                  </div>
-                </div>
-              </li>
-            )
-          })}
+          {entrevistas.map((e) => (
+            <li key={e.id}>
+              <EntrevistaEnFila entrevista={e} />
+            </li>
+          ))}
         </ol>
       ) : (
         <p className="py-6 text-texto-2">Todavía no hay entrevistas publicadas.</p>

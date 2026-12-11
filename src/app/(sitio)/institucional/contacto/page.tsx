@@ -17,7 +17,6 @@ export default async function Contacto() {
   return (
     <PaginaFormulario
       ajustes={ajustes}
-      kicker="Escribinos"
       titulo="Contacto"
       bajada={<p>¿Tenés una noticia, un aviso o querés salir al aire? Escribinos y te respondemos a la brevedad.</p>}
       lateral={

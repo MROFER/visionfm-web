@@ -10,7 +10,7 @@ import { EntrevistaEnNota } from '@/sitio/componentes/noticias/EntrevistaEnNota'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
 import { Foto } from '@/sitio/componentes/ui/Foto'
 import { IconoReloj } from '@/sitio/componentes/ui/iconos'
-import { NotaTarjeta } from '@/sitio/componentes/ui/TarjetaNota'
+import { NotaRelacionada } from '@/sitio/componentes/ui/TarjetaNota'
 import { notasRelacionadas, obtenerAjustes, obtenerEntrevista, obtenerNota } from '@/sitio/datos'
 import { imagenParaCompartir, OPEN_GRAPH, urlDelSitio } from '@/sitio/lib/compartir'
 import { fechaCompleta, horaDelDia } from '@/sitio/lib/fecha'
@@ -208,7 +208,7 @@ export default async function Nota({ params }: Parametros) {
           {/* Las mismas tarjetas del archivo de Noticias */}
           <div className="md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 md:pt-4 lg:grid-cols-3 lg:gap-x-8">
             {relacionadas.map((n) => (
-              <NotaTarjeta key={n.id} nota={n} />
+              <NotaRelacionada key={n.id} nota={n} />
             ))}
           </div>
         </section>
