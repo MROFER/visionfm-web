@@ -42,7 +42,7 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
         ref={cinta}
         role="region"
         aria-label="Películas en cartelera"
-        className="flex snap-x snap-mandatory gap-6 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+        className="-mx-3 -my-4 flex snap-x snap-mandatory scroll-px-3 gap-6 overflow-x-auto px-3 py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
       >
         {peliculas.map((p) => (
           <Link
@@ -75,7 +75,7 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
         ))}
         {/* Recuadro de la cartelera: el texto arriba, la butaca entera en el medio fundida con el fondo (que toma
             el azul oscuro de la foto) y el botón abajo, a todo el ancho (boceto del 10/12/2026) */}
-        <div className="group/recuadro flex aspect-[2/3] w-[calc((100%-72px)/4)] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-oscuro-borde bg-[linear-gradient(to_bottom,rgb(26_34_52),rgb(20_22_30))]">
+        <div className="flex aspect-[2/3] w-[calc((100%-72px)/4)] shrink-0 snap-start flex-col overflow-hidden rounded-[4px] border border-oscuro-borde transition-[transform,box-shadow] duration-300 ease-out hover:scale-[1.04] hover:shadow-[0_18px_40px_rgb(0_0_0/0.45)] bg-[linear-gradient(to_bottom,rgb(26_34_52),rgb(20_22_30))]">
           <p className="relative z-10 m-0 px-[22px] pt-[26px] font-titulos text-[22px] leading-[1.3] font-bold">
             Consultá todas las películas, horarios y comprá tus entradas desde acá
           </p>
@@ -87,7 +87,7 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
               aria-hidden
               loading="lazy"
               decoding="async"
-              className="aspect-[470/419] w-full origin-bottom object-cover object-right transition-transform duration-300 ease-out group-hover/recuadro:scale-[1.06]"
+              className="aspect-[470/419] w-full object-cover object-right"
               style={{
                 maskImage:
                   'linear-gradient(to right, transparent 0%, #000 12%), linear-gradient(to bottom, transparent 0%, #000 18%)',
