@@ -7,7 +7,7 @@ import { Foto } from './Foto'
 const Seccion = ({ nota, chica }: { nota: Nota; chica?: boolean }) =>
   nota.seccion ? (
     <span
-      className={`font-extrabold tracking-[0.1em] text-acento uppercase ${chica ? 'text-[10px] md:max-lg:text-xs lg:text-[11px]' : 'text-[11px] md:max-lg:text-[13px] lg:text-xs'}`}
+      className={`font-extrabold tracking-[0.1em] text-acento uppercase ${chica ? 'text-[10px] md:max-lg:text-xs lg:text-xs' : 'text-[11px] md:max-lg:text-[13px] lg:text-[13px]'}`}
     >
       {nota.seccion.nombre}
     </span>
@@ -47,7 +47,7 @@ export function NotaDestacada({ nota, prioridad }: { nota: Nota; prioridad?: boo
             <p className="m-0 hidden text-[21px] leading-normal text-texto-2 md:max-lg:block">{nota.bajada}</p>
           )}
           {nota.fecha && (
-            <span className="mt-[3px] text-[11px] text-meta md:max-lg:text-[14px] lg:mt-auto lg:text-[13px]">
+            <span className="mt-[3px] text-xs text-meta md:max-lg:text-[14px] lg:mt-auto lg:text-[14px]">
               {fechaDia(nota.fecha)}
             </span>
           )}
