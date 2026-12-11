@@ -38,20 +38,23 @@ test('en el celular, el encabezado de Cinevisión no lleva la línea y al bajar 
   const estilo = () =>
     header.evaluate((h) => {
       const c = getComputedStyle(h)
-      return { borde: c.borderBottomColor, sombra: c.boxShadow }
+      return { borde: c.borderBottomWidth, sombra: c.boxShadow }
     })
-  expect(await estilo()).toEqual({ borde: 'rgba(0, 0, 0, 0)', sombra: 'none' })
+  expect(await estilo()).toEqual({ borde: '0px', sombra: 'none' })
   await page.mouse.wheel(0, 600)
   await expect.poll(async () => (await estilo()).sombra).not.toBe('none')
-  expect((await estilo()).borde).toBe('rgba(0, 0, 0, 0)')
+  expect((await estilo()).borde).toBe('0px')
 })
 
-test('en web, el encabezado sigue con la línea de abajo', async ({ page }) => {
+// En web tampoco va la línea (11/12/2026): al bajar, el último píxel se vuelve vidrio con la sombra suave, como
+// en la tablet
+test('en web, el encabezado no lleva la línea y al bajar toma el vidrio con la sombra', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/cinevision')
-  const borde = await page
-    .locator('header')
-    .first()
-    .evaluate((h) => getComputedStyle(h).borderBottomColor)
-  expect(borde).not.toBe('rgba(0, 0, 0, 0)')
+  const header = page.locator('header').first()
+  expect(await header.evaluate((h) => getComputedStyle(h).borderBottomWidth)).toBe('0px')
+  const vidrio = header.locator('xpath=preceding-sibling::div[contains(@class,"backdrop-blur")]')
+  await expect(vidrio).toHaveCSS('opacity', '0')
+  await page.mouse.wheel(0, 600)
+  await expect(vidrio).toHaveCSS('opacity', '1')
 })
