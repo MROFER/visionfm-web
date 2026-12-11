@@ -94,17 +94,18 @@ export function Encabezado({
           className="fixed inset-0 z-[19] bg-tinta/60 lg:hidden"
         />
       )}
-      {/* Tablet, al bajar: vidrio sin color (desenfoque de 18 px) en el último píxel del encabezado, y la sombra
-          suave. Va detrás del encabezado, que lo tapa arriba y lo deja ver solo en ese píxel */}
+      {/* Tablet y web, al bajar: vidrio sin color (desenfoque de 18 px) en el último píxel del encabezado, y la
+          sombra suave. Va detrás del encabezado, que lo tapa arriba y lo deja ver solo en ese píxel. En web reemplaza
+          a la línea marino de abajo (11/12/2026) */}
       <div
         aria-hidden
-        className={`pointer-events-none absolute inset-x-0 bottom-0 hidden h-[9px] shadow-[0_6px_18px_rgb(1_16_35/0.09)] backdrop-blur-[18px] transition-opacity duration-200 md:max-lg:block ${
+        className={`pointer-events-none absolute inset-x-0 bottom-0 hidden h-[9px] shadow-[0_6px_18px_rgb(1_16_35/0.09)] backdrop-blur-[18px] transition-opacity duration-200 md:block ${
           vidrioAbajo ? 'opacity-100' : 'opacity-0'
         }`}
       />
-      {/* En el celular el encabezado no lleva la línea de abajo (29/11/2026). En el celular, en el Inicio va sobre la crema del hero, también al bajar; en las demás páginas, al bajar toma una sombra suave. En tablet, ver arriba */}
+      {/* El encabezado no lleva la línea de abajo: en el celular desde el 29/11/2026, en web desde el 11/12/2026. En el celular, en el Inicio va sobre la crema del hero, también al bajar; en las demás páginas, al bajar toma una sombra suave. En tablet, ver arriba */}
       <header
-        className={`relative z-20 border-b-[3px] border-marino bg-blanco transition-[box-shadow,background-color] duration-200 max-lg:border-b-transparent ${
+        className={`relative z-20 bg-blanco transition-[box-shadow,background-color] duration-200 ${
           enInicio
             ? sobreHero
               ? 'max-lg:bg-crema'
@@ -112,7 +113,7 @@ export function Encabezado({
             : bajo
               ? 'max-md:shadow-[0_6px_18px_rgb(1_16_35/0.09)]'
               : ''
-        } ${vidrioAbajo ? 'md:max-lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-2px),transparent)]' : ''}`}
+        } ${vidrioAbajo ? 'md:[mask-image:linear-gradient(to_bottom,#000_calc(100%-2px),transparent)]' : ''}`}
       >
         {/* Web */}
         <div className="contenedor hidden items-center justify-between gap-4 py-2 lg:flex">

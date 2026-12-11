@@ -128,14 +128,14 @@ test('en el celular, el encabezado del Inicio no lleva la línea', async ({ page
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/')
   const header = page.locator('header').first()
-  const borde = () => header.evaluate((h) => getComputedStyle(h).borderBottomColor)
-  expect(await borde()).toBe('rgba(0, 0, 0, 0)')
+  const borde = () => header.evaluate((h) => getComputedStyle(h).borderBottomWidth)
+  expect(await borde()).toBe('0px')
   expect(await header.evaluate((h) => getComputedStyle(h).backgroundColor)).toBe(
     'rgb(250, 245, 235)',
   )
   await page.mouse.wheel(0, 600)
   await page.waitForTimeout(300)
-  expect(await borde()).toBe('rgba(0, 0, 0, 0)')
+  expect(await borde()).toBe('0px')
 })
 
 // En el celular el dibujo se funde con la crema entero: si la imagen quieta y el video se fundieran por

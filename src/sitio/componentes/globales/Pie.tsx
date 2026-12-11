@@ -82,7 +82,7 @@ export function Pie({ ajustes, secciones }: { ajustes: AjustesSitio; secciones: 
           {/* Celular y tablet: las cinco páginas del menú de web en una sola línea, sin los grupos (11/12/2026) */}
           <nav
             aria-label="Secciones"
-            className="flex justify-between gap-x-2 border-t border-oscuro-linea pt-2 md:justify-start md:gap-x-9 lg:hidden"
+            className="flex justify-between gap-x-2 pt-2 lg:hidden"
           >
             {MENU_WEB.map((e) => (
               <Link
