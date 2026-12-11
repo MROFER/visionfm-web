@@ -114,11 +114,12 @@ test('en el celular, el carrusel tiene márgenes, esquinas redondeadas y 212 px 
   expect(nav.y + nav.height).toBeLessThanOrEqual(caja.y + caja.height)
 })
 
-test('en web, el carrusel no cambia', async ({ page }) => {
+// Desde el 10/12/2026 lleva en web las mismas esquinas de 14 px que en el celular
+test('en web, el carrusel mide lo mismo y tiene las esquinas del celular', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/cinevision')
   const marco = page.locator('section[aria-roledescription="carrusel"] > div').first()
-  await expect(marco).toHaveCSS('border-top-left-radius', '0px')
+  await expect(marco).toHaveCSS('border-top-left-radius', '14px')
   const caja = (await marco.boundingBox())!
   expect(caja.width).toBeCloseTo(1240, 0)
   expect(caja.height).toBeCloseTo(384, 0)

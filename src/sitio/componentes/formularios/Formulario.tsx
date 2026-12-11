@@ -14,6 +14,7 @@ import {
   type TipoFormulario,
   type Valores,
 } from '../../formularios/campos'
+import { IconoFlecha } from '../ui/iconos'
 
 // Formularios del sitio (docs/03-flujos.md, F6): avisan campo por campo al salir de cada uno, validan el
 // adjunto antes de subirlo, pasan por Turnstile y, al enviarse, se reemplazan por la confirmación. Si
@@ -197,11 +198,18 @@ export function Formulario({
           <button
             type="submit"
             disabled={estado === 'enviando'}
-            className={`etiqueta min-h-12 cursor-pointer px-7 text-blanco disabled:cursor-wait disabled:opacity-70 md:min-h-[52px] md:self-start ${
+            className={`etiqueta inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[3px] px-7 text-blanco disabled:cursor-wait disabled:opacity-70 md:min-h-[52px] md:self-start ${
               oscuro ? 'bg-tinta hover:bg-acento' : 'bg-acento hover:bg-acento-hover'
             }`}
           >
-            {estado === 'enviando' ? 'Enviando…' : `${boton} →`}
+            {estado === 'enviando' ? (
+              'Enviando…'
+            ) : (
+              <>
+                {boton}
+                <IconoFlecha />
+              </>
+            )}
           </button>
           <p aria-live="polite" className="m-0 text-sm font-bold text-acento empty:hidden md:text-[15px]">
             {aviso}

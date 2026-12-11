@@ -75,7 +75,7 @@ test('Programación lleva a la página del equipo', async ({ page }) => {
 
 test('el formulario de música pide el link para escucharla y la autorización', async ({ page }) => {
   await page.goto('/institucional/musica')
-  await page.getByRole('button', { name: 'Enviar mi música →' }).click()
+  await page.getByRole('button', { name: 'Enviar mi música' }).click()
   await expect(page.getByText('Pegá un link para escuchar tu música.')).toBeVisible()
   await expect(page.getByText('Para enviar, confirmá que podés compartir este material.')).toBeVisible()
 })

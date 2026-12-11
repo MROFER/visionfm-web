@@ -33,7 +33,7 @@ export function ReproductorPantalla({ children }: { children?: React.ReactNode }
           type="button"
           onClick={volver}
           aria-label="Cerrar el reproductor"
-          className="flex size-11 cursor-pointer items-center justify-center rounded-[12px] border border-oscuro-linea"
+          className="flex size-11 cursor-pointer items-center justify-center rounded-[3px] border border-oscuro-linea"
         >
           <IconoFlechaAbajo tamano={20} className="rotate-180" />
         </button>

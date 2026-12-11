@@ -139,7 +139,7 @@ export function CarruselCine({ diapositivas }: { diapositivas: DiapositivaCine[]
       onMouseEnter={() => setEncima(true)}
       onMouseLeave={() => setEncima(false)}
     >
-      <div className="relative isolate overflow-hidden rounded-[14px] bg-carrusel md:overflow-visible md:rounded-none">
+      <div className="relative isolate overflow-hidden rounded-[14px] bg-carrusel md:overflow-visible">
         <div
           ref={pista}
           onScroll={(e) => {
@@ -174,7 +174,7 @@ export function CarruselCine({ diapositivas }: { diapositivas: DiapositivaCine[]
           onTouchCancel={() => {
             tocando.current = false
           }}
-          className="flex snap-x snap-mandatory overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          className="flex snap-x snap-mandatory overflow-x-auto rounded-[14px] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {Array.from({ length: montado ? 2 * copias + 1 : 1 }, () => diapositivas.map((_, i) => i))
             .flat()

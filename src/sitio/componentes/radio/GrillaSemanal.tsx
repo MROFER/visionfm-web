@@ -66,7 +66,7 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
             type="button"
             onClick={() => setVerPasados((v) => !v)}
             aria-expanded={verPasados}
-            className="etiqueta my-3 flex w-full cursor-pointer items-center justify-center gap-2 border border-linea py-3 text-[11px] text-meta hover:text-tinta"
+            className="etiqueta my-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-[3px] border border-linea py-3 text-[11px] text-meta hover:text-tinta"
           >
             {verPasados ? 'Ocultar lo que ya pasó' : `Ver lo que ya pasó hoy (${pasados})`}
             <span aria-hidden>{verPasados ? '↓' : '↑'}</span>

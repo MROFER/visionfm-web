@@ -42,7 +42,7 @@ export function Compartir({ titulo, variante }: { titulo: string; variante: 'web
   }
 
   const movil = variante === 'movil'
-  const borde = 'cursor-pointer items-center justify-center border-2 border-tinta'
+  const borde = 'cursor-pointer items-center justify-center rounded-[3px] border-2 border-tinta'
   const claro = 'bg-blanco text-tinta hover:bg-suave'
   const Copiado = copiado ? IconoListo : IconoEnlace
   return (

@@ -97,7 +97,7 @@ function Flecha({
       onClick={onClick}
       disabled={desactivada}
       aria-label={lado === 'anterior' ? 'Foto anterior' : 'Foto siguiente'}
-      className="flex size-11 cursor-pointer items-center justify-center border-2 border-tinta bg-blanco text-tinta hover:bg-suave disabled:cursor-default disabled:opacity-30 disabled:hover:bg-blanco md:size-10"
+      className="flex size-11 cursor-pointer items-center justify-center rounded-[3px] border-2 border-tinta bg-blanco text-tinta hover:bg-suave disabled:cursor-default disabled:opacity-30 disabled:hover:bg-blanco md:size-10"
     >
       <IconoFlechaAbajo tamano={18} className={lado === 'anterior' ? 'rotate-90' : '-rotate-90'} />
     </button>
