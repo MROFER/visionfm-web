@@ -74,7 +74,7 @@ describe('datos de ejemplo', () => {
       where: { _status: { equals: 'published' } },
     })
     expect(notas.totalDocs).toBe(8)
-    expect((await payload.count({ collection: 'programas' })).totalDocs).toBe(22)
+    expect((await payload.count({ collection: 'programas' })).totalDocs).toBe(40)
     expect((await payload.count({ collection: 'funciones' })).totalDocs).toBe(21)
     const portada = await payload.findGlobal({ slug: 'portada', depth: 0 })
     expect(portada.notaDestacada).toBeTruthy()
@@ -117,7 +117,7 @@ describe('datos de ejemplo', () => {
 
     const resultado = await cargarGrilla(payload)
 
-    expect(resultado).toEqual({ borrados: 1, creados: 22, sinPrograma: 0 })
+    expect(resultado).toEqual({ borrados: 1, creados: 40, sinPrograma: 0 })
     expect(await cuantos()).toEqual(antes)
     const entrevista = await payload.findByID({ collection: 'entrevistas', id: docs[0].id })
     expect(entrevista.programa).toMatchObject({ nombre: 'Conectados' })
