@@ -23,7 +23,7 @@ const PRUEBA: { entrevistado: string; tema: string; programa: string }[] = [
   {
     entrevistado: 'Directora del Teatro Young',
     tema: 'La programación de verano',
-    programa: 'Agenda Cultural',
+    programa: 'La vida es bella',
   },
   {
     entrevistado: 'Médica de la policlínica del Anglo',
@@ -45,7 +45,7 @@ const PRUEBA: { entrevistado: string; tema: string; programa: string }[] = [
   {
     entrevistado: 'Escritora fraybentina',
     tema: 'La antología de cuentos de Río Negro',
-    programa: 'Agenda Cultural',
+    programa: 'La vida es bella',
   },
   {
     entrevistado: 'Organizador de la maratón',
@@ -70,7 +70,7 @@ const PRUEBA: { entrevistado: string; tema: string; programa: string }[] = [
   {
     entrevistado: 'Murga joven Los Del Puerto',
     tema: 'El taller de este año',
-    programa: 'Agenda Cultural',
+    programa: 'La vida es bella',
   },
   {
     entrevistado: 'Bombero voluntario',
@@ -116,7 +116,7 @@ const PRUEBA: { entrevistado: string; tema: string; programa: string }[] = [
   {
     entrevistado: 'Fotógrafa local',
     tema: 'La muestra sobre el Anglo',
-    programa: 'Agenda Cultural',
+    programa: 'La vida es bella',
   },
 ]
 
