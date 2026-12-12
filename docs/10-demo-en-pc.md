@@ -105,7 +105,7 @@ Las películas entran como **borradores**: en el panel, **Cinevisión → Pelíc
 
 ## Cambiar solo la programación
 
-Para pasar a la programación de los datos de ejemplo (la grilla real de lunes a viernes) sin tocar notas, cine, publicidad ni nada de lo cargado en el panel. Con la demo levantada:
+Para pasar a la programación de los datos de ejemplo (la grilla real, de lunes a domingo) sin tocar notas, cine, publicidad ni nada de lo cargado en el panel. Con la demo levantada:
 
 ```powershell
 docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-grilla.ts

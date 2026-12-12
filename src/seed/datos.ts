@@ -1,5 +1,5 @@
-// Contenido de ejemplo para local, staging y la demo. La grilla de lunes a viernes es la real de Visión;
-// el resto (personas, comercios, hechos y la grilla del fin de semana) es inventado.
+// Contenido de ejemplo para local, staging y la demo. La grilla, de lunes a domingo, es la real de Visión;
+// el resto (personas, comercios y hechos) es inventado.
 
 export const SECCIONES = [
   { nombre: 'Locales', descripcion: 'Lo que pasa en Fray Bentos y en Río Negro.' },
@@ -25,6 +25,7 @@ type Dia = 'lun' | 'mar' | 'mie' | 'jue' | 'vie' | 'sab' | 'dom'
 const SEMANA: Dia[] = ['lun', 'mar', 'mie', 'jue', 'vie']
 
 const deLunesAViernes = (inicio: string, fin: string) => ({ dias: SEMANA, inicio, fin })
+const finDeSemana = (inicio: string, fin: string) => ({ dias: ['sab', 'dom'] as Dia[], inicio, fin })
 
 export const PROGRAMAS: {
   nombre: string
@@ -36,7 +37,10 @@ export const PROGRAMAS: {
   { nombre: 'Mantras', horarios: [deLunesAViernes('01:00', '02:00')] },
   { nombre: 'Cuentos', horarios: [deLunesAViernes('02:00', '04:00')] },
   { nombre: 'Gente que habla', horarios: [deLunesAViernes('04:00', '06:00')] },
-  { nombre: 'Misión de vida', horarios: [deLunesAViernes('06:00', '06:15')] },
+  {
+    nombre: 'Misión de vida',
+    horarios: [deLunesAViernes('06:00', '06:15'), finDeSemana('08:00', '09:00')],
+  },
   { nombre: 'Folklore de mujer', horarios: [deLunesAViernes('06:15', '07:30')] },
   {
     nombre: 'Bocaditos',
@@ -64,18 +68,27 @@ export const PROGRAMAS: {
   { nombre: 'RYB', horarios: [deLunesAViernes('21:00', '22:00')] },
   { nombre: 'Los propios discos', horarios: [deLunesAViernes('22:05', '23:00')] },
   { nombre: 'Jazz a la radio', horarios: [deLunesAViernes('23:00', '00:00')] },
-  // Fin de semana: de ejemplo hasta tener la grilla real
-  {
-    nombre: 'Agenda Cultural',
-    descripcion: 'Música, teatro, cine y lo que se viene en la ciudad.',
-    conductores: ['Sofía Duarte'],
-    horarios: [{ dias: ['sab'], inicio: '10:00', fin: '12:00' }],
-  },
-  {
-    nombre: 'Clásicos del Domingo',
-    descripcion: 'Música para acompañar el domingo.',
-    horarios: [{ dias: ['dom'], inicio: '09:00', fin: '13:00' }],
-  },
+  // Sábados y domingos: la grilla real (12/12/2026)
+  { nombre: 'Noche en la radio', horarios: [finDeSemana('00:00', '02:00')] },
+  { nombre: 'Anglopop', horarios: [finDeSemana('02:00', '04:00')] },
+  { nombre: 'Chillout', horarios: [finDeSemana('04:00', '06:00')] },
+  { nombre: 'Las chicas del tango', horarios: [finDeSemana('06:00', '07:00')] },
+  { nombre: 'La hora clásica', horarios: [finDeSemana('07:00', '08:00')] },
+  { nombre: 'La música de mis viejos', horarios: [finDeSemana('09:00', '10:00')] },
+  { nombre: 'Música para limpiar', horarios: [finDeSemana('10:00', '11:00')] },
+  { nombre: 'Glitter and gold', horarios: [finDeSemana('11:00', '12:00')] },
+  { nombre: 'Biolatina', horarios: [finDeSemana('12:00', '13:00')] },
+  { nombre: 'Alcohólicos anónimos', horarios: [finDeSemana('13:00', '13:15')] },
+  { nombre: 'Marica tica', horarios: [finDeSemana('13:15', '15:00')] },
+  { nombre: 'Candombe de esquina', horarios: [finDeSemana('15:00', '16:00')] },
+  { nombre: 'Tarde uruguaya', horarios: [finDeSemana('16:00', '17:00')] },
+  { nombre: 'Verde amarelho', horarios: [finDeSemana('17:00', '18:00')] },
+  { nombre: 'Putumayo and friends', horarios: [finDeSemana('18:00', '19:00')] },
+  { nombre: 'Estación funk', horarios: [finDeSemana('19:00', '20:00')] },
+  { nombre: 'Blues saturday', horarios: [finDeSemana('20:00', '21:00')] },
+  { nombre: 'La raíz del rock', horarios: [finDeSemana('21:00', '22:00')] },
+  { nombre: 'La argentinidad rock', horarios: [finDeSemana('22:00', '23:00')] },
+  { nombre: 'Ciclos', horarios: [finDeSemana('23:00', '00:00')] },
 ]
 
 /** Entrevistas de ejemplo y el programa donde salieron (por nombre, de PROGRAMAS). */
@@ -95,7 +108,7 @@ export const ENTREVISTAS = [
   {
     entrevistado: 'Organizadores de la Feria del Libro',
     tema: 'Qué trae la edición de este año',
-    programa: 'Agenda Cultural',
+    programa: 'La vida es bella',
     diasAtras: 5,
   },
 ]
