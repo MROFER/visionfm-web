@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import type { TarjetaEntrevista } from '../../datos/formas'
+import { fotoEnPantalla, type TarjetaEntrevista } from '../../datos/formas'
 import { fechaCortaConAnio, fechaDia, horaDelDia } from '../../lib/fecha'
 import { duracionAudio } from '../../lib/formato'
 import { Foto } from '../ui/Foto'
@@ -14,7 +14,7 @@ const rejilla = (conHora: boolean) =>
   }`
 
 /**
- * Una entrevista en fila: la foto con el play a la izquierda y el nombre, el programa, la fecha y la duración a
+ * Una entrevista en fila: la foto del programa con el play a la izquierda y el nombre, el programa, la fecha y la duración a
  * la derecha. La misma en celular, tablet y web: la foto queda del tamaño del celular (92 × 69, play de 40 px)
  * y en tablet y web crecen las letras (boceto del 10/12/2026). En tablet y web, la fecha va en una columna a la
  * derecha y, en el archivo de Entrevistas, la hora en otra (11/12/2026).
@@ -38,7 +38,7 @@ export function EntrevistaEnFila({
         className={`${rejilla(conHora)} group col-start-1 row-start-1 rounded-[6px] border-linea no-underline transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:border-tinta/30 hover:bg-suave active:bg-suave`}
       >
         <span className="block aspect-[4/3] overflow-hidden rounded-[4px]">
-          <Foto imagen={e.foto} sizes="120px" className="h-full w-full" />
+          <Foto imagen={fotoEnPantalla(e)} sizes="120px" className="h-full w-full" />
         </span>
         <span className="flex min-w-0 flex-col gap-[5px]">
           <span className="font-titulos text-sm leading-[1.25] font-bold text-pretty group-hover:text-acento-hover group-active:text-acento md:text-[20px] md:leading-[1.2] md:font-semibold lg:text-[22px]">

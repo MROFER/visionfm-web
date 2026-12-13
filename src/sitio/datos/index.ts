@@ -258,7 +258,8 @@ export const obtenerCartelera = unstable_cache(
 export const ultimasEntrevistas = unstable_cache(
   async (cantidad: number) => (await listarEntrevistas({ pagina: 1, cantidad })).entrevistas,
   ['ultimas-entrevistas'],
-  { tags: ['entrevistas'] },
+  // La foto del programa viene de Programas
+  { tags: ['entrevistas', 'programas'] },
 )
 
 export const ENTREVISTAS_POR_PAGINA = 8
@@ -303,9 +304,10 @@ export const listarEntrevistas = unstable_cache(
       sort: '-fecha',
       limit: cantidad,
       page: pagina,
-      depth: 1,
+      // Hasta la foto del programa, que va en el cuadro del play de cada fila
+      depth: 2,
       where: condiciones.length ? { and: condiciones } : undefined,
-      populate: { programas: { nombre: true, slug: true } },
+      populate: { programas: { nombre: true, slug: true, foto: true } },
       ...publico,
     })
     return {
@@ -316,7 +318,7 @@ export const listarEntrevistas = unstable_cache(
     }
   },
   ['listar-entrevistas'],
-  // El nombre del programa viene de Programas
+  // El nombre y la foto del programa vienen de Programas
   { tags: ['entrevistas', 'programas'] },
 )
 
