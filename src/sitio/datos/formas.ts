@@ -85,7 +85,11 @@ export type TarjetaEntrevista = {
   publicadaEn: string | null
   /** Segundos, o null si el panel todavía no la calculó. */
   duracion: number | null
-  programa: { nombre: string; slug: string } | null
+  /**
+   * Logo y foto del programa: solo los traen la destacada y la página de la entrevista (el reproductor de
+   * web los muestra); en los listados van en null.
+   */
+  programa: { nombre: string; slug: string; logo: Imagen | null; foto: Imagen | null } | null
   foto: Imagen | null
   /** Ruta pública del audio, o null si la entrevista no tiene. */
   audio: string | null
@@ -101,7 +105,15 @@ export function aTarjetaEntrevista(e: Entrevista): TarjetaEntrevista {
     fecha: e.fecha,
     publicadaEn: e.publicadaEn ?? null,
     duracion: e.duracion ?? null,
-    programa: typeof e.programa === 'object' && e.programa ? { nombre: e.programa.nombre, slug: e.programa.slug } : null,
+    programa:
+      typeof e.programa === 'object' && e.programa
+        ? {
+            nombre: e.programa.nombre,
+            slug: e.programa.slug,
+            logo: aImagen(e.programa.logo),
+            foto: aImagen(e.programa.foto),
+          }
+        : null,
     foto: aImagen(e.foto),
     audio: e.audio ? `/api/entrevistas/${encodeURIComponent(e.slug)}/audio` : null,
   }

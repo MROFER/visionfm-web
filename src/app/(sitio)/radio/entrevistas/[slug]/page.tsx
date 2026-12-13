@@ -42,9 +42,9 @@ export async function generateMetadata({ params }: Parametros): Promise<Metadata
   }
 }
 
-// La entrevista: el bloque oscuro con el reproductor, la transcripción (lo que leen buscadores y
-// asistentes de IA, que no escuchan audio), más entrevistas del mismo programa y una publicidad arriba
-// y otra al final.
+// La entrevista: el reproductor (en web, la consola; en el celular, el bloque oscuro), la transcripción
+// (lo que leen buscadores y asistentes de IA, que no escuchan audio), más entrevistas del mismo programa
+// y una publicidad arriba y otra al final.
 export default async function Entrevista({ params }: Parametros) {
   const { slug } = await params
   const [e, ajustes] = await Promise.all([obtenerEntrevista(slug), obtenerAjustes()])
@@ -63,8 +63,10 @@ export default async function Entrevista({ params }: Parametros) {
       : { nombre: 'Más entrevistas', href: '/radio/entrevistas' }
   const transcripcion = parrafosDeTranscripcion(e.transcripcion)
 
+  // overflow-x-clip: en web, la consola y su sombra sobresalen del contenido por la derecha; así no abren
+  // un scroll de costado
   return (
-    <main className="pb-10 md:pb-20">
+    <main className="overflow-x-clip pb-10 md:pb-20">
       <Migas pasos={[{ nombre: 'Entrevistas', ruta: '/radio/entrevistas' }, { nombre: e.entrevistado }]} />
       <DatosEstructurados nodos={[nodoEntrevista(urlDelSitio().origin, e)]} />
       <div className="contenedor pt-4 md:pt-8">

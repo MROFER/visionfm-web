@@ -349,6 +349,9 @@ export const indiceEntrevistas = unstable_cache(
   { tags: ['entrevistas', 'programas'] },
 )
 
+/** Del programa de la entrevista: el nombre y, para el reproductor de web, el logo y la foto. */
+const CON_IMAGENES = { nombre: true, slug: true, logo: true, foto: true } as const
+
 /** Una entrevista con su transcripción, para su página. */
 export const obtenerEntrevista = unstable_cache(
   async (slug: string) => {
@@ -357,8 +360,9 @@ export const obtenerEntrevista = unstable_cache(
       collection: 'entrevistas',
       where: { slug: { equals: slug } },
       limit: 1,
-      depth: 1,
-      populate: { programas: { nombre: true, slug: true } },
+      // Hasta el logo y la foto del programa, que muestra el reproductor de web
+      depth: 2,
+      populate: { programas: CON_IMAGENES },
       ...publico,
     })
     const e = docs[0]
@@ -366,7 +370,7 @@ export const obtenerEntrevista = unstable_cache(
     return { ...aTarjetaEntrevista(e), transcripcion: e.transcripcion ?? '', actualizada: e.updatedAt }
   },
   ['entrevista'],
-  // El nombre del programa viene de Programas
+  // El nombre, el logo y la foto del programa vienen de Programas
   { tags: ['entrevistas', 'programas'] },
 )
 
@@ -378,15 +382,15 @@ export const entrevistaDestacada = unstable_cache(
       collection: 'entrevistas',
       sort: ['-destacada', '-fecha'],
       limit: 1,
-      depth: 1,
+      depth: 2,
       where: programa ? { 'programa.slug': { equals: programa } } : undefined,
-      populate: { programas: { nombre: true, slug: true } },
+      populate: { programas: CON_IMAGENES },
       ...publico,
     })
     return docs[0] ? aTarjetaEntrevista(docs[0]) : null
   },
   ['entrevista-destacada'],
-  // El nombre del programa viene de Programas
+  // El nombre, el logo y la foto del programa vienen de Programas
   { tags: ['entrevistas', 'programas'] },
 )
 
