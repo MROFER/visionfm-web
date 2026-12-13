@@ -25,7 +25,6 @@ type Dia = 'lun' | 'mar' | 'mie' | 'jue' | 'vie' | 'sab' | 'dom'
 const SEMANA: Dia[] = ['lun', 'mar', 'mie', 'jue', 'vie']
 
 const deLunesAViernes = (inicio: string, fin: string) => ({ dias: SEMANA, inicio, fin })
-const finDeSemana = (inicio: string, fin: string) => ({ dias: ['sab', 'dom'] as Dia[], inicio, fin })
 
 export const PROGRAMAS: {
   nombre: string
@@ -39,7 +38,7 @@ export const PROGRAMAS: {
   { nombre: 'Gente que habla', horarios: [deLunesAViernes('04:00', '06:00')] },
   {
     nombre: 'Misión de vida',
-    horarios: [deLunesAViernes('06:00', '06:15'), finDeSemana('08:00', '09:00')],
+    horarios: [deLunesAViernes('06:00', '06:15'), { dias: ['sab'], inicio: '08:00', fin: '09:00' }],
   },
   { nombre: 'Folklore de mujer', horarios: [deLunesAViernes('06:15', '07:30')] },
   {
@@ -68,27 +67,51 @@ export const PROGRAMAS: {
   { nombre: 'RYB', horarios: [deLunesAViernes('21:00', '22:00')] },
   { nombre: 'Los propios discos', horarios: [deLunesAViernes('22:05', '23:00')] },
   { nombre: 'Jazz a la radio', horarios: [deLunesAViernes('23:00', '00:00')] },
-  // Sábados y domingos: la grilla real (12/12/2026)
-  { nombre: 'Noche en la radio', horarios: [finDeSemana('00:00', '02:00')] },
-  { nombre: 'Anglopop', horarios: [finDeSemana('02:00', '04:00')] },
-  { nombre: 'Chillout', horarios: [finDeSemana('04:00', '06:00')] },
-  { nombre: 'Las chicas del tango', horarios: [finDeSemana('06:00', '07:00')] },
-  { nombre: 'La hora clásica', horarios: [finDeSemana('07:00', '08:00')] },
-  { nombre: 'La música de mis viejos', horarios: [finDeSemana('09:00', '10:00')] },
-  { nombre: 'Música para limpiar', horarios: [finDeSemana('10:00', '11:00')] },
-  { nombre: 'Glitter and gold', horarios: [finDeSemana('11:00', '12:00')] },
-  { nombre: 'Biolatina', horarios: [finDeSemana('12:00', '13:00')] },
-  { nombre: 'Alcohólicos anónimos', horarios: [finDeSemana('13:00', '13:15')] },
-  { nombre: 'Marica tica', horarios: [finDeSemana('13:15', '15:00')] },
-  { nombre: 'Candombe de esquina', horarios: [finDeSemana('15:00', '16:00')] },
-  { nombre: 'Tarde uruguaya', horarios: [finDeSemana('16:00', '17:00')] },
-  { nombre: 'Verde amarelho', horarios: [finDeSemana('17:00', '18:00')] },
-  { nombre: 'Putumayo and friends', horarios: [finDeSemana('18:00', '19:00')] },
-  { nombre: 'Estación funk', horarios: [finDeSemana('19:00', '20:00')] },
-  { nombre: 'Blues saturday', horarios: [finDeSemana('20:00', '21:00')] },
-  { nombre: 'La raíz del rock', horarios: [finDeSemana('21:00', '22:00')] },
-  { nombre: 'La argentinidad rock', horarios: [finDeSemana('22:00', '23:00')] },
-  { nombre: 'Ciclos', horarios: [finDeSemana('23:00', '00:00')] },
+  // Sábados y domingos: la grilla real (sábado del 12/12/2026, domingo del 13/12/2026)
+  { nombre: 'Noche en la radio', horarios: [{ dias: ['sab'], inicio: '00:00', fin: '02:00' }] },
+  { nombre: 'Anglopop', horarios: [{ dias: ['sab'], inicio: '02:00', fin: '04:00' }] },
+  {
+    nombre: 'Chillout',
+    horarios: [
+      { dias: ['sab'], inicio: '04:00', fin: '06:00' },
+      { dias: ['dom'], inicio: '23:00', fin: '00:00' },
+    ],
+  },
+  { nombre: 'Las chicas del tango', horarios: [{ dias: ['sab', 'dom'], inicio: '06:00', fin: '07:00' }] },
+  { nombre: 'La hora clásica', horarios: [{ dias: ['sab', 'dom'], inicio: '07:00', fin: '08:00' }] },
+  { nombre: 'La música de mis viejos', horarios: [{ dias: ['sab', 'dom'], inicio: '09:00', fin: '10:00' }] },
+  { nombre: 'Música para limpiar', horarios: [{ dias: ['sab', 'dom'], inicio: '10:00', fin: '11:00' }] },
+  { nombre: 'Glitter and gold', horarios: [{ dias: ['sab', 'dom'], inicio: '11:00', fin: '12:00' }] },
+  { nombre: 'Biolatina', horarios: [{ dias: ['sab', 'dom'], inicio: '12:00', fin: '13:00' }] },
+  { nombre: 'Alcohólicos anónimos', horarios: [{ dias: ['sab'], inicio: '13:00', fin: '13:15' }] },
+  { nombre: 'Marica tica', horarios: [{ dias: ['sab'], inicio: '13:15', fin: '15:00' }] },
+  { nombre: 'Candombe de esquina', horarios: [{ dias: ['sab', 'dom'], inicio: '15:00', fin: '16:00' }] },
+  { nombre: 'Tarde uruguaya', horarios: [{ dias: ['sab'], inicio: '16:00', fin: '17:00' }] },
+  { nombre: 'Verde amarelho', horarios: [{ dias: ['sab'], inicio: '17:00', fin: '18:00' }] },
+  {
+    nombre: 'Putumayo and friends',
+    horarios: [
+      { dias: ['sab'], inicio: '18:00', fin: '19:00' },
+      { dias: ['dom'], inicio: '17:00', fin: '18:00' },
+    ],
+  },
+  { nombre: 'Estación funk', horarios: [{ dias: ['sab'], inicio: '19:00', fin: '20:00' }] },
+  { nombre: 'Blues saturday', horarios: [{ dias: ['sab'], inicio: '20:00', fin: '21:00' }] },
+  { nombre: 'La raíz del rock', horarios: [{ dias: ['sab'], inicio: '21:00', fin: '22:00' }] },
+  { nombre: 'La argentinidad rock', horarios: [{ dias: ['sab'], inicio: '22:00', fin: '23:00' }] },
+  { nombre: 'Ciclos', horarios: [{ dias: ['sab'], inicio: '23:00', fin: '00:00' }] },
+  { nombre: 'Smooth jazz', horarios: [{ dias: ['dom'], inicio: '00:00', fin: '02:00' }] },
+  { nombre: 'Cantos a la tierra', horarios: [{ dias: ['dom'], inicio: '02:00', fin: '04:00' }] },
+  { nombre: 'Love songs', horarios: [{ dias: ['dom'], inicio: '04:00', fin: '06:00' }] },
+  { nombre: 'Mensaje de la Iglesia Católica', horarios: [{ dias: ['dom'], inicio: '08:00', fin: '08:10' }] },
+  { nombre: 'Tapas, vino y gazpacho', horarios: [{ dias: ['dom'], inicio: '08:10', fin: '09:00' }] },
+  { nombre: 'Cantos de Abya Yala', horarios: [{ dias: ['dom'], inicio: '13:00', fin: '14:00' }] },
+  { nombre: 'Bocaditos resumen', horarios: [{ dias: ['dom'], inicio: '14:00', fin: '15:00' }] },
+  { nombre: 'Color caribeño', horarios: [{ dias: ['dom'], inicio: '16:00', fin: '17:00' }] },
+  { nombre: 'Tarde uruguaya edición mujeres', horarios: [{ dias: ['dom'], inicio: '18:00', fin: '19:00' }] },
+  { nombre: 'La argentinidad pop', horarios: [{ dias: ['dom'], inicio: '19:00', fin: '20:00' }] },
+  { nombre: 'Tarde urbana', horarios: [{ dias: ['dom'], inicio: '20:00', fin: '22:00' }] },
+  { nombre: 'Blues sunday', horarios: [{ dias: ['dom'], inicio: '22:00', fin: '23:00' }] },
 ]
 
 /** Entrevistas de ejemplo y el programa donde salieron (por nombre, de PROGRAMAS). */
