@@ -76,6 +76,7 @@ export function PozoBarra({
   return (
     <span
       aria-hidden
+      data-pozo-barra=""
       style={style}
       className={`pointer-events-none absolute top-[calc(100%-2px)] z-30 h-5 ${className}`}
     >
