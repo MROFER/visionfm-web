@@ -186,6 +186,7 @@ En mobile el orden es el mismo; la película destacada **debe mostrar género, d
 **Programación:** banda "Al aire ahora" con botón en vivo, pestañas por día (Lunes a Domingo) y grilla horario · programa · descripción · conducción, con estado "Al aire" en el programa actual. Debajo, "Las voces de Visión" (conductores) con link al equipo.
 
 **Entrevistas:** buscador, entrevista destacada con reproductor, listado con fecha, programa y duración, y paginación.
+- En web (13/12/2026), la destacada y el encabezado de cada entrevista son el **reproductor nuevo**: una tarjeta de vidrio sobre la foto del programa desenfocada y, a la derecha, la consola naranja con la línea de tiempo en curva. Diseño, mapa de partes (códigos S, T, P, G, C y L para pedir cambios) y decisiones en [`reproductor-entrevista/`](reproductor-entrevista/LEEME.md). En el celular y la tablet sigue el bloque oscuro hasta que se diseñe el suyo.
 
 **Cinevisión**
 - **Carrusel** a todo el ancho (web 1440×640; mobile 390×240). En el celular (29/11/2026) va con **12 px de margen** a los costados, **esquinas redondeadas de 14 px** y **212 px de alto** a 390 de ancho (366×212, proporcional a la pantalla). La imagen del celular se sigue cargando en 390×240 y se recorta apenas arriba y abajo. Hoy son espacios grises "Imagen principal", "Imagen 2"… para insertar imágenes; la imagen principal se diseñará aparte.

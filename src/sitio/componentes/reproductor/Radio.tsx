@@ -39,6 +39,10 @@ type EstadoRadio = {
   reproducirEntrevista: (pista: PistaEntrevista) => void
   /** Salta a ese segundo de la entrevista cargada. */
   buscar: (segundos: number) => void
+  /** Velocidad de las entrevistas: 1, 1,25, 1,5 o 2. El vivo va siempre a 1. */
+  velocidad: number
+  /** Pasa a la velocidad que sigue; después de la más rápida vuelve a 1. */
+  cambiarVelocidad: () => void
   /** De 0 a 1. Los celulares con iOS no dejan cambiarlo desde la página: ahí manda el botón del equipo. */
   volumen: number
   cambiarVolumen: (diferencia: number) => void
@@ -73,6 +77,14 @@ const CADA_DIEZ_MINUTOS = 10 * 60_000
 const FUNDIDO = 500
 /** Con la página a la vista, cada cuánto se revisa que el vivo avance de verdad. */
 const CONTROL_VIVO = 2000
+/** Velocidades de las entrevistas, en el orden en que pasa el botón. */
+const VELOCIDADES = [1, 1.25, 1.5, 2]
+
+/** Al cambiar de fuente el navegador vuelve a la velocidad por defecto: se fijan las dos. */
+function fijarVelocidad(a: HTMLAudioElement, valor: number) {
+  a.defaultPlaybackRate = valor
+  a.playbackRate = valor
+}
 
 /**
  * Lleva el volumen del audio de `desde` a `hasta` de a poco. En iPhone el volumen no se puede tocar
@@ -113,6 +125,8 @@ export function Radio({
   const [actual, setActual] = useState(0)
   const [duracion, setDuracion] = useState(0)
   const [volumen, setVolumen] = useState(1)
+  const [velocidad, setVelocidad] = useState(1)
+  const velocidadElegida = useRef(1)
   const [reconectando, setReconectando] = useState(false)
   // Si la persona quiere escuchar el vivo: un corte de red no es una pausa
   const quiereVivo = useRef(false)
@@ -175,6 +189,7 @@ export function Radio({
     setActual(0)
     setDuracion(0)
     a.src = src
+    fijarVelocidad(a, nueva.tipo === 'entrevista' ? velocidadElegida.current : 1)
     a.play().catch((e: unknown) => {
       const bloqueado = e instanceof DOMException && e.name === 'NotAllowedError'
       // En el vivo, un corte lo resuelve la reconexión (evento error), salvo que el navegador no deje sonar
@@ -342,6 +357,15 @@ export function Radio({
     setActual(a.currentTime)
   }, [])
 
+  const cambiarVelocidad = useCallback(() => {
+    const nueva =
+      VELOCIDADES[(VELOCIDADES.indexOf(velocidadElegida.current) + 1) % VELOCIDADES.length]
+    velocidadElegida.current = nueva
+    setVelocidad(nueva)
+    const a = audio.current
+    if (a && pista?.tipo === 'entrevista') fijarVelocidad(a, nueva)
+  }, [pista])
+
   const cambiarVolumen = useCallback((diferencia: number) => {
     const a = audio.current
     if (!a) return
@@ -404,11 +428,12 @@ export function Radio({
       navigator.mediaSession.setPositionState({
         duration: duracion,
         position: Math.min(actual, duracion),
+        playbackRate: velocidad,
       })
     } catch {
       // Safari viejo no tiene setPositionState
     }
-  }, [pista, actual, duracion])
+  }, [pista, actual, duracion, velocidad])
   const entrevista: EstadoEntrevista | null =
     pista?.tipo === 'entrevista'
       ? {
@@ -435,6 +460,8 @@ export function Radio({
         entrevista,
         reproducirEntrevista,
         buscar,
+        velocidad,
+        cambiarVelocidad,
         volumen,
         cambiarVolumen,
         alAire: programa,

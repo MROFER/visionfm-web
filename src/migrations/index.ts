@@ -36,6 +36,7 @@ import * as migration_20261203_214818_cine_unico from './20261203_214818_cine_un
 import * as migration_20261204_014625_historial_avisos from './20261204_014625_historial_avisos';
 import * as migration_20261204_170436_precio_en_tipo from './20261204_170436_precio_en_tipo';
 import * as migration_20261211_042457_entrevista_publicada_en from './20261211_042457_entrevista_publicada_en';
+import * as migration_20261213_061500_programa_logo from './20261213_061500_programa_logo';
 
 export const migrations = [
   {
@@ -227,5 +228,10 @@ export const migrations = [
     up: migration_20261211_042457_entrevista_publicada_en.up,
     down: migration_20261211_042457_entrevista_publicada_en.down,
     name: '20261211_042457_entrevista_publicada_en'
+  },
+  {
+    up: migration_20261213_061500_programa_logo.up,
+    down: migration_20261213_061500_programa_logo.down,
+    name: '20261213_061500_programa_logo'
   },
 ];

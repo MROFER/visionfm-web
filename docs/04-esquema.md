@@ -155,6 +155,7 @@ Acceso: área Radio (Periodista y Editor pueden crear).
 | `descripcion` | textarea | |
 | `conductores` | relación múltiple → `equipo` | |
 | `foto` | relación → `medios` | |
+| `logo` | relación → `medios` | cuadrado; va chico y redondo junto al nombre en el reproductor de entrevistas de web (sin logo, la foto) |
 | `horarios`* | array | cada fila: `dias`* (multiselect lun–dom), `inicio`* (HH:MM), `fin`* (HH:MM) |
 | `activo` | checkbox | por defecto sí |
 

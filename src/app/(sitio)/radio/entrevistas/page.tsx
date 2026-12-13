@@ -104,8 +104,10 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
   ]
   const rango = desde && hasta ? nombreDelRango(desde, hasta, hoy) : ''
 
+  // overflow-x-clip: en web, la consola de la destacada y su sombra sobresalen del contenido por la
+  // derecha; así no abren un scroll de costado
   return (
-    <main className="pb-10 md:pb-20">
+    <main className="overflow-x-clip pb-10 md:pb-20">
       <Migas pasos={[{ nombre: 'Entrevistas' }]} />
       <div className="contenedor pt-4 md:pt-8">
         <Publicidad ubicacion="radio-entrevistas" aviso={ajustes.avisoPropio} />

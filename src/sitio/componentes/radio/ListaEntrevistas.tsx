@@ -5,12 +5,14 @@ import { fechaDia } from '../../lib/fecha'
 import { reloj } from '../../lib/formato'
 import { Foto } from '../ui/Foto'
 import { AvanceEntrevista, BotonEntrevista } from './BotonEntrevista'
+import { EntrevistaConConsola } from './consola/EntrevistaConConsola'
 
 const enlace = (e: TarjetaEntrevista) => `/radio/entrevistas/${e.slug}`
 
 /**
- * Entrevista destacada: bloque oscuro con foto, resumen y reproductor con avance. En la página de la
- * entrevista es su encabezado: el título es el h1 y el resumen se ve también en el celular.
+ * Entrevista destacada. En la página de la entrevista es su encabezado: el título es el h1. En web, desde
+ * 1024 px, va la sección con la consola (13/12/2026); en el celular y la tablet, el bloque oscuro de
+ * siempre. Se arman las dos y cada pantalla muestra la suya.
  */
 export function EntrevistaDestacada({
   entrevista: e,
@@ -19,13 +21,20 @@ export function EntrevistaDestacada({
   entrevista: TarjetaEntrevista
   enPagina?: boolean
 }) {
+  return (
+    <div id={enPagina ? undefined : e.slug} className="mb-6 scroll-mt-4 md:mb-10 lg:mb-12">
+      <BloqueOscuro entrevista={e} enPagina={enPagina} />
+      <EntrevistaConConsola entrevista={e} enPagina={enPagina} className="hidden lg:block" />
+    </div>
+  )
+}
+
+/** Celular y tablet: el bloque oscuro con foto, resumen y reproductor con avance. */
+function BloqueOscuro({ entrevista: e, enPagina }: { entrevista: TarjetaEntrevista; enPagina: boolean }) {
   const Titulo = enPagina ? 'h1' : 'h2'
   const titulo = `${e.entrevistado}: ${e.tema}`
   return (
-    <article
-      id={enPagina ? undefined : e.slug}
-      className="mb-6 flex scroll-mt-4 flex-col gap-5 bg-tinta p-3 text-blanco md:mb-10 md:flex-row md:flex-wrap md:gap-8 md:p-8"
-    >
+    <article className="flex flex-col gap-5 bg-tinta p-3 text-blanco md:flex-row md:flex-wrap md:gap-8 md:p-8 lg:hidden">
       {e.foto && (
         <Foto
           imagen={e.foto}

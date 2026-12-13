@@ -50,6 +50,25 @@ const cuerpo = localFont({
   variable: '--fuente-cuerpo',
   display: 'swap',
 })
+// Playfair Display y DM Sans: solo el reproductor de entrevistas de web (13/12/2026). No se precargan,
+// así no se bajan en el resto del sitio ni en el celular, que no las usa
+const entrevistaTitulo = localFont({
+  src: [
+    { path: './fuentes/playfair-display.woff2', weight: '700', style: 'normal' },
+    { path: './fuentes/playfair-display-italica.woff2', weight: '700', style: 'italic' },
+  ],
+  variable: '--fuente-entrevista-titulo',
+  display: 'swap',
+  preload: false,
+  adjustFontFallback: 'Times New Roman',
+})
+const entrevista = localFont({
+  src: './fuentes/dm-sans.woff2',
+  weight: '400 600',
+  variable: '--fuente-entrevista',
+  display: 'swap',
+  preload: false,
+})
 
 // Se arma en cada pedido con los datos de la caché de Next (src/sitio/datos): así el build de Docker no
 // necesita la base. Cloudflare guarda el HTML delante del servidor (docs/02-trd.md, sección 5).
@@ -82,7 +101,7 @@ export default async function SitioLayout({ children }: { children: React.ReactN
   return (
     <html
       lang="es-UY"
-      className={`${titulos.variable} ${destacada.variable} ${heroCelular.variable} ${cuerpo.variable}`}
+      className={`${titulos.variable} ${destacada.variable} ${heroCelular.variable} ${cuerpo.variable} ${entrevistaTitulo.variable} ${entrevista.variable}`}
     >
       <body>
         <Radio
