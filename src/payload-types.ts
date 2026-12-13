@@ -497,6 +497,10 @@ export interface Programa {
   conductores?: (number | Equipo)[] | null;
   foto?: (number | null) | Medio;
   /**
+   * Cuadrado. Va chico y redondo junto al nombre del programa, en el reproductor de entrevistas. Sin logo va la foto.
+   */
+  logo?: (number | null) | Medio;
+  /**
    * Un horario que cruza la medianoche se carga como dos filas.
    */
   horarios: {
@@ -1465,6 +1469,7 @@ export interface ProgramasSelect<T extends boolean = true> {
   descripcion?: T;
   conductores?: T;
   foto?: T;
+  logo?: T;
   horarios?:
     | T
     | {

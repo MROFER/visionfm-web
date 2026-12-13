@@ -27,6 +27,15 @@ export const Programas: CollectionConfig = {
     { name: 'conductores', type: 'relationship', relationTo: 'equipo', hasMany: true },
     { name: 'foto', type: 'upload', relationTo: 'medios' },
     {
+      name: 'logo',
+      type: 'upload',
+      relationTo: 'medios',
+      admin: {
+        description:
+          'Cuadrado. Va chico y redondo junto al nombre del programa, en el reproductor de entrevistas. Sin logo va la foto.',
+      },
+    },
+    {
       name: 'horarios',
       type: 'array',
       required: true,
