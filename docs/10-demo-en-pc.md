@@ -119,12 +119,12 @@ docker compose up -d --force-recreate app
 Las placas de cada programa que estaban en el sitio viejo (Escuchar online, pestañas "Fin de semana" y "Lunes a viernes") vienen en `src/seed/fotos-programas`. `pnpm seed` y `cargar-grilla.ts` ya las usan. Para ponerlas en los programas que ya están cargados, sin tocar nada más. Con la demo levantada:
 
 ```powershell
-docker compose pull
+docker compose --profile semilla pull semilla
 docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-fotos-programas.ts
 docker compose up -d --force-recreate app
 ```
 
-Termina con `Fotos de programas: … puestas, … ya estaban.` y lista los programas sin placa, que siguen con la imagen de ejemplo. Solo reemplaza la imagen de ejemplo: si a un programa ya se le subió una foto desde el panel, no la toca. Las placas van como **Foto** del programa; el **Logo** queda vacío, así el reproductor de entrevistas usa la placa recortada en círculo.
+El primer comando baja la semilla nueva: `docker compose pull` solo no la trae, porque va en el perfil `semilla`. Si se corre antes de que GitHub Actions termine de publicarla, da `Cannot find module`. Termina con `Fotos de programas: … puestas, … ya estaban.` y lista los programas sin placa, que siguen con la imagen de ejemplo. Solo reemplaza la imagen de ejemplo: si a un programa ya se le subió una foto desde el panel, no la toca. Las placas van como **Foto** del programa; el **Logo** queda vacío, así el reproductor de entrevistas usa la placa recortada en círculo.
 
 ## Noticias de prueba
 
