@@ -50,39 +50,81 @@ export function Pozo({
   )
 }
 
+/** La línea de vidrio del borde (2 px), siguiendo la curva: se usa como máscara de la capa con desenfoque. */
+const BANDA_VIDRIO = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 20" preserveAspectRatio="none"><path d="M0 0H72V2C55 2 52 17 36 17S17 2 0 2Z" fill="none"/><path d="M0 1C17 1 20 16 36 16S55 1 72 1" fill="none" stroke="#000" stroke-width="2"/></svg>',
+)}")`
+
 /**
- * En la navegación principal de web la palabra no baja: el pozo deforma el borde de abajo del encabezado.
- * La curva va rellena del blanco del encabezado, como si la barra se hundiera, con la línea de acento por
- * el contorno. Va justo debajo del encabezado, con la posición y el ancho del enlace elegido.
+ * En la navegación principal de web la palabra no baja: el borde de abajo del encabezado se deforma
+ * (13/12/2026). No es una pieza encima: se hunden juntos el blanco de la barra, la línea de vidrio de 2 px
+ * del borde (al bajar por la página) y su sombra, y la línea de acento va por dentro, justo arriba del
+ * vidrio, como en el resto del borde. Va justo debajo del encabezado, con la posición y el ancho del enlace
+ * elegido; arranca 2 px más arriba, donde empieza la línea de vidrio.
  */
 export function PozoBarra({
   sombra,
   className = '',
   style,
 }: {
-  /** Al bajar, el encabezado lleva sombra: la curva también. */
+  /** Al bajar, el encabezado lleva el vidrio y la sombra en el borde: la curva también. */
   sombra: boolean
   className?: string
   style?: React.CSSProperties
 }) {
+  const capa = 'absolute inset-0 h-full w-full overflow-visible'
   return (
     <span
       aria-hidden
       style={style}
-      className={`pointer-events-none absolute top-full z-30 text-acento ${className}`}
+      className={`pointer-events-none absolute top-[calc(100%-2px)] z-30 h-5 ${className}`}
     >
-      <span className="absolute top-0 left-0 h-[3px] w-[calc(50%-min(36px,50%))] -translate-y-full rounded-l-full bg-current" />
-      <span className="absolute top-0 right-0 h-[3px] w-[calc(50%-min(36px,50%))] -translate-y-full rounded-r-full bg-current" />
+      <span className="absolute inset-y-0 left-1/2 w-[min(72px,100%)] -translate-x-1/2">
+        {/* La sombra, que sigue el borde hundido */}
+        <svg
+          viewBox="0 0 72 20"
+          preserveAspectRatio="none"
+          className={`${capa} translate-y-1.5 blur-[6px] transition-opacity duration-200 ${sombra ? 'opacity-100' : 'opacity-0'}`}
+        >
+          <path
+            d="M0 1C17 1 20 16 36 16S55 1 72 1"
+            fill="none"
+            stroke="rgb(1 16 35 / 0.14)"
+            strokeWidth={6}
+          />
+        </svg>
+        {/* La línea de vidrio, hundida con la curva */}
+        <span
+          className={`${capa} backdrop-blur-[18px] transition-opacity duration-200 ${sombra ? 'opacity-100' : 'opacity-0'}`}
+          style={{
+            maskImage: BANDA_VIDRIO,
+            WebkitMaskImage: BANDA_VIDRIO,
+            maskSize: '100% 100%',
+            WebkitMaskSize: '100% 100%',
+          }}
+        />
+        {/* El blanco de la barra, hasta donde empieza el vidrio; sin vidrio (arriba de todo), hasta el borde */}
+        <svg viewBox="0 0 72 20" preserveAspectRatio="none" className={capa}>
+          <path
+            d={
+              sombra
+                ? 'M0 0H72V0C55 0 52 15 36 15S17 0 0 0Z'
+                : 'M0 0H72V2C55 2 52 17 36 17S17 2 0 2Z'
+            }
+            fill="var(--color-blanco)"
+          />
+        </svg>
+      </span>
+      {/* La línea de acento: recta a los costados y por la curva, por dentro del borde */}
+      <span className="absolute top-0 left-0 h-[3px] w-[calc(50%-min(36px,50%))] -translate-y-full rounded-l-full bg-acento" />
+      <span className="absolute top-0 right-0 h-[3px] w-[calc(50%-min(36px,50%))] -translate-y-full rounded-r-full bg-acento" />
       <svg
-        viewBox="0 0 72 20"
+        viewBox="0 -3 72 20"
         preserveAspectRatio="none"
-        className={`absolute -top-[3px] left-1/2 h-5 w-[min(72px,100%)] -translate-x-1/2 overflow-visible transition-[filter] duration-200 ${
-          sombra ? 'drop-shadow-[0_6px_6px_rgb(1_16_35/0.12)]' : ''
-        }`}
+        className="absolute inset-y-0 left-1/2 h-full w-[min(72px,100%)] -translate-x-1/2 -translate-y-[3px] overflow-visible text-acento"
       >
-        <path d="M0 0H72V1.5C55 1.5 52 17 36 17S17 1.5 0 1.5Z" fill="var(--color-blanco)" />
         <path
-          d="M0 1.5C17 1.5 20 17 36 17S55 1.5 72 1.5"
+          d="M0 -1.5C17 -1.5 20 13.5 36 13.5S55 -1.5 72 -1.5"
           fill="none"
           stroke="currentColor"
           strokeWidth={3}
