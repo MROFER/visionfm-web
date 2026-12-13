@@ -84,3 +84,48 @@ export function EntrevistaEnFila({
     </div>
   )
 }
+
+/** Columnas de la destacada: la foto más grande, sin la columna de la fecha (va arriba del título). */
+const rejillaDestacada =
+  'grid grid-cols-[36%_1fr] items-center gap-3 border p-2 md:grid-cols-[176px_1fr] md:gap-6 md:pr-8'
+
+/**
+ * La destacada del archivo (boceto del 13/12/2026): la misma fila, más grande. Arriba del título, el micrófono
+ * con el programa y la fecha; solo el título, sin bajada. El play es el mismo de las filas, un poco mayor. La
+ * consola queda para la página de cada entrevista.
+ */
+export function EntrevistaDestacadaEnFila({ entrevista: e }: { entrevista: TarjetaEntrevista }) {
+  return (
+    <div id={e.slug} className="mb-6 grid scroll-mt-4 md:mb-10">
+      <Link
+        href={`/radio/entrevistas/${e.slug}`}
+        className={`${rejillaDestacada} group col-start-1 row-start-1 rounded-[6px] border-linea no-underline transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:border-tinta/30 hover:bg-suave active:bg-suave`}
+      >
+        <span className="block aspect-[4/3] overflow-hidden rounded-[4px]">
+          <Foto imagen={fotoEnPantalla(e)} sizes="(min-width: 768px) 176px, 36vw" prioridad className="h-full w-full" />
+        </span>
+        <span className="flex min-w-0 flex-col gap-1.5 md:gap-2">
+          <span className="flex items-start gap-1.5 text-[11px] leading-[1.35] text-meta md:items-center md:gap-2 md:text-sm">
+            <IconoMicrofono tamano={14} className="shrink-0 text-acento md:size-4" />
+            <span>
+              {[e.programa?.nombre ?? 'Visión FM 96.5', fechaDia(e.fecha)].join(' · ')}
+            </span>
+          </span>
+          <span className="font-titulos text-base leading-[1.2] font-bold text-pretty group-hover:text-acento-hover group-active:text-acento md:text-[26px] md:leading-[1.15] md:font-extrabold lg:text-[28px]">
+            {e.entrevistado}: {e.tema}
+          </span>
+        </span>
+      </Link>
+      <div className={`${rejillaDestacada} pointer-events-none col-start-1 row-start-1 border-transparent`}>
+        <div className="relative aspect-[4/3]">
+          <BotonEntrevista
+            entrevista={e}
+            tamano={20}
+            className="pointer-events-auto absolute right-[5px] bottom-[5px] flex size-10 items-center justify-center rounded-full border-2 border-tinta bg-blanco text-tinta shadow-[0_1px_3px_rgba(0,0,0,0.25)] hover:bg-tinta hover:text-blanco md:size-12"
+          />
+        </div>
+      </div>
+      <MarcaSonando id={e.id} />
+    </div>
+  )
+}

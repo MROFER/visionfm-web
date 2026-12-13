@@ -17,6 +17,9 @@ export type PistaEntrevista = {
   src: string
   /** Para que la barra de abajo lleve a la página de la entrevista. */
   slug?: string
+  /** Programa y foto (URL chica) para la barra de abajo. */
+  programa?: string
+  imagen?: string
 }
 
 type Pista = { tipo: 'vivo' } | ({ tipo: 'entrevista' } & PistaEntrevista)
@@ -447,6 +450,8 @@ export function Radio({
           titulo: pista.titulo,
           src: pista.src,
           slug: pista.slug,
+          programa: pista.programa,
+          imagen: pista.imagen,
           sonando: reproduciendo,
           cargando,
           error,

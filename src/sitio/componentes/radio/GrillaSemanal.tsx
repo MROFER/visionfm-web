@@ -3,8 +3,16 @@
 import { useState } from 'react'
 
 import type { ProgramaCompleto } from '../../datos/tipos'
-import { aMinutos, DIAS, momentoMontevideo, programacionDelDia, proximaSemana, type Dia } from '../../lib/grilla'
+import {
+  aMinutos,
+  DIAS,
+  momentoMontevideo,
+  programacionDelDia,
+  proximaSemana,
+  type Dia,
+} from '../../lib/grilla'
 import { useRadio } from '../reproductor/Radio'
+import { FILA_CON_POZO, PALABRA_EN_POZO, Pozo } from '../ui/Pozo'
 
 const NOMBRES: Record<Dia, [string, string]> = {
   lun: ['Lunes', 'Lun'],
@@ -17,7 +25,8 @@ const NOMBRES: Record<Dia, [string, string]> = {
 }
 
 /** Minuto del día en que termina: un programa que termina a medianoche ("00:00") cuenta como 24:00. */
-const finEnMinutos = (inicio: string, fin: string) => (aMinutos(fin) <= aMinutos(inicio) ? 24 * 60 : aMinutos(fin))
+const finEnMinutos = (inicio: string, fin: string) =>
+  aMinutos(fin) <= aMinutos(inicio) ? 24 * 60 : aMinutos(fin)
 
 /**
  * Pestañas por día y la grilla de ese día. Arranca en el día de hoy en Montevideo; cada pestaña es la
@@ -31,7 +40,8 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
   const { dia: hoy, minutos } = momentoMontevideo(ahora)
   const dia = elegido ?? hoy
   const delDia = programacionDelDia(programas, proximaSemana(ahora)[dia], excepciones)
-  const siguiente = dia === hoy ? delDia.findIndex((e) => finEnMinutos(e.inicio, e.fin) > minutos) : 0
+  const siguiente =
+    dia === hoy ? delDia.findIndex((e) => finEnMinutos(e.inicio, e.fin) > minutos) : 0
   const pasados = siguiente === -1 ? delDia.length : siguiente
   const emisiones = verPasados ? delDia : delDia.slice(pasados)
 
@@ -40,7 +50,7 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
       <div
         role="tablist"
         aria-label="Días"
-        className="mb-2 flex gap-[18px] overflow-x-auto border-b border-linea md:flex-wrap md:gap-x-7 md:overflow-visible"
+        className={`mb-2 flex gap-[18px] overflow-x-auto md:flex-wrap md:gap-x-7 md:overflow-visible ${FILA_CON_POZO}`}
       >
         {DIAS.map((d) => (
           <button
@@ -51,12 +61,15 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
             aria-selected={d === dia}
             aria-controls="grilla-del-dia"
             onClick={() => setElegido(d)}
-            className={`flex min-h-11 shrink-0 cursor-pointer items-center text-[13px] tracking-[0.08em] uppercase hover:text-acento md:min-h-12 md:text-sm ${
-              d === dia ? 'font-extrabold shadow-[inset_0_-3px_0_var(--color-acento)]' : 'font-semibold'
+            className={`relative flex min-h-11 shrink-0 cursor-pointer items-center text-[13px] tracking-[0.08em] uppercase hover:text-acento md:min-h-12 md:text-sm ${
+              d === dia ? 'font-extrabold' : 'font-semibold'
             }`}
           >
-            <span className="md:hidden">{NOMBRES[d][1]}</span>
-            <span className="hidden md:inline">{NOMBRES[d][0]}</span>
+            <span className={d === dia ? PALABRA_EN_POZO : undefined}>
+              <span className="md:hidden">{NOMBRES[d][1]}</span>
+              <span className="hidden md:inline">{NOMBRES[d][0]}</span>
+            </span>
+            {d === dia && <Pozo />}
           </button>
         ))}
       </div>
@@ -96,7 +109,10 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
                     </span>
                     {suena && (
                       <span className="flex items-center gap-1.5 text-[10px] font-extrabold tracking-[0.1em] text-vivo-claro uppercase md:text-[11px]">
-                        <span aria-hidden className="size-1.5 bg-vivo motion-safe:animate-pulse md:size-2" />
+                        <span
+                          aria-hidden
+                          className="size-1.5 bg-vivo motion-safe:animate-pulse md:size-2"
+                        />
                         Al aire<span className="hidden md:inline"> ahora</span>
                       </span>
                     )}
@@ -111,17 +127,23 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
                       {e.programa.nombre}
                     </span>
                     {e.programa.descripcion && (
-                      <span className={`hidden text-base leading-[1.55] md:block ${suena ? 'text-blanco/75' : 'text-texto-2'}`}>
+                      <span
+                        className={`hidden text-base leading-[1.55] md:block ${suena ? 'text-blanco/75' : 'text-texto-2'}`}
+                      >
                         {e.programa.descripcion}
                       </span>
                     )}
                     {e.programa.conduccion && (
-                      <span className={`text-[13px] md:hidden ${suena ? 'text-blanco/70' : 'text-meta'}`}>
+                      <span
+                        className={`text-[13px] md:hidden ${suena ? 'text-blanco/70' : 'text-meta'}`}
+                      >
                         {e.programa.conduccion}
                       </span>
                     )}
                   </span>
-                  <span className={`hidden text-[15px] md:block ${suena ? 'text-blanco/70' : 'text-meta'}`}>
+                  <span
+                    className={`hidden text-[15px] md:block ${suena ? 'text-blanco/70' : 'text-meta'}`}
+                  >
                     {e.programa.conduccion}
                   </span>
                 </li>

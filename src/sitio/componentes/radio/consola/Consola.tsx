@@ -99,6 +99,8 @@ export type EntrevistaEnConsola = {
   titulo: string
   entrevistado: string
   slug: string
+  programa?: string
+  imagen?: string
   /** Ruta pública del audio, o null si todavía no tiene. */
   audio: string | null
   /** Segundos, mientras el navegador no sepa la duración del archivo. */
@@ -154,6 +156,8 @@ export function Consola({
       titulo: entrevista.titulo,
       src: entrevista.audio,
       slug: entrevista.slug,
+      programa: entrevista.programa,
+      imagen: entrevista.imagen,
     })
   }
 

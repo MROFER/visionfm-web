@@ -218,6 +218,8 @@ export function EntrevistaConConsola({
             titulo,
             entrevistado: en.entrevistado,
             slug: en.slug,
+            programa: programa?.nombre,
+            imagen: foto ? (foto.tamanos[0]?.url ?? foto.url) : undefined,
             audio: en.audio,
             duracion: en.duracion,
           }}

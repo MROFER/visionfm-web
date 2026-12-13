@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import { CintaConMas } from '../ui/CintaConMas'
+import { FILA_CON_POZO, PALABRA_EN_POZO, Pozo } from '../ui/Pozo'
 
 export type Pestana = { nombre: string; href: string; elegida: boolean }
 
@@ -24,20 +25,19 @@ export function PestanasProgramas({ pestanas }: { pestanas: Pestana[] }) {
       etiqueta="Programas"
       etiquetaMas="Ver más programas"
       className="mb-4 md:mb-7"
-      claseNav="flex gap-5 overflow-x-auto border-b border-linea md:flex-wrap md:gap-x-7 md:overflow-visible"
+      claseNav={`flex gap-5 overflow-x-auto md:flex-wrap md:gap-x-7 md:overflow-visible ${FILA_CON_POZO}`}
     >
       {pestanas.map((p, i) => (
         <Link
           key={p.href}
           href={p.href}
           aria-current={p.elegida ? 'page' : undefined}
-          className={`flex min-h-11 shrink-0 items-center text-xs tracking-[0.08em] uppercase no-underline hover:text-acento md:min-h-12 md:text-sm ${
-            p.elegida
-              ? 'font-extrabold shadow-[inset_0_-3px_0_var(--color-acento)]'
-              : 'font-semibold'
+          className={`relative flex min-h-11 shrink-0 items-center text-xs tracking-[0.08em] uppercase no-underline hover:text-acento md:min-h-12 md:text-sm ${
+            p.elegida ? 'font-extrabold' : 'font-semibold'
           } ${!abiertas && i > VISIBLES ? 'md:hidden' : ''}`}
         >
-          {p.nombre}
+          <span className={p.elegida ? PALABRA_EN_POZO : undefined}>{p.nombre}</span>
+          {p.elegida && <Pozo />}
         </Link>
       ))}
       {sobran > 0 && (

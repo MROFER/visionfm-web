@@ -4,8 +4,7 @@ import { notFound } from 'next/navigation'
 
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
 import { FiltroFechas } from '@/sitio/componentes/radio/FiltroFechas'
-import { EntrevistaEnFila } from '@/sitio/componentes/radio/EntrevistaEnFila'
-import { EntrevistaDestacada } from '@/sitio/componentes/radio/ListaEntrevistas'
+import { EntrevistaDestacadaEnFila, EntrevistaEnFila } from '@/sitio/componentes/radio/EntrevistaEnFila'
 import { PestanasProgramas } from '@/sitio/componentes/radio/PestanasProgramas'
 import { Buscador } from '@/sitio/componentes/ui/Buscador'
 import { Migas } from '@/sitio/componentes/ui/Migas'
@@ -133,7 +132,7 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
 
         <PestanasProgramas pestanas={pestanas} />
 
-        {destacada && pagina === 1 && <EntrevistaDestacada entrevista={destacada} />}
+        {destacada && pagina === 1 && <EntrevistaDestacadaEnFila entrevista={destacada} />}
 
         <div className="flex items-end justify-between gap-4 border-b-[3px] border-tinta pb-2.5">
           <h2 className="etiqueta m-0 text-xs md:text-[13px]">

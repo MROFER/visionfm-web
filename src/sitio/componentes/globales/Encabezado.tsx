@@ -2,18 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
-import {
-  DIRECTOS_CELULAR,
-  enlaceWebActual,
-  MENU_WEB,
-  telefonoParaLink,
-} from '../../navegacion'
+import { DIRECTOS_CELULAR, enlaceWebActual, MENU_WEB, telefonoParaLink } from '../../navegacion'
 import type { Clima } from '../../datos/clima'
 import { BotonEnVivo } from '../reproductor/BotonEnVivo'
 import { CabeceraCelular } from '../reproductor/CabeceraCelular'
 import { LogoApilado } from '../ui/Logo'
+import { PozoBarra } from '../ui/Pozo'
 import { Cinta, type NotaCinta } from './Cinta'
 
 // Cada línea de la hamburguesa del celular
@@ -49,7 +45,8 @@ export function Encabezado({
       setBajo(window.scrollY > 4)
       // La crema del hero termina donde empieza la publicidad (blanca) o, si no hay, donde termina el hero
       const finCrema = enInicio
-        ? (document.querySelector('[data-fin-crema]') ?? document.querySelector('[data-hero-inicio]'))
+        ? (document.querySelector('[data-fin-crema]') ??
+          document.querySelector('[data-hero-inicio]'))
         : null
       const encabezado = document.querySelector('header')
       const limite = finCrema?.hasAttribute('data-fin-crema')
@@ -68,6 +65,26 @@ export function Encabezado({
     }
   }, [enInicio])
   const vidrioAbajo = bajo && !menuAbierto
+
+  // Web: el pozo deforma el borde de abajo del encabezado bajo la sección elegida (13/12/2026). Va fuera del
+  // <header>, que al bajar recorta su último píxel con una máscara; se ubica midiendo el enlace elegido
+  const navWeb = useRef<HTMLElement>(null)
+  const [pozo, setPozo] = useState<{ izquierda: number; ancho: number } | null>(null)
+  useLayoutEffect(() => {
+    const nav = navWeb.current
+    const elegido = nav?.querySelector<HTMLElement>('[aria-current="page"], [data-elegido]')
+    const caja = nav?.closest('header')?.parentElement
+    if (!nav || !elegido || !caja) return setPozo(null)
+    const medirPozo = () => {
+      const a = elegido.getBoundingClientRect()
+      const c = caja.getBoundingClientRect()
+      setPozo(a.width ? { izquierda: a.left - c.left, ancho: a.width } : null)
+    }
+    medirPozo()
+    const ro = new ResizeObserver(medirPozo)
+    ro.observe(caja)
+    return () => ro.disconnect()
+  }, [enlaceWeb])
 
   // Al navegar se cierra todo
   if (ruta !== rutaAnterior) {
@@ -103,6 +120,13 @@ export function Encabezado({
           vidrioAbajo ? 'opacity-100' : 'opacity-0'
         }`}
       />
+      {pozo && (
+        <PozoBarra
+          sombra={vidrioAbajo}
+          className="hidden lg:block"
+          style={{ left: pozo.izquierda, width: pozo.ancho }}
+        />
+      )}
       {/* El encabezado no lleva la línea de abajo: en el celular desde el 29/11/2026, en web desde el 11/12/2026. En el celular, en el Inicio va sobre la crema del hero, también al bajar; en las demás páginas, al bajar toma una sombra suave. En tablet, ver arriba */}
       <header
         className={`relative z-20 bg-blanco transition-[box-shadow,background-color] duration-200 ${
@@ -121,15 +145,14 @@ export function Encabezado({
             <LogoApilado tamano={40} className="block" />
           </Link>
           {/* Cinco links directos, sin desplegables (3/12/2026): las opciones de cada uno están en su página */}
-          <nav aria-label="Principal" className="flex gap-7 text-marino-menu">
+          <nav ref={navWeb} aria-label="Principal" className="flex gap-7 text-marino-menu">
             {MENU_WEB.map((e) => (
               <Link
                 key={e.href}
                 href={e.href}
                 aria-current={ruta === e.href ? 'page' : undefined}
-                className={`flex min-h-12 items-center text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline hover:text-acento-hover ${
-                  enlaceWeb === e.href ? 'shadow-[inset_0_-3px_0_var(--color-acento)]' : ''
-                }`}
+                data-elegido={enlaceWeb === e.href ? '' : undefined}
+                className="flex min-h-12 items-center text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline hover:text-acento-hover"
               >
                 {e.etiqueta}
               </Link>
@@ -169,7 +192,9 @@ export function Encabezado({
           {menuAbierto && (
             // Encima de la página, sin empujarla: tapa la línea del encabezado y la repite abajo. Toma el color
             // que tenga el encabezado en ese momento (crema sobre el hero del Inicio, blanco en el resto)
-            <div className={`absolute inset-x-0 top-full z-10 border-b-[3px] border-marino px-4 pb-3 shadow-[0_16px_24px_rgb(1_16_35/0.18)] md:px-6 ${enInicio && sobreHero ? 'bg-crema' : 'bg-blanco'}`}>
+            <div
+              className={`absolute inset-x-0 top-full z-10 border-b-[3px] border-marino px-4 pb-3 shadow-[0_16px_24px_rgb(1_16_35/0.18)] md:px-6 ${enInicio && sobreHero ? 'bg-crema' : 'bg-blanco'}`}
+            >
               <nav
                 id="menu-movil"
                 aria-label="Principal"

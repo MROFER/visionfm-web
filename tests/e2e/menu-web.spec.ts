@@ -6,9 +6,21 @@ test('en web, el menú tiene cinco links directos y no despliega nada', async ({
   await page.goto('/noticias')
   const menu = page.getByRole('navigation', { name: 'Principal' })
   const links = menu.getByRole('link')
-  await expect(links).toHaveText(['Programación', 'Entrevistas', 'Noticias', 'Cinevisión', 'Institucional'])
-  await expect(menu.getByRole('link', { name: 'Programación' })).toHaveAttribute('href', '/radio/programacion')
-  await expect(menu.getByRole('link', { name: 'Entrevistas' })).toHaveAttribute('href', '/radio/entrevistas')
+  await expect(links).toHaveText([
+    'Programación',
+    'Entrevistas',
+    'Noticias',
+    'Cinevisión',
+    'Institucional',
+  ])
+  await expect(menu.getByRole('link', { name: 'Programación' })).toHaveAttribute(
+    'href',
+    '/radio/programacion',
+  )
+  await expect(menu.getByRole('link', { name: 'Entrevistas' })).toHaveAttribute(
+    'href',
+    '/radio/entrevistas',
+  )
   await expect(menu.getByRole('button')).toHaveCount(0)
 
   // Al pasar el mouse no se abre ninguna lista
@@ -16,9 +28,16 @@ test('en web, el menú tiene cinco links directos y no despliega nada', async ({
   await page.waitForTimeout(300)
   await expect(page.getByRole('banner').getByRole('link', { name: 'Ser parte' })).toHaveCount(0)
 
-  // El de la página va subrayado, también en las páginas de adentro
-  const subrayado = (nombre: string) =>
-    menu.getByRole('link', { name: nombre }).evaluate((e) => getComputedStyle(e).boxShadow !== 'none')
+  // El de la página lleva la marca, también en las páginas de adentro. Desde el 13/12/2026 la marca es el
+  // pozo: el borde del encabezado se hunde bajo el enlace elegido, que queda marcado con data-elegido
+  const subrayado = async (nombre: string) => {
+    const enlace = menu.getByRole('link', { name: nombre })
+    if ((await enlace.getAttribute('data-elegido')) === null) return false
+    // Y la curva está debajo de ese enlace, con su mismo ancho
+    const caja = (await enlace.boundingBox())!
+    const pozo = (await page.locator('[data-pozo-barra]').boundingBox())!
+    return Math.abs(pozo.x - caja.x) < 2 && Math.abs(pozo.width - caja.width) < 2
+  }
   expect(await subrayado('Noticias')).toBe(true)
   await page.goto('/radio/entrevistas')
   expect(await subrayado('Entrevistas')).toBe(true)
