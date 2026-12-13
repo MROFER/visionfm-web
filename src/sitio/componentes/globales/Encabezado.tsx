@@ -2,14 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 
 import { DIRECTOS_CELULAR, enlaceWebActual, MENU_WEB, telefonoParaLink } from '../../navegacion'
 import type { Clima } from '../../datos/clima'
 import { BotonEnVivo } from '../reproductor/BotonEnVivo'
 import { CabeceraCelular } from '../reproductor/CabeceraCelular'
 import { LogoApilado } from '../ui/Logo'
-import { PALABRA_EN_POZO, Pozo } from '../ui/Pozo'
+import { PozoBarra } from '../ui/Pozo'
 import { Cinta, type NotaCinta } from './Cinta'
 
 // Cada línea de la hamburguesa del celular
@@ -66,6 +66,26 @@ export function Encabezado({
   }, [enInicio])
   const vidrioAbajo = bajo && !menuAbierto
 
+  // Web: el pozo deforma el borde de abajo del encabezado bajo la sección elegida (13/12/2026). Va fuera del
+  // <header>, que al bajar recorta su último píxel con una máscara; se ubica midiendo el enlace elegido
+  const navWeb = useRef<HTMLElement>(null)
+  const [pozo, setPozo] = useState<{ izquierda: number; ancho: number } | null>(null)
+  useLayoutEffect(() => {
+    const nav = navWeb.current
+    const elegido = nav?.querySelector<HTMLElement>('[aria-current="page"], [data-elegido]')
+    const caja = nav?.closest('header')?.parentElement
+    if (!nav || !elegido || !caja) return setPozo(null)
+    const medirPozo = () => {
+      const a = elegido.getBoundingClientRect()
+      const c = caja.getBoundingClientRect()
+      setPozo(a.width ? { izquierda: a.left - c.left, ancho: a.width } : null)
+    }
+    medirPozo()
+    const ro = new ResizeObserver(medirPozo)
+    ro.observe(caja)
+    return () => ro.disconnect()
+  }, [enlaceWeb])
+
   // Al navegar se cierra todo
   if (ruta !== rutaAnterior) {
     setRutaAnterior(ruta)
@@ -100,6 +120,13 @@ export function Encabezado({
           vidrioAbajo ? 'opacity-100' : 'opacity-0'
         }`}
       />
+      {pozo && (
+        <PozoBarra
+          sombra={vidrioAbajo}
+          className="hidden lg:block"
+          style={{ left: pozo.izquierda, width: pozo.ancho }}
+        />
+      )}
       {/* El encabezado no lleva la línea de abajo: en el celular desde el 29/11/2026, en web desde el 11/12/2026. En el celular, en el Inicio va sobre la crema del hero, también al bajar; en las demás páginas, al bajar toma una sombra suave. En tablet, ver arriba */}
       <header
         className={`relative z-20 bg-blanco transition-[box-shadow,background-color] duration-200 ${
@@ -118,19 +145,16 @@ export function Encabezado({
             <LogoApilado tamano={40} className="block" />
           </Link>
           {/* Cinco links directos, sin desplegables (3/12/2026): las opciones de cada uno están en su página */}
-          <nav aria-label="Principal" className="flex gap-7 text-marino-menu">
+          <nav ref={navWeb} aria-label="Principal" className="flex gap-7 text-marino-menu">
             {MENU_WEB.map((e) => (
               <Link
                 key={e.href}
                 href={e.href}
                 aria-current={ruta === e.href ? 'page' : undefined}
-                className="relative flex min-h-12 items-center text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline hover:text-acento-hover"
+                data-elegido={enlaceWeb === e.href ? '' : undefined}
+                className="flex min-h-12 items-center text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline hover:text-acento-hover"
               >
-                <span className={enlaceWeb === e.href ? PALABRA_EN_POZO : undefined}>
-                  {e.etiqueta}
-                </span>
-                {/* El pozo, sin línea gris que tapar; un poco más arriba para que la curva no salga del encabezado */}
-                {enlaceWeb === e.href && <Pozo tapa={false} className="top-[calc(100%-8px)]" />}
+                {e.etiqueta}
               </Link>
             ))}
           </nav>
