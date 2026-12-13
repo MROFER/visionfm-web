@@ -2,6 +2,7 @@ import type { Payload } from 'payload'
 
 import { slugify } from '@/base/lib/slug'
 import { ENTREVISTAS, PROGRAMAS } from './datos'
+import { fotoRealDePrograma } from './fotos-programas'
 import { COLORES, imagenDeEjemplo } from './imagenes'
 
 /**
@@ -47,7 +48,9 @@ export async function cargarGrilla(payload: Payload) {
         descripcion: p.descripcion,
         conductores: (p.conductores ?? []).flatMap((n) => persona.get(n) ?? []),
         horarios: p.horarios,
-        foto: await fotoDePrograma(payload, p.nombre, COLORES[i % COLORES.length]),
+        foto:
+          (await fotoRealDePrograma(payload, p.nombre)) ??
+          (await fotoDePrograma(payload, p.nombre, COLORES[i % COLORES.length])),
       },
     })
     programas.set(p.nombre, doc.id)
@@ -73,12 +76,12 @@ export async function cargarGrilla(payload: Payload) {
   return { borrados: anteriores.length, creados: programas.size, sinPrograma }
 }
 
-/** La imagen de ejemplo del programa: la que ya estaba (mismo texto alternativo) o una nueva. */
+/** La imagen de ejemplo del programa (sin placa real): la que ya estaba o una nueva. */
 async function fotoDePrograma(payload: Payload, nombre: string, color: string) {
   const alt = `Programa ${nombre}`
   const { docs } = await payload.find({
     collection: 'medios',
-    where: { alt: { equals: alt } },
+    where: { alt: { equals: alt }, credito: { equals: 'Imagen de ejemplo' } },
     limit: 1,
     depth: 0,
   })

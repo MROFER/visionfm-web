@@ -16,6 +16,7 @@ import {
   PROGRAMAS,
   SECCIONES,
 } from './datos'
+import { fotoRealDePrograma } from './fotos-programas'
 import { COLORES, imagenDeEjemplo, silencioMp3 } from './imagenes'
 
 /** Lexical: un párrafo por texto. */
@@ -149,9 +150,10 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
             descripcion: p.descripcion,
             conductores: (p.conductores ?? []).map((n) => equipo.get(n)!).filter(Boolean),
             horarios: p.horarios,
-            foto: (
-              await imagen(`Programa ${p.nombre}`, 1280, 720, p.nombre, COLORES[i % COLORES.length])
-            ).id,
+            foto:
+              (await fotoRealDePrograma(payload, p.nombre)) ??
+              (await imagen(`Programa ${p.nombre}`, 1280, 720, p.nombre, COLORES[i % COLORES.length]))
+                .id,
           },
         }),
     ).catch((err: Error) => {
