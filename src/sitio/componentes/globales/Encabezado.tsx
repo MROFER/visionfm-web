@@ -4,16 +4,12 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useState } from 'react'
 
-import {
-  DIRECTOS_CELULAR,
-  enlaceWebActual,
-  MENU_WEB,
-  telefonoParaLink,
-} from '../../navegacion'
+import { DIRECTOS_CELULAR, enlaceWebActual, MENU_WEB, telefonoParaLink } from '../../navegacion'
 import type { Clima } from '../../datos/clima'
 import { BotonEnVivo } from '../reproductor/BotonEnVivo'
 import { CabeceraCelular } from '../reproductor/CabeceraCelular'
 import { LogoApilado } from '../ui/Logo'
+import { PALABRA_EN_POZO, Pozo } from '../ui/Pozo'
 import { Cinta, type NotaCinta } from './Cinta'
 
 // Cada línea de la hamburguesa del celular
@@ -49,7 +45,8 @@ export function Encabezado({
       setBajo(window.scrollY > 4)
       // La crema del hero termina donde empieza la publicidad (blanca) o, si no hay, donde termina el hero
       const finCrema = enInicio
-        ? (document.querySelector('[data-fin-crema]') ?? document.querySelector('[data-hero-inicio]'))
+        ? (document.querySelector('[data-fin-crema]') ??
+          document.querySelector('[data-hero-inicio]'))
         : null
       const encabezado = document.querySelector('header')
       const limite = finCrema?.hasAttribute('data-fin-crema')
@@ -127,11 +124,13 @@ export function Encabezado({
                 key={e.href}
                 href={e.href}
                 aria-current={ruta === e.href ? 'page' : undefined}
-                className={`flex min-h-12 items-center text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline hover:text-acento-hover ${
-                  enlaceWeb === e.href ? 'shadow-[inset_0_-3px_0_var(--color-acento)]' : ''
-                }`}
+                className="relative flex min-h-12 items-center text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline hover:text-acento-hover"
               >
-                {e.etiqueta}
+                <span className={enlaceWeb === e.href ? PALABRA_EN_POZO : undefined}>
+                  {e.etiqueta}
+                </span>
+                {/* El pozo, sin línea gris que tapar; un poco más arriba para que la curva no salga del encabezado */}
+                {enlaceWeb === e.href && <Pozo tapa={false} className="top-[calc(100%-8px)]" />}
               </Link>
             ))}
           </nav>
@@ -169,7 +168,9 @@ export function Encabezado({
           {menuAbierto && (
             // Encima de la página, sin empujarla: tapa la línea del encabezado y la repite abajo. Toma el color
             // que tenga el encabezado en ese momento (crema sobre el hero del Inicio, blanco en el resto)
-            <div className={`absolute inset-x-0 top-full z-10 border-b-[3px] border-marino px-4 pb-3 shadow-[0_16px_24px_rgb(1_16_35/0.18)] md:px-6 ${enInicio && sobreHero ? 'bg-crema' : 'bg-blanco'}`}>
+            <div
+              className={`absolute inset-x-0 top-full z-10 border-b-[3px] border-marino px-4 pb-3 shadow-[0_16px_24px_rgb(1_16_35/0.18)] md:px-6 ${enInicio && sobreHero ? 'bg-crema' : 'bg-blanco'}`}
+            >
               <nav
                 id="menu-movil"
                 aria-label="Principal"

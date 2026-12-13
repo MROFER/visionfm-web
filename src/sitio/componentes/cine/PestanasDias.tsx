@@ -1,6 +1,7 @@
 'use client'
 
 import { CintaConMas } from '../ui/CintaConMas'
+import { FILA_CON_POZO, PALABRA_EN_POZO, Pozo } from '../ui/Pozo'
 
 /**
  * Pestañas de los días de función ("Todos", "Vie 09"…), con la línea de acento en la elegida. En el
@@ -29,7 +30,7 @@ export function PestanasDias({
       etiqueta="Días de función"
       etiquetaMas="Ver más días"
       rol="tablist"
-      claseNav={`flex gap-[18px] overflow-x-auto border-b border-linea ${
+      claseNav={`flex gap-[18px] overflow-x-auto ${FILA_CON_POZO} ${
         aLoAncho ? 'md:gap-x-7 lg:justify-between lg:gap-x-3' : 'md:gap-x-7'
       }`}
     >
@@ -42,11 +43,12 @@ export function PestanasDias({
           aria-selected={o.valor === elegida}
           aria-controls={controla}
           onClick={() => onElegir(o.valor)}
-          className={`flex min-h-11 shrink-0 cursor-pointer items-center text-[13px] tracking-[0.08em] uppercase hover:text-acento md:min-h-12 md:text-sm ${aLoAncho ? 'lg:text-[13px] lg:tracking-[0.06em]' : ''} ${
-            o.valor === elegida ? 'font-extrabold shadow-[inset_0_-3px_0_var(--color-acento)]' : 'font-semibold'
+          className={`relative flex min-h-11 shrink-0 cursor-pointer items-center text-[13px] tracking-[0.08em] uppercase hover:text-acento md:min-h-12 md:text-sm ${aLoAncho ? 'lg:text-[13px] lg:tracking-[0.06em]' : ''} ${
+            o.valor === elegida ? 'font-extrabold' : 'font-semibold'
           }`}
         >
-          {o.etiqueta}
+          <span className={o.valor === elegida ? PALABRA_EN_POZO : undefined}>{o.etiqueta}</span>
+          {o.valor === elegida && <Pozo />}
         </button>
       ))}
     </CintaConMas>
