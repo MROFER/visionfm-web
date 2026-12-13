@@ -15,21 +15,27 @@ const VISIBLES = 6
  * son muchas, se ven las primeras y el resto se despliega con "+ Ver más".
  */
 /**
- * La marca de la elegida (13/12/2026): la línea de acento con un pocito hacia abajo en el medio, como un pozo
- * de gravedad que además tira un poco la palabra para abajo.
+ * La marca de la elegida (13/12/2026): la línea de acento baja en el medio y vuelve a subir, como un pozo de
+ * gravedad (la neon wave de la referencia del 13/12, al revés), y tira un poco la palabra para abajo.
  */
 function Pozo() {
   return (
-    <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 text-acento">
-      <span className="absolute inset-x-0 bottom-0 h-[3px] bg-current" />
+    <span aria-hidden className="pointer-events-none absolute inset-x-0 top-full text-acento">
+      {/* La línea recta a los costados y, en el medio, la curva que baja y vuelve a subir */}
+      <span className="absolute top-0 left-0 h-[3px] w-[calc(50%-27px)] -translate-y-full rounded-l-full bg-current" />
+      <span className="absolute top-0 right-0 h-[3px] w-[calc(50%-27px)] -translate-y-full rounded-r-full bg-current" />
       <svg
-        width="26"
-        height="7"
-        viewBox="0 0 26 7"
-        className="absolute top-full left-1/2 -translate-x-1/2"
-        fill="currentColor"
+        width="56"
+        height="11"
+        viewBox="0 0 56 11"
+        className="absolute -top-[3px] left-1/2 -translate-x-1/2 overflow-visible"
       >
-        <path d="M0 0C7 0 9 7 13 7S19 0 26 0Z" />
+        <path
+          d="M0 1.5C10 1.5 13 9 28 9S46 1.5 56 1.5"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth={3}
+        />
       </svg>
     </span>
   )
@@ -58,7 +64,7 @@ export function PestanasProgramas({ pestanas }: { pestanas: Pestana[] }) {
             p.elegida ? 'font-extrabold' : 'font-semibold'
           } ${!abiertas && i > VISIBLES ? 'md:hidden' : ''}`}
         >
-          <span className={p.elegida ? 'translate-y-[3px]' : undefined}>{p.nombre}</span>
+          <span className={p.elegida ? 'translate-y-1' : undefined}>{p.nombre}</span>
           {p.elegida && <Pozo />}
         </Link>
       ))}
