@@ -15,29 +15,46 @@ const VISIBLES = 6
  * son muchas, se ven las primeras y el resto se despliega con "+ Ver más".
  */
 /**
- * La marca de la elegida (13/12/2026): la línea de acento baja en el medio y vuelve a subir, como un pozo de
- * gravedad (la neon wave de la referencia del 13/12, al revés), y tira un poco la palabra para abajo.
+ * La marca de la elegida (boceto del 13/12/2026, dos opciones sobre las referencias "neon wave" y "liquid
+ * glass"). `MARCA` elige cuál va.
+ */
+const MARCA: 'pozo' | 'vidrio' = 'pozo'
+
+/**
+ * Pozo: la línea de acento baja en una curva honda en el medio y vuelve a subir, como un pozo de gravedad
+ * (la neon wave, al revés), y tira la palabra para abajo. Debajo de la curva se tapa la línea gris, que si
+ * no la cruzaría por arriba.
  */
 function Pozo() {
   return (
     <span aria-hidden className="pointer-events-none absolute inset-x-0 top-full text-acento">
-      {/* La línea recta a los costados y, en el medio, la curva que baja y vuelve a subir */}
-      <span className="absolute top-0 left-0 h-[3px] w-[calc(50%-27px)] -translate-y-full rounded-l-full bg-current" />
-      <span className="absolute top-0 right-0 h-[3px] w-[calc(50%-27px)] -translate-y-full rounded-r-full bg-current" />
+      <span className="absolute top-0 left-0 h-[3px] w-[calc(50%-36px)] -translate-y-full rounded-l-full bg-current" />
+      <span className="absolute top-0 right-0 h-[3px] w-[calc(50%-36px)] -translate-y-full rounded-r-full bg-current" />
+      <span className="absolute top-0 left-1/2 h-[3px] w-[72px] -translate-x-1/2 -translate-y-full bg-blanco" />
       <svg
-        width="56"
-        height="11"
-        viewBox="0 0 56 11"
+        width="72"
+        height="20"
+        viewBox="0 0 72 20"
         className="absolute -top-[3px] left-1/2 -translate-x-1/2 overflow-visible"
       >
         <path
-          d="M0 1.5C10 1.5 13 9 28 9S46 1.5 56 1.5"
+          d="M0 1.5C17 1.5 20 17 36 17S55 1.5 72 1.5"
           fill="none"
           stroke="currentColor"
           strokeWidth={3}
         />
       </svg>
     </span>
+  )
+}
+
+/** Vidrio: una pastilla de vidrio esmerilado detrás de la palabra, como el "liquid glass". */
+function Vidrio() {
+  return (
+    <span
+      aria-hidden
+      className="pointer-events-none absolute -inset-x-3.5 inset-y-1.5 -z-10 rounded-full border border-blanco bg-[linear-gradient(180deg,rgb(255_255_255/0.95),rgb(236_234_229/0.75))] shadow-[inset_0_1px_0_rgb(255_255_255),inset_0_-1px_2px_rgb(19_22_29/0.06),0_1px_2px_rgb(19_22_29/0.08),0_6px_16px_rgb(19_22_29/0.1)] ring-1 ring-tinta/10 backdrop-blur-md"
+    />
   )
 }
 
@@ -51,9 +68,11 @@ export function PestanasProgramas({ pestanas }: { pestanas: Pestana[] }) {
       etiqueta="Programas"
       etiquetaMas="Ver más programas"
       className="mb-4 md:mb-7"
-      // La línea gris va 8 px más arriba del borde: ese lugar es para el pocito de la elegida, que si no la
-      // cinta del celular (con scroll de costado) lo cortaría
-      claseNav="-mb-2 flex gap-5 overflow-x-auto bg-[linear-gradient(var(--color-linea),var(--color-linea))] bg-[length:100%_1px] bg-[position:0_calc(100%-8px)] bg-no-repeat pb-2 md:flex-wrap md:gap-x-7 md:overflow-visible"
+      // Con el pozo, la línea gris va 16 px más arriba del borde: ese lugar es para la curva, que si no la
+      // cinta del celular (con scroll de costado) la cortaría
+      claseNav={`isolate flex gap-5 overflow-x-auto bg-[linear-gradient(var(--color-linea),var(--color-linea))] bg-[length:100%_1px] bg-no-repeat md:flex-wrap md:gap-x-7 md:overflow-visible ${
+        MARCA === 'pozo' ? '-mb-4 bg-[position:0_calc(100%-16px)] pb-4' : 'bg-bottom'
+      }`}
     >
       {pestanas.map((p, i) => (
         <Link
@@ -64,8 +83,10 @@ export function PestanasProgramas({ pestanas }: { pestanas: Pestana[] }) {
             p.elegida ? 'font-extrabold' : 'font-semibold'
           } ${!abiertas && i > VISIBLES ? 'md:hidden' : ''}`}
         >
-          <span className={p.elegida ? 'translate-y-1' : undefined}>{p.nombre}</span>
-          {p.elegida && <Pozo />}
+          <span className={p.elegida && MARCA === 'pozo' ? 'translate-y-1.5' : undefined}>
+            {p.nombre}
+          </span>
+          {p.elegida && (MARCA === 'pozo' ? <Pozo /> : <Vidrio />)}
         </Link>
       ))}
       {sobran > 0 && (
