@@ -176,16 +176,6 @@ export function EntrevistaConConsola({
               )}
             </Titulo>
 
-            {/* T7: la bajada */}
-            {en.resumen && (
-              <p
-                className={`m-0 text-[#4B4640] ${enPagina ? '' : 'line-clamp-3'}`}
-                style={{ marginTop: e(16), fontSize: letra(17, 15), lineHeight: 26 / 17 }}
-              >
-                {en.resumen}
-              </p>
-            )}
-
             {/* T8 y T9: micrófono, fecha y duración; T10, Compartir, en el mismo renglón a la derecha */}
             <div
               className="flex items-center justify-between font-medium text-[#3B3631]"
