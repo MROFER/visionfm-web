@@ -86,14 +86,18 @@ export type TarjetaEntrevista = {
   /** Segundos, o null si el panel todavía no la calculó. */
   duracion: number | null
   /**
-   * Logo y foto del programa: solo los traen la destacada y la página de la entrevista (el reproductor de
-   * web los muestra); en los listados van en null.
+   * Logo y foto del programa. La destacada y la página de la entrevista traen los dos (el reproductor de
+   * web los muestra); los listados, solo la foto, que va en el cuadro del play.
    */
   programa: { nombre: string; slug: string; logo: Imagen | null; foto: Imagen | null } | null
+  /** La foto propia de la entrevista: la que se comparte. En pantalla va la del programa (ver fotoEnPantalla). */
   foto: Imagen | null
   /** Ruta pública del audio, o null si la entrevista no tiene. */
   audio: string | null
 }
+
+/** La imagen del cuadro del play: la foto del programa (13/12/2026); si el programa no tiene, la de la entrevista. */
+export const fotoEnPantalla = (e: TarjetaEntrevista) => e.programa?.foto ?? e.foto
 
 export function aTarjetaEntrevista(e: Entrevista): TarjetaEntrevista {
   return {

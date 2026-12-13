@@ -1,6 +1,6 @@
 import Link from 'next/link'
 
-import type { TarjetaEntrevista } from '../../datos/formas'
+import { fotoEnPantalla, type TarjetaEntrevista } from '../../datos/formas'
 import { fechaDia } from '../../lib/fecha'
 import { reloj } from '../../lib/formato'
 import { Foto } from '../ui/Foto'
@@ -33,17 +33,18 @@ export function EntrevistaDestacada({
 function BloqueOscuro({ entrevista: e, enPagina }: { entrevista: TarjetaEntrevista; enPagina: boolean }) {
   const Titulo = enPagina ? 'h1' : 'h2'
   const titulo = `${e.entrevistado}: ${e.tema}`
+  const foto = fotoEnPantalla(e)
   return (
     <article className="flex flex-col gap-5 bg-tinta p-3 text-blanco md:flex-row md:flex-wrap md:gap-8 md:p-8 lg:hidden">
-      {e.foto && (
+      {foto && (
         <Foto
-          imagen={e.foto}
+          imagen={foto}
           sizes="(min-width: 768px) 300px, 100vw"
           prioridad
           className="aspect-[16/10] h-auto w-full md:aspect-square md:w-[300px] md:flex-none"
         />
       )}
-      <div className={`flex min-w-0 flex-col gap-2.5 px-1 pb-1 md:flex-[1_1_420px] md:gap-3.5 md:p-0 ${e.foto ? '' : 'pt-2 md:pt-0'}`}>
+      <div className={`flex min-w-0 flex-col gap-2.5 px-1 pb-1 md:flex-[1_1_420px] md:gap-3.5 md:p-0 ${foto ? '' : 'pt-2 md:pt-0'}`}>
         <span className="text-[11px] font-extrabold tracking-[0.12em] text-vivo-claro uppercase md:text-xs">
           {enPagina ? 'Entrevista' : 'Destacada'} · {fechaDia(e.fecha)}
         </span>
