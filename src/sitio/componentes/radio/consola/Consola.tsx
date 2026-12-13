@@ -98,6 +98,7 @@ export type EntrevistaEnConsola = {
   /** "Entrevistado: tema", para la pantalla bloqueada y los auriculares. */
   titulo: string
   entrevistado: string
+  slug: string
   /** Ruta pública del audio, o null si todavía no tiene. */
   audio: string | null
   /** Segundos, mientras el navegador no sepa la duración del archivo. */
@@ -148,7 +149,12 @@ export function Consola({
 
   const escuchar = () => {
     if (!entrevista.audio) return
-    reproducirEntrevista({ id: entrevista.id, titulo: entrevista.titulo, src: entrevista.audio })
+    reproducirEntrevista({
+      id: entrevista.id,
+      titulo: entrevista.titulo,
+      src: entrevista.audio,
+      slug: entrevista.slug,
+    })
   }
 
   /** Del puntero a las unidades del dibujo. */

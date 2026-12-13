@@ -227,6 +227,7 @@ export function EntrevistaConConsola({
             id: en.id,
             titulo,
             entrevistado: en.entrevistado,
+            slug: en.slug,
             audio: en.audio,
             duracion: en.duracion,
           }}

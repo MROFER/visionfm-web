@@ -6,6 +6,7 @@ import { duracionAudio } from '../../lib/formato'
 import { Foto } from '../ui/Foto'
 import { IconoMicrofono } from '../ui/iconos'
 import { BotonEntrevista } from './BotonEntrevista'
+import { MarcaSonando } from './MarcaSonando'
 
 /** Columnas, relleno y espacio de la tarjeta: los comparten el enlace y la capa del play, que van encimados. */
 const rejilla = (conHora: boolean) =>
@@ -79,6 +80,7 @@ export function EntrevistaEnFila({
           />
         </div>
       </div>
+      <MarcaSonando id={e.id} />
     </div>
   )
 }
