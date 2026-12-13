@@ -29,7 +29,7 @@ export function EntrevistaDestacada({
   )
 }
 
-/** Celular y tablet: el bloque oscuro con foto, resumen y reproductor con avance. */
+/** Celular y tablet: el bloque oscuro con foto, título y reproductor con avance. */
 function BloqueOscuro({ entrevista: e, enPagina }: { entrevista: TarjetaEntrevista; enPagina: boolean }) {
   const Titulo = enPagina ? 'h1' : 'h2'
   const titulo = `${e.entrevistado}: ${e.tema}`
@@ -57,11 +57,6 @@ function BloqueOscuro({ entrevista: e, enPagina }: { entrevista: TarjetaEntrevis
             </Link>
           )}
         </Titulo>
-        {e.resumen && (
-          <p className={`m-0 max-w-[620px] text-base leading-[1.6] text-oscuro-1 ${enPagina ? '' : 'hidden md:block'}`}>
-            {e.resumen}
-          </p>
-        )}
         <span className="text-[13px] text-oscuro-1 md:text-sm">
           {[e.programa && `En ${e.programa.nombre}`, e.duracion && reloj(e.duracion)].filter(Boolean).join(' · ')}
         </span>
