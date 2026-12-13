@@ -1,11 +1,15 @@
 'use client'
 
-import type { TarjetaEntrevista } from '../../datos/formas'
+import { fotoEnPantalla, type TarjetaEntrevista } from '../../datos/formas'
 import { useRadio } from '../reproductor/Radio'
 import { reloj } from '../../lib/formato'
 import { IconoPausa, IconoPlay } from '../ui/iconos'
 
 const titulo = (e: TarjetaEntrevista) => `${e.entrevistado}: ${e.tema}`
+const imagenChica = (e: TarjetaEntrevista) => {
+  const f = fotoEnPantalla(e)
+  return f ? (f.tamanos[0]?.url ?? f.url) : undefined
+}
 
 /** Play/pausa de una entrevista con el reproductor del sitio. Sin audio cargado no se muestra. */
 export function BotonEntrevista({
@@ -29,6 +33,8 @@ export function BotonEntrevista({
           titulo: titulo(entrevista),
           src: entrevista.audio!,
           slug: entrevista.slug,
+          programa: entrevista.programa?.nombre,
+          imagen: imagenChica(entrevista),
         })}
       aria-label={`${sonando ? 'Pausar' : 'Escuchar'} la entrevista a ${entrevista.entrevistado}`}
       aria-pressed={sonando}

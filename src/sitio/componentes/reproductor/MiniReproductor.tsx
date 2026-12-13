@@ -7,129 +7,128 @@ import { IconoCargando, IconoPausa, IconoPlay } from '../ui/iconos'
 import { useRadio } from './Radio'
 
 /**
- * La entrevista que suena, en una barra fija abajo (design/LEEME.md, sección 6). La radio en vivo ya se
- * controla desde el encabezado.
+ * La entrevista cargada, en una barra flotante abajo, en todo el sitio (boceto del 13/12/2026, estilo
+ * Spotify): una tarjeta oscura con esquinas redondeadas que no llega a los bordes. Se ve mientras haya una
+ * entrevista cargada, suene o esté en pausa. La radio en vivo se sigue manejando desde el encabezado.
  *
- * - Celular y tablet: la barra de siempre, solo mientras suena.
- * - Web, desde 1024 px (13/12/2026): mientras haya una entrevista cargada, suene o esté en pausa, con
- *   avance, −15 s, +15 s y velocidad. Así el play de cualquier fila, en cualquier página del archivo, tiene
- *   dónde verse y manejarse. "Volver al vivo" deja la entrevista y pone la radio.
+ * - Celular y tablet: foto del programa, título y programa, y el play a la derecha; el avance es una línea
+ *   finita abajo de todo.
+ * - Web: vidrio oscuro con un borde por el que gira una luz. Arriba, el título y −15 s, velocidad, +15 s y el
+ *   play; abajo, el avance, alineado con el título y con el borde de abajo de la foto.
  */
 export function MiniReproductor() {
   const { entrevista } = useRadio()
   if (!entrevista) return null
   return (
     <>
-      {entrevista.sonando && <BarraCelular />}
+      {/* Lugar para la barra, así no tapa el pie */}
+      <div aria-hidden className="h-[76px] lg:h-[104px]" />
+      <BarraCelular />
       <BarraWeb />
     </>
   )
 }
 
 const enlaceDe = (slug?: string) => (slug ? `/radio/entrevistas/${slug}` : '/radio/entrevistas')
+const comoVelocidad = (v: number) => `${String(v).replace('.', ',')}×`
+const sombra = 'shadow-[0_8px_28px_rgba(19,22,29,0.35)]'
 
-function BarraCelular() {
-  const { entrevista, reproducirEntrevista } = useRadio()
-  if (!entrevista) return null
-  return (
-    <div className="fixed inset-x-0 bottom-0 z-40 flex items-center gap-3 border-t-[3px] border-acento bg-tinta py-2.5 pr-3 pl-4 text-blanco lg:hidden">
-      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-        <span className="flex items-center gap-1.5 text-[10px] font-extrabold tracking-[0.1em] text-vivo-claro uppercase">
-          <span aria-hidden className="size-1.5 bg-vivo" />
-          Entrevista
-        </span>
-        <Link
-          href={enlaceDe(entrevista.slug)}
-          className="truncate text-[15px] font-bold text-blanco no-underline"
-        >
-          {entrevista.titulo}
-        </Link>
-      </span>
-      <button
-        type="button"
-        onClick={() => reproducirEntrevista(entrevista)}
-        aria-label="Pausar la entrevista"
-        className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-acento text-blanco"
-      >
-        <IconoPausa />
-      </button>
-    </div>
+function Miniatura({ imagen, className }: { imagen?: string; className: string }) {
+  return imagen ? (
+    // Ya viene la versión chica de Medios: no hace falta next/image
+    // eslint-disable-next-line @next/next/no-img-element
+    <img src={imagen} alt="" className={`shrink-0 rounded-[4px] object-cover ${className}`} />
+  ) : (
+    <span aria-hidden className={`shrink-0 rounded-[4px] bg-oscuro-linea ${className}`} />
   )
 }
 
-const comoVelocidad = (v: number) => `${String(v).replace('.', ',')}×`
+function BotonPlay({ className, tamano }: { className: string; tamano: number }) {
+  const { entrevista: e, reproducirEntrevista } = useRadio()
+  if (!e) return null
+  return (
+    <button
+      type="button"
+      onClick={() => reproducirEntrevista(e)}
+      aria-label={`${e.sonando ? 'Pausar' : 'Escuchar'} la entrevista`}
+      className={`flex shrink-0 cursor-pointer items-center justify-center rounded-full ${className}`}
+    >
+      {e.cargando ? (
+        <IconoCargando tamano={tamano} />
+      ) : e.sonando ? (
+        <IconoPausa tamano={tamano} />
+      ) : (
+        <IconoPlay tamano={tamano} />
+      )}
+    </button>
+  )
+}
+
+function Datos({ grande = false }: { grande?: boolean }) {
+  const { entrevista: e } = useRadio()
+  if (!e) return null
+  return (
+    <span className="flex min-w-0 flex-col">
+      <Link
+        href={enlaceDe(e.slug)}
+        className={`truncate font-bold text-blanco no-underline hover:underline ${grande ? 'text-[15px]' : 'text-sm'}`}
+      >
+        {e.titulo}
+      </Link>
+      <span className={`truncate text-oscuro-2 ${grande ? 'text-[13px]' : 'text-xs'}`}>
+        {e.programa ?? 'Visión FM 96.5'}
+      </span>
+    </span>
+  )
+}
+
+function BarraCelular() {
+  const { entrevista: e } = useRadio()
+  if (!e) return null
+  const avance = e.duracion ? Math.min(100, (e.actual / e.duracion) * 100) : 0
+  return (
+    <section
+      aria-label="Reproductor de entrevistas"
+      className={`fixed inset-x-2 bottom-2 z-40 overflow-hidden rounded-[10px] bg-tinta text-blanco lg:hidden ${sombra}`}
+    >
+      <div className="flex items-center gap-3 py-2 pr-2 pl-2">
+        <Miniatura imagen={e.imagen} className="size-11" />
+        <span className="min-w-0 flex-1">
+          <Datos />
+        </span>
+        <BotonPlay tamano={22} className="size-11 text-blanco" />
+      </div>
+      <span
+        aria-hidden
+        className="absolute inset-x-2 bottom-0 h-[2px] rounded-full bg-oscuro-linea"
+      >
+        <span className="block h-full rounded-full bg-blanco" style={{ width: `${avance}%` }} />
+      </span>
+    </section>
+  )
+}
 
 function BarraWeb() {
-  const {
-    entrevista: e,
-    reproducirEntrevista,
-    buscar,
-    velocidad,
-    cambiarVelocidad,
-    alternar,
-  } = useRadio()
+  const { entrevista: e, buscar, velocidad, cambiarVelocidad } = useRadio()
   if (!e) return null
   const lista = e.duracion > 0
-  const pastilla =
-    'h-8 cursor-pointer rounded-full border border-oscuro-linea px-3 text-[13px] font-bold text-blanco tabular-nums hover:border-blanco disabled:cursor-default disabled:opacity-40'
+  const chico =
+    'h-8 cursor-pointer rounded-full px-2.5 text-[13px] font-bold text-oscuro-1 tabular-nums hover:bg-blanco/10 hover:text-blanco disabled:cursor-default disabled:opacity-40 disabled:hover:bg-transparent'
   return (
-    <>
-      {/* Lugar para la barra, así no tapa el pie */}
-      <div aria-hidden className="hidden h-[76px] lg:block" />
-      <section
-        aria-label="Reproductor de entrevistas"
-        className="fixed inset-x-0 bottom-0 z-40 hidden border-t-[3px] border-acento bg-tinta text-blanco lg:block"
-      >
-        <div className="contenedor flex h-[73px] items-center gap-5">
-          <button
-            type="button"
-            onClick={() => reproducirEntrevista(e)}
-            aria-label={`${e.sonando ? 'Pausar' : 'Escuchar'} la entrevista`}
-            className="flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-full bg-acento text-blanco hover:bg-acento-hover"
-          >
-            {e.cargando ? (
-              <IconoCargando tamano={20} />
-            ) : e.sonando ? (
-              <IconoPausa tamano={20} />
-            ) : (
-              <IconoPlay tamano={20} />
-            )}
-          </button>
-          <span className="flex w-[300px] min-w-0 shrink-0 flex-col gap-0.5">
-            <span className="flex items-center gap-1.5 text-[11px] font-extrabold tracking-[0.1em] text-vivo-claro uppercase">
-              <span aria-hidden className={`size-1.5 bg-vivo ${e.sonando ? '' : 'opacity-40'}`} />
-              {e.sonando ? 'Sonando' : 'En pausa'}
-            </span>
-            <Link
-              href={enlaceDe(e.slug)}
-              className="truncate text-[15px] font-bold text-blanco no-underline hover:text-vivo-claro"
-            >
-              {e.titulo}
-            </Link>
-          </span>
-          <span className="flex min-w-0 flex-1 items-center gap-3 text-xs text-oscuro-2 tabular-nums">
-            <span className="w-11 text-right">{reloj(e.actual)}</span>
-            <input
-              type="range"
-              min={0}
-              max={e.duracion || 1}
-              step={1}
-              value={e.actual}
-              disabled={!lista}
-              onChange={(ev) => buscar(Number(ev.target.value))}
-              aria-label="Avance de la entrevista"
-              aria-valuetext={`${reloj(e.actual)} de ${reloj(e.duracion)}`}
-              className="avance h-1 flex-1 cursor-pointer appearance-none disabled:cursor-default"
-              style={{
-                background: `linear-gradient(to right, var(--color-vivo) ${lista ? (e.actual / e.duracion) * 100 : 0}%, var(--color-oscuro-linea) 0)`,
-              }}
-            />
-            <span className="w-11">{lista ? reloj(e.duracion) : '--:--'}</span>
-          </span>
-          <span className="flex shrink-0 items-center gap-2">
+    <section
+      aria-label="Reproductor de entrevistas"
+      className="barra-vidrio fixed backdrop-blur-2xl backdrop-saturate-150 bottom-4 left-1/2 z-40 hidden w-[min(1240px,calc(100%-48px))] -translate-x-1/2 rounded-[14px] text-blanco lg:block"
+    >
+      {/* La foto ocupa el alto; a su lado, arriba el título y los botones, abajo el avance, que arranca donde
+          arranca el título y termina a la altura del borde de abajo de la foto */}
+      <div className="relative grid grid-cols-[64px_minmax(0,1fr)] gap-x-4 p-3">
+        <Miniatura imagen={e.imagen} className="row-span-2 size-16 self-center" />
+        <div className="flex min-w-0 items-center justify-between gap-6">
+          <Datos grande />
+          <span className="flex shrink-0 items-center gap-1">
             <button
               type="button"
-              className={pastilla}
+              className={chico}
               disabled={!lista}
               onClick={() => buscar(e.actual - 15)}
               aria-label="Volver 15 segundos"
@@ -138,7 +137,7 @@ function BarraWeb() {
             </button>
             <button
               type="button"
-              className={pastilla}
+              className={chico}
               onClick={cambiarVelocidad}
               aria-label={`Cambiar la velocidad (va a ${String(velocidad).replace('.', ',')})`}
             >
@@ -146,30 +145,42 @@ function BarraWeb() {
             </button>
             <button
               type="button"
-              className={pastilla}
+              className={chico}
               disabled={!lista}
               onClick={() => buscar(e.actual + 15)}
               aria-label="Adelantar 15 segundos"
             >
               +15 s
             </button>
+            <BotonPlay tamano={18} className="ml-2 size-10 bg-blanco text-tinta hover:scale-105" />
           </span>
-          <button
-            type="button"
-            onClick={alternar}
-            aria-label="Dejar la entrevista y escuchar la radio en vivo"
-            className="flex h-8 shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-blanco/10 px-3 text-[13px] font-bold text-blanco hover:bg-blanco/20"
-          >
-            <span aria-hidden className="size-1.5 bg-vivo" />
-            Volver al vivo
-          </button>
         </div>
-        {e.error && (
-          <p role="alert" className="contenedor m-0 pb-2 text-[13px] text-vivo-claro">
-            No pudimos cargar el audio. Probá de nuevo en un rato.
-          </p>
-        )}
-      </section>
-    </>
+        <div className="flex min-w-0 items-center gap-3 self-end text-xs text-oscuro-2 tabular-nums">
+          <input
+            type="range"
+            min={0}
+            max={e.duracion || 1}
+            step={1}
+            value={e.actual}
+            disabled={!lista}
+            onChange={(ev) => buscar(Number(ev.target.value))}
+            aria-label="Avance de la entrevista"
+            aria-valuetext={`${reloj(e.actual)} de ${reloj(e.duracion)}`}
+            className="avance blanca h-1 flex-1 cursor-pointer appearance-none rounded-full disabled:cursor-default"
+            style={{
+              background: `linear-gradient(to right, var(--color-blanco) ${lista ? (e.actual / e.duracion) * 100 : 0}%, rgb(255 255 255 / 0.18) 0)`,
+            }}
+          />
+          <span className="whitespace-nowrap">
+            {reloj(e.actual)} / {lista ? reloj(e.duracion) : '--:--'}
+          </span>
+        </div>
+      </div>
+      {e.error && (
+        <p role="alert" className="relative m-0 px-4 pb-2 text-[13px] text-vivo-claro">
+          No pudimos cargar el audio. Probá de nuevo en un rato.
+        </p>
+      )}
+    </section>
   )
 }
