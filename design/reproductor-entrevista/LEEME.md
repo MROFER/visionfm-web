@@ -28,6 +28,8 @@ Cada parte tiene un código para pedir cambios con precisión ("T7 más chica", 
 - **T3** es el logo del programa (el campo `logo` de Programas). Sin logo va la foto del programa en el
   círculo; sin programa, el ícono de la radio.
 - **T4** es el nombre del programa. **T9** lleva solo la fecha y la duración.
+- **T10**, Compartir, va en el renglón de T9, a la derecha, y la tarjeta (**T1**) mide 332 px de alto
+  en vez de 364 (13/12/2026). El mapa 1 todavía lo muestra en su renglón de antes.
 - **S3** es la foto del programa desenfocada. Si el programa no tiene foto, va la imagen de la radio
   (`public/radio/fondo-entrevista.webp`, el Anglo).
 - La perilla (**C6 a C11**) es el volumen: al máximo queda como en el diseño. **C13** cambia la

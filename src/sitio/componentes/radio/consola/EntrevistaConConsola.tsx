@@ -127,8 +127,9 @@ export function EntrevistaConConsola({
             className="flex flex-col justify-center border border-blanco/80"
             style={{
               width: e(560),
-              minHeight: e(364),
-              // Abajo 34: en el diseño el borde de 1 px va dentro de los 364
+              // 332 desde que Compartir va en el renglón de la fecha (13/12/2026); eran 364. Abajo 34: en
+              // el diseño el borde de 1 px va dentro de la altura
+              minHeight: e(332),
               padding: `${e(36)} ${e(36)} ${e(34)}`,
               borderRadius: e(16),
               background: 'rgba(252,250,247,.74)',
@@ -185,31 +186,26 @@ export function EntrevistaConConsola({
               </p>
             )}
 
-            {/* T8 y T9: micrófono, fecha y duración */}
-            <p
-              className="m-0 flex items-center font-medium text-[#3B3631]"
-              style={{ marginTop: e(24), gap: e(8), fontSize: letra(14, 13), lineHeight: 20 / 14 }}
-            >
-              <IconoMicrofono />
-              <span>
-                {fechaDeEntrevista(en.fecha)}
-                {en.duracion ? (
-                  <>
-                    {' '}
-                    <span aria-hidden className="mx-px text-[#B9B1A8]">
-                      ·
-                    </span>{' '}
-                    {reloj(en.duracion)}
-                  </>
-                ) : null}
-              </span>
-            </p>
-
-            {/* T10: compartir */}
+            {/* T8 y T9: micrófono, fecha y duración; T10, Compartir, en el mismo renglón a la derecha */}
             <div
-              className="flex"
-              style={{ marginTop: e(12), fontSize: letra(14, 13), lineHeight: 20 / 14 }}
+              className="flex items-center justify-between font-medium text-[#3B3631]"
+              style={{ marginTop: e(24), gap: e(16), fontSize: letra(14, 13), lineHeight: 20 / 14 }}
             >
+              <p className="m-0 flex items-center" style={{ gap: e(8) }}>
+                <IconoMicrofono />
+                <span>
+                  {fechaDeEntrevista(en.fecha)}
+                  {en.duracion ? (
+                    <>
+                      {' '}
+                      <span aria-hidden className="mx-px text-[#B9B1A8]">
+                        ·
+                      </span>{' '}
+                      {reloj(en.duracion)}
+                    </>
+                  ) : null}
+                </span>
+              </p>
               <CompartirEntrevista titulo={titulo} ruta={`/radio/entrevistas/${en.slug}`} />
             </div>
 
