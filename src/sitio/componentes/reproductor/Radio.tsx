@@ -11,7 +11,13 @@ import type { ProgramaGrilla } from '../../datos/tipos'
 // muestra qué suena en la pantalla bloqueada y deja pausar desde ahí o desde los auriculares.
 
 /** Una entrevista lista para sonar. `src` es la ruta pública del audio (/api/entrevistas/…/audio). */
-export type PistaEntrevista = { id: number; titulo: string; src: string }
+export type PistaEntrevista = {
+  id: number
+  titulo: string
+  src: string
+  /** Para que la barra de abajo lleve a la página de la entrevista. */
+  slug?: string
+}
 
 type Pista = { tipo: 'vivo' } | ({ tipo: 'entrevista' } & PistaEntrevista)
 
@@ -440,6 +446,7 @@ export function Radio({
           id: pista.id,
           titulo: pista.titulo,
           src: pista.src,
+          slug: pista.slug,
           sonando: reproduciendo,
           cargando,
           error,

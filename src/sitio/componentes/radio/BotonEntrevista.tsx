@@ -24,7 +24,12 @@ export function BotonEntrevista({
   return (
     <button
       type="button"
-      onClick={() => reproducirEntrevista({ id: entrevista.id, titulo: titulo(entrevista), src: entrevista.audio! })}
+      onClick={() => reproducirEntrevista({
+          id: entrevista.id,
+          titulo: titulo(entrevista),
+          src: entrevista.audio!,
+          slug: entrevista.slug,
+        })}
       aria-label={`${sonando ? 'Pausar' : 'Escuchar'} la entrevista a ${entrevista.entrevistado}`}
       aria-pressed={sonando}
       className={`cursor-pointer ${esta && actual.cargando ? 'animate-pulse' : ''} ${className}`}
