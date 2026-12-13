@@ -114,6 +114,18 @@ docker compose up -d --force-recreate app
 
 **Borra todos los programas** y carga los de la grilla. Las entrevistas siguen en su programa si tiene el mismo nombre, o pasan al que les toca en los datos de ejemplo; si alguna queda sin programa, el comando lo avisa y se elige desde el panel. Termina con `Programación: … programas borrados y … cargados.` El segundo comando reinicia el sitio para que muestre la grilla nueva.
 
+## Fotos de los programas
+
+Las placas de cada programa que estaban en el sitio viejo (Escuchar online, pestañas "Fin de semana" y "Lunes a viernes") vienen en `src/seed/fotos-programas`. `pnpm seed` y `cargar-grilla.ts` ya las usan. Para ponerlas en los programas que ya están cargados, sin tocar nada más. Con la demo levantada:
+
+```powershell
+docker compose pull
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-fotos-programas.ts
+docker compose up -d --force-recreate app
+```
+
+Termina con `Fotos de programas: … puestas, … ya estaban.` y lista los programas sin placa, que siguen con la imagen de ejemplo. Solo reemplaza la imagen de ejemplo: si a un programa ya se le subió una foto desde el panel, no la toca. Las placas van como **Foto** del programa; el **Logo** queda vacío, así el reproductor de entrevistas usa la placa recortada en círculo.
+
 ## Noticias de prueba
 
 Para ver cómo se ven Noticias y sus páginas con muchas notas: carga 84 noticias inventadas, 14 por sección, con fecha de los días anteriores a las de ejemplo y una foto de color cada una. "Todas" pasa a tener 8 páginas y cada sección 2. Con la demo levantada:
