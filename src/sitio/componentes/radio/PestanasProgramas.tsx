@@ -4,7 +4,7 @@ import Link from 'next/link'
 import { useState } from 'react'
 
 import { CintaConMas } from '../ui/CintaConMas'
-import { FILA_CON_POZO, PALABRA_EN_POZO, Pozo } from '../ui/Pozo'
+import { FILA_PESTANAS, Recuadro } from '../ui/Recuadro'
 
 export type Pestana = { nombre: string; href: string; elegida: boolean }
 
@@ -25,19 +25,19 @@ export function PestanasProgramas({ pestanas }: { pestanas: Pestana[] }) {
       etiqueta="Programas"
       etiquetaMas="Ver más programas"
       className="mb-4 md:mb-7"
-      claseNav={`flex gap-5 overflow-x-auto md:flex-wrap md:gap-x-7 md:overflow-visible ${FILA_CON_POZO}`}
+      claseNav={`flex overflow-x-auto md:flex-wrap md:gap-x-1 md:overflow-visible ${FILA_PESTANAS}`}
     >
       {pestanas.map((p, i) => (
         <Link
           key={p.href}
           href={p.href}
           aria-current={p.elegida ? 'page' : undefined}
-          className={`relative flex min-h-11 shrink-0 items-center text-xs tracking-[0.08em] uppercase no-underline hover:text-acento md:min-h-12 md:text-sm ${
+          className={`relative isolate flex min-h-11 shrink-0 items-center px-3 text-xs tracking-[0.08em] uppercase no-underline hover:text-acento md:min-h-12 md:text-sm ${
             p.elegida ? 'font-extrabold' : 'font-semibold'
           } ${!abiertas && i > VISIBLES ? 'md:hidden' : ''}`}
         >
-          <span className={p.elegida ? PALABRA_EN_POZO : undefined}>{p.nombre}</span>
-          {p.elegida && <Pozo />}
+          <span>{p.nombre}</span>
+          {p.elegida && <Recuadro />}
         </Link>
       ))}
       {sobran > 0 && (
@@ -45,7 +45,7 @@ export function PestanasProgramas({ pestanas }: { pestanas: Pestana[] }) {
           type="button"
           aria-expanded={abiertas}
           onClick={() => setAbiertas(!abiertas)}
-          className="hidden min-h-12 shrink-0 cursor-pointer items-center text-sm font-extrabold tracking-[0.08em] text-acento uppercase hover:text-acento-hover md:flex"
+          className="hidden min-h-12 shrink-0 cursor-pointer items-center px-3 text-sm font-extrabold tracking-[0.08em] text-acento uppercase hover:text-acento-hover md:flex"
         >
           {abiertas ? '− Ver menos' : `+ Ver más (${sobran})`}
         </button>
