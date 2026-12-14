@@ -2,14 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useState } from 'react'
 
 import { DIRECTOS_CELULAR, enlaceWebActual, MENU_WEB, telefonoParaLink } from '../../navegacion'
 import type { Clima } from '../../datos/clima'
 import { BotonEnVivo } from '../reproductor/BotonEnVivo'
 import { CabeceraCelular } from '../reproductor/CabeceraCelular'
 import { LogoApilado } from '../ui/Logo'
-import { huecoDelPozo, PozoBarra } from '../ui/Pozo'
+import { Recuadro } from '../ui/Recuadro'
 import { Cinta, type NotaCinta } from './Cinta'
 
 // Cada línea de la hamburguesa del celular
@@ -66,27 +66,6 @@ export function Encabezado({
   }, [enInicio])
   const vidrioAbajo = bajo && !menuAbierto
 
-  // Web: el pozo deforma el borde de abajo del encabezado bajo la sección elegida (13/12/2026). Va fuera del
-  // <header>, que al bajar recorta su último píxel con una máscara; se ubica midiendo el enlace elegido
-  const navWeb = useRef<HTMLElement>(null)
-  const [pozo, setPozo] = useState<{ izquierda: number; ancho: number } | null>(null)
-  useLayoutEffect(() => {
-    const nav = navWeb.current
-    const elegido = nav?.querySelector<HTMLElement>('[aria-current="page"], [data-elegido]')
-    const caja = nav?.closest('header')?.parentElement
-    if (!nav || !elegido || !caja) return setPozo(null)
-    const medirPozo = () => {
-      const a = elegido.getBoundingClientRect()
-      const c = caja.getBoundingClientRect()
-      // En píxeles enteros: el borde del pozo y el hueco del encabezado tienen que caer justo en el mismo lugar
-      setPozo(a.width ? { izquierda: Math.round(a.left - c.left), ancho: Math.round(a.width) } : null)
-    }
-    medirPozo()
-    const ro = new ResizeObserver(medirPozo)
-    ro.observe(caja)
-    return () => ro.disconnect()
-  }, [enlaceWeb])
-
   // Al navegar se cierra todo
   if (ruta !== rutaAnterior) {
     setRutaAnterior(ruta)
@@ -121,15 +100,6 @@ export function Encabezado({
           vidrioAbajo ? 'opacity-100' : 'opacity-0'
         }`}
       />
-      {pozo && (
-        <PozoBarra
-          sombra={vidrioAbajo}
-          izquierda={pozo.izquierda}
-          ancho={pozo.ancho}
-          className="hidden lg:block"
-          style={{ left: pozo.izquierda, width: pozo.ancho }}
-        />
-      )}
       {/* El encabezado no lleva la línea de abajo: en el celular desde el 29/11/2026, en web desde el 11/12/2026. En el celular, en el Inicio va sobre la crema del hero, también al bajar; en las demás páginas, al bajar toma una sombra suave. En tablet, ver arriba */}
       <header
         className={`relative z-20 bg-blanco transition-[box-shadow,background-color] duration-200 ${
@@ -141,7 +111,6 @@ export function Encabezado({
               ? 'max-md:shadow-[0_6px_18px_rgb(1_16_35/0.09)]'
               : ''
         } ${vidrioAbajo ? 'md:[mask-image:linear-gradient(to_bottom,#000_calc(100%-2px),transparent)]' : ''}`}
-        style={vidrioAbajo && pozo ? mascaraConPozo(pozo) : undefined}
       >
         {/* Web */}
         <div className="contenedor hidden items-center justify-between gap-4 py-2 lg:flex">
@@ -149,15 +118,18 @@ export function Encabezado({
             <LogoApilado tamano={40} className="block" />
           </Link>
           {/* Cinco links directos, sin desplegables (3/12/2026): las opciones de cada uno están en su página */}
-          <nav ref={navWeb} aria-label="Principal" className="flex gap-7 text-marino-menu">
+          {/* La sección elegida va sobre el recuadro blanco, como las pestañas (14/12/2026). Cada enlace lleva
+              14 px de cada lado para el recuadro, que ya son los 28 px que los separaban */}
+          <nav aria-label="Principal" className="flex text-marino-menu">
             {MENU_WEB.map((e) => (
               <Link
                 key={e.href}
                 href={e.href}
                 aria-current={ruta === e.href ? 'page' : undefined}
                 data-elegido={enlaceWeb === e.href ? '' : undefined}
-                className="flex min-h-12 items-center text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline hover:text-acento-hover"
+                className="relative isolate flex min-h-12 items-center px-3.5 text-[13px] font-extrabold tracking-[0.08em] uppercase no-underline hover:text-acento-hover"
               >
+                {enlaceWeb === e.href && <Recuadro />}
                 {e.etiqueta}
               </Link>
             ))}
@@ -234,28 +206,4 @@ export function Encabezado({
       </header>
     </>
   )
-}
-
-/**
- * Con el pozo, el borde que se esfuma en los 2 px de abajo del encabezado tiene un hueco justo sobre la curva:
- * ahí el borde lo dibuja el pozo, que lo lleva hundido con la curva. Si quedaban los dos, se pisaban en las
- * puntas de la curva y se veía un corte (14/12/2026): es un solo borde, que se deforma con la curva.
- */
-function mascaraConPozo({ izquierda, ancho }: { izquierda: number; ancho: number }): CSSProperties {
-  const { desde, hasta } = huecoDelPozo(izquierda, ancho)
-  const curva = hasta - desde
-  const capas =
-    'linear-gradient(to bottom,#000 calc(100% - 2px),transparent), linear-gradient(#000,#000)'
-  return {
-    maskImage: capas,
-    WebkitMaskImage: capas,
-    maskSize: `100% 100%, ${curva}px 2px`,
-    WebkitMaskSize: `100% 100%, ${curva}px 2px`,
-    maskPosition: `0 0, ${desde}px 100%`,
-    WebkitMaskPosition: `0 0, ${desde}px 100%`,
-    maskRepeat: 'no-repeat',
-    WebkitMaskRepeat: 'no-repeat',
-    maskComposite: 'subtract',
-    WebkitMaskComposite: 'source-out',
-  }
 }

@@ -103,7 +103,7 @@ Son HTML con una pequeña capa de plantilla:
 - **Esquinas rectas** en todo (botones, tarjetas, campos). Excepciones redondas: el botón play del header mobile, los botones play del reproductor, los íconos de redes del footer y las flechas del carrusel.
 - Contenedor web: `max-width: 1240px`, padding lateral 24 px. Mobile: padding lateral 16 px.
 - Títulos de sección: texto grande + **línea inferior de 3 px `ink`**.
-- Pestañas/filtros: texto en mayúsculas; activa = peso 800, en negro, sobre un **recuadro blanco** rectangular con esquinas de 8 px, borde gris perla (`linea`) y sombra suave. La fila no lleva línea gris abajo (14/12/2026; reemplaza al subrayado y al pozo, que queda solo en la navegación principal).
+- Pestañas/filtros: texto en mayúsculas; activa = peso 800, en negro, sobre un **recuadro blanco** rectangular con esquinas de 8 px, borde gris perla (`linea`) y sombra suave. La fila no lleva línea gris abajo (14/12/2026; reemplaza al subrayado y al pozo). La sección elegida de la navegación principal en web lleva el mismo recuadro.
 - Campos de formulario: fondo `soft`, sin borde, solo `border-bottom: 2px ink`, alto mínimo 48 px.
 - Áreas táctiles mínimas de 44–48 px.
 

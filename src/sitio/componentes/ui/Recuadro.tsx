@@ -1,7 +1,8 @@
 /**
  * La marca de "estás acá" en las pestañas (14/12/2026): un recuadro blanco, rectangular con las esquinas
  * redondeadas, con borde gris perla y una sombra suave que lo despega. La palabra queda en negro y la fila
- * no lleva línea gris abajo. Reemplaza al pozo, que queda solo en la navegación principal.
+ * no lleva línea gris abajo. Desde el 14/12/2026 también en la navegación principal de web, en lugar del pozo.
+ * Las esquinas van con `rounded-[8px]`: el tema deja todo recto y `rounded-lg` no redondea.
  *
  * Va adentro del enlace o botón elegido, que tiene que ser `relative isolate`: el recuadro queda detrás de
  * la palabra. Cada pestaña lleva `px-3`, así la palabra tiene aire adentro del recuadro.
@@ -11,7 +12,7 @@ export function Recuadro() {
     <span
       aria-hidden
       data-recuadro=""
-      className="pointer-events-none absolute inset-x-0 inset-y-1.5 -z-10 rounded-lg border border-linea bg-blanco shadow-[0_2px_6px_rgb(1_16_35/0.08),0_8px_18px_rgb(1_16_35/0.06)]"
+      className="pointer-events-none absolute inset-x-0 inset-y-1.5 -z-10 rounded-[8px] border border-linea bg-blanco shadow-[0_2px_6px_rgb(1_16_35/0.08),0_8px_18px_rgb(1_16_35/0.06)]"
     />
   )
 }
