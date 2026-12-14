@@ -196,7 +196,8 @@
     height 0.45s,
     padding 0.45s,
     border-radius 0.45s,
-    background-color 0.25s;
+    background-color 0.25s,
+    box-shadow 0.25s;
 }
 /* Sonando: 16 px de la V del logo chico (que termina en 36 px) y 16 px de las líneas de la hamburguesa
    (28 px pegadas a la derecha), así los cuatro espacios de la barra miden lo mismo que el margen */
@@ -207,7 +208,15 @@
   height: 56px;
   padding: 6px;
   border-radius: 14px;
-  background: var(--color-tinta);
+  /* Azul noche con el resplandor del reproductor de entrevistas guardado (consola/): naranja que entra por
+     la derecha, azul por la izquierda, tenues para la cápsula chica, y el borde de vidrio (14/12/2026) */
+  background:
+    radial-gradient(60% 140% at 100% 0%, rgb(150 78 52 / 0.5), transparent 60%),
+    radial-gradient(50% 140% at 0% 100%, rgb(46 66 120 / 0.5), transparent 60%), #161b2c;
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    inset 0 1px 0 rgb(255 255 255 / 0.1),
+    0 4px 14px rgb(1 16 35 / 0.2);
 }
 .cabecera-capsula {
   height: 44px;
