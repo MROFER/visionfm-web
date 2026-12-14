@@ -2,7 +2,7 @@
 
 Diseño aprobado por Maximiliano el 13/12/2026 para la entrevista destacada de `/radio/entrevistas` y el
 encabezado de cada entrevista (`/radio/entrevistas/[slug]`), desde 1024 px de ancho. En el celular y la
-tablet sigue el bloque oscuro de antes: el diseño del celular va aparte, más adelante.
+tablet va una tarjeta con el título y el play (14/12/2026, ver abajo).
 
 A la izquierda, una tarjeta de vidrio con el programa, el título y los datos de la entrevista, sobre la
 foto del programa desenfocada. A la derecha, la consola: una placa blanca con la línea de tiempo en curva
@@ -22,7 +22,8 @@ Cada parte tiene un código para pedir cambios con precisión ("T7 más chica", 
 
 ## Lo que se decidió
 
-- Naranja `#F9530A`. El título va en Playfair Display negrita, con el tema en itálica naranja; el resto,
+- Naranja `#F9530A`. El título va en Playfair Display negrita, todo parejo: mismo color y misma letra (14/12/2026; antes el
+  tema iba en itálica naranja). El resto,
   en DM Sans. Las dos fuentes están en `src/app/(sitio)/fuentes/` con su licencia OFL y no se precargan.
 - Sin etiquetas arriba del título.
 - **T3** es el logo del programa (el campo `logo` de Programas). Sin logo va la foto del programa en el
@@ -48,3 +49,15 @@ Cada parte tiene un código para pedir cambios con precisión ("T7 más chica", 
   el cursor, el play, la perilla y los botones. Después de tocar `consola.json` o los colores:
   `node design/reproductor-entrevista/generar.mjs`.
 - El componente está en `src/sitio/componentes/radio/consola/`.
+
+## Celular y tablet (14/12/2026)
+
+Aprobado por Maximiliano el 14/12/2026 (boceto J3). Sin reproductor grande: el reproductor es la barra de
+abajo, así nunca hay dos reproductores en pantalla, ni de la misma entrevista ni de dos distintas.
+
+- Una tarjeta blanca con borde fino, como las del listado.
+- Primero el título, todo parejo: mismo color y misma letra, sin itálica ni naranja.
+- Abajo, sin línea que los separe: la foto del programa en un círculo, el nombre del programa y la fecha
+  con la duración, y a la derecha el play blanco de las miniaturas (en pausa se pone negro).
+- Al tocar el play suena en la barra de abajo, que en el celular se ve siempre que algo suena. Si suena
+  otra entrevista, la barra muestra esa y la tarjeta conserva su play para cambiar.

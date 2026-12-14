@@ -2,9 +2,9 @@ import Link from 'next/link'
 
 import { fotoEnPantalla, type TarjetaEntrevista } from '../../datos/formas'
 import { fechaDia } from '../../lib/fecha'
-import { reloj } from '../../lib/formato'
+import { duracionAudio } from '../../lib/formato'
 import { Foto } from '../ui/Foto'
-import { AvanceEntrevista, BotonEntrevista } from './BotonEntrevista'
+import { BotonEntrevista } from './BotonEntrevista'
 import { EntrevistaConConsola } from './consola/EntrevistaConConsola'
 import { ZonaReproductorGrande } from './ZonaReproductorGrande'
 
@@ -12,8 +12,8 @@ const enlace = (e: TarjetaEntrevista) => `/radio/entrevistas/${e.slug}`
 
 /**
  * Entrevista destacada. En la página de la entrevista es su encabezado: el título es el h1. En web, desde
- * 1024 px, va la sección con la consola (13/12/2026); en el celular y la tablet, el bloque oscuro de
- * siempre. Se arman las dos y cada pantalla muestra la suya.
+ * 1024 px, va la sección con la consola (13/12/2026); en el celular y la tablet, la tarjeta con el título y
+ * el play (14/12/2026). Se arman las dos y cada pantalla muestra la suya.
  */
 export function EntrevistaDestacada({
   entrevista: e,
@@ -24,58 +24,58 @@ export function EntrevistaDestacada({
 }) {
   return (
     <div id={enPagina ? undefined : e.slug} className="mb-6 scroll-mt-4 md:mb-10 lg:mb-12">
-      <ZonaReproductorGrande id={e.id}>
-        <BloqueOscuro entrevista={e} enPagina={enPagina} />
-        <EntrevistaConConsola entrevista={e} enPagina={enPagina} className="hidden lg:block" />
+      <TarjetaCelular entrevista={e} enPagina={enPagina} />
+      {/* Solo la consola cuenta como reproductor grande: en el celular la tarjeta no tiene reproductor, así
+          que la barra de abajo se ve siempre que algo suena */}
+      <ZonaReproductorGrande id={e.id} className="hidden lg:block">
+        <EntrevistaConConsola entrevista={e} enPagina={enPagina} />
       </ZonaReproductorGrande>
     </div>
   )
 }
 
-/** Celular y tablet: el bloque oscuro con foto, título y reproductor con avance. */
-function BloqueOscuro({ entrevista: e, enPagina }: { entrevista: TarjetaEntrevista; enPagina: boolean }) {
+/**
+ * Celular y tablet (14/12/2026): una tarjeta con el título primero, todo parejo, y abajo la firma (foto
+ * del programa, nombre, fecha y duración) con el play blanco de las miniaturas. El reproductor es la barra
+ * de abajo: así nunca hay dos reproductores en pantalla.
+ */
+function TarjetaCelular({ entrevista: e, enPagina }: { entrevista: TarjetaEntrevista; enPagina: boolean }) {
   const Titulo = enPagina ? 'h1' : 'h2'
   const titulo = `${e.entrevistado}: ${e.tema}`
   const foto = fotoEnPantalla(e)
   return (
-    <article className="flex flex-col gap-5 bg-tinta p-3 text-blanco md:flex-row md:flex-wrap md:gap-8 md:p-8 lg:hidden">
-      {foto && (
-        <Foto
-          imagen={foto}
-          sizes="(min-width: 768px) 300px, 100vw"
-          prioridad
-          className="aspect-[16/10] h-auto w-full md:aspect-square md:w-[300px] md:flex-none"
-        />
-      )}
-      <div className={`flex min-w-0 flex-col gap-2.5 px-1 pb-1 md:flex-[1_1_420px] md:gap-3.5 md:p-0 ${foto ? '' : 'pt-2 md:pt-0'}`}>
-        <span className="text-[11px] font-extrabold tracking-[0.12em] text-vivo-claro uppercase md:text-xs">
-          {enPagina ? 'Entrevista' : 'Destacada'} · {fechaDia(e.fecha)}
-        </span>
-        <Titulo className="m-0 font-titulos text-2xl leading-[1.1] font-extrabold md:text-[40px] md:leading-[1.08]">
-          {enPagina ? (
-            titulo
-          ) : (
-            <Link href={enlace(e)} className="no-underline hover:text-vivo-claro">
-              {titulo}
-            </Link>
-          )}
-        </Titulo>
-        <span className="text-[13px] text-oscuro-1 md:text-sm">
-          {[e.programa && `En ${e.programa.nombre}`, e.duracion && reloj(e.duracion)].filter(Boolean).join(' · ')}
-        </span>
-        {e.audio ? (
-          <div className="mt-auto flex items-center gap-3 pt-2 md:gap-4">
-            <BotonEntrevista
-              entrevista={e}
-              tamano={22}
-              className="flex size-12 shrink-0 items-center justify-center rounded-full bg-acento text-blanco hover:bg-acento-hover md:size-16"
-            />
-            <AvanceEntrevista entrevista={e} />
-          </div>
+    <article className="flex flex-col gap-4 rounded-[6px] border border-linea bg-blanco px-3.5 pt-4 pb-3.5 md:gap-5 md:p-6 lg:hidden">
+      <Titulo className="m-0 font-[family-name:var(--fuente-entrevista-titulo)] text-[26px] leading-[1.12] font-bold text-pretty md:text-[36px] md:leading-[1.1]">
+        {enPagina ? (
+          titulo
         ) : (
-          <p className="m-0 text-[13px] text-oscuro-2">El audio de esta entrevista todavía no está disponible.</p>
+          <Link href={enlace(e)} className="no-underline hover:text-acento-hover">
+            {titulo}
+          </Link>
         )}
+      </Titulo>
+      <div className="flex items-center gap-2.5">
+        {foto && (
+          <Foto
+            imagen={foto}
+            sizes="40px"
+            prioridad
+            className="size-10 shrink-0 overflow-hidden rounded-full shadow-[0_0_0_2px_var(--color-blanco),0_0_0_3px_rgba(19,22,29,0.08)]"
+          />
+        )}
+        <span className="flex min-w-0 flex-1 flex-col text-[13px] leading-[1.35] text-meta">
+          {e.programa && <span className="font-semibold text-tinta">{e.programa.nombre}</span>}
+          <span>{[fechaDia(e.fecha), e.duracion && duracionAudio(e.duracion)].filter(Boolean).join(' · ')}</span>
+        </span>
+        <BotonEntrevista
+          entrevista={e}
+          tamano={18}
+          className="flex size-11 shrink-0 items-center justify-center rounded-full border-2 border-tinta bg-blanco text-tinta shadow-[0_1px_3px_rgba(0,0,0,0.25)] hover:bg-tinta hover:text-blanco aria-pressed:bg-tinta aria-pressed:text-blanco"
+        />
       </div>
+      {!e.audio && (
+        <p className="m-0 text-[13px] text-meta">El audio de esta entrevista todavía no está disponible.</p>
+      )}
     </article>
   )
 }

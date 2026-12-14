@@ -42,7 +42,7 @@ export async function generateMetadata({ params }: Parametros): Promise<Metadata
   }
 }
 
-// La entrevista: el reproductor (en web, la consola; en el celular, el bloque oscuro), la transcripción
+// La entrevista: el reproductor (en web, la consola; en el celular, la tarjeta con el play), la transcripción
 // (lo que leen buscadores y asistentes de IA, que no escuchan audio), más entrevistas del mismo programa
 // y una publicidad arriba y otra al final.
 export default async function Entrevista({ params }: Parametros) {
