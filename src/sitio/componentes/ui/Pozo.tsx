@@ -11,11 +11,27 @@
 export const PALABRA_EN_POZO = 'translate-y-1.5'
 
 /**
- * Para la fila de pestañas, en lugar de `border-b border-linea`: la línea gris va 16 px más arriba del
+ * Para la fila de pestañas, en lugar de `border-b border-linea`: la línea gris va 18 px más arriba del
  * borde, y ese lugar queda para la curva, que si no la cinta del celular (con scroll de costado) cortaría.
+ * La cinta se mueve solo de costado: sin `overflow-y-hidden`, la curva la dejaba correr también para arriba
+ * y para abajo.
  */
 export const FILA_CON_POZO =
-  '-mb-4 bg-[linear-gradient(var(--color-linea),var(--color-linea))] bg-[length:100%_1px] bg-[position:0_calc(100%-16px)] bg-no-repeat pb-4'
+  '-mb-[18px] overflow-y-hidden bg-[linear-gradient(var(--color-linea),var(--color-linea))] bg-[length:100%_1px] bg-[position:0_calc(100%-18px)] bg-no-repeat pb-[18px]'
+
+/**
+ * Los tramos rectos de la línea de acento, a los costados de la curva. Entran 2 px por debajo de la curva:
+ * así, con anchos de medio píxel, no queda un corte blanco donde se juntan.
+ */
+function Rectas() {
+  const recta = 'absolute top-0 h-[3px] w-[calc(50%-min(36px,50%)+2px)] -translate-y-full bg-acento'
+  return (
+    <>
+      <span className={`${recta} left-0 rounded-l-full`} />
+      <span className={`${recta} right-0 rounded-r-full`} />
+    </>
+  )
+}
 
 export function Pozo({
   tapa = true,
@@ -26,12 +42,12 @@ export function Pozo({
 }) {
   return (
     <span aria-hidden className={`pointer-events-none absolute inset-x-0 text-acento ${className}`}>
-      <span className="absolute top-0 left-0 h-[3px] w-[calc(50%-min(36px,50%))] -translate-y-full rounded-l-full bg-current" />
-      <span className="absolute top-0 right-0 h-[3px] w-[calc(50%-min(36px,50%))] -translate-y-full rounded-r-full bg-current" />
-      {/* Bajo la curva se tapa la línea gris de la fila, que si no la cruzaría por arriba */}
+      {/* Bajo la curva se tapa la línea gris de la fila, que si no la cruzaría por arriba. Va primero, para
+          que no pise nunca la línea de acento */}
       {tapa && (
         <span className="absolute top-0 left-1/2 h-[3px] w-[min(72px,100%)] -translate-x-1/2 -translate-y-full bg-blanco" />
       )}
+      <Rectas />
       {/* En una palabra corta (Dom, Todos) la curva se angosta al ancho de la palabra */}
       <svg
         viewBox="0 0 72 20"
@@ -43,6 +59,7 @@ export function Pozo({
           fill="none"
           stroke="currentColor"
           strokeWidth={3}
+          strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
@@ -117,8 +134,7 @@ export function PozoBarra({
         </svg>
       </span>
       {/* La línea de acento: recta a los costados y por la curva, por dentro del borde */}
-      <span className="absolute top-0 left-0 h-[3px] w-[calc(50%-min(36px,50%))] -translate-y-full rounded-l-full bg-acento" />
-      <span className="absolute top-0 right-0 h-[3px] w-[calc(50%-min(36px,50%))] -translate-y-full rounded-r-full bg-acento" />
+      <Rectas />
       <svg
         viewBox="0 -3 72 20"
         preserveAspectRatio="none"
@@ -129,6 +145,7 @@ export function PozoBarra({
           fill="none"
           stroke="currentColor"
           strokeWidth={3}
+          strokeLinecap="round"
           vectorEffect="non-scaling-stroke"
         />
       </svg>
