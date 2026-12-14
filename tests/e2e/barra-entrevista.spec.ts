@@ -15,14 +15,22 @@ for (const [nombre, ancho] of [
   ['web', 1280],
   ['celular', 390],
 ] as const) {
-  test(`${nombre}: con el reproductor grande a la vista no hay barra, y la cruz la saca`, async ({ page }) => {
+  test(`${nombre}: con el reproductor grande a la vista no hay barra, y la cruz la saca`, async ({
+    page,
+  }) => {
     await page.setViewportSize({ width: ancho, height: 800 })
     await audioDeMentira(page)
     await page.goto('/radio/entrevistas')
     await page.goto((await page.locator('ol li a').first().getAttribute('href'))!)
 
-    await page.getByRole('button', { name: /^Escuchar la entrevista a / }).locator('visible=true').first().click()
-    const seccion = page.locator('section[aria-label="Reproductor de entrevistas"]').locator('visible=true')
+    await page
+      .getByRole('button', { name: /^Escuchar la entrevista a / })
+      .locator('visible=true')
+      .first()
+      .click()
+    const seccion = page
+      .locator('section[aria-label="Reproductor de entrevistas"]')
+      .locator('visible=true')
     // Arriba de todo se ve el reproductor grande: la barra está corrida
     await expect(seccion).toHaveAttribute('inert', '')
     await expect(seccion).toHaveCSS('opacity', '0')
@@ -32,6 +40,12 @@ for (const [nombre, ancho] of [
     await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
     await expect(seccion).not.toHaveAttribute('inert', '')
     await expect(seccion).toHaveCSS('opacity', '1')
+
+    // La tapa naranja lleva la pausa; en web, además, −15 s, velocidad y +15 s
+    await expect(seccion.getByRole('button', { name: 'Pausar la entrevista' })).toBeVisible()
+    await expect(seccion.getByRole('button', { name: 'Adelantar 15 segundos' })).toHaveCount(
+      nombre === 'web' ? 1 : 0,
+    )
 
     await seccion.getByRole('button', { name: 'Cerrar el reproductor' }).click()
     await expect(page.locator('section[aria-label="Reproductor de entrevistas"]')).toHaveCount(0)
