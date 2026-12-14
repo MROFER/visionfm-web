@@ -1,7 +1,10 @@
 import type { Metadata } from 'next'
 
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
-import { TarjetasInstitucional } from '@/sitio/componentes/institucional/TarjetasInstitucional'
+import {
+  TarjetasInstitucional,
+  type TarjetaInstitucional,
+} from '@/sitio/componentes/institucional/TarjetasInstitucional'
 import { Migas } from '@/sitio/componentes/ui/Migas'
 import { obtenerAjustes } from '@/sitio/datos'
 
@@ -11,34 +14,40 @@ export const metadata: Metadata = {
     'Quiénes somos, el equipo, cómo sumarte, enviar tu música, publicidad y contacto de Visión FM 96.5.',
 }
 
-const TARJETAS = [
+const TARJETAS: TarjetaInstitucional[] = [
   {
     href: '/institucional/nosotros',
+    icono: 'radio',
     titulo: 'Quiénes somos',
     detalle: 'La radio, la redacción y Cinevisión, y nuestra historia desde 2005.',
   },
   {
     href: '/institucional/equipo',
+    icono: 'equipo',
     titulo: 'Equipo',
     detalle: 'Las voces y las personas que hacen Visión todos los días.',
   },
   {
     href: '/institucional/sumarse',
+    icono: 'sumarse',
     titulo: 'Ser parte',
     detalle: 'Columnistas, colaboradores, pasantías y propuestas de programas.',
   },
   {
     href: '/institucional/musica',
+    icono: 'musica',
     titulo: 'Tu música',
     detalle: '¿Tenés una banda o sos solista? Mandanos tu material.',
   },
   {
     href: '/institucional/publicidad',
+    icono: 'publicidad',
     titulo: 'Publicidad',
     detalle: 'Tu marca en la radio, en el sitio y en el cine.',
   },
   {
     href: '/institucional/contacto',
+    icono: 'contacto',
     titulo: 'Contacto',
     detalle: 'Para noticias, avisos o salir al aire.',
   },
