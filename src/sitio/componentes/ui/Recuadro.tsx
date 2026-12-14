@@ -1,7 +1,7 @@
 /**
  * La marca de "estás acá" en las pestañas (14/12/2026): un recuadro blanco, rectangular con las esquinas
  * redondeadas, con borde gris perla y una sombra suave que lo despega. La palabra queda en negro y la fila
- * no lleva línea gris abajo. Desde el 14/12/2026 también en la navegación principal de web, en lugar del pozo.
+ * no lleva línea gris abajo. Reemplaza al pozo, que queda solo en la navegación principal.
  * Las esquinas van con `rounded-[8px]`: el tema deja todo recto y `rounded-lg` no redondea.
  *
  * Va adentro del enlace o botón elegido, que tiene que ser `relative isolate`: el recuadro queda detrás de

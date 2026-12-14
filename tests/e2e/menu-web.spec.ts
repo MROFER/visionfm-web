@@ -28,12 +28,15 @@ test('en web, el menú tiene cinco links directos y no despliega nada', async ({
   await page.waitForTimeout(300)
   await expect(page.getByRole('banner').getByRole('link', { name: 'Ser parte' })).toHaveCount(0)
 
-  // El de la página lleva la marca, también en las páginas de adentro. Desde el 14/12/2026 la marca es el
-  // recuadro blanco de las pestañas, adentro del enlace elegido (marcado con data-elegido)
+  // El de la página lleva la marca, también en las páginas de adentro. Desde el 13/12/2026 la marca es el
+  // pozo: el borde del encabezado se hunde bajo el enlace elegido, que queda marcado con data-elegido
   const subrayado = async (nombre: string) => {
     const enlace = menu.getByRole('link', { name: nombre })
     if ((await enlace.getAttribute('data-elegido')) === null) return false
-    return (await enlace.locator('[data-recuadro]').count()) === 1
+    // Y la curva está debajo de ese enlace, con su mismo ancho
+    const caja = (await enlace.boundingBox())!
+    const pozo = (await page.locator('[data-pozo-barra]').boundingBox())!
+    return Math.abs(pozo.x - caja.x) < 2 && Math.abs(pozo.width - caja.width) < 2
   }
   expect(await subrayado('Noticias')).toBe(true)
   await page.goto('/radio/entrevistas')
