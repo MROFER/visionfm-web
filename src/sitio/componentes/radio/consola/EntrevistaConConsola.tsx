@@ -8,7 +8,7 @@ import { AvisoDelAudio, CompartirEntrevista } from './Acciones'
 import { Consola } from './Consola'
 import { CONSOLA } from './geometria'
 
-// La entrevista con la consola, en web (desde 1024 px; el celular y la tablet siguen con el bloque oscuro).
+// La entrevista con la consola, en web (desde 1024 px; el celular y la tablet llevan la tarjeta con el play).
 // Diseño aprobado el 13/12/2026: la sección de 1240×460 con la foto del programa desenfocada detrás de
 // una tarjeta de vidrio y la consola a la derecha, que sobresale 24 px arriba, a la derecha y abajo. Las
 // medidas son las del diseño en px por --e, que vale 1 px desde 1240 de ancho y achica todo junto en
@@ -70,14 +70,6 @@ export function EntrevistaConConsola({
       }
   const fundido = (desde: number, hasta: number) =>
     `linear-gradient(90deg, #000 0, #000 ${e(desde)}, transparent ${e(hasta)})`
-  const encabezado = (
-    <>
-      {en.entrevistado}:{' '}
-      <em className="block italic" style={{ color: NARANJA, letterSpacing: '-0.005em' }}>
-        {en.tema}
-      </em>
-    </>
-  )
 
   return (
     <div className={`@container ${className}`}>
@@ -154,7 +146,7 @@ export function EntrevistaConConsola({
               <span className="truncate">{programa?.nombre ?? 'Visión 96.5 FM'}</span>
             </span>
 
-            {/* T5 y T6: el título, en dos renglones */}
+            {/* T5 y T6: el título, todo parejo: mismo color y misma letra (14/12/2026) */}
             <Titulo
               className="m-0 font-[family-name:var(--fuente-entrevista-titulo)] leading-[1.2] font-bold"
               style={{
@@ -165,13 +157,13 @@ export function EntrevistaConConsola({
               }}
             >
               {enPagina ? (
-                encabezado
+                titulo
               ) : (
                 <Link
                   href={`/radio/entrevistas/${en.slug}`}
                   className="no-underline decoration-[#F9530A]/45 decoration-2 underline-offset-[6px] hover:underline"
                 >
-                  {encabezado}
+                  {titulo}
                 </Link>
               )}
             </Titulo>
