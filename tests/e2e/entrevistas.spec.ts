@@ -155,10 +155,17 @@ test('en web, cada entrevista lleva dos cuadrados arriba de «Más entrevistas»
   await expect(costado).toBeVisible()
   const cuadros = costado.locator('[data-aviso] > :last-child')
   await expect(cuadros).toHaveCount(2)
-  for (const c of await cuadros.all()) {
-    const b = (await c.boundingBox())!
-    expect(`${Math.round(b.width)}×${Math.round(b.height)}`).toBe('300×250')
-  }
+  // Los avisos rotan y se vuelven a dibujar: se miden los dos juntos, con reintento
+  await expect
+    .poll(() =>
+      cuadros.evaluateAll((els) =>
+        els.map((e) => {
+          const r = e.getBoundingClientRect()
+          return `${Math.round(r.width)}×${Math.round(r.height)}`
+        }),
+      ),
+    )
+    .toEqual(['300×250', '300×250'])
   const mas = (await page.locator('#mas-entrevistas').boundingBox())!
   const caja = (await costado.boundingBox())!
   expect(caja.y + caja.height).toBeLessThan(mas.y)
