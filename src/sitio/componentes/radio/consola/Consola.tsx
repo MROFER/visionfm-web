@@ -15,6 +15,8 @@ import { reloj } from '../../../lib/formato'
 import { useRadio } from '../../reproductor/Radio'
 import { CONSOLA } from './geometria'
 
+// GUARDADA (14/12/2026): hoy no se usa; ver EntrevistaConConsola.tsx.
+//
 // La consola del reproductor de entrevistas en web (diseño aprobado el 13/12/2026, mapa de partes en
 // design/reproductor-entrevista). Las partes fijas son dos SVG en public/radio, dibujados una vez por el
 // navegador; acá va lo que se mueve: el avance y el cursor entre las dos capas (así la sombra de la tapa

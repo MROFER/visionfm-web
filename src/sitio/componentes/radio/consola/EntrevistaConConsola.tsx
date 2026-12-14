@@ -8,7 +8,12 @@ import { AvisoDelAudio, CompartirEntrevista } from './Acciones'
 import { Consola } from './Consola'
 import { CONSOLA } from './geometria'
 
-// La entrevista con la consola, en web (desde 1024 px; el celular y la tablet llevan la tarjeta con el play).
+// GUARDADA (14/12/2026): hoy no se usa en ninguna página. La entrevista dejó de llevar reproductor grande
+// (el reproductor es la barra de abajo), pero Maximiliano quiere la consola para otra cosa más adelante.
+// Está entera y funciona: para usarla, alcanza con importarla. Si va en una página de entrevista, que la
+// barra de abajo no quede a la vez a la vista con la misma entrevista.
+//
+// La entrevista con la consola, en web (desde 1024 px).
 // Diseño aprobado el 13/12/2026: la sección de 1240×460 con la foto del programa desenfocada detrás de
 // una tarjeta de vidrio y la consola a la derecha, que sobresale 24 px arriba, a la derecha y abajo. Las
 // medidas son las del diseño en px por --e, que vale 1 px desde 1240 de ancho y achica todo junto en

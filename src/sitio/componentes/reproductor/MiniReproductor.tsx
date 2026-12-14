@@ -22,9 +22,8 @@ import { CAJA_DIBUJO, CAJA_TAPA, CONTORNO_TAPA } from './tapa'
  *   en pastillas que terminan donde termina el avance. En el celular no entran y no van.
  * - La cruz de la esquina de arriba a la izquierda corta la entrevista y saca la barra.
  *
- * Mientras se ve el reproductor grande de la misma entrevista (la destacada o el encabezado de su página),
- * la barra se baja y se esconde: no van los dos a la vez. El lugar que le deja al pie queda, así la página
- * no salta al aparecer y desaparecer.
+ * Es el único reproductor de entrevistas del sitio (14/12/2026): las páginas tienen solo el play, así que
+ * se ve siempre que hay una entrevista cargada.
  */
 export function MiniReproductor() {
   const { entrevista } = useRadio()
@@ -84,11 +83,9 @@ function tapaDe(m: Medidas) {
 
 const enlaceDe = (slug?: string) => (slug ? `/radio/entrevistas/${slug}` : '/radio/entrevistas')
 const comoVelocidad = (v: number) => `${String(v).replace('.', ',')}×`
-const vaiven = 'transition-[translate,opacity] duration-300 ease-out motion-reduce:transition-none'
-const escondida = 'pointer-events-none translate-y-[calc(100%+40px)] opacity-0'
 
 function Barra({ medidas: m, className }: { medidas: Medidas; className: string }) {
-  const { entrevista: e, grandeAVista, cerrarEntrevista } = useRadio()
+  const { entrevista: e, cerrarEntrevista } = useRadio()
   const barra = useRef<HTMLElement>(null)
   const [ancho, setAncho] = useState(0)
   useLayoutEffect(() => {
@@ -106,9 +103,7 @@ function Barra({ medidas: m, className }: { medidas: Medidas; className: string 
     <section
       ref={barra}
       aria-label="Reproductor de entrevistas"
-      aria-hidden={grandeAVista || undefined}
-      inert={grandeAVista}
-      className={`fixed z-40 text-tinta ${vaiven} ${grandeAVista ? escondida : ''} ${className}`}
+      className={`fixed z-40 text-tinta ${className}`}
       style={{ height: m.alto }}
     >
       {ancho > 0 && <Luz medidas={m} ancho={ancho} difusa />}

@@ -36,8 +36,9 @@ for (const [nombre, tamano] of [
         ['/noticias/opinion/que-nos-dice-el-anglo-sobre-el-futuro-de-la-ciudad', 3 + costado],
         ['/radio/programacion', 2],
         ['/radio/entrevistas', 1],
-        // En web, cada entrevista suma los cuadrados entre el reproductor y «Más entrevistas»
-        [entrevista, 2 + costado],
+        // En web, cada entrevista suma los cuadrados entre la tarjeta y «Más entrevistas» y, desde el
+        // 14/12/2026, el cuadrado a la par de la tarjeta
+        [entrevista, 2 + costado * 2],
         // En el celular, la del reproductor a pantalla completa. En web no hay página En vivo (3/12/2026)
         ...(nombre === 'en web' ? [] : ([['/radio/en-vivo', 1]] as [string, number][])),
         ['/institucional', 1],
