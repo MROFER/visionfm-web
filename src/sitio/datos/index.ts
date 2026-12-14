@@ -67,7 +67,7 @@ export const obtenerSecciones = unstable_cache(
   { tags: ['noticias'] },
 )
 
-/** Programas activos con conducción armada y horarios; la descripción solo la usa Programación. */
+/** Programas activos con conducción armada y horarios; la descripción y la foto solo las usa Programación. */
 async function programasActivos() {
   const p = await payload()
   const { docs } = await p.find({
@@ -75,7 +75,14 @@ async function programasActivos() {
     where: { activo: { equals: true } },
     limit: 200,
     depth: 1,
-    select: { nombre: true, slug: true, horarios: true, conductores: true, descripcion: true },
+    select: {
+      nombre: true,
+      slug: true,
+      horarios: true,
+      conductores: true,
+      descripcion: true,
+      foto: true,
+    },
     populate: { equipo: { nombre: true } },
   })
   return docs
@@ -201,7 +208,14 @@ export const notasParaLaCinta = unstable_cache(
       ? { or: [{ destacada: { equals: true } }, { id: { equals: notaDestacada } }] }
       : { destacada: { equals: true } }
     const buscar = (where?: Where) =>
-      p.find({ collection: 'noticias', sort: '-fechaPublicacion', limit: cantidad, depth: 1, where, ...publico })
+      p.find({
+        collection: 'noticias',
+        sort: '-fechaPublicacion',
+        limit: cantidad,
+        depth: 1,
+        where,
+        ...publico,
+      })
     let { docs } = await buscar(destacadas)
     if (!docs.length) docs = (await buscar()).docs
     return docs.map((n) => {
@@ -230,7 +244,11 @@ export const obtenerCartelera = unstable_cache(
       depth: 0,
       ...publico,
     })
-    const ids = [...new Set(funciones.map((f) => (typeof f.pelicula === 'object' ? f.pelicula.id : f.pelicula)))]
+    const ids = [
+      ...new Set(
+        funciones.map((f) => (typeof f.pelicula === 'object' ? f.pelicula.id : f.pelicula)),
+      ),
+    ]
     if (!ids.length) return []
     const { docs: peliculas } = await p.find({
       collection: 'peliculas',
@@ -246,7 +264,11 @@ export const obtenerCartelera = unstable_cache(
         )
         return {
           ...aTarjetaPelicula(pel),
-          funciones: suyas.map((f) => ({ fechaHora: f.fechaHora, idioma: f.idioma, formato: f.formato })),
+          funciones: suyas.map((f) => ({
+            fechaHora: f.fechaHora,
+            idioma: f.idioma,
+            formato: f.formato,
+          })),
         }
       })
       .sort((a, b) => a.funciones[0].fechaHora.localeCompare(b.funciones[0].fechaHora))
@@ -291,7 +313,10 @@ export const listarEntrevistas = unstable_cache(
     if (programa) condiciones.push({ 'programa.slug': { equals: programa } })
     if (desde && hasta) {
       const rango = rangoDeDias(desde, hasta)
-      condiciones.push({ fecha: { greater_than_equal: rango.desde } }, { fecha: { less_than: rango.hasta } })
+      condiciones.push(
+        { fecha: { greater_than_equal: rango.desde } },
+        { fecha: { less_than: rango.hasta } },
+      )
     }
     if (excluir) condiciones.push({ id: { not_equals: excluir } })
     if (q) {
@@ -369,7 +394,11 @@ export const obtenerEntrevista = unstable_cache(
     })
     const e = docs[0]
     if (!e) return null
-    return { ...aTarjetaEntrevista(e), transcripcion: e.transcripcion ?? '', actualizada: e.updatedAt }
+    return {
+      ...aTarjetaEntrevista(e),
+      transcripcion: e.transcripcion ?? '',
+      actualizada: e.updatedAt,
+    }
   },
   ['entrevista'],
   // El nombre, el logo y la foto del programa vienen de Programas
@@ -399,7 +428,10 @@ export const entrevistaDestacada = unstable_cache(
 export const obtenerProgramacion = unstable_cache(
   async (): Promise<ProgramaCompleto[]> => {
     const [grilla, docs] = await Promise.all([obtenerGrilla(), programasActivos()])
-    return grilla.map((g) => ({ ...g, descripcion: docs.find((d) => d.id === g.id)?.descripcion ?? '' }))
+    return grilla.map((g) => {
+      const d = docs.find((d) => d.id === g.id)
+      return { ...g, descripcion: d?.descripcion ?? '', foto: aImagen(d?.foto) }
+    })
   },
   ['programacion'],
   { tags: ['grilla', 'programas'] },
@@ -501,7 +533,9 @@ export const diasDeNoticias = unstable_cache(
       where: seccion ? { 'seccion.slug': { equals: seccion } } : undefined,
       ...publico,
     })
-    return docs.flatMap((d) => (d.fechaPublicacion ? [hoyEnMontevideo(new Date(d.fechaPublicacion))] : []))
+    return docs.flatMap((d) =>
+      d.fechaPublicacion ? [hoyEnMontevideo(new Date(d.fechaPublicacion))] : [],
+    )
   },
   ['dias-de-noticias'],
   { tags: ['noticias'] },
