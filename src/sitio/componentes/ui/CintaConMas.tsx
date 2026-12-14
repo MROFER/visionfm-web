@@ -50,6 +50,8 @@ export function CintaConMas({
         {/* Lugar al final para que la última opción no quede tapada por el "+" */}
         <span aria-hidden className="w-6 shrink-0 md:hidden" />
       </nav>
+      {/* Llega hasta la línea gris y no hasta abajo de todo: debajo de la línea queda el lugar del pozo
+          (FILA_CON_POZO), y si no el "+" quedaba más bajo que las palabras */}
       <button
         type="button"
         aria-label={etiquetaMas}
@@ -57,7 +59,7 @@ export function CintaConMas({
         onClick={() =>
           cinta.current?.scrollBy({ left: cinta.current.clientWidth * 0.7, behavior: 'smooth' })
         }
-        className={`absolute top-0 right-0 bottom-px flex w-14 cursor-pointer items-center justify-end bg-gradient-to-l from-blanco from-45% to-transparent transition-opacity duration-300 md:hidden ${
+        className={`absolute top-0 right-0 bottom-[19px] flex w-14 cursor-pointer items-center justify-end bg-gradient-to-l from-blanco from-45% to-transparent transition-opacity duration-300 md:hidden ${
           hayMas ? 'opacity-100' : 'pointer-events-none opacity-0'
         }`}
       >
