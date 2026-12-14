@@ -67,86 +67,123 @@ export function Pozo({
   )
 }
 
-/** La línea de vidrio del borde (2 px), siguiendo la curva: se usa como máscara de la capa con desenfoque. */
-const BANDA_VIDRIO = `url("data:image/svg+xml,${encodeURIComponent(
-  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 20" preserveAspectRatio="none"><path d="M0 0H72V2C55 2 52 17 36 17S17 2 0 2Z" fill="none"/><path d="M0 1C17 1 20 16 36 16S55 1 72 1" fill="none" stroke="#000" stroke-width="2"/></svg>',
-)}")`
+/**
+ * El recorrido de la línea de acento de la barra, en px, con el origen 2 px arriba del borde del encabezado
+ * (donde empieza la línea de vidrio): recta a la altura de siempre, la curva de 72 px en el medio y recta otra
+ * vez. Es el centro de la línea, de 3 px.
+ */
+function recorrido(ancho: number) {
+  const c = Math.min(72, ancho)
+  const k = c / 72
+  const a = (ancho - c) / 2
+  const y = -1.5
+  const curva = `C${a + 17 * k} ${y} ${a + 20 * k} 13.5 ${a + 36 * k} 13.5S${a + 55 * k} ${y} ${a + c} ${y}`
+  return {
+    linea: `M1.5 ${y}H${a}${curva}H${ancho - 1.5}`,
+    // Lo de arriba de la línea, para el blanco que baja con la curva y para recortar el vidrio
+    arriba: `M${a} ${y}${curva}H${a}Z`,
+    soloCurva: `M${a} ${y}${curva}`,
+  }
+}
+
+/**
+ * Ancho y opacidad de cada trazo del degradé del borde: el blanco baja de lleno a nada en 2 px, de a cuarto
+ * de píxel, del más ancho (y suave) al más angosto, que tapan juntos lo que corresponde a cada altura.
+ */
+const DEGRADE_BORDE = Array.from({ length: 8 }, (_, i) => {
+  const j = 8 - i
+  return [3 + j / 2, j === 8 ? 0.0625 : 1 / (j + 0.5)] as const
+})
 
 /**
  * En la navegación principal de web la palabra no baja: el borde de abajo del encabezado se deforma
  * (13/12/2026). No es una pieza encima: se hunden juntos el blanco de la barra, la línea de vidrio de 2 px
  * del borde (al bajar por la página) y su sombra, y la línea de acento va por dentro, justo arriba del
- * vidrio, como en el resto del borde. Va justo debajo del encabezado, con la posición y el ancho del enlace
- * elegido; arranca 2 px más arriba, donde empieza la línea de vidrio.
+ * vidrio, como en el resto del borde.
+ *
+ * Va justo debajo del encabezado, con la posición y el ancho del enlace elegido. Todo sale de un solo
+ * recorrido (14/12/2026): la línea de acento es una sola, sin tramos sueltos; el blanco llega hasta el centro
+ * de esa línea, así entre la línea y el vidrio no queda nada blanco; y el vidrio es una banda de 2 px pegada
+ * por debajo de la línea en todo el ancho, con el mismo desenfoque que el borde del encabezado. Su capa
+ * arranca 7 px más arriba, como la del encabezado (9 px), y va detrás del encabezado como aquella: así el
+ * desenfoque toma lo mismo y se ve igual. Por eso la caja no lleva z-index y cada capa lleva el suyo.
  */
 export function PozoBarra({
   sombra,
+  ancho,
   className = '',
   style,
 }: {
   /** Al bajar, el encabezado lleva el vidrio y la sombra en el borde: la curva también. */
   sombra: boolean
+  /** Ancho del enlace elegido, en px. */
+  ancho: number
   className?: string
   style?: React.CSSProperties
 }) {
-  const capa = 'absolute inset-0 h-full w-full overflow-visible'
+  const r = recorrido(ancho)
+  const arribaCapa = 7
+  const alto = 20 + arribaCapa
+  // Máscara del vidrio: una franja de 7 px sobre la línea (3 de la línea y 2 a cada lado), solo la mitad de
+  // abajo. Por alfa, para que ande en todos los navegadores
+  const mascara = `url("data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}" viewBox="0 ${-arribaCapa} ${ancho} ${alto}"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-10" y="-40" width="${ancho + 20}" height="80"><path d="${r.soloCurva}" fill="none" stroke="#fff" stroke-width="7"/><path d="M-10 -1.5H${ancho + 10}V-40H-10Z" fill="#000"/><path d="${r.arriba}" fill="#000"/></mask></defs><rect x="0" y="${-arribaCapa}" width="${ancho}" height="${alto}" fill="#fff" mask="url(#m)"/></svg>`,
+  )}")`
   return (
     <span
       aria-hidden
       data-pozo-barra=""
-      style={style}
-      className={`pointer-events-none absolute top-[calc(100%-2px)] z-30 h-5 ${className}`}
+      style={{ ...style, height: 20 }}
+      className={`pointer-events-none absolute top-[calc(100%-2px)] ${className}`}
     >
-      <span className="absolute inset-y-0 left-1/2 w-[min(72px,100%)] -translate-x-1/2">
-        {/* La sombra, que sigue el borde hundido */}
-        <svg
-          viewBox="0 0 72 20"
-          preserveAspectRatio="none"
-          className={`${capa} translate-y-1.5 blur-[6px] transition-opacity duration-200 ${sombra ? 'opacity-100' : 'opacity-0'}`}
-        >
-          <path
-            d="M0 1C17 1 20 16 36 16S55 1 72 1"
-            fill="none"
-            stroke="rgb(1 16 35 / 0.14)"
-            strokeWidth={6}
-          />
-        </svg>
-        {/* La línea de vidrio, hundida con la curva */}
-        <span
-          className={`${capa} backdrop-blur-[18px] transition-opacity duration-200 ${sombra ? 'opacity-100' : 'opacity-0'}`}
-          style={{
-            maskImage: BANDA_VIDRIO,
-            WebkitMaskImage: BANDA_VIDRIO,
-            maskSize: '100% 100%',
-            WebkitMaskSize: '100% 100%',
-          }}
-        />
-        {/* El blanco de la barra, hasta donde empieza el vidrio; sin vidrio (arriba de todo), hasta el borde */}
-        <svg viewBox="0 0 72 20" preserveAspectRatio="none" className={capa}>
-          <path
-            d={
-              sombra
-                ? 'M0 0H72V0C55 0 52 15 36 15S17 0 0 0Z'
-                : 'M0 0H72V2C55 2 52 17 36 17S17 2 0 2Z'
-            }
-            fill="var(--color-blanco)"
-          />
-        </svg>
-      </span>
-      {/* La línea de acento: recta a los costados y por la curva, por dentro del borde */}
-      <Rectas />
+      {/* La sombra, que sigue el borde hundido (en las rectas ya está la del encabezado) */}
       <svg
-        viewBox="0 -3 72 20"
-        preserveAspectRatio="none"
-        className="absolute inset-y-0 left-1/2 h-full w-[min(72px,100%)] -translate-x-1/2 -translate-y-[3px] overflow-visible text-acento"
+        width={ancho}
+        height={20}
+        viewBox={`0 0 ${ancho} 20`}
+        className={`absolute inset-0 z-30 translate-y-1.5 overflow-visible blur-[6px] transition-opacity duration-200 ${sombra ? 'opacity-100' : 'opacity-0'}`}
       >
-        <path
-          d="M0 -1.5C17 -1.5 20 13.5 36 13.5S55 -1.5 72 -1.5"
+        <path d={r.soloCurva} fill="none" stroke="rgb(1 16 35 / 0.14)" strokeWidth={6} />
+      </svg>
+      {/* La línea de vidrio, pegada por debajo de la línea de acento */}
+      <span
+        className={`absolute inset-x-0 z-10 backdrop-blur-[18px] transition-opacity duration-200 ${sombra ? 'opacity-100' : 'opacity-0'}`}
+        style={{
+          top: -arribaCapa,
+          height: alto,
+          maskImage: mascara,
+          WebkitMaskImage: mascara,
+          maskSize: '100% 100%',
+          WebkitMaskSize: '100% 100%',
+        }}
+      />
+      <svg
+        width={ancho}
+        height={20}
+        viewBox={`0 0 ${ancho} 20`}
+        className="absolute inset-0 z-30 overflow-visible"
+      >
+        {/* El blanco de la barra baja con la curva hasta el centro de la línea de acento */}
+        <path d={r.arriba} fill="var(--color-blanco)" />
+        {/* El borde del encabezado es el blanco que se esfuma en 2 px sobre el vidrio: en la curva, lo mismo,
+            pegado por debajo de la línea (en las rectas ya está el del encabezado). Ocho trazos cada vez más
+            anchos y más suaves arman el mismo degradé parejo */}
+        <g
           fill="none"
-          stroke="currentColor"
+          stroke="var(--color-blanco)"
+          className={`transition-opacity duration-200 ${sombra ? 'opacity-100' : 'opacity-0'}`}
+        >
+          {DEGRADE_BORDE.map(([ancho, opacidad]) => (
+            <path key={ancho} d={r.soloCurva} strokeWidth={ancho} strokeOpacity={opacidad} />
+          ))}
+        </g>
+        <path
+          d={r.linea}
+          fill="none"
+          stroke="var(--color-acento)"
           strokeWidth={3}
           strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
+          strokeLinejoin="round"
         />
       </svg>
     </span>

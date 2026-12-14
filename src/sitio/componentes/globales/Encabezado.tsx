@@ -123,6 +123,7 @@ export function Encabezado({
       {pozo && (
         <PozoBarra
           sombra={vidrioAbajo}
+          ancho={pozo.ancho}
           className="hidden lg:block"
           style={{ left: pozo.izquierda, width: pozo.ancho }}
         />
