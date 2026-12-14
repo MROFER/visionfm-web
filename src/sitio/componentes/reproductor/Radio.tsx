@@ -46,6 +46,15 @@ type EstadoRadio = {
   entrevista: EstadoEntrevista | null
   /** Pone una entrevista, o la pausa y la retoma si ya era esa. */
   reproducirEntrevista: (pista: PistaEntrevista) => void
+  /** Corta la entrevista cargada y saca la barra de abajo. */
+  cerrarEntrevista: () => void
+  /**
+   * Los reproductores grandes de una entrevista (la destacada, el encabezado de su página) avisan cuándo
+   * están a la vista: mientras se ve el de la entrevista cargada, la barra de abajo se corre.
+   */
+  avisarGrande: (id: number, aVista: boolean) => void
+  /** Se ve en pantalla el reproductor grande de la entrevista cargada. */
+  grandeAVista: boolean
   /** Salta a ese segundo de la entrevista cargada. */
   buscar: (segundos: number) => void
   /** Velocidad de las entrevistas: 1, 1,25, 1,5 o 2. El vivo va siempre a 1. */
@@ -137,6 +146,8 @@ export function Radio({
   const [velocidad, setVelocidad] = useState(1)
   const velocidadElegida = useRef(1)
   const [reconectando, setReconectando] = useState(false)
+  // Cuántos reproductores grandes de cada entrevista están a la vista
+  const [grandes, setGrandes] = useState<Record<number, number>>({})
   // Si la persona quiere escuchar el vivo: un corte de red no es una pausa
   const quiereVivo = useRef(false)
   // El vivo sonaba cuando se puso una entrevista: al terminar la entrevista, vuelve
@@ -359,6 +370,25 @@ export function Radio({
     [pista, arrancar, olvidarReintentos],
   )
 
+  const cerrarEntrevista = useCallback(() => {
+    const a = audio.current
+    if (!a || pista?.tipo !== 'entrevista') return
+    volverAlVivo.current = false
+    subirAlSonar.current = false
+    a.pause()
+    a.removeAttribute('src')
+    a.load()
+    setPista(null)
+    setError(false)
+    setCargando(false)
+    setActual(0)
+    setDuracion(0)
+  }, [pista])
+
+  const avisarGrande = useCallback((id: number, aVista: boolean) => {
+    setGrandes((g) => ({ ...g, [id]: Math.max(0, (g[id] ?? 0) + (aVista ? 1 : -1)) }))
+  }, [])
+
   const buscar = useCallback((segundos: number) => {
     const a = audio.current
     if (!a || !Number.isFinite(a.duration)) return
@@ -471,6 +501,9 @@ export function Radio({
         alternar,
         entrevista,
         reproducirEntrevista,
+        cerrarEntrevista,
+        avisarGrande,
+        grandeAVista: pista?.tipo === 'entrevista' && (grandes[pista.id] ?? 0) > 0,
         buscar,
         velocidad,
         cambiarVelocidad,
