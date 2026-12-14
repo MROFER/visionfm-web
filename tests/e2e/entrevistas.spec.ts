@@ -126,6 +126,25 @@ test('cada entrevista tiene su página, con el reproductor y más entrevistas', 
   )
 })
 
+// Cada entrevista, en web: un cuadrado a la par de la tarjeta (14/12/2026)
+test('en web, cada entrevista lleva un cuadrado a la par de la tarjeta', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/radio/entrevistas')
+  await page.locator('ol li a').first().click()
+  await expect(page).toHaveURL(/\/radio\/entrevistas\/[a-z0-9-]+$/)
+  const aviso = page.locator('aside[data-ubicacion="radio-entrevista-titulo"]')
+  await expect(aviso).toBeVisible()
+  const cuadro = (await aviso.locator('[data-aviso] > :last-child').boundingBox())!
+  expect(`${Math.round(cuadro.width)}×${Math.round(cuadro.height)}`).toBe('300×250')
+  // A la par: el cuadrado queda dentro de la altura de la tarjeta y a su derecha
+  const tarjeta = (await page.getByRole('heading', { level: 1 }).locator('xpath=ancestor::article').boundingBox())!
+  expect(cuadro.x).toBeGreaterThan(tarjeta.x + tarjeta.width)
+  expect(cuadro.y).toBeLessThan(tarjeta.y + tarjeta.height)
+
+  await page.setViewportSize({ width: 390, height: 844 })
+  await expect(aviso).toBeHidden()
+})
+
 // Cada entrevista, en web: dos cuadrados entre el reproductor y «Más entrevistas» (6/11/2026)
 test('en web, cada entrevista lleva dos cuadrados arriba de «Más entrevistas»', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })

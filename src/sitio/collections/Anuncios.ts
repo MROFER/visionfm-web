@@ -68,14 +68,17 @@ export const Anuncios: CollectionConfig = {
         if (!valor && ubicaciones?.includes('noticias-nota-costado')) {
           return 'Para el costado de la nota hace falta la imagen de 300×250.'
         }
-        if (!valor && ubicaciones?.includes('radio-entrevista-costado')) {
+        if (
+          !valor &&
+          (ubicaciones?.includes('radio-entrevista-costado') || ubicaciones?.includes('radio-entrevista-titulo'))
+        ) {
           return 'Para el costado de la entrevista hace falta la imagen de 300×250.'
         }
         return medidasExactas(300, 250)(valor, argumentos)
       },
       admin: {
         description:
-          'Para el medio de la nota, donde si falta va la tira, para el formato cuadrado del final de la nota y para el costado de la nota y de la entrevista, donde es obligatoria.',
+          'Para el medio de la nota, donde si falta va la tira, para el formato cuadrado del final de la nota y para el costado de la nota y de la entrevista y al lado del título de la entrevista, donde es obligatoria.',
       },
     },
     { name: 'link', type: 'text' },

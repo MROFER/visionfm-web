@@ -42,9 +42,9 @@ export async function generateMetadata({ params }: Parametros): Promise<Metadata
   }
 }
 
-// La entrevista: el reproductor (en web, la consola; en el celular, la tarjeta con el play), la transcripción
+// La entrevista: la tarjeta con el título y el play (el reproductor es la barra de abajo), la transcripción
 // (lo que leen buscadores y asistentes de IA, que no escuchan audio), más entrevistas del mismo programa
-// y una publicidad arriba y otra al final.
+// y publicidad: arriba, a la par de la tarjeta en web, al costado y al final.
 export default async function Entrevista({ params }: Parametros) {
   const { slug } = await params
   const [e, ajustes] = await Promise.all([obtenerEntrevista(slug), obtenerAjustes()])
@@ -63,8 +63,6 @@ export default async function Entrevista({ params }: Parametros) {
       : { nombre: 'Más entrevistas', href: '/radio/entrevistas' }
   const transcripcion = parrafosDeTranscripcion(e.transcripcion)
 
-  // overflow-x-clip: en web, la consola y su sombra sobresalen del contenido por la derecha; así no abren
-  // un scroll de costado
   return (
     <main className="overflow-x-clip pb-10 md:pb-20">
       <Migas pasos={[{ nombre: 'Entrevistas', ruta: '/radio/entrevistas' }, { nombre: e.entrevistado }]} />
@@ -78,7 +76,14 @@ export default async function Entrevista({ params }: Parametros) {
             ← Todas las entrevistas
           </Link>
         </nav>
-        <EntrevistaDestacada entrevista={e} enPagina />
+        {/* La tarjeta de la entrevista y, en web, un cuadrado de publicidad a la par, en la columna de la
+            derecha (14/12/2026) */}
+        <div className="mb-6 md:mb-10 lg:mb-12 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-16">
+          <EntrevistaDestacada entrevista={e} enPagina />
+          <div className="hidden lg:flex lg:justify-center">
+            <Publicidad ubicacion="radio-entrevista-titulo" aviso={ajustes.avisoPropio} costado={1} />
+          </div>
+        </div>
 
         <div className={`flex flex-col gap-10 ${transcripcion.length ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16' : ''}`}>
           {transcripcion.length > 0 && (

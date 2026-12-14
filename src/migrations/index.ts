@@ -37,6 +37,7 @@ import * as migration_20261204_014625_historial_avisos from './20261204_014625_h
 import * as migration_20261204_170436_precio_en_tipo from './20261204_170436_precio_en_tipo';
 import * as migration_20261211_042457_entrevista_publicada_en from './20261211_042457_entrevista_publicada_en';
 import * as migration_20261213_061500_programa_logo from './20261213_061500_programa_logo';
+import * as migration_20261214_053006_publicidad_titulo_entrevista from './20261214_053006_publicidad_titulo_entrevista';
 
 export const migrations = [
   {
@@ -222,16 +223,21 @@ export const migrations = [
   {
     up: migration_20261204_170436_precio_en_tipo.up,
     down: migration_20261204_170436_precio_en_tipo.down,
-    name: '20261204_170436_precio_en_tipo'
+    name: '20261204_170436_precio_en_tipo',
   },
   {
     up: migration_20261211_042457_entrevista_publicada_en.up,
     down: migration_20261211_042457_entrevista_publicada_en.down,
-    name: '20261211_042457_entrevista_publicada_en'
+    name: '20261211_042457_entrevista_publicada_en',
   },
   {
     up: migration_20261213_061500_programa_logo.up,
     down: migration_20261213_061500_programa_logo.down,
-    name: '20261213_061500_programa_logo'
+    name: '20261213_061500_programa_logo',
+  },
+  {
+    up: migration_20261214_053006_publicidad_titulo_entrevista.up,
+    down: migration_20261214_053006_publicidad_titulo_entrevista.down,
+    name: '20261214_053006_publicidad_titulo_entrevista',
   },
 ];
