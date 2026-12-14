@@ -72,7 +72,7 @@ export function Pozo({
  * (donde empieza la línea de vidrio): recta a la altura de siempre, la curva de 72 px en el medio y recta otra
  * vez. Es el centro de la línea, de 3 px.
  */
-function recorrido(ancho: number) {
+function recorrido(ancho: number, banda?: { desde: number; hasta: number }) {
   const c = Math.min(72, ancho)
   const k = c / 72
   const a = (ancho - c) / 2
@@ -83,16 +83,31 @@ function recorrido(ancho: number) {
     // Lo de arriba de la línea, para el blanco que baja con la curva y para recortar el vidrio
     arriba: `M${a} ${y}${curva}H${a}Z`,
     soloCurva: `M${a} ${y}${curva}`,
+    // El tramo del borde que dibuja el pozo: la curva y un poco de recta a cada lado, hasta el hueco del
+    // borde del encabezado
+    banda: banda ? `M${banda.desde} ${y}H${a}${curva}H${banda.hasta}` : `M${a} ${y}${curva}`,
   }
 }
 
 /**
- * Ancho y opacidad de cada trazo del degradé del borde: el blanco baja de lleno a nada en 2 px, de a cuarto
+ * El hueco que el encabezado le deja al pozo en su borde de abajo, en px desde la izquierda de la caja del
+ * encabezado: la curva y 4 px de recta a cada lado, en píxeles enteros. Ahí el borde lo dibuja solo el pozo,
+ * hundido con la curva; afuera, solo el encabezado. Así es un solo borde y no se pisan.
+ */
+export function huecoDelPozo(izquierda: number, ancho: number) {
+  const curva = Math.min(72, ancho)
+  const a = izquierda + (ancho - curva) / 2
+  return { desde: Math.floor(a - 4), hasta: Math.ceil(a + curva + 4) }
+}
+
+/**
+ * Ancho y opacidad de cada trazo del degradé del borde: el blanco baja de lleno a nada en 2 px, de a octavo
  * de píxel, del más ancho (y suave) al más angosto, que tapan juntos lo que corresponde a cada altura.
  */
-const DEGRADE_BORDE = Array.from({ length: 8 }, (_, i) => {
-  const j = 8 - i
-  return [3 + j / 2, j === 8 ? 0.0625 : 1 / (j + 0.5)] as const
+const PASOS_BORDE = 16
+const DEGRADE_BORDE = Array.from({ length: PASOS_BORDE }, (_, i) => {
+  const j = PASOS_BORDE - i
+  return [3 + (4 * j) / PASOS_BORDE, j === PASOS_BORDE ? 0.5 / PASOS_BORDE : 1 / (j + 0.5)] as const
 })
 
 /**
@@ -110,24 +125,27 @@ const DEGRADE_BORDE = Array.from({ length: 8 }, (_, i) => {
  */
 export function PozoBarra({
   sombra,
+  izquierda,
   ancho,
   className = '',
   style,
 }: {
   /** Al bajar, el encabezado lleva el vidrio y la sombra en el borde: la curva también. */
   sombra: boolean
-  /** Ancho del enlace elegido, en px. */
+  /** Posición y ancho del enlace elegido, en px desde la izquierda de la caja del encabezado. */
+  izquierda: number
   ancho: number
   className?: string
   style?: React.CSSProperties
 }) {
-  const r = recorrido(ancho)
+  const hueco = huecoDelPozo(izquierda, ancho)
+  const r = recorrido(ancho, { desde: hueco.desde - izquierda, hasta: hueco.hasta - izquierda })
   const arribaCapa = 7
   const alto = 20 + arribaCapa
   // Máscara del vidrio: una franja de 7 px sobre la línea (3 de la línea y 2 a cada lado), solo la mitad de
   // abajo. Por alfa, para que ande en todos los navegadores
   const mascara = `url("data:image/svg+xml,${encodeURIComponent(
-    `<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}" viewBox="0 ${-arribaCapa} ${ancho} ${alto}"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-10" y="-40" width="${ancho + 20}" height="80"><path d="${r.soloCurva}" fill="none" stroke="#fff" stroke-width="7"/><path d="M-10 -1.5H${ancho + 10}V-40H-10Z" fill="#000"/><path d="${r.arriba}" fill="#000"/></mask></defs><rect x="0" y="${-arribaCapa}" width="${ancho}" height="${alto}" fill="#fff" mask="url(#m)"/></svg>`,
+    `<svg xmlns="http://www.w3.org/2000/svg" width="${ancho}" height="${alto}" viewBox="0 ${-arribaCapa} ${ancho} ${alto}"><defs><mask id="m" maskUnits="userSpaceOnUse" x="-10" y="-40" width="${ancho + 20}" height="80"><path d="${r.banda}" fill="none" stroke="#fff" stroke-width="7"/><path d="M-10 -1.5H${ancho + 10}V-40H-10Z" fill="#000"/><path d="${r.arriba}" fill="#000"/></mask></defs><rect x="0" y="${-arribaCapa}" width="${ancho}" height="${alto}" fill="#fff" mask="url(#m)"/></svg>`,
   )}")`
   return (
     <span
@@ -166,7 +184,7 @@ export function PozoBarra({
         {/* El blanco de la barra baja con la curva hasta el centro de la línea de acento */}
         <path d={r.arriba} fill="var(--color-blanco)" />
         {/* El borde del encabezado es el blanco que se esfuma en 2 px sobre el vidrio: en la curva, lo mismo,
-            pegado por debajo de la línea (en las rectas ya está el del encabezado). Ocho trazos cada vez más
+            pegado por debajo de la línea, en el hueco que le deja el encabezado. Dieciséis trazos cada vez más
             anchos y más suaves arman el mismo degradé parejo */}
         <g
           fill="none"
@@ -174,7 +192,7 @@ export function PozoBarra({
           className={`transition-opacity duration-200 ${sombra ? 'opacity-100' : 'opacity-0'}`}
         >
           {DEGRADE_BORDE.map(([ancho, opacidad]) => (
-            <path key={ancho} d={r.soloCurva} strokeWidth={ancho} strokeOpacity={opacidad} />
+            <path key={ancho} d={r.banda} strokeWidth={ancho} strokeOpacity={opacidad} />
           ))}
         </g>
         <path

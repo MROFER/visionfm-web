@@ -2,14 +2,14 @@
 
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { DIRECTOS_CELULAR, enlaceWebActual, MENU_WEB, telefonoParaLink } from '../../navegacion'
 import type { Clima } from '../../datos/clima'
 import { BotonEnVivo } from '../reproductor/BotonEnVivo'
 import { CabeceraCelular } from '../reproductor/CabeceraCelular'
 import { LogoApilado } from '../ui/Logo'
-import { PozoBarra } from '../ui/Pozo'
+import { huecoDelPozo, PozoBarra } from '../ui/Pozo'
 import { Cinta, type NotaCinta } from './Cinta'
 
 // Cada línea de la hamburguesa del celular
@@ -78,7 +78,8 @@ export function Encabezado({
     const medirPozo = () => {
       const a = elegido.getBoundingClientRect()
       const c = caja.getBoundingClientRect()
-      setPozo(a.width ? { izquierda: a.left - c.left, ancho: a.width } : null)
+      // En píxeles enteros: el borde del pozo y el hueco del encabezado tienen que caer justo en el mismo lugar
+      setPozo(a.width ? { izquierda: Math.round(a.left - c.left), ancho: Math.round(a.width) } : null)
     }
     medirPozo()
     const ro = new ResizeObserver(medirPozo)
@@ -123,6 +124,7 @@ export function Encabezado({
       {pozo && (
         <PozoBarra
           sombra={vidrioAbajo}
+          izquierda={pozo.izquierda}
           ancho={pozo.ancho}
           className="hidden lg:block"
           style={{ left: pozo.izquierda, width: pozo.ancho }}
@@ -139,6 +141,7 @@ export function Encabezado({
               ? 'max-md:shadow-[0_6px_18px_rgb(1_16_35/0.09)]'
               : ''
         } ${vidrioAbajo ? 'md:[mask-image:linear-gradient(to_bottom,#000_calc(100%-2px),transparent)]' : ''}`}
+        style={vidrioAbajo && pozo ? mascaraConPozo(pozo) : undefined}
       >
         {/* Web */}
         <div className="contenedor hidden items-center justify-between gap-4 py-2 lg:flex">
@@ -231,4 +234,28 @@ export function Encabezado({
       </header>
     </>
   )
+}
+
+/**
+ * Con el pozo, el borde que se esfuma en los 2 px de abajo del encabezado tiene un hueco justo sobre la curva:
+ * ahí el borde lo dibuja el pozo, que lo lleva hundido con la curva. Si quedaban los dos, se pisaban en las
+ * puntas de la curva y se veía un corte (14/12/2026): es un solo borde, que se deforma con la curva.
+ */
+function mascaraConPozo({ izquierda, ancho }: { izquierda: number; ancho: number }): CSSProperties {
+  const { desde, hasta } = huecoDelPozo(izquierda, ancho)
+  const curva = hasta - desde
+  const capas =
+    'linear-gradient(to bottom,#000 calc(100% - 2px),transparent), linear-gradient(#000,#000)'
+  return {
+    maskImage: capas,
+    WebkitMaskImage: capas,
+    maskSize: `100% 100%, ${curva}px 2px`,
+    WebkitMaskSize: `100% 100%, ${curva}px 2px`,
+    maskPosition: `0 0, ${desde}px 100%`,
+    WebkitMaskPosition: `0 0, ${desde}px 100%`,
+    maskRepeat: 'no-repeat',
+    WebkitMaskRepeat: 'no-repeat',
+    maskComposite: 'subtract',
+    WebkitMaskComposite: 'source-out',
+  }
 }
