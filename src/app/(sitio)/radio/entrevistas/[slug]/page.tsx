@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
-import { BotonEntrevista } from '@/sitio/componentes/radio/BotonEntrevista'
+import { EntrevistaEnFila } from '@/sitio/componentes/radio/EntrevistaEnFila'
 import { EntrevistaDestacada } from '@/sitio/componentes/radio/ListaEntrevistas'
 import { Transcripcion } from '@/sitio/componentes/radio/Transcripcion'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
@@ -11,8 +11,6 @@ import { IconoFlecha } from '@/sitio/componentes/ui/iconos'
 import { Migas } from '@/sitio/componentes/ui/Migas'
 import { listarEntrevistas, obtenerAjustes, obtenerEntrevista } from '@/sitio/datos'
 import { imagenParaCompartir, OPEN_GRAPH, urlDelSitio } from '@/sitio/lib/compartir'
-import { fechaCorta } from '@/sitio/lib/fecha'
-import { reloj } from '@/sitio/lib/formato'
 import { parrafosDeTranscripcion } from '@/sitio/lib/texto'
 import { entrevista as nodoEntrevista } from '@/sitio/seo/estructurados'
 
@@ -121,24 +119,10 @@ export default async function Entrevista({ params }: Parametros) {
                 >
                   {deDonde.nombre}
                 </h2>
-                <ul className="m-0 list-none p-0">
+                <ul className="m-0 flex list-none flex-col gap-2 p-0 pt-[18px]">
                   {otras.map((o) => (
-                    <li key={o.id} className="flex items-center gap-3 border-b border-linea py-3.5">
-                      <BotonEntrevista
-                        entrevista={o}
-                        className="flex size-10 shrink-0 items-center justify-center rounded-full border-2 border-tinta bg-blanco hover:bg-tinta hover:text-blanco"
-                      />
-                      <span className="flex min-w-0 flex-col gap-1">
-                        <Link
-                          href={`/radio/entrevistas/${o.slug}`}
-                          className="font-titulos text-[17px] leading-[1.2] font-bold no-underline hover:text-acento-hover"
-                        >
-                          {o.entrevistado}: {o.tema}
-                        </Link>
-                        <span className="text-xs text-meta">
-                          {[fechaCorta(o.fecha), o.duracion ? reloj(o.duracion) : null].filter(Boolean).join(' · ')}
-                        </span>
-                      </span>
+                    <li key={o.id}>
+                      <EntrevistaEnFila entrevista={o} compacta />
                     </li>
                   ))}
                 </ul>
