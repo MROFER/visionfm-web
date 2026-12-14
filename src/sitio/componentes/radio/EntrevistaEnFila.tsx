@@ -9,10 +9,12 @@ import { BotonEntrevista } from './BotonEntrevista'
 import { MarcaSonando } from './MarcaSonando'
 
 /** Columnas, relleno y espacio de la tarjeta: los comparten el enlace y la capa del play, que van encimados. */
-const rejilla = (conHora: boolean) =>
-  `grid grid-cols-[27%_1fr] items-center gap-3 border p-2 md:gap-4 md:pr-5 ${
-    conHora ? 'md:grid-cols-[92px_1fr_120px_48px]' : 'md:grid-cols-[92px_1fr_120px]'
-  }`
+const rejilla = (conHora: boolean, compacta: boolean) =>
+  compacta
+    ? 'grid grid-cols-[92px_1fr] items-center gap-3 border p-2'
+    : `grid grid-cols-[27%_1fr] items-center gap-3 border p-2 md:gap-4 md:pr-5 ${
+        conHora ? 'md:grid-cols-[92px_1fr_120px_48px]' : 'md:grid-cols-[92px_1fr_120px]'
+      }`
 
 /**
  * Una entrevista en fila: la foto del programa con el play a la izquierda y el nombre, el programa, la fecha y la duración a
@@ -23,31 +25,40 @@ const rejilla = (conHora: boolean) =>
  * Toda la tarjeta es un solo enlace, como las noticias: al tocarla se marca entera y, en el iPhone, al dejar
  * el dedo apretado se levanta entera (11/12/2026). El play no puede ir adentro de un enlace, así que va en
  * una capa encima, en el mismo lugar de la foto.
+ *
+ * `compacta` la deja como en el celular en cualquier pantalla: para columnas angostas, como «Más de…» al
+ * costado de cada entrevista en web (14/12/2026).
  */
 export function EntrevistaEnFila({
   entrevista: e,
   conHora = false,
+  compacta = false,
 }: {
   entrevista: TarjetaEntrevista
   /** En el archivo de Entrevistas, en tablet y web, la hora va en otra columna después de la fecha. */
   conHora?: boolean
+  compacta?: boolean
 }) {
+  // En tablet y web, si no es compacta
+  const md = (clases: string) => (compacta ? '' : clases)
   return (
     <div className="grid">
       <Link
         href={`/radio/entrevistas/${e.slug}`}
-        className={`${rejilla(conHora)} group col-start-1 row-start-1 rounded-[6px] border-linea no-underline transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:border-tinta/30 hover:bg-suave active:bg-suave`}
+        className={`${rejilla(conHora, compacta)} group col-start-1 row-start-1 rounded-[6px] border-linea no-underline transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:border-tinta/30 hover:bg-suave active:bg-suave`}
       >
         <span className="block aspect-[4/3] overflow-hidden rounded-[4px]">
           <Foto imagen={fotoEnPantalla(e)} sizes="120px" className="h-full w-full" />
         </span>
         <span className="flex min-w-0 flex-col gap-[5px]">
-          <span className="font-titulos text-sm leading-[1.25] font-bold text-pretty group-hover:text-acento-hover group-active:text-acento md:text-[20px] md:leading-[1.2] md:font-semibold lg:text-[22px]">
+          <span
+            className={`font-titulos text-sm leading-[1.25] font-bold text-pretty group-hover:text-acento-hover group-active:text-acento ${md('md:text-[20px] md:leading-[1.2] md:font-semibold lg:text-[22px]')}`}
+          >
             {e.entrevistado}: {e.tema}
           </span>
           {/* Abajo del título, el programa y la duración. En el celular sigue la fecha en la misma línea; en tablet
               y web la fecha va en una columna a la derecha (opción B del boceto del 11/12/2026) */}
-          <span className="flex flex-wrap items-center gap-x-[3px] text-[11px] text-meta md:gap-x-1 md:text-[13px]">
+          <span className={`flex flex-wrap items-center gap-x-[3px] text-[11px] text-meta ${md('md:gap-x-1 md:text-[13px]')}`}>
             <span>{e.programa ? `En ${e.programa.nombre}` : 'Visión FM 96.5'}</span>
             {e.duracion ? (
               <>
@@ -58,20 +69,22 @@ export function EntrevistaEnFila({
                 </span>
               </>
             ) : null}
-            <span aria-hidden className="md:hidden">
+            <span aria-hidden className={md('md:hidden')}>
               ·
             </span>
-            <span className="md:hidden">{fechaCortaConAnio(e.fecha)}</span>
+            <span className={md('md:hidden')}>{fechaCortaConAnio(e.fecha)}</span>
           </span>
         </span>
-        <span className={`hidden text-sm whitespace-nowrap text-meta md:block ${conHora ? '' : 'text-right'}`}>
-          {fechaDia(e.fecha)}
-        </span>
+        {!compacta && (
+          <span className={`hidden text-sm whitespace-nowrap text-meta md:block ${conHora ? '' : 'text-right'}`}>
+            {fechaDia(e.fecha)}
+          </span>
+        )}
         {conHora && (
           <span className="hidden text-right text-sm text-meta tabular-nums md:block">{e.publicadaEn ? horaDelDia(e.publicadaEn) : ''}</span>
         )}
       </Link>
-      <div className={`${rejilla(conHora)} pointer-events-none col-start-1 row-start-1 border-transparent`}>
+      <div className={`${rejilla(conHora, compacta)} pointer-events-none col-start-1 row-start-1 border-transparent`}>
         <div className="relative aspect-[4/3]">
           <BotonEntrevista
             entrevista={e}
