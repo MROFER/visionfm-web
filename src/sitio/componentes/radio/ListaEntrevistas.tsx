@@ -6,6 +6,7 @@ import { reloj } from '../../lib/formato'
 import { Foto } from '../ui/Foto'
 import { AvanceEntrevista, BotonEntrevista } from './BotonEntrevista'
 import { EntrevistaConConsola } from './consola/EntrevistaConConsola'
+import { ZonaReproductorGrande } from './ZonaReproductorGrande'
 
 const enlace = (e: TarjetaEntrevista) => `/radio/entrevistas/${e.slug}`
 
@@ -23,8 +24,10 @@ export function EntrevistaDestacada({
 }) {
   return (
     <div id={enPagina ? undefined : e.slug} className="mb-6 scroll-mt-4 md:mb-10 lg:mb-12">
-      <BloqueOscuro entrevista={e} enPagina={enPagina} />
-      <EntrevistaConConsola entrevista={e} enPagina={enPagina} className="hidden lg:block" />
+      <ZonaReproductorGrande id={e.id}>
+        <BloqueOscuro entrevista={e} enPagina={enPagina} />
+        <EntrevistaConConsola entrevista={e} enPagina={enPagina} className="hidden lg:block" />
+      </ZonaReproductorGrande>
     </div>
   )
 }
