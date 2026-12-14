@@ -1,71 +1,8 @@
 /**
- * La marca de "estás acá" en todo el sitio (13/12/2026): la línea de acento baja en una curva honda en el
- * medio y vuelve a subir, como un pozo de gravedad (la "neon wave" de la referencia, al revés), y tira la
- * palabra para abajo. La misma forma en la navegación principal y en todas las pestañas.
- *
- * Va adentro del enlace o botón elegido, que tiene que ser `relative`. La palabra va en un span con
- * `PALABRA_EN_POZO`.
+ * La marca de "estás acá" de la navegación principal (13/12/2026): la línea de acento baja en una curva honda
+ * en el medio y vuelve a subir, como un pozo de gravedad. Hasta el 14/12/2026 iba también en las pestañas;
+ * ahora esas llevan el recuadro blanco (Recuadro.tsx).
  */
-
-/** La palabra elegida baja un poco, como si el pozo la tirara. */
-export const PALABRA_EN_POZO = 'translate-y-1.5'
-
-/**
- * Para la fila de pestañas, en lugar de `border-b border-linea`: la línea gris va 18 px más arriba del
- * borde, y ese lugar queda para la curva, que si no la cinta del celular (con scroll de costado) cortaría.
- * La cinta se mueve solo de costado: sin `overflow-y-hidden`, la curva la dejaba correr también para arriba
- * y para abajo.
- */
-export const FILA_CON_POZO =
-  '-mb-[18px] overflow-y-hidden bg-[linear-gradient(var(--color-linea),var(--color-linea))] bg-[length:100%_1px] bg-[position:0_calc(100%-18px)] bg-no-repeat pb-[18px]'
-
-/**
- * Los tramos rectos de la línea de acento, a los costados de la curva. Entran 2 px por debajo de la curva:
- * así, con anchos de medio píxel, no queda un corte blanco donde se juntan.
- */
-function Rectas() {
-  const recta = 'absolute top-0 h-[3px] w-[calc(50%-min(36px,50%)+2px)] -translate-y-full bg-acento'
-  return (
-    <>
-      <span className={`${recta} left-0 rounded-l-full`} />
-      <span className={`${recta} right-0 rounded-r-full`} />
-    </>
-  )
-}
-
-export function Pozo({
-  tapa = true,
-  className = 'top-full',
-}: {
-  tapa?: boolean
-  className?: string
-}) {
-  return (
-    <span aria-hidden className={`pointer-events-none absolute inset-x-0 text-acento ${className}`}>
-      {/* Bajo la curva se tapa la línea gris de la fila, que si no la cruzaría por arriba. Va primero, para
-          que no pise nunca la línea de acento */}
-      {tapa && (
-        <span className="absolute top-0 left-1/2 h-[3px] w-[min(72px,100%)] -translate-x-1/2 -translate-y-full bg-blanco" />
-      )}
-      <Rectas />
-      {/* En una palabra corta (Dom, Todos) la curva se angosta al ancho de la palabra */}
-      <svg
-        viewBox="0 0 72 20"
-        preserveAspectRatio="none"
-        className="absolute -top-[3px] left-1/2 h-5 w-[min(72px,100%)] -translate-x-1/2 overflow-visible"
-      >
-        <path
-          d="M0 1.5C17 1.5 20 17 36 17S55 1.5 72 1.5"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth={3}
-          strokeLinecap="round"
-          vectorEffect="non-scaling-stroke"
-        />
-      </svg>
-    </span>
-  )
-}
 
 /**
  * El recorrido de la línea de acento de la barra, en px, con el origen 2 px arriba del borde del encabezado

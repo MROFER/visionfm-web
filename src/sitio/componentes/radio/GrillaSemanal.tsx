@@ -12,7 +12,7 @@ import {
   type Dia,
 } from '../../lib/grilla'
 import { useRadio } from '../reproductor/Radio'
-import { FILA_CON_POZO, PALABRA_EN_POZO, Pozo } from '../ui/Pozo'
+import { FILA_PESTANAS, Recuadro } from '../ui/Recuadro'
 
 const NOMBRES: Record<Dia, [string, string]> = {
   lun: ['Lunes', 'Lun'],
@@ -50,7 +50,7 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
       <div
         role="tablist"
         aria-label="Días"
-        className={`mb-2 flex gap-[18px] overflow-x-auto md:flex-wrap md:gap-x-7 md:overflow-visible ${FILA_CON_POZO}`}
+        className={`mb-2 flex overflow-x-auto md:flex-wrap md:gap-x-1 md:overflow-visible ${FILA_PESTANAS}`}
       >
         {DIAS.map((d) => (
           <button
@@ -61,15 +61,15 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
             aria-selected={d === dia}
             aria-controls="grilla-del-dia"
             onClick={() => setElegido(d)}
-            className={`relative flex min-h-11 shrink-0 cursor-pointer items-center text-[13px] tracking-[0.08em] uppercase hover:text-acento md:min-h-12 md:text-sm ${
+            className={`relative isolate flex min-h-11 shrink-0 cursor-pointer items-center px-3 text-[13px] tracking-[0.08em] uppercase hover:text-acento md:min-h-12 md:text-sm ${
               d === dia ? 'font-extrabold' : 'font-semibold'
             }`}
           >
-            <span className={d === dia ? PALABRA_EN_POZO : undefined}>
+            <span>
               <span className="md:hidden">{NOMBRES[d][1]}</span>
               <span className="hidden md:inline">{NOMBRES[d][0]}</span>
             </span>
-            {d === dia && <Pozo />}
+            {d === dia && <Recuadro />}
           </button>
         ))}
       </div>

@@ -83,7 +83,7 @@ Son HTML con una pequeña capa de plantilla:
 | `marino` | `#011023` | Azul institucional (27/11/2026, oscurecido el mismo día), **solo** en el encabezado y el hero del Inicio: logo, línea de 3 px del header (solo en web: en el celular no va), título, frase, panel y botón de contorno del hero |
 | `marino-barra` | `#000F23` | Fondo de la barra superior (web) |
 | `marino-menu` | `#091223` | Texto del menú principal (web y celular) |
-| `accent` | `#C03A0B` | Botón "Escuchar en vivo", kickers/etiquetas de sección, subrayado de pestaña activa, botones principales |
+| `accent` | `#C03A0B` | Botón "Escuchar en vivo", kickers/etiquetas de sección, botones principales |
 | `live` | `#FF7A45` / `#FF9A6E` | Indicador "Al aire" (cuadradito) y texto "Al aire" sobre fondo oscuro |
 | `rule` | `#D9D7D2` | Líneas divisorias finas |
 | `soft` | `#F3F2EF` | Fondos suaves (banda de Cinevisión en Inicio, campos de formulario, chips) |
@@ -103,7 +103,7 @@ Son HTML con una pequeña capa de plantilla:
 - **Esquinas rectas** en todo (botones, tarjetas, campos). Excepciones redondas: el botón play del header mobile, los botones play del reproductor, los íconos de redes del footer y las flechas del carrusel.
 - Contenedor web: `max-width: 1240px`, padding lateral 24 px. Mobile: padding lateral 16 px.
 - Títulos de sección: texto grande + **línea inferior de 3 px `ink`**.
-- Pestañas/filtros: texto en mayúsculas; activa = peso 800 + subrayado de 3 px en `accent`.
+- Pestañas/filtros: texto en mayúsculas; activa = peso 800, en negro, sobre un **recuadro blanco** rectangular con esquinas de 8 px, borde gris perla (`linea`) y sombra suave. La fila no lleva línea gris abajo (14/12/2026; reemplaza al subrayado y al pozo, que queda solo en la navegación principal).
 - Campos de formulario: fondo `soft`, sin borde, solo `border-bottom: 2px ink`, alto mínimo 48 px.
 - Áreas táctiles mínimas de 44–48 px.
 
