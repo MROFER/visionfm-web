@@ -122,7 +122,7 @@ URLs sugeridas:
 /noticias/{slug}          Nota
 /cinevision               Cinevisión (#cartelera, #estrenos, #entradas)
 /cinevision/{slug}        Película
-/institucional            Institucional (seis tarjetas: /nosotros, /equipo, /sumarse, /musica, /publicidad, /contacto)
+/institucional            Institucional (seis tarjetas blancas con ícono arriba a la derecha y "Entrar": /nosotros, /equipo, /sumarse, /musica, /publicidad, /contacto)
 /sumarse                  Quiero sumarme
 /musica                   Enviá tu música (en el sitio, /institucional/musica)
 /tarifas                  Pedir tarifas (publicidad)

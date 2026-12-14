@@ -35,16 +35,15 @@ test('Institucional muestra seis tarjetas y cada una lleva a su página', async 
   }
 })
 
-test('con el mouse encima, la tarjeta se oscurece y sube', async ({ page }) => {
+// Desde el 14/12/2026 la tarjeta es blanca y no se oscurece: sube y la sombra crece
+test('con el mouse encima, la tarjeta sube y la sombra crece', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/institucional')
   const tarjeta = page.locator('main').getByRole('link', { name: /^Equipo/ })
-  const fondo = await tarjeta.evaluate((a) => getComputedStyle(a).backgroundColor)
+  const sombra = await tarjeta.evaluate((a) => getComputedStyle(a).boxShadow)
   await tarjeta.hover()
-  await expect(tarjeta).not.toHaveCSS('background-color', fondo)
-  await expect
-    .poll(() => tarjeta.evaluate((a) => getComputedStyle(a).translate))
-    .not.toBe('none')
+  await expect.poll(() => tarjeta.evaluate((a) => getComputedStyle(a).boxShadow)).not.toBe(sombra)
+  await expect.poll(() => tarjeta.evaluate((a) => getComputedStyle(a).translate)).not.toBe('none')
 })
 
 test('en el celular las tarjetas van una debajo de la otra', async ({ page }) => {
@@ -63,19 +62,28 @@ test('Quiénes somos lleva la historia, con los años en 32 px en web', async ({
   const historia = page.locator('section[aria-labelledby="titulo-historia"]')
   const anio = historia.locator('ol li > span:not([aria-hidden])').first()
   await expect(anio).toHaveCSS('font-size', '32px')
-  await page.getByRole('link', { name: 'Institucional', exact: true }).filter({ visible: true }).last().click()
+  await page
+    .getByRole('link', { name: 'Institucional', exact: true })
+    .filter({ visible: true })
+    .last()
+    .click()
   await expect(page).toHaveURL(/\/institucional$/)
 })
 
 test('Programación lleva a la página del equipo', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/radio/programacion')
-  await expect(page.getByRole('link', { name: 'Todo el equipo' })).toHaveAttribute('href', '/institucional/equipo')
+  await expect(page.getByRole('link', { name: 'Todo el equipo' })).toHaveAttribute(
+    'href',
+    '/institucional/equipo',
+  )
 })
 
 test('el formulario de música pide el link para escucharla y la autorización', async ({ page }) => {
   await page.goto('/institucional/musica')
   await page.getByRole('button', { name: 'Enviar mi música' }).click()
   await expect(page.getByText('Pegá un link para escuchar tu música.')).toBeVisible()
-  await expect(page.getByText('Para enviar, confirmá que podés compartir este material.')).toBeVisible()
+  await expect(
+    page.getByText('Para enviar, confirmá que podés compartir este material.'),
+  ).toBeVisible()
 })
