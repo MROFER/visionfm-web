@@ -34,7 +34,7 @@ export function EntrevistaDestacada({
   return (
     <div
       id={enPagina ? undefined : e.slug}
-      className="scroll-mt-4 lg:relative lg:isolate lg:overflow-hidden lg:rounded-2xl lg:p-7 lg:shadow-[0_30px_60px_-40px_rgba(70,45,25,0.35)]"
+      className="scroll-mt-4 lg:relative lg:isolate lg:overflow-hidden lg:rounded-[16px] lg:p-7 lg:shadow-[0_30px_60px_-40px_rgba(70,45,25,0.35)]"
     >
       {/* Web: la foto del programa desenfocada, detrás del vidrio */}
       <div
@@ -42,7 +42,7 @@ export function EntrevistaDestacada({
         className="absolute -inset-8 -z-10 hidden bg-cover bg-[50%_30%] blur-[7px] saturate-[1.2] contrast-[1.05] lg:block"
         style={{ backgroundImage: `url(${fondo})` }}
       />
-      <article className="flex flex-col gap-4 rounded-[6px] border border-linea bg-blanco px-3.5 pt-4 pb-3.5 [--e:1px] md:gap-5 md:p-6 lg:gap-6 lg:rounded-xl lg:border-blanco/70 lg:bg-[rgba(252,250,247,0.74)] lg:p-8 lg:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_22px_44px_-24px_rgba(60,38,20,0.3)] lg:backdrop-blur-[18px] lg:backdrop-saturate-[1.25]">
+      <article className="flex flex-col gap-4 rounded-[6px] border border-linea bg-blanco px-3.5 pt-4 pb-3.5 [--e:1px] md:gap-5 md:p-6 lg:gap-6 lg:rounded-[12px] lg:border-blanco/70 lg:bg-[rgba(252,250,247,0.74)] lg:p-8 lg:shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_22px_44px_-24px_rgba(60,38,20,0.3)] lg:backdrop-blur-[18px] lg:backdrop-saturate-[1.25]">
         <Titulo className="m-0 font-[family-name:var(--fuente-entrevista-titulo)] text-[26px] leading-[1.12] font-bold tracking-[-0.012em] text-pretty md:text-[36px] md:leading-[1.1] lg:text-[40px] lg:leading-[1.15]">
           {enPagina ? (
             titulo

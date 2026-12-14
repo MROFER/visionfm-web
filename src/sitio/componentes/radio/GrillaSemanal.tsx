@@ -11,8 +11,15 @@ import {
   proximaSemana,
   type Dia,
 } from '../../lib/grilla'
+import { IndicadorAlAire } from '../reproductor/IndicadorAlAire'
 import { useRadio } from '../reproductor/Radio'
 import { FILA_PESTANAS, Recuadro } from '../ui/Recuadro'
+
+/** La foto del programa al aire, de fondo: con 640 px alcanza, va desenfocada. */
+const fondoDe = (foto: ProgramaCompleto['foto']) =>
+  foto
+    ? (foto.tamanos.find((t) => t.ancho >= 640)?.url ?? foto.url)
+    : '/radio/fondo-entrevista.webp'
 
 const NOMBRES: Record<Dia, [string, string]> = {
   lun: ['Lunes', 'Lun'],
@@ -31,7 +38,8 @@ const finEnMinutos = (inicio: string, fin: string) =>
 /**
  * Pestañas por día y la grilla de ese día. Arranca en el día de hoy en Montevideo; cada pestaña es la
  * próxima fecha de ese día, con sus cambios de grilla. Hoy, lo que ya terminó queda plegado arriba y la
- * lista empieza por lo que suena, remarcado en oscuro, o por lo que viene.
+ * lista empieza por lo que suena o por lo que viene. Lo que suena va en una tarjeta de vidrio sobre la foto del
+ * programa desenfocada, como el encabezado de cada entrevista, con el ecualizador de "Al aire" (14/12/2026).
  */
 export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) {
   const { ahora, alAire, excepciones } = useRadio()
@@ -93,27 +101,16 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
                 alAire.programa.id === e.programa.id &&
                 alAire.fecha === e.fecha &&
                 alAire.inicio === e.inicio
-              return (
-                <li
-                  key={`${e.programa.id}-${e.inicio}`}
-                  aria-current={suena ? 'true' : undefined}
-                  className={`flex gap-3.5 py-4 md:grid md:grid-cols-[150px_minmax(0,1fr)_260px] md:items-start md:gap-6 md:py-[22px] ${
-                    suena
-                      ? 'my-2 -mx-4 border-l-4 border-acento bg-tinta px-4 text-blanco md:-mx-6 md:px-6'
-                      : 'border-b border-linea'
-                  }`}
-                >
+              const contenido = (
+                <>
                   <span className="flex w-24 shrink-0 flex-col gap-1 md:w-auto md:gap-1.5">
                     <span className="text-sm font-extrabold tabular-nums md:text-[17px]">
                       {e.inicio}–{e.fin}
                     </span>
                     {suena && (
-                      <span className="flex items-center gap-1.5 text-[10px] font-extrabold tracking-[0.1em] text-vivo-claro uppercase md:text-[11px]">
-                        <span
-                          aria-hidden
-                          className="size-1.5 bg-vivo motion-safe:animate-pulse md:size-2"
-                        />
-                        Al aire<span className="hidden md:inline"> ahora</span>
+                      <span className="flex items-center gap-2 text-[10px] font-extrabold tracking-[0.1em] uppercase md:text-[11px]">
+                        <IndicadorAlAire siempre className="h-3 w-3" />
+                        Al aire
                       </span>
                     )}
                     {e.especial && !suena && (
@@ -127,25 +124,50 @@ export function GrillaSemanal({ programas }: { programas: ProgramaCompleto[] }) 
                       {e.programa.nombre}
                     </span>
                     {e.programa.descripcion && (
-                      <span
-                        className={`hidden text-base leading-[1.55] md:block ${suena ? 'text-blanco/75' : 'text-texto-2'}`}
-                      >
+                      <span className="hidden text-base leading-[1.55] text-texto-2 md:block">
                         {e.programa.descripcion}
                       </span>
                     )}
                     {e.programa.conduccion && (
-                      <span
-                        className={`text-[13px] md:hidden ${suena ? 'text-blanco/70' : 'text-meta'}`}
-                      >
+                      <span className="text-[13px] text-meta md:hidden">
                         {e.programa.conduccion}
                       </span>
                     )}
                   </span>
-                  <span
-                    className={`hidden text-[15px] md:block ${suena ? 'text-blanco/70' : 'text-meta'}`}
-                  >
+                  <span className="hidden text-[15px] text-meta md:block">
                     {e.programa.conduccion}
                   </span>
+                </>
+              )
+              const fila =
+                'flex gap-3.5 py-4 md:grid md:grid-cols-[150px_minmax(0,1fr)_260px] md:items-start md:gap-6 md:py-[22px]'
+              return (
+                <li
+                  key={`${e.programa.id}-${e.inicio}`}
+                  aria-current={suena ? 'true' : undefined}
+                  className={
+                    suena
+                      ? 'relative isolate -mx-4 my-2 overflow-hidden rounded-[16px] p-2.5 md:-mx-6 md:p-3'
+                      : `${fila} border-b border-linea`
+                  }
+                >
+                  {suena ? (
+                    <>
+                      {/* La foto del programa, desenfocada, de fondo; sin foto, la de las entrevistas */}
+                      <span
+                        aria-hidden
+                        className="absolute -inset-8 -z-10 bg-cover bg-center blur-[28px] saturate-[1.1]"
+                        style={{ backgroundImage: `url(${fondoDe(e.programa.foto)})` }}
+                      />
+                      <div
+                        className={`${fila} rounded-[10px] border border-blanco/70 bg-[rgba(252,250,247,0.74)] px-3.5 backdrop-blur-[18px] md:px-5`}
+                      >
+                        {contenido}
+                      </div>
+                    </>
+                  ) : (
+                    contenido
+                  )}
                 </li>
               )
             })}
