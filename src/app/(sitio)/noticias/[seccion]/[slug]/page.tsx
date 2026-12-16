@@ -179,7 +179,9 @@ export default async function Nota({ params }: Parametros) {
         </div>
 
         <div className="hidden w-[300px] shrink-0 pt-8 xl:block">
-          <div className="sticky top-24">
+          {/* Al bajar acompaña la nota sin pegarse a la barra: la barra de estado (36 px) y el encabezado
+              (64 px) suman unos 100 px, y queda aire debajo (15/12/2026) */}
+          <div className="sticky top-32">
             <Publicidad ubicacion="noticias-nota-costado" seccion={seccion} aviso={ajustes.avisoPropio} costado={2} />
           </div>
         </div>

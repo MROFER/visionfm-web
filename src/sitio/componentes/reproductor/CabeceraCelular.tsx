@@ -4,6 +4,7 @@ import Link from 'next/link'
 
 import { IconoPausa, IconoPlay } from '../ui/iconos'
 import { LogoApilado, LogoCompacto } from '../ui/Logo'
+import { LinkInicio } from '../ui/LinkInicio'
 import { AlAireTexto } from './AlAire'
 import { useRadio } from './Radio'
 
@@ -19,10 +20,10 @@ export function CabeceraCelular() {
 
   return (
     <div className="cabecera-celular" data-activo={activo || undefined}>
-      <Link href="/" className="cabecera-logo text-marino" aria-label="Visión FM 96.5, ir al inicio">
+      <LinkInicio className="cabecera-logo text-marino">
         <LogoApilado className="cabecera-logo-entero block" luz />
         <LogoCompacto className="cabecera-logo-compacto" />
-      </Link>
+      </LinkInicio>
       <div className="cabecera-reproductor">
         <button
           type="button"
