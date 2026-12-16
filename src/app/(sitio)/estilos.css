@@ -602,6 +602,55 @@
   }
 }
 
+/* Tarjetas de Institucional (15/12/2026): al pasar el mouse aparece un borde de vidrio muy fino con dos luces
+   discretas, una cálida y una fría, que giran alrededor. Es un anillo de 1,5 px recortado con máscara, encima
+   del borde gris; con "reducir movimiento" las luces quedan quietas */
+@property --giro-borde {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+.borde-luz::after {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  padding: 1.5px;
+  border-radius: inherit;
+  background: conic-gradient(
+    from var(--giro-borde),
+    rgb(255 255 255 / 0) 0deg,
+    rgb(255 150 110 / 0.75) 45deg,
+    rgb(255 255 255 / 0) 100deg,
+    rgb(255 255 255 / 0) 180deg,
+    rgb(130 160 215 / 0.7) 225deg,
+    rgb(255 255 255 / 0) 280deg
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.borde-luz:hover::after,
+.borde-luz:focus-visible::after {
+  opacity: 1;
+  animation: borde-luz 5s linear infinite;
+}
+@keyframes borde-luz {
+  to {
+    --giro-borde: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .borde-luz:hover::after,
+  .borde-luz:focus-visible::after {
+    animation: none;
+  }
+}
+
 /*
  * Fondo del pie: la glorieta de la Plaza Constitución en tramado de puntos crema, tenue y apagándose
  * hacia la izquierda para que el logo y los links se lean limpios (boceto P2, 16/12/2026). En el

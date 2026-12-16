@@ -29,6 +29,7 @@ function diaCorto(dia: string) {
 
 /**
  * Compra rápida (boceto aprobado el 3/12/2026): el botón de la cartelera abre una ventana flotante,
+ * que arriba dice lo mismo que el botón ("Comprar entrada" en la película, 15/12/2026),
  * centrada en la compu y en el celular, para elegir película, día y función. Cada campo se habilita
  * cuando el anterior tiene valor, y "Elegir butacas" cuando están los tres. Se cierra con la ✕, tocando
  * afuera o con Esc. Solo ofrece funciones que todavía no empezaron.
@@ -119,7 +120,7 @@ export function CompraRapida({
         type="button"
         onClick={abrir}
         aria-haspopup="dialog"
-        className="relative mt-[calc(min(28px,(100vw-32px)/11.5)*0.0944-2px)] flex h-[calc(min(28px,(100vw-32px)/11.5)*0.7656+4px)] cursor-pointer items-stretch overflow-hidden rounded-[3px] border-2 border-tinta bg-blanco p-0 text-tinta before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento md:mt-[3px] md:h-11"
+        className="relative mt-[calc(min(28px,(100vw-32px)/11.5)*0.0944-2px)] flex h-[calc(min(28px,(100vw-32px)/11.5)*0.7656+4px)] cursor-pointer items-stretch overflow-hidden rounded-[8px] border-2 border-tinta bg-blanco p-0 text-tinta before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento md:mt-[3px] md:h-11"
       >
         <span className="flex items-center pr-[7px] pl-[9px] text-[10.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase md:pr-3.5 md:pl-4 md:text-[13px] md:tracking-[0.08em]">
           {textoBoton}
@@ -139,12 +140,12 @@ export function CompraRapida({
       >
         <div className="flex flex-col px-5 pt-6 pb-6 md:px-8 md:pt-7 md:pb-8">
           <div className="mb-6 flex justify-center md:mb-7">
-            <div className="flex h-11 items-stretch border-2 border-blanco">
+            <div className="flex h-11 items-stretch overflow-hidden rounded-[8px] border-2 border-blanco">
               <h2
                 id={`${id}-titulo`}
                 className="m-0 flex items-center px-4 text-[13px] font-extrabold tracking-[0.08em] whitespace-nowrap uppercase"
               >
-                Compra rápida
+                {textoBoton}
               </h2>
               <button
                 type="button"
