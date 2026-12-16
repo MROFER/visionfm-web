@@ -192,7 +192,7 @@ test('la pantalla bloqueada muestra la radio y deja pausar', async ({ page }) =>
     estado: navigator.mediaSession.playbackState,
   }))
   expect(sesion).toMatchObject({ album: 'Visión FM 96.5', estado: 'playing' })
-  expect(sesion.portada).toContain('/marca/icono-512.png')
+  expect(sesion.portada).toContain('/marca/icono-circular-256.png')
 
   await page.getByRole('button', { name: 'Pausar' }).first().click()
   await expect.poll(() => page.evaluate(() => navigator.mediaSession.playbackState)).toBe('paused')

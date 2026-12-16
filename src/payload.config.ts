@@ -61,7 +61,7 @@ export default buildConfig({
       // El mismo favicon que el sitio
       icons: [
         { rel: 'icon', url: '/favicon.ico', sizes: 'any' },
-        { rel: 'apple-touch-icon', url: '/marca/icono-180.png' },
+        { rel: 'apple-touch-icon', url: '/marca/icono-circular-180.png' },
       ],
     },
     components: {
