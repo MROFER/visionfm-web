@@ -170,7 +170,7 @@ export async function PaginaNoticias({
 
         {q || !conPortada ? (
           <>
-            <div className="flex items-center justify-between gap-4 pt-6 pb-1 md:items-end md:border-b-[3px] md:border-tinta md:pb-2.5">
+            <div className="flex items-center justify-between gap-4 pt-8 md:items-end md:border-b-[3px] md:border-tinta md:pt-6 md:pb-2.5">
               {/* En el celular, sin búsqueda ni fechas, «Archivo» queda solo para lectores de pantalla y «Filtrar»
                   va solo, como en Entrevistas (16/12/2026). En web sigue */}
               <h2
@@ -207,7 +207,8 @@ export async function PaginaNoticias({
         )}
 
         {archivo.notas.length > 0 ? (
-          <div className="md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 md:pt-4 lg:grid-cols-3 lg:gap-x-8">
+          // En el celular, 24 px de «Filtrar» (o de la destacada) a la primera nota: 10 acá y los 14 de la nota
+          <div className="pt-2.5 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 md:pt-4 lg:grid-cols-3 lg:gap-x-8">
             {archivo.notas.map((n) => (
               <NotaTarjeta key={n.id} nota={n} />
             ))}

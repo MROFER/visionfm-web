@@ -134,7 +134,11 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
 
         {destacada && pagina === 1 && <EntrevistaDestacadaEnFila entrevista={destacada} />}
 
-        <div className="flex items-end justify-between gap-4 pb-1 md:border-b-[3px] md:border-tinta md:pb-2.5">
+        {/* En el celular, 32 px de aire arriba de «Filtrar» y 24 abajo, hasta la primera entrevista, en todas las
+            páginas y como en Noticias (16/12/2026). Arriba ya están los 24 de la destacada o los 16 de las pestañas */}
+        <div
+          className={`flex items-end justify-between gap-4 md:border-b-[3px] md:border-tinta md:pt-0 md:pb-2.5 ${destacada && pagina === 1 ? 'pt-2' : 'pt-4'}`}
+        >
           {/* En el celular, sin búsqueda ni fechas, «Todas las entrevistas» queda solo para lectores de pantalla y
               «Filtrar» va solo, sin la línea, igual en todas las páginas y como en Noticias (opción 1, 16/12/2026).
               En web siguen el nombre y la línea */}
@@ -164,7 +168,7 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
           </p>
         )}
         {archivo.entrevistas.length > 0 ? (
-          <ol className="m-0 flex list-none flex-col gap-2 p-0 pt-[18px] md:gap-3 md:pt-6">
+          <ol className="m-0 flex list-none flex-col gap-2 p-0 pt-6 md:gap-3">
             {archivo.entrevistas.map((e) => (
               <li key={e.id} id={e.slug} className="scroll-mt-4">
                 <EntrevistaEnFila entrevista={e} conHora />

@@ -27,7 +27,7 @@ export function NoticiasPortada({
 }) {
   return (
     <section
-      className={`flex flex-col gap-10 pt-5 pb-5 md:pt-8 lg:mb-2 lg:flex-row lg:pb-10 ${
+      className={`flex flex-col gap-10 pt-5 md:pt-8 md:pb-5 lg:mb-2 lg:flex-row lg:pb-10 ${
         lineaEnWeb ? 'md:border-b-[3px] md:border-tinta' : ''
       }`}
     >
@@ -59,7 +59,7 @@ export function NoticiasPortada({
             {filtro && filtroEnWeb && <div className="hidden md:block">{filtro}</div>}
           </div>
         )}
-        {filtro && <div className="flex justify-end pt-1.5 md:hidden">{filtro}</div>}
+        {filtro && <div className="flex justify-end pt-8 md:hidden">{filtro}</div>}
       </article>
       {ultimas.length > 0 && (
         <aside aria-labelledby="ultimas-noticias" className="hidden min-w-0 flex-col lg:flex lg:flex-[1_1_320px]">
