@@ -39,10 +39,10 @@ export async function generateMetadata({ params }: Parametros): Promise<Metadata
 }
 
 // Los títulos de la película, en minúscula y a la medida de CARTELERA (16/12/2026): en el celular 28 px (o
-// menos si la pantalla no alcanza) y desde 768 px 52 px. Así «Comprar entrada», del mismo tamaño que
+// menos si la pantalla no alcanza) y desde 768 px 52 px (40 entre 1024 y 1279, con tráiler y funciones lado a lado). Así «Comprar entrada», del mismo tamaño que
 // Compra rápida, calza con las mayúsculas de Funciones como Compra rápida con CARTELERA
 const tituloPelicula =
-  'm-0 font-titulos text-[length:min(28px,(100vw-32px)/11.5)] leading-none font-extrabold tracking-[-0.01em] md:text-[52px]'
+  'm-0 font-titulos text-[length:min(28px,(100vw-32px)/11.5)] leading-none font-extrabold tracking-[-0.01em] md:text-[52px] lg:text-[40px] xl:text-[52px]'
 const titulo2 = `${tituloPelicula} border-b-[3px] border-tinta pb-2 lg:pb-2.5`
 
 // La película (design/LEEME.md, sección 7). Web: tráiler y funciones lado a lado, ficha técnica y
@@ -110,11 +110,10 @@ export default async function Pelicula({ params }: Parametros) {
         }
       />
 
-      {/* Tráiler y funciones lado a lado recién desde 1280 px (16/12/2026): con los títulos de 52 px, a 1024 el
-          tráiler quedaba chico al lado de letras enormes. Entre 1024 y 1279 van uno debajo del otro, como en
-          el celular */}
-      <div className="contenedor flex flex-col gap-7 pt-6 lg:gap-14 lg:pt-12 xl:grid xl:grid-cols-[minmax(0,1fr)_490px] xl:gap-x-12 xl:gap-y-14">
-        <section id="funciones" aria-labelledby="titulo-funciones" className="flex scroll-mt-4 flex-col gap-4 xl:col-start-2 xl:row-start-1">
+      {/* Tráiler y funciones lado a lado desde 1024 px. Entre 1024 y 1279 los títulos bajan a 40 px y el botón
+          con ellos, así la columna de Funciones vuelve a 400 px y el tráiler no queda chico (16/12/2026) */}
+      <div className="contenedor flex flex-col gap-7 pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-12 lg:gap-y-14 lg:pt-12 xl:grid-cols-[minmax(0,1fr)_490px]">
+        <section id="funciones" aria-labelledby="titulo-funciones" className="flex scroll-mt-4 flex-col gap-4 lg:col-start-2 lg:row-start-1">
           {/* Como CARTELERA: a la derecha, Comprar entrada abre la Compra rápida con esta película ya elegida,
               y la fecha va chica debajo del botón. Sin la línea gruesa de abajo (4/12/2026) */}
           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pb-2 lg:pb-2.5">
@@ -127,6 +126,7 @@ export default async function Pelicula({ params }: Parametros) {
                   peliculas={cartelera.map((p) => ({ slug: p.slug, titulo: p.titulo, funciones: p.funciones }))}
                   elegida={pelicula.slug}
                   etiqueta="Comprar entrada"
+                  junto="pelicula"
                 />
                 {rango && (
                   <span className="mt-1.5 text-xs font-medium tracking-[0.01em] text-meta md:mt-2 md:text-sm">
@@ -147,13 +147,13 @@ export default async function Pelicula({ params }: Parametros) {
               </p>
             )}
           </div>
-          <Precios datos={cine} className="xl:mt-auto" />
+          <Precios datos={cine} className="lg:mt-auto" />
         </section>
 
         <section
           id="trailer"
           aria-labelledby="titulo-trailer"
-          className={`min-w-0 scroll-mt-4 flex-col gap-3 lg:flex lg:gap-4 xl:col-start-1 xl:row-start-1 ${pelicula.trailer ? 'flex' : 'hidden'}`}
+          className={`min-w-0 scroll-mt-4 flex-col gap-3 lg:col-start-1 lg:row-start-1 lg:flex lg:gap-4 ${pelicula.trailer ? 'flex' : 'hidden'}`}
         >
           <h2 id="titulo-trailer" className={titulo2}>
             Tráiler
@@ -175,7 +175,7 @@ export default async function Pelicula({ params }: Parametros) {
         </section>
 
         {tieneFicha && (
-          <section aria-labelledby="titulo-ficha" className="flex flex-col xl:col-span-2">
+          <section aria-labelledby="titulo-ficha" className="flex flex-col lg:col-span-2">
             <h2 id="titulo-ficha" className={titulo2}>
               Ficha técnica
             </h2>
