@@ -545,7 +545,8 @@
 /* La barra de entrevistas (14/12/2026): gris perla con tonos, la tapa naranja de la consola a la derecha y,
    alrededor de las dos, una cinta de luz de colores que gira sin parar, como en Spotify. La forma de la cinta
    la pone una máscara que arma MiniReproductor; acá van los colores y el giro. Sin giro si la persona pidió
-   menos movimiento. */
+   menos movimiento. Colores «Hora dorada» (16/12/2026): el atardecer de la rambla de Fray Bentos, con
+   naranja, dorado y un rosado suave que se apagan en el celeste del cielo y el gris del muro. */
 @property --giro-barra {
   syntax: '<angle>';
   initial-value: 0deg;
@@ -561,13 +562,13 @@
 .luz-barra {
   background: conic-gradient(
     from var(--giro-barra) at 85% 50%,
-    #f9530a,
-    #ff2d87,
-    #9b5cf6,
-    #22d3ee,
-    #7cffb2,
-    #ffc24a,
-    #f9530a
+    #ff7a2e,
+    #ffb347,
+    #f2c59a,
+    #e9a6a0,
+    #a8c9e3,
+    #b3b4af,
+    #ff7a2e
   );
 }
 @media (prefers-reduced-motion: no-preference) {
