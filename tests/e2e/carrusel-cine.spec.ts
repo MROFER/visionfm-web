@@ -141,6 +141,8 @@ for (const ancho of [390, 1440]) {
       'src',
       /^https:\/\/www\.google\.com\/maps\?q=.+&output=embed$/,
     )
+    // Con la página ya cargada, el mapa no espera a que se baje hasta él: empieza a cargar solo
+    await expect(mapa).toHaveAttribute('loading', 'eager')
     const direccion = seccion.locator('p')
     await expect(direccion).toHaveCSS('text-align', 'right')
     const m = (await mapa.boundingBox())!
