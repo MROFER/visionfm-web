@@ -11,7 +11,7 @@ import {
   obtenerSecciones,
   ultimasNoticias,
 } from '../../datos'
-import { esDia, hoyEnMontevideo, nombreDelRango } from '../../lib/fecha'
+import { esDia, hoyEnMontevideo, nombreDelRango, rangoCorto } from '../../lib/fecha'
 import { Participa } from '../globales/Participa'
 import { Publicidad } from '../globales/Publicidad'
 import { FiltroFechas } from '../radio/FiltroFechas'
@@ -158,7 +158,17 @@ export async function PaginaNoticias({
           <>
             <div className="flex items-center justify-between gap-4 pt-6 pb-1 md:items-end md:border-b-[3px] md:border-tinta md:pb-2.5">
               <h2 className="etiqueta m-0 text-[13px]">
-                {q ? `Resultados para “${q}”` : rango ? `${actual?.nombre ?? 'Noticias'} ${rango}` : 'Archivo'}
+                {q ? (
+                  `Resultados para “${q}”`
+                ) : rango && desde && hasta ? (
+                  <>
+                    {/* En el celular, el rango corto: el largo no entra en una línea junto a «Filtrar» */}
+                    <span className="md:hidden">{rangoCorto(desde, hasta)}</span>
+                    <span className="hidden md:inline">{`${actual?.nombre ?? 'Noticias'} ${rango}`}</span>
+                  </>
+                ) : (
+                  'Archivo'
+                )}
               </h2>
               <div className="flex items-center gap-4">
                 {cuenta && <span className="text-[13px] whitespace-nowrap text-meta md:hidden">{cuenta}</span>}
