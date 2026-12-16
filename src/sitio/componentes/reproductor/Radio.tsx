@@ -89,7 +89,7 @@ const ESPERA_MAXIMA = 5000
 const ESPERA_EXTRA_POR_REINTENTO = 2500
 /** Cuántos segundos antes de que termine una entrevista se prepara la conexión para volver al vivo. */
 const ANTES_DEL_FIN = 10
-// La imagen del reproductor del teléfono (pantalla bloqueada, notificaciones): el logo redondo violeta
+// La imagen del reproductor del teléfono (pantalla bloqueada, notificaciones): el logo redondo
 const PORTADA = [
   { src: '/marca/icono-circular-256.png', sizes: '256x256', type: 'image/png' },
   { src: '/marca/icono-circular-512.png', sizes: '512x512', type: 'image/png' },

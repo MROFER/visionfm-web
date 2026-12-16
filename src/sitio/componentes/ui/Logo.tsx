@@ -72,8 +72,8 @@ function Ola({ id, colores: [borde, centro], desde, dy }: { id: string; colores:
 }
 
 /**
- * El logo comprimido, del tamaño de un botón (44 px): el logo redondo de la radio (FM Visión 96.5 en
- * violeta), el mismo que se ve en el reproductor del teléfono. Lo usa el encabezado del celular mientras
+ * El logo comprimido, del tamaño de un botón (44 px): el logo redondo de la radio (FM Visión 96.5;
+ * «FM» y «96.5» en naranja y «VISION» en marino, opción C6), el mismo que se ve en el reproductor del teléfono. Lo usa el encabezado del celular mientras
  * suena la radio (15/12/2026).
  */
 export function LogoCompacto({ className }: { className?: string }) {
