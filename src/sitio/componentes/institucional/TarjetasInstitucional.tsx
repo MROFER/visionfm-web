@@ -31,7 +31,8 @@ const ICONOS: Record<IconoInstitucional, string> = {
  * Las seis puertas de Institucional. Desde el 14/12/2026, tarjetas blancas con esquinas redondeadas, borde
  * gris perla y sombra suave (el mismo lenguaje que el recuadro de las pestañas), con un ícono de línea fina
  * arriba a la derecha, que no suma altura, y "Entrar" abajo. Al pasar el mouse (o llegar con Tab) la tarjeta
- * sube un poco, la sombra crece y la flecha avanza. Con "reducir movimiento" solo cambia la sombra. En el
+ * sube un poco, la sombra crece, la flecha avanza y aparece un borde de vidrio con luces que giran (estilos.css,
+ * .borde-luz, 15/12/2026). Con "reducir movimiento" solo cambia la sombra. En el
  * celular son más bajas y con menos relleno.
  */
 export function TarjetasInstitucional({ tarjetas }: { tarjetas: TarjetaInstitucional[] }) {
@@ -41,7 +42,7 @@ export function TarjetasInstitucional({ tarjetas }: { tarjetas: TarjetaInstituci
         <li key={t.href} className="flex">
           <Link
             href={t.href}
-            className="group relative flex flex-1 flex-col gap-1 rounded-[12px] border border-linea bg-blanco px-4 py-3.5 text-tinta no-underline shadow-[0_2px_6px_rgb(1_16_35/0.06),0_10px_24px_rgb(1_16_35/0.06)] transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:shadow-[0_4px_10px_rgb(1_16_35/0.08),0_18px_36px_rgb(1_16_35/0.12)] focus-visible:-translate-y-1 motion-reduce:transition-shadow motion-reduce:hover:translate-y-0 sm:min-h-[132px] sm:gap-2 sm:p-5 md:min-h-[220px] md:gap-3 md:p-7"
+            className="group borde-luz relative flex flex-1 flex-col gap-1 rounded-[12px] border border-linea bg-blanco px-4 py-3.5 text-tinta no-underline shadow-[0_2px_6px_rgb(1_16_35/0.06),0_10px_24px_rgb(1_16_35/0.06)] transition-[translate,box-shadow] duration-300 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-1 hover:shadow-[0_4px_10px_rgb(1_16_35/0.08),0_18px_36px_rgb(1_16_35/0.12)] focus-visible:-translate-y-1 motion-reduce:transition-shadow motion-reduce:hover:translate-y-0 sm:min-h-[132px] sm:gap-2 sm:p-5 md:min-h-[220px] md:gap-3 md:p-7"
           >
             <span
               aria-hidden

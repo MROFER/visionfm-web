@@ -20,7 +20,7 @@ export function CabeceraCelular() {
   return (
     <div className="cabecera-celular" data-activo={activo || undefined}>
       <Link href="/" className="cabecera-logo text-marino" aria-label="Visión FM 96.5, ir al inicio">
-        <LogoApilado className="cabecera-logo-entero block" />
+        <LogoApilado className="cabecera-logo-entero block" luz />
         <LogoCompacto className="cabecera-logo-compacto" />
       </Link>
       <div className="cabecera-reproductor">
