@@ -650,3 +650,24 @@
     animation: none;
   }
 }
+
+/*
+ * Fondo del pie: la glorieta de la Plaza Constitución en tramado de puntos crema, tenue y apagándose
+ * hacia la izquierda para que el logo y los links se lean limpios (boceto P2, 16/12/2026). En el
+ * celular y en tablet la glorieta queda centrada detrás de los links.
+ */
+.pie-plaza {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: url('/fondos/plaza-constitucion-tramado.webp') 52% 0 / auto 100% no-repeat;
+  opacity: 0.17;
+  mask-image: linear-gradient(to left, #000 30%, transparent 85%);
+}
+@media (width >= 1024px) {
+  .pie-plaza {
+    background-position: right 38%;
+    background-size: auto 150%;
+  }
+}
