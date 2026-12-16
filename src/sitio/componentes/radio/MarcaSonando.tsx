@@ -25,7 +25,7 @@ export function MarcaSonando({ id }: { id: number }) {
       >
         {/* La esquina va en un span aparte: .indicador-al-aire (estilos.css, fuera de las capas) es relative y
             le ganaría a `absolute` */}
-        <span className="absolute top-2.5 right-2.5 flex">
+        <span className="absolute top-1.5 right-1.5 flex">
           <span data-sonando={suena} className="indicador-al-aire size-2.5">
             <span />
             <span />
