@@ -141,8 +141,10 @@ export function FiltroFechas({
           <div
             role="dialog"
             aria-labelledby={titulo}
-            className="fixed inset-x-0 bottom-0 z-[61] flex max-h-[88vh] flex-col overflow-y-auto border-t-[3px] border-tinta bg-blanco text-tinta normal-case md:absolute md:inset-x-auto md:top-full md:right-3 md:bottom-auto md:mt-1 md:max-h-none md:w-max md:border-2 md:shadow-[6px_6px_0_var(--color-tinta)]"
+            className="fixed inset-x-0 bottom-0 z-[61] flex max-h-[88vh] flex-col overflow-y-auto rounded-t-[18px] bg-blanco text-tinta normal-case shadow-[0_-8px_30px_rgba(19,22,29,0.18)] md:absolute md:inset-x-auto md:top-full md:right-3 md:bottom-auto md:mt-2 md:max-h-none md:w-max md:rounded-[14px] md:border md:border-[#e3e1dc] md:shadow-[0_12px_32px_rgba(19,22,29,0.12),0_2px_6px_rgba(19,22,29,0.06)]"
           >
+            {/* La rayita de arriba: en el celular el panel es una hoja que sube desde abajo */}
+            <span aria-hidden className="mx-auto mt-2 block h-1 w-9 shrink-0 rounded-full bg-linea md:hidden" />
             <div className="flex items-center justify-between gap-4 border-b border-linea px-4 py-3 md:px-5">
               <h3 id={titulo} className="etiqueta m-0">
                 Filtrar por fecha
@@ -210,15 +212,17 @@ function Panel({
         role="radio"
         aria-checked={elegida}
         onClick={() => setEleccion(clave)}
-        className="flex min-h-12 w-full cursor-pointer items-center gap-3 border-0 border-b border-linea bg-transparent px-4 text-left text-[15px] text-tinta last:border-b-0 hover:bg-suave md:min-w-[340px] md:px-5"
+        className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[10px] border-0 px-3 text-left text-[15px] text-tinta md:min-w-[340px] ${
+          elegida ? 'bg-suave' : 'bg-transparent hover:bg-suave/60'
+        }`}
       >
         <span
           aria-hidden
-          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-            elegida ? 'border-acento' : 'border-tinta'
+          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-[1.5px] ${
+            elegida ? 'border-tinta' : 'border-[#c9c6bf]'
           }`}
         >
-          {elegida && <span className="h-2.5 w-2.5 rounded-full bg-acento" />}
+          {elegida && <span className="h-2.5 w-2.5 rounded-full bg-tinta" />}
         </span>
         <span className={`flex-1 ${elegida ? 'font-bold' : ''}`}>{nombre}</span>
         {cantidad !== null && (
@@ -233,7 +237,7 @@ function Panel({
 
   return (
     <>
-      <div role="radiogroup" aria-label="Fechas" className="flex flex-col">
+      <div role="radiogroup" aria-label="Fechas" className="flex flex-col gap-0.5 px-2 py-2 md:px-2">
         {fila(-1, 'Cualquier fecha', dias.length)}
         {opciones.map((a, i) => fila(i, a.nombre, cuantas(dias, a.rango)))}
         {fila('propio', 'Elegir las fechas', null)}
@@ -256,7 +260,7 @@ function Panel({
                 min={dias.at(-1)}
                 max={hoy}
                 onChange={(e) => cambiar(e.target.value)}
-                className="min-h-12 w-full border-2 border-tinta bg-blanco px-3 text-[15px] font-bold text-tinta"
+                className="min-h-12 w-full rounded-lg border border-[#e3e1dc] bg-blanco px-3 text-[15px] font-bold text-tinta focus:border-tinta"
               />
             </label>
           ))}
@@ -279,7 +283,7 @@ function Panel({
           type="button"
           onClick={() => aplicar(rango)}
           disabled={faltanFechas || (Boolean(rango) && total === 0)}
-          className="etiqueta min-h-11 cursor-pointer border-0 bg-acento px-5 text-blanco hover:bg-acento-hover disabled:cursor-default disabled:bg-linea disabled:text-meta"
+          className="etiqueta min-h-11 cursor-pointer rounded-lg border-0 bg-tinta px-5 text-blanco hover:bg-black disabled:cursor-default disabled:bg-linea disabled:text-meta"
         >
           {faltanFechas
             ? 'Elegí las dos fechas'
