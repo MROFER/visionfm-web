@@ -120,10 +120,12 @@ test('cada entrevista tiene su página, con el reproductor y más entrevistas', 
     page.getByRole('button', { name: /^Escuchar la entrevista a / }).first(),
   ).toBeVisible()
   await expect(page.getByRole('complementary').getByRole('link').first()).toBeVisible()
-  await expect(page.getByRole('link', { name: '← Todas las entrevistas' })).toHaveAttribute(
-    'href',
-    '/radio/entrevistas',
-  )
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Ruta' })
+      .getByRole('link', { name: 'Entrevistas', exact: true })
+      .filter({ visible: true }),
+  ).toHaveAttribute('href', '/radio/entrevistas')
 })
 
 // Cada entrevista, en web: un cuadrado a la par de la tarjeta (14/12/2026)
@@ -137,7 +139,10 @@ test('en web, cada entrevista lleva un cuadrado a la par de la tarjeta', async (
   const cuadro = (await aviso.locator('[data-aviso] > :last-child').boundingBox())!
   expect(`${Math.round(cuadro.width)}×${Math.round(cuadro.height)}`).toBe('300×250')
   // A la par: el cuadrado queda dentro de la altura de la tarjeta y a su derecha
-  const tarjeta = (await page.getByRole('heading', { level: 1 }).locator('xpath=ancestor::article').boundingBox())!
+  const tarjeta = (await page
+    .getByRole('heading', { level: 1 })
+    .locator('xpath=ancestor::article')
+    .boundingBox())!
   expect(cuadro.x).toBeGreaterThan(tarjeta.x + tarjeta.width)
   expect(cuadro.y).toBeLessThan(tarjeta.y + tarjeta.height)
 
@@ -146,7 +151,9 @@ test('en web, cada entrevista lleva un cuadrado a la par de la tarjeta', async (
 })
 
 // Cada entrevista, en web: dos cuadrados entre el reproductor y «Más entrevistas» (6/11/2026)
-test('en web, cada entrevista lleva dos cuadrados arriba de «Más entrevistas»', async ({ page }) => {
+test('en web, cada entrevista lleva dos cuadrados arriba de «Más entrevistas»', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/radio/entrevistas')
   await page.locator('ol li a').first().click()
@@ -175,11 +182,15 @@ test('en web, cada entrevista lleva dos cuadrados arriba de «Más entrevistas»
 })
 
 // En el Inicio, Entrevistas no tiene buscador: solo "Todas las entrevistas" (6/11/2026)
-test('en el Inicio, Entrevistas lleva solo «Todas las entrevistas», sin buscador', async ({ page }) => {
+test('en el Inicio, Entrevistas lleva solo «Todas las entrevistas», sin buscador', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/')
   const seccion = page.locator('section#radio')
-  await expect(seccion.getByRole('link', { name: 'Todas las entrevistas', exact: true })).toBeVisible()
+  await expect(
+    seccion.getByRole('link', { name: 'Todas las entrevistas', exact: true }),
+  ).toBeVisible()
   await expect(seccion.getByRole('searchbox')).toHaveCount(0)
   await expect(seccion.locator('form')).toHaveCount(0)
 })

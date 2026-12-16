@@ -62,7 +62,9 @@ export default async function Nota({ params }: Parametros) {
     articulo(origen, nota),
     migas(origen, [
       { nombre: 'Noticias', ruta: '/noticias' },
-      ...(nota.seccion ? [{ nombre: nota.seccion.nombre, ruta: `/noticias/${nota.seccion.slug}` }] : []),
+      ...(nota.seccion
+        ? [{ nombre: nota.seccion.nombre, ruta: `/noticias/${nota.seccion.slug}` }]
+        : []),
       { nombre: nota.titulo },
     ]),
   ]
@@ -71,20 +73,33 @@ export default async function Nota({ params }: Parametros) {
     <main className="pb-10 md:pb-20">
       <DatosEstructurados nodos={datos} />
       <div className="contenedor pt-4 md:pt-8">
-        <nav aria-label="Ruta" className="mb-7 hidden flex-wrap gap-2 text-[13px] text-meta md:flex">
-          <Link href="/" className="text-meta">
-            Inicio
+        {/* En el celular también va la ruta, como la película en Cinevisión (15/12/2026): «‹ Sección» */}
+        <nav aria-label="Ruta" className="mb-5 text-[13px] text-meta md:mb-7">
+          <Link
+            href={nota.seccion ? `/noticias/${nota.seccion.slug}` : '/noticias'}
+            className="font-bold text-meta no-underline md:hidden"
+          >
+            <span aria-hidden>‹</span> {nota.seccion?.nombre ?? 'Noticias'}
           </Link>
-          <span aria-hidden>/</span>
-          <Link href="/noticias" className="text-meta">
-            Noticias
-          </Link>
-          <span aria-hidden>/</span>
-          {nota.seccion && (
-            <Link href={`/noticias/${nota.seccion.slug}`} aria-current="page" className="text-meta no-underline">
-              {nota.seccion.nombre}
+          <span className="hidden flex-wrap gap-2 md:flex">
+            <Link href="/" className="text-meta">
+              Inicio
             </Link>
-          )}
+            <span aria-hidden>/</span>
+            <Link href="/noticias" className="text-meta">
+              Noticias
+            </Link>
+            <span aria-hidden>/</span>
+            {nota.seccion && (
+              <Link
+                href={`/noticias/${nota.seccion.slug}`}
+                aria-current="page"
+                className="text-meta no-underline"
+              >
+                {nota.seccion.nombre}
+              </Link>
+            )}
+          </span>
         </nav>
       </div>
 
@@ -114,7 +129,9 @@ export default async function Nota({ params }: Parametros) {
               <h1 className="m-0 font-titulos text-4xl leading-[1.06] font-bold tracking-[-0.01em] md:text-6xl md:leading-[1.04] md:tracking-[-0.02em] xl:text-5xl xl:leading-[1.08]">
                 {nota.titulo}
               </h1>
-              <p className="m-0 text-[19px] leading-[1.45] text-texto-2 md:text-2xl">{nota.bajada}</p>
+              <p className="m-0 text-[19px] leading-[1.45] text-texto-2 md:text-2xl">
+                {nota.bajada}
+              </p>
               <div className="flex flex-wrap items-center justify-between gap-4 border-y border-linea py-3 md:py-4">
                 <span className="text-[13px] md:text-sm">
                   <strong>{nota.firma}</strong>{' '}
@@ -147,7 +164,11 @@ export default async function Nota({ params }: Parametros) {
                 prioridad
                 className="aspect-[16/10] h-auto w-full md:max-h-[520px] md:aspect-[2/1] xl:max-h-none xl:aspect-[16/10]"
               />
-              {pie && <figcaption className="px-4 text-xs text-meta md:px-0 md:text-[13px]">{pie}</figcaption>}
+              {pie && (
+                <figcaption className="px-4 text-xs text-meta md:px-0 md:text-[13px]">
+                  {pie}
+                </figcaption>
+              )}
             </figure>
 
             <div className="cuerpo-nota contenedor max-w-[728px] pt-5 md:pt-0">
@@ -182,7 +203,12 @@ export default async function Nota({ params }: Parametros) {
           {/* Al bajar acompaña la nota sin pegarse a la barra: la barra de estado (36 px) y el encabezado
               (64 px) suman unos 100 px, y queda aire debajo (15/12/2026) */}
           <div className="sticky top-32">
-            <Publicidad ubicacion="noticias-nota-costado" seccion={seccion} aviso={ajustes.avisoPropio} costado={2} />
+            <Publicidad
+              ubicacion="noticias-nota-costado"
+              seccion={seccion}
+              aviso={ajustes.avisoPropio}
+              costado={2}
+            />
           </div>
         </div>
       </div>
