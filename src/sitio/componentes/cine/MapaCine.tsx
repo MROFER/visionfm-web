@@ -1,8 +1,10 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useState, useSyncExternalStore } from 'react'
 
 import { IconoCargando } from '@/sitio/componentes/ui/iconos'
+
+const sinCambios = () => () => {}
 
 /**
  * El mapa de Google con la dirección del cine (Cinevisión → Cómo llegar). Se puede mover y agrandar.
@@ -16,9 +18,13 @@ import { IconoCargando } from '@/sitio/componentes/ui/iconos'
  * página despierte. Sin JavaScript va el mapa de siempre.
  */
 export function MapaCine({ direccion, imagen }: { direccion: string; imagen?: React.ReactNode }) {
-  const [montado, setMontado] = useState(false)
+  // Falso en el servidor y al hidratar; verdadero después, ya con JavaScript
+  const montado = useSyncExternalStore(
+    sinCambios,
+    () => true,
+    () => false,
+  )
   const [listo, setListo] = useState(false)
-  useEffect(() => setMontado(true), [])
 
   const src = `https://www.google.com/maps?q=${encodeURIComponent(direccion)}&output=embed`
   const titulo = `Mapa: ${direccion}`
