@@ -4,7 +4,7 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useEffect, useId, useRef, useState } from 'react'
 
 import { rangoCorto } from '@/sitio/lib/fecha'
-import { IconoCalendario, IconoCerrar } from '../ui/iconos'
+import { IconoCalendario, IconoCerrar, IconoFlecha } from '../ui/iconos'
 
 // Días como "2026-10-15": se suman y comparan como texto, sin husos horarios
 const aFecha = (dia: string) => new Date(`${dia}T12:00:00Z`)
@@ -283,15 +283,24 @@ function Panel({
           type="button"
           onClick={() => aplicar(rango)}
           disabled={faltanFechas || (Boolean(rango) && total === 0)}
-          className="etiqueta min-h-11 cursor-pointer rounded-[8px] border-0 bg-blanco px-5 text-tinta hover:bg-suave disabled:cursor-default disabled:bg-blanco/15 disabled:text-blanco/50 md:bg-tinta md:text-blanco md:hover:bg-tinta/85 md:disabled:bg-linea md:disabled:text-meta"
+          // Como «Compra rápida»: recuadro blanco con borde y la cuña naranja a la derecha, aquí con la flecha
+          className="group etiqueta flex min-h-11 cursor-pointer items-stretch overflow-hidden rounded-[8px] border-2 border-blanco bg-blanco p-0 text-tinta hover:text-acento disabled:cursor-default disabled:border-transparent disabled:bg-blanco/15 disabled:text-blanco/50 md:border-tinta md:disabled:border-linea md:disabled:bg-blanco md:disabled:text-meta"
         >
-          {faltanFechas
+          <span className="flex items-center pr-3 pl-4">
+            {faltanFechas
             ? 'Elegí las dos fechas'
             : !rango
               ? `Ver todas las ${cosa.varias}`
               : total === 0
                 ? `Sin ${cosa.varias} en esas fechas`
                 : `Ver ${total} ${total === 1 ? cosa.una : cosa.varias}`}
+          </span>
+          <span
+            aria-hidden
+            className="-ml-2 flex w-11 items-center justify-center bg-acento text-blanco [clip-path:polygon(12px_0,100%_0,100%_100%,0_100%)] group-disabled:hidden"
+          >
+            <IconoFlecha tamano={14} className="ml-2" />
+          </span>
         </button>
       </div>
     </>
