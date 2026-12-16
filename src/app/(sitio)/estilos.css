@@ -602,6 +602,19 @@
   }
 }
 
+/* Panel «Filtrar» en el celular: la hoja que sube es oscura, con el mismo resplandor que el reproductor
+   (naranja por la derecha, azul por la izquierda). En web es el recuadro blanco (15/12/2026) */
+@media (width < 768px) {
+  .filtro-hoja {
+    background:
+      radial-gradient(70% 60% at 100% 0%, rgb(150 78 52 / 0.45), transparent 70%),
+      radial-gradient(60% 50% at 0% 100%, rgb(46 66 120 / 0.5), transparent 70%), #161b2c;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.1),
+      0 -8px 30px rgb(1 16 35 / 0.35);
+  }
+}
+
 /* Tarjetas de Institucional (15/12/2026): al pasar el mouse aparece un borde de vidrio muy fino con dos luces
    discretas, una cálida y una fría, que giran alrededor. Es un anillo de 1,5 px recortado con máscara, encima
    del borde gris; con "reducir movimiento" las luces quedan quietas */

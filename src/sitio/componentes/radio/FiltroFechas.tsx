@@ -141,9 +141,11 @@ export function FiltroFechas({
           <div
             role="dialog"
             aria-labelledby={titulo}
-            className="fixed inset-x-0 bottom-0 z-[61] flex max-h-[88vh] flex-col overflow-y-auto border-t-[3px] border-tinta bg-blanco text-tinta normal-case md:absolute md:inset-x-auto md:top-full md:right-3 md:bottom-auto md:mt-1 md:max-h-none md:w-max md:border-2 md:shadow-[6px_6px_0_var(--color-tinta)]"
+            className="fixed inset-x-0 bottom-0 z-[61] flex max-h-[88vh] flex-col overflow-y-auto filtro-hoja rounded-t-[18px] text-blanco normal-case shadow-[0_-8px_30px_rgba(1,16,35,0.35)] md:bg-blanco md:text-tinta md:absolute md:inset-x-auto md:top-full md:right-3 md:bottom-auto md:mt-2 md:max-h-none md:w-max md:rounded-[14px] md:border md:border-[#e3e1dc] md:shadow-[0_12px_32px_rgba(19,22,29,0.12),0_2px_6px_rgba(19,22,29,0.06)]"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-linea px-4 py-3 md:px-5">
+            {/* La rayita de arriba: en el celular el panel es una hoja que sube desde abajo */}
+            <span aria-hidden className="mx-auto mt-2 block h-1 w-9 shrink-0 rounded-full bg-blanco/30 md:hidden" />
+            <div className="flex items-center justify-between gap-4 border-b border-blanco/10 px-4 py-3 md:border-linea md:px-5">
               <h3 id={titulo} className="etiqueta m-0">
                 Filtrar por fecha
               </h3>
@@ -151,7 +153,7 @@ export function FiltroFechas({
                 type="button"
                 aria-label="Cerrar"
                 onClick={() => setAbierto(false)}
-                className="-mr-2 flex min-h-11 min-w-11 cursor-pointer items-center justify-center border-0 bg-transparent text-tinta"
+                className="-mr-2 flex min-h-11 min-w-11 cursor-pointer items-center justify-center border-0 bg-transparent text-blanco md:text-tinta"
               >
                 <IconoCerrar tamano={20} />
               </button>
@@ -210,19 +212,21 @@ function Panel({
         role="radio"
         aria-checked={elegida}
         onClick={() => setEleccion(clave)}
-        className="flex min-h-12 w-full cursor-pointer items-center gap-3 border-0 border-b border-linea bg-transparent px-4 text-left text-[15px] text-tinta last:border-b-0 hover:bg-suave md:min-w-[340px] md:px-5"
+        className={`flex min-h-12 w-full cursor-pointer items-center gap-3 rounded-[10px] border-0 px-3 text-left text-[15px] text-blanco md:min-w-[340px] md:text-tinta ${
+          elegida ? 'bg-blanco/10 md:bg-suave' : 'bg-transparent hover:bg-blanco/5 md:hover:bg-suave/60'
+        }`}
       >
         <span
           aria-hidden
-          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 ${
-            elegida ? 'border-acento' : 'border-tinta'
+          className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-[1.5px] ${
+            elegida ? 'border-blanco md:border-tinta' : 'border-blanco/35 md:border-[#c9c6bf]'
           }`}
         >
-          {elegida && <span className="h-2.5 w-2.5 rounded-full bg-acento" />}
+          {elegida && <span className="h-2.5 w-2.5 rounded-full bg-blanco md:bg-tinta" />}
         </span>
         <span className={`flex-1 ${elegida ? 'font-bold' : ''}`}>{nombre}</span>
         {cantidad !== null && (
-          <span className="text-sm text-meta">
+          <span className="text-sm text-blanco/60 md:text-meta">
             {cantidad}
             <span className="sr-only"> {cantidad === 1 ? cosa.una : cosa.varias}</span>
           </span>
@@ -233,7 +237,7 @@ function Panel({
 
   return (
     <>
-      <div role="radiogroup" aria-label="Fechas" className="flex flex-col">
+      <div role="radiogroup" aria-label="Fechas" className="flex flex-col gap-0.5 px-2 py-2 md:px-2">
         {fila(-1, 'Cualquier fecha', dias.length)}
         {opciones.map((a, i) => fila(i, a.nombre, cuantas(dias, a.rango)))}
         {fila('propio', 'Elegir las fechas', null)}
@@ -247,7 +251,7 @@ function Panel({
             ] as const
           ).map(([nombre, valor, cambiar]) => (
             <label key={nombre} className="flex flex-col gap-1">
-              <span className="text-[11px] font-extrabold tracking-[0.1em] text-meta uppercase">
+              <span className="text-[11px] font-extrabold tracking-[0.1em] text-blanco/60 uppercase md:text-meta">
                 {nombre}
               </span>
               <input
@@ -256,13 +260,13 @@ function Panel({
                 min={dias.at(-1)}
                 max={hoy}
                 onChange={(e) => cambiar(e.target.value)}
-                className="min-h-12 w-full border-2 border-tinta bg-blanco px-3 text-[15px] font-bold text-tinta"
+                className="min-h-12 w-full rounded-[8px] border border-blanco/15 bg-blanco/10 px-3 text-[15px] font-bold text-blanco [color-scheme:dark] focus:border-blanco/50 md:border-[#e3e1dc] md:bg-blanco md:text-tinta md:[color-scheme:light] md:focus:border-tinta"
               />
             </label>
           ))}
         </div>
       )}
-      <div className="sticky bottom-0 mt-auto flex items-center justify-between gap-4 border-t border-linea bg-blanco px-4 py-3 md:px-5">
+      <div className="sticky bottom-0 mt-auto flex items-center justify-between gap-4 border-t border-blanco/10 bg-[#161b2c]/90 px-4 py-3 backdrop-blur-md md:border-linea md:bg-blanco md:px-5 md:backdrop-blur-none">
         <button
           type="button"
           onClick={() => {
@@ -271,7 +275,7 @@ function Panel({
             setHasta('')
           }}
           disabled={eleccion === -1}
-          className="min-h-11 cursor-pointer border-0 bg-transparent px-0 text-sm font-semibold text-tinta underline underline-offset-4 disabled:cursor-default disabled:text-meta disabled:no-underline"
+          className="min-h-11 cursor-pointer border-0 bg-transparent px-0 text-sm font-semibold text-blanco underline underline-offset-4 disabled:cursor-default disabled:text-blanco/40 md:text-tinta md:disabled:text-meta disabled:no-underline"
         >
           Borrar
         </button>
@@ -279,7 +283,9 @@ function Panel({
           type="button"
           onClick={() => aplicar(rango)}
           disabled={faltanFechas || (Boolean(rango) && total === 0)}
-          className="etiqueta min-h-11 cursor-pointer border-0 bg-acento px-5 text-blanco hover:bg-acento-hover disabled:cursor-default disabled:bg-linea disabled:text-meta"
+          // Un solo color: blanco sobre la hoja oscura del celular, naranja en el recuadro blanco de web. El
+          // botón de dos colores queda para Cinevisión
+          className="etiqueta min-h-11 cursor-pointer rounded-[8px] border-0 bg-blanco px-5 text-tinta hover:bg-suave disabled:cursor-default disabled:bg-blanco/15 disabled:text-blanco/50 md:bg-acento md:text-blanco md:hover:bg-acento-hover md:disabled:bg-linea md:disabled:text-meta"
         >
           {faltanFechas
             ? 'Elegí las dos fechas'
