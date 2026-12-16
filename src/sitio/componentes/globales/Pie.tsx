@@ -19,7 +19,6 @@ const claseEnlace =
 /** Cuántas secciones de Noticias se ven en el celular antes del "+ Ver más". */
 const NOTICIAS_VISIBLES = 3
 
-
 function Columna({ grupo }: { grupo: GrupoMenu }) {
   const visibles = grupo.clave === 'noticias' ? NOTICIAS_VISIBLES : grupo.enlaces.length
   return (
@@ -28,7 +27,11 @@ function Columna({ grupo }: { grupo: GrupoMenu }) {
         {grupo.etiqueta}
       </h2>
       {grupo.enlaces.slice(0, visibles).map((e) => (
-        <Link key={e.href} href={e.href} className={`${claseEnlace} ${e.soloCelular ? 'lg:hidden' : ''}`}>
+        <Link
+          key={e.href}
+          href={e.href}
+          className={`${claseEnlace} ${e.soloCelular ? 'lg:hidden' : ''}`}
+        >
           {e.etiqueta}
         </Link>
       ))}
@@ -44,7 +47,7 @@ function Columna({ grupo }: { grupo: GrupoMenu }) {
  * (la ubicación de la radio ya la dicen los datos estructurados, src/sitio/seo/estructurados.ts).
  * Después, en web, los grupos del menú con los mismos links y en el mismo orden que el encabezado. En el celular y
  * en tablet, solo las cinco páginas del menú de web, en una sola línea (11/12/2026). Al final, los legales y los créditos, centrados en
- * el celular.
+ * el celular. De fondo, la glorieta de la Plaza Constitución en tramado de puntos (`.pie-plaza` en estilos.css).
  */
 export function Pie({ ajustes, secciones }: { ajustes: AjustesSitio; secciones: SeccionMenu[] }) {
   const anio = new Date().getFullYear()
@@ -55,7 +58,9 @@ export function Pie({ ajustes, secciones }: { ajustes: AjustesSitio; secciones: 
     </span>
   )
   return (
-    <footer className="bg-tinta pb-[108px] text-oscuro-1 lg:pb-0">
+    <footer className="relative isolate bg-tinta pb-[108px] text-oscuro-1 lg:pb-0">
+      {/* La glorieta de la Plaza Constitución en tramado de puntos, tenue y apagándose hacia la izquierda (16/12/2026) */}
+      <div aria-hidden className="pie-plaza" />
       <div className="contenedor flex flex-col gap-9 pt-10 lg:gap-12 lg:pt-14 lg:pb-7">
         <div className="flex flex-col gap-9 lg:flex-row lg:gap-12">
           {/* Celular: el logo con la frase al lado, y las redes debajo */}
@@ -80,10 +85,7 @@ export function Pie({ ajustes, secciones }: { ajustes: AjustesSitio; secciones: 
             <Redes ajustes={ajustes} className="flex" />
           </div>
           {/* Celular y tablet: las cinco páginas del menú de web en una sola línea, sin los grupos (11/12/2026) */}
-          <nav
-            aria-label="Secciones"
-            className="flex justify-between gap-x-2 pt-2 lg:hidden"
-          >
+          <nav aria-label="Secciones" className="flex justify-between gap-x-2 pt-2 lg:hidden">
             {MENU_WEB.map((e) => (
               <Link
                 key={e.href}
