@@ -176,6 +176,8 @@ export function Radio({
   const subirAlSonar = useRef(false)
   // El vivo llegó a sonar en esta conexión: si ahora no avanza, quedó mudo
   const vivoAndando = useRef(false)
+  // El vivo ya sonó desde el último play: recién ahí un corte dice «Reconectando…»; antes es «Conectando…»
+  const yaSono = useRef(false)
   // El sistema pausó el vivo (un audio de WhatsApp, una llamada) sin que la persona lo pidiera
   const pausaAjena = useRef(false)
   const reintentos = useRef(0)
@@ -232,6 +234,7 @@ export function Radio({
 
   const arrancar = useCallback((a: HTMLAudioElement, src: string, nueva: Pista) => {
     vivoCalentado.current = false
+    yaSono.current = false
     setPista(nueva)
     setError(false)
     setCargando(true)
@@ -292,7 +295,8 @@ export function Radio({
       return
     }
     const espera = REINTENTOS[reintentos.current++]
-    setReconectando(true)
+    // Si todavía no sonó, para la persona sigue conectando: «Reconectando…» confunde (16/12/2026)
+    setReconectando(yaSono.current)
     setCargando(true)
     setError(false)
     temporizador.current = setTimeout(() => {
@@ -553,11 +557,17 @@ export function Radio({
           clearTimeout(temporizador.current)
           reintentos.current = 0
           vivoAndando.current = quiereVivo.current
+          if (quiereVivo.current) yaSono.current = true
           setReconectando(false)
           setReproduciendo(true)
           setCargando(false)
         }}
         onLoadStart={esperarVivo}
+        // Mientras llegan datos la conexión está viva aunque el servidor tarde en arrancar: no se corta para
+        // abrir otra, que volvería a empezar de cero y demoraría más el play (16/12/2026)
+        onProgress={() => {
+          if (quiereVivo.current && !vivoAndando.current) esperarVivo()
+        }}
         onWaiting={() => {
           vivoAndando.current = false
           esperarVivo()
