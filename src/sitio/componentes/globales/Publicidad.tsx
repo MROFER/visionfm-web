@@ -71,7 +71,8 @@ const propia = (aviso: AjustesSitio['avisoPropio']): Pieza => ({
  * y si no, la tira: en web, al ancho del texto.
  *
  * Con `costado` (al costado de la nota, solo en web) van uno abajo del otro esa cantidad de cuadrados
- * de 300×250, de anuncios distintos elegidos por peso. Los que faltan los llena el aviso propio.
+ * de 300×250, a 48 px entre sí como en las entrevistas (15/12/2026), de anuncios distintos elegidos por
+ * peso. Los que faltan los llena el aviso propio.
  *
  * Con `anchoXl` (arriba y al final de la nota) la tira ocupa, desde 1280 px, todo el ancho de su caja,
  * con la proporción de la imagen: más ancha y un poco más alta.
@@ -183,7 +184,7 @@ export function Publicidad({
 
   if (costado) {
     return (
-      <aside ref={caja} aria-label="Publicidad" data-ubicacion={ubicacion} className="flex flex-col gap-8">
+      <aside ref={caja} aria-label="Publicidad" data-ubicacion={ubicacion} className="flex flex-col gap-12">
         {Array.from({ length: costado }, (_, i) => {
           const elegido = eleccion?.cuadrados[i]
           const p = eleccion === undefined ? null : elegido ? deAnuncio(elegido, ubicacion) : propia(aviso)
