@@ -1,20 +1,72 @@
+'use client'
+
+import { useEffect, useRef, useState } from 'react'
+
 /**
  * La marca de "estás acá" de la navegación principal (13/12/2026): la línea de acento baja en una curva honda
  * en el medio y vuelve a subir, como un pozo de gravedad. Hasta el 14/12/2026 iba también en las pestañas;
  * ahora esas llevan el recuadro blanco (Recuadro.tsx).
+ *
+ * Elástico (16/12/2026): con la página arriba la línea es recta; al bajar se estira hasta el pozo con un rebote
+ * mínimo, y al volver arriba se suelta y queda recta otra vez. Cambia solo la hondura de la curva, así que la
+ * línea, el blanco, el vidrio y la sombra se estiran juntos.
  */
+
+/** Hondura del pozo entero, en px: del centro de la línea recta (-1,5) al fondo de la curva (13,5). */
+const HONDURA = 15
+
+/**
+ * La hondura de la curva, que va hacia `hasta` como un resorte (un rebote leve, menos de medio segundo). Solo
+ * anima mientras se mueve. Con "reducir movimiento" salta directo.
+ */
+function useHondura(hasta: number) {
+  const [hondura, setHondura] = useState(hasta)
+  const estado = useRef({ valor: hasta, velocidad: 0 })
+  useEffect(() => {
+    const e = estado.current
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      e.valor = hasta
+      e.velocidad = 0
+      const cuadro = requestAnimationFrame(() => setHondura(hasta))
+      return () => cancelAnimationFrame(cuadro)
+    }
+    let cuadro = 0
+    let antes = performance.now()
+    const paso = (ahora: number) => {
+      // Pasos de 1/60 s, para que el rebote sea el mismo en pantallas de 60 y de 120 Hz
+      const cuadros = Math.min(4, (ahora - antes) / (1000 / 60))
+      antes = ahora
+      for (let i = 0; i < cuadros; i++) {
+        e.velocidad = (e.velocidad + (hasta - e.valor) * 0.09) * 0.78
+        e.valor += e.velocidad
+      }
+      if (Math.abs(hasta - e.valor) < 0.05 && Math.abs(e.velocidad) < 0.05) {
+        e.valor = hasta
+        e.velocidad = 0
+        setHondura(hasta)
+        return
+      }
+      setHondura(e.valor)
+      cuadro = requestAnimationFrame(paso)
+    }
+    cuadro = requestAnimationFrame(paso)
+    return () => cancelAnimationFrame(cuadro)
+  }, [hasta])
+  return hondura
+}
 
 /**
  * El recorrido de la línea de acento de la barra, en px, con el origen 2 px arriba del borde del encabezado
  * (donde empieza la línea de vidrio): recta a la altura de siempre, la curva de 72 px en el medio y recta otra
  * vez. Es el centro de la línea, de 3 px.
  */
-function recorrido(ancho: number, banda?: { desde: number; hasta: number }) {
+function recorrido(ancho: number, banda?: { desde: number; hasta: number }, hondura = HONDURA) {
   const c = Math.min(72, ancho)
   const k = c / 72
   const a = (ancho - c) / 2
   const y = -1.5
-  const curva = `C${a + 17 * k} ${y} ${a + 20 * k} 13.5 ${a + 36 * k} 13.5S${a + 55 * k} ${y} ${a + c} ${y}`
+  const fondo = y + hondura
+  const curva = `C${a + 17 * k} ${y} ${a + 20 * k} ${fondo} ${a + 36 * k} ${fondo}S${a + 55 * k} ${y} ${a + c} ${y}`
   return {
     linea: `M1.5 ${y}H${a}${curva}H${ancho - 1.5}`,
     // Lo de arriba de la línea, para el blanco que baja con la curva y para recortar el vidrio
@@ -76,7 +128,13 @@ export function PozoBarra({
   style?: React.CSSProperties
 }) {
   const hueco = huecoDelPozo(izquierda, ancho)
-  const r = recorrido(ancho, { desde: hueco.desde - izquierda, hasta: hueco.hasta - izquierda })
+  // Recta con la página arriba; el pozo, al bajar (cuando aparecen el vidrio y la sombra del borde)
+  const hondura = useHondura(sombra ? HONDURA : 0)
+  const r = recorrido(
+    ancho,
+    { desde: hueco.desde - izquierda, hasta: hueco.hasta - izquierda },
+    hondura,
+  )
   const arribaCapa = 7
   const alto = 20 + arribaCapa
   // Máscara del vidrio: una franja de 7 px sobre la línea (3 de la línea y 2 a cada lado), solo la mitad de
