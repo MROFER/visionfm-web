@@ -170,8 +170,12 @@ export async function PaginaNoticias({
 
         {q || !conPortada ? (
           <>
-            <div className="flex items-center justify-between gap-4 pt-6 pb-1 md:items-end md:border-b-[3px] md:border-tinta md:pb-2.5">
-              <h2 className="etiqueta m-0 text-[13px]">
+            <div className="flex items-center justify-between gap-4 pt-8 md:items-end md:border-b-[3px] md:border-tinta md:pt-6 md:pb-2.5">
+              {/* En el celular, sin búsqueda ni fechas, «Archivo» queda solo para lectores de pantalla y «Filtrar»
+                  va solo, como en Entrevistas (16/12/2026). En web sigue */}
+              <h2
+                className={`etiqueta m-0 text-[13px] ${q || (rango && desde && hasta) ? '' : 'max-md:sr-only'}`}
+              >
                 {q ? (
                   `Resultados para “${q}”`
                 ) : rango && desde && hasta ? (
@@ -184,17 +188,18 @@ export async function PaginaNoticias({
                   'Archivo'
                 )}
               </h2>
-              {filtro}
+              {filtro && <div className="ml-auto">{filtro}</div>}
             </div>
-            {/* En el celular también va debajo, a la derecha bajo «Filtrar», y no en su misma fila (16/12/2026) */}
-            {cuenta && <CuentaBajoLinea enCelular>{cuenta}</CuentaBajoLinea>}
+            {/* En el celular, la página no va arriba: ya está abajo, en la paginación. La cuenta de la búsqueda sí,
+                debajo de «Filtrar» (16/12/2026) */}
+            {cuenta && <CuentaBajoLinea enCelular={!!q}>{cuenta}</CuentaBajoLinea>}
           </>
         ) : (
           archivo.notas.length > 0 && (
             <>
               <div className="hidden items-end justify-between gap-4 border-b-[3px] border-tinta pt-6 pb-2.5 md:flex lg:pt-0">
                 <h2 className="etiqueta m-0 text-[13px]">Archivo</h2>
-                {filtro}
+                {filtro && <div className="ml-auto">{filtro}</div>}
               </div>
               <CuentaBajoLinea>{cuenta}</CuentaBajoLinea>
             </>
@@ -202,7 +207,8 @@ export async function PaginaNoticias({
         )}
 
         {archivo.notas.length > 0 ? (
-          <div className="md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 md:pt-4 lg:grid-cols-3 lg:gap-x-8">
+          // En el celular, 24 px de «Filtrar» (o de la destacada) a la primera nota: 10 acá y los 14 de la nota
+          <div className="pt-2.5 md:grid md:grid-cols-2 md:gap-x-6 md:gap-y-10 md:pt-4 lg:grid-cols-3 lg:gap-x-8">
             {archivo.notas.map((n) => (
               <NotaTarjeta key={n.id} nota={n} />
             ))}

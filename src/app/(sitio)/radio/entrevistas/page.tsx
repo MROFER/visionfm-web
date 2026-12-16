@@ -134,8 +134,15 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
 
         {destacada && pagina === 1 && <EntrevistaDestacadaEnFila entrevista={destacada} />}
 
-        <div className="flex items-end justify-between gap-4 border-b-[3px] border-tinta pb-2.5">
-          <h2 className="etiqueta m-0 text-xs md:text-[13px]">
+        {/* En el celular, 32 px de aire arriba de «Filtrar» y 24 abajo, hasta la primera entrevista, en todas las
+            páginas y como en Noticias (16/12/2026). Arriba ya están los 24 de la destacada o los 16 de las pestañas */}
+        <div
+          className={`flex items-end justify-between gap-4 md:border-b-[3px] md:border-tinta md:pt-0 md:pb-2.5 ${destacada && pagina === 1 ? 'pt-2' : 'pt-4'}`}
+        >
+          {/* En el celular, sin búsqueda ni fechas, «Todas las entrevistas» queda solo para lectores de pantalla y
+              «Filtrar» va solo, sin la línea, igual en todas las páginas y como en Noticias (opción 1, 16/12/2026).
+              En web siguen el nombre y la línea */}
+          <h2 className={`etiqueta m-0 text-xs md:text-[13px] ${q || (rango && desde && hasta) ? '' : 'max-md:sr-only'}`}>
             {q ? (
               `Resultados para “${q}”`
             ) : rango && desde && hasta ? (
@@ -148,7 +155,11 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
               'Todas las entrevistas'
             )}
           </h2>
-          {(dias.length > 0 || desde) && <FiltroFechas dias={dias} desde={desde} hasta={hasta} hoy={hoy} />}
+          {(dias.length > 0 || desde) && (
+            <div className="ml-auto">
+              <FiltroFechas dias={dias} desde={desde} hasta={hasta} hoy={hoy} />
+            </div>
+          )}
         </div>
         {/* En web, la página va debajo de la línea, a la derecha y a la misma distancia que el filtro arriba */}
         {archivo.paginas > 1 && (
@@ -157,7 +168,7 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
           </p>
         )}
         {archivo.entrevistas.length > 0 ? (
-          <ol className="m-0 flex list-none flex-col gap-2 p-0 pt-[18px] md:gap-3 md:pt-6">
+          <ol className="m-0 flex list-none flex-col gap-2 p-0 pt-6 md:gap-3">
             {archivo.entrevistas.map((e) => (
               <li key={e.id} id={e.slug} className="scroll-mt-4">
                 <EntrevistaEnFila entrevista={e} conHora />
