@@ -26,6 +26,9 @@ const rejilla = (conHora: boolean, compacta: boolean) =>
  * el dedo apretado se levanta entera (11/12/2026). El play no puede ir adentro de un enlace, así que va en
  * una capa encima, en el mismo lugar de la foto.
  *
+ * Al pasar el mouse, la tarjeta entera (con el play) se levanta 2 px con una sombra leve, la mitad que las
+ * tarjetas de Institucional (opción H1, 16/12/2026). Sin movimiento si la persona lo pidió.
+ *
  * `compacta` la deja como en el celular en cualquier pantalla: para columnas angostas, como «Más de…» al
  * costado de cada entrevista en web (14/12/2026).
  */
@@ -42,10 +45,10 @@ export function EntrevistaEnFila({
   // En tablet y web, si no es compacta
   const md = (clases: string) => (compacta ? '' : clases)
   return (
-    <div className="grid">
+    <div className="grid transition-[translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <Link
         href={`/radio/entrevistas/${e.slug}`}
-        className={`${rejilla(conHora, compacta)} group col-start-1 row-start-1 rounded-[6px] border-linea no-underline transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:border-tinta/30 hover:bg-suave active:bg-suave`}
+        className={`${rejilla(conHora, compacta)} group col-start-1 row-start-1 rounded-[6px] border-linea no-underline transition-[color,background-color,border-color,box-shadow] duration-200 [-webkit-tap-highlight-color:transparent] hover:border-tinta/30 hover:bg-suave hover:shadow-[0_6px_16px_rgb(1_16_35/0.09)] active:bg-suave`}
       >
         <span className="block aspect-[4/3] overflow-hidden rounded-[4px]">
           <Foto imagen={fotoEnPantalla(e)} sizes="120px" className="h-full w-full" />
@@ -109,10 +112,10 @@ const rejillaDestacada =
  */
 export function EntrevistaDestacadaEnFila({ entrevista: e }: { entrevista: TarjetaEntrevista }) {
   return (
-    <div id={e.slug} className="mb-6 grid scroll-mt-4 md:mb-10">
+    <div id={e.slug} className="mb-6 grid scroll-mt-4 md:mb-10 transition-[translate] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0">
       <Link
         href={`/radio/entrevistas/${e.slug}`}
-        className={`${rejillaDestacada} group col-start-1 row-start-1 rounded-[6px] border-linea no-underline transition-colors duration-150 [-webkit-tap-highlight-color:transparent] hover:border-tinta/30 hover:bg-suave active:bg-suave`}
+        className={`${rejillaDestacada} group col-start-1 row-start-1 rounded-[6px] border-linea no-underline transition-[color,background-color,border-color,box-shadow] duration-200 [-webkit-tap-highlight-color:transparent] hover:border-tinta/30 hover:bg-suave hover:shadow-[0_6px_16px_rgb(1_16_35/0.09)] active:bg-suave`}
       >
         <span className="block aspect-[4/3] overflow-hidden rounded-[4px]">
           <Foto imagen={fotoEnPantalla(e)} sizes="(min-width: 768px) 176px, 36vw" prioridad className="h-full w-full" />
