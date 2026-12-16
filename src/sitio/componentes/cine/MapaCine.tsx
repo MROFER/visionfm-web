@@ -34,7 +34,8 @@ export function MapaCine({ direccion }: { direccion: string }) {
     let espera: ReturnType<typeof setTimeout> | undefined
     const empezar = () => {
       if (cancelado) return
-      if ('requestIdleCallback' in window) idle = window.requestIdleCallback(() => setYa(true), { timeout: 2000 })
+      if ('requestIdleCallback' in window)
+        idle = window.requestIdleCallback(() => setYa(true), { timeout: 2000 })
       else espera = setTimeout(() => setYa(true), 300)
     }
     if (document.readyState === 'complete') empezar()
