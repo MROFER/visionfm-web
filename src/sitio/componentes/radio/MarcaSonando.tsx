@@ -2,14 +2,36 @@
 
 import { useRadio } from '../reproductor/Radio'
 
-/** Marca la fila de la entrevista cargada en el reproductor con un borde de acento (13/12/2026). */
+/**
+ * Marca la fila de la entrevista cargada en el reproductor (opción «Esquina crema», 16/12/2026; antes un borde
+ * de acento): la fila entera queda con el fondo crema, sin borde, y en la esquina de arriba a la derecha van las
+ * barritas de «Al aire», que se mueven mientras suena y vuelven a ser el cuadrito en pausa. Sin texto.
+ *
+ * Son dos capas en la misma celda de la tarjeta: el fondo, debajo del enlace (la tarjeta lleva `isolate`), y
+ * encima un borde del mismo crema que tapa la línea gris, con las barritas. `data-fila-sonando` le avisa a la
+ * tarjeta que no se levante al pasar el mouse.
+ */
 export function MarcaSonando({ id }: { id: number }) {
   const { entrevista } = useRadio()
   if (entrevista?.id !== id) return null
+  const suena = (entrevista.sonando && !entrevista.cargando) || undefined
   return (
-    <div
-      aria-hidden
-      className="pointer-events-none col-start-1 row-start-1 rounded-[6px] border-2 border-acento"
-    />
+    <>
+      <div aria-hidden className="col-start-1 row-start-1 -z-10 rounded-[6px] bg-suave" />
+      <div
+        aria-hidden
+        data-fila-sonando
+        className="pointer-events-none relative col-start-1 row-start-1 rounded-[6px] border border-suave"
+      >
+        <span
+          data-sonando={suena}
+          className="indicador-al-aire absolute top-2.5 right-2.5 size-2.5"
+        >
+          <span />
+          <span />
+          <span />
+        </span>
+      </div>
+    </>
   )
 }
