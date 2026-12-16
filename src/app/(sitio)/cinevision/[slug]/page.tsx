@@ -38,7 +38,11 @@ export async function generateMetadata({ params }: Parametros): Promise<Metadata
   }
 }
 
-const titulo2 = 'm-0 border-b-[3px] border-tinta pb-2 font-titulos text-[26px] leading-none font-extrabold lg:pb-2.5 lg:text-[32px]'
+// Los títulos de la película, en minúscula (16/12/2026). En el celular miden como CARTELERA (28 px, o menos
+// si la pantalla no alcanza) y desde 1024 px 32 px: así «Comprar entrada» calza con las mayúsculas de
+// Funciones igual que Compra rápida con CARTELERA
+const tituloPelicula = 'm-0 font-titulos text-[length:min(28px,(100vw-32px)/11.5)] leading-none font-extrabold lg:text-[32px]'
+const titulo2 = `${tituloPelicula} border-b-[3px] border-tinta pb-2 lg:pb-2.5`
 
 // La película (design/LEEME.md, sección 7). Web: tráiler y funciones lado a lado, ficha técnica y
 // "También en cartelera". Celular: funciones, tráiler, sinopsis, ficha y "También en cartelera". Sin
@@ -110,7 +114,7 @@ export default async function Pelicula({ params }: Parametros) {
           {/* Como CARTELERA: a la derecha, Comprar entrada abre la Compra rápida con esta película ya elegida,
               y la fecha va chica debajo del botón. Sin la línea gruesa de abajo (4/12/2026) */}
           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pb-2 lg:pb-2.5">
-            <h2 id="titulo-funciones" className="m-0 font-titulos text-[26px] leading-none font-extrabold lg:text-[32px]">
+            <h2 id="titulo-funciones" className={tituloPelicula}>
               Funciones
             </h2>
             {funciones.length > 0 && (
@@ -119,6 +123,7 @@ export default async function Pelicula({ params }: Parametros) {
                   peliculas={cartelera.map((p) => ({ slug: p.slug, titulo: p.titulo, funciones: p.funciones }))}
                   elegida={pelicula.slug}
                   etiqueta="Comprar entrada"
+                  junto="pelicula"
                 />
                 {rango && (
                   <span className="mt-1.5 text-xs font-medium tracking-[0.01em] text-meta md:mt-2 md:text-sm">
@@ -179,7 +184,7 @@ export default async function Pelicula({ params }: Parametros) {
       {otras.length > 0 && (
         <section aria-labelledby="titulo-otras" className="contenedor pt-7 lg:pt-14">
           <div className="mb-3.5 flex items-baseline justify-between gap-4 border-b-[3px] border-tinta pb-2 lg:mb-6 lg:pb-2.5">
-            <h2 id="titulo-otras" className="m-0 font-titulos text-[26px] leading-none font-extrabold lg:text-[32px]">
+            <h2 id="titulo-otras" className={tituloPelicula}>
               También en cartelera
             </h2>
             <Link href="/cinevision#cartelera" className="hidden items-center gap-2 text-[13px] font-extrabold tracking-[0.1em] uppercase no-underline lg:flex"

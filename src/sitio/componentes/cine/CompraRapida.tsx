@@ -37,6 +37,8 @@ function diaCorto(dia: string) {
  * El botón va a la derecha de CARTELERA: borde de 2 px en tinta y el "+" en un bloque de acento con el
  * costado izquierdo cortado en diagonal. Mide 25 px de alto en el celular (con 28 px de título) y 44 en web,
  * así el borde de adentro coincide con las mayúsculas del título; la zona que se puede tocar es más alta.
+ * En la película (`junto="pelicula"`, 16/12/2026) sigue la misma regla con los títulos de esa página: en el
+ * celular igual que en la cartelera y, desde 1024 px, con el título de 32 px el botón mide 28,5 px.
  *
  * Mientras no estén las pantallas de compra, "Elegir butacas" lleva a la página de la película, en el día
  * elegido. Después va a llevar al mapa de butacas de esa función.
@@ -45,13 +47,17 @@ export function CompraRapida({
   peliculas,
   elegida: preelegida,
   etiqueta: textoBoton = 'Compra rápida',
+  junto = 'cartelera',
 }: {
   peliculas: PeliculaCompra[]
   /** En la página de una película: la ventana abre con esa película ya elegida (se puede cambiar) */
   elegida?: string
   /** Lo que dice el botón: "Compra rápida" en la cartelera, "Comprar entrada" en la película */
   etiqueta?: string
+  /** El título que tiene al lado: CARTELERA (52 px en web) o los de la película (32 px desde 1024 px) */
+  junto?: 'cartelera' | 'pelicula'
 }) {
+  const enPelicula = junto === 'pelicula'
   const ventana = useRef<HTMLDialogElement>(null)
   const router = useRouter()
   const id = useId()
@@ -120,16 +126,28 @@ export function CompraRapida({
         type="button"
         onClick={abrir}
         aria-haspopup="dialog"
-        className="relative mt-[calc(min(28px,(100vw-32px)/11.5)*0.0944-2px)] flex h-[calc(min(28px,(100vw-32px)/11.5)*0.7656+4px)] cursor-pointer items-stretch overflow-hidden rounded-[8px] border-2 border-tinta bg-blanco p-0 text-tinta before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento md:mt-[3px] md:h-11"
+        className={`relative mt-[calc(min(28px,(100vw-32px)/11.5)*0.0944-2px)] flex h-[calc(min(28px,(100vw-32px)/11.5)*0.7656+4px)] cursor-pointer items-stretch overflow-hidden rounded-[8px] border-2 border-tinta bg-blanco p-0 text-tinta before:absolute before:-inset-y-2 before:inset-x-0 hover:text-acento ${
+          enPelicula ? 'lg:mt-px lg:h-[28.5px]' : 'md:mt-[3px] md:h-11'
+        }`}
       >
-        <span className="flex items-center pr-[7px] pl-[9px] text-[10.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase md:pr-3.5 md:pl-4 md:text-[13px] md:tracking-[0.08em]">
+        <span
+          className={`flex items-center pr-[7px] pl-[9px] text-[10.5px] font-extrabold tracking-[0.06em] whitespace-nowrap uppercase ${
+            enPelicula
+              ? 'lg:pr-2 lg:pl-3 lg:text-[11.5px] lg:tracking-[0.07em]'
+              : 'md:pr-3.5 md:pl-4 md:text-[13px] md:tracking-[0.08em]'
+          }`}
+        >
           {textoBoton}
         </span>
         <span
           aria-hidden
-          className="-ml-2 flex w-[30px] items-center justify-center bg-acento text-[17px] leading-none text-blanco [clip-path:polygon(9px_0,100%_0,100%_100%,0_100%)] md:w-11 md:text-2xl md:[clip-path:polygon(12px_0,100%_0,100%_100%,0_100%)]"
+          className={`-ml-2 flex w-[30px] items-center justify-center bg-acento text-[17px] leading-none text-blanco [clip-path:polygon(9px_0,100%_0,100%_100%,0_100%)] ${
+            enPelicula
+              ? 'lg:w-8 lg:text-lg'
+              : 'md:w-11 md:text-2xl md:[clip-path:polygon(12px_0,100%_0,100%_100%,0_100%)]'
+          }`}
         >
-          <span className="ml-1.5 md:ml-2">+</span>
+          <span className={enPelicula ? 'ml-1.5' : 'ml-1.5 md:ml-2'}>+</span>
         </span>
       </button>
 
