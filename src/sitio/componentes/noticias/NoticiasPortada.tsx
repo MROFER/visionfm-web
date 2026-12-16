@@ -7,8 +7,8 @@ import { Foto } from '../ui/Foto'
 
 /**
  * Arriba de Noticias: la destacada grande y, en web, la columna "Últimas noticias". La radio no se repite
- * acá: ya está en el encabezado. En el celular `filtro` (el de fechas) va chico, solo y a la derecha, apoyado
- * sobre la línea que separa la destacada del resto, como en Entrevistas. En la web lo muestra la fila del
+ * acá: ya está en el encabezado. En el celular `filtro` (el de fechas) va chico, solo y a la derecha, debajo
+ * de la destacada y sin línea, como en Entrevistas y en las otras páginas (opción 1, 16/12/2026). En la web lo muestra la fila del
  * archivo; si no hay archivo, `filtroEnWeb` lo deja acá, al lado de la fecha. En la web, si hay archivo, la
  * línea la pone su fila, con "Archivo" y el filtro encima: `lineaEnWeb` en falso la saca de acá.
  */
@@ -27,8 +27,8 @@ export function NoticiasPortada({
 }) {
   return (
     <section
-      className={`flex flex-col gap-10 border-b-[3px] border-tinta pt-5 pb-5 md:pt-8 lg:mb-2 lg:flex-row lg:pb-10 ${
-        lineaEnWeb ? '' : 'md:border-b-0'
+      className={`flex flex-col gap-10 pt-5 pb-5 md:pt-8 lg:mb-2 lg:flex-row lg:pb-10 ${
+        lineaEnWeb ? 'md:border-b-[3px] md:border-tinta' : ''
       }`}
     >
       <article className="flex min-w-0 flex-col gap-2.5 md:gap-3.5 lg:flex-[999_1_560px]">
@@ -59,7 +59,7 @@ export function NoticiasPortada({
             {filtro && filtroEnWeb && <div className="hidden md:block">{filtro}</div>}
           </div>
         )}
-        {filtro && <div className="-mb-2.5 flex justify-end pt-1.5 md:hidden">{filtro}</div>}
+        {filtro && <div className="flex justify-end pt-1.5 md:hidden">{filtro}</div>}
       </article>
       {ultimas.length > 0 && (
         <aside aria-labelledby="ultimas-noticias" className="hidden min-w-0 flex-col lg:flex lg:flex-[1_1_320px]">

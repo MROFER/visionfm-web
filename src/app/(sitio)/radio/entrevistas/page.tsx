@@ -134,9 +134,10 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
 
         {destacada && pagina === 1 && <EntrevistaDestacadaEnFila entrevista={destacada} />}
 
-        <div className="flex items-end justify-between gap-4 border-b-[3px] border-tinta pb-2.5">
+        <div className="flex items-end justify-between gap-4 pb-1 md:border-b-[3px] md:border-tinta md:pb-2.5">
           {/* En el celular, sin búsqueda ni fechas, «Todas las entrevistas» queda solo para lectores de pantalla y
-              «Filtrar» va solo, como en Noticias (16/12/2026). En web sigue */}
+              «Filtrar» va solo, sin la línea, igual en todas las páginas y como en Noticias (opción 1, 16/12/2026).
+              En web siguen el nombre y la línea */}
           <h2 className={`etiqueta m-0 text-xs md:text-[13px] ${q || (rango && desde && hasta) ? '' : 'max-md:sr-only'}`}>
             {q ? (
               `Resultados para “${q}”`
