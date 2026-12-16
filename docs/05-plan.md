@@ -136,6 +136,53 @@ Reuniones, revisiones de diseño, ajustes de la radio y pruebas en dispositivos 
 - Evaluar publicación automática en Facebook al publicar una nota.
 - **Módulo de entradas de Cinevisión** ([`11-modulo-entradas.md`](11-modulo-entradas.md)): 12 PRs con la venta apagada y un cobrador simulado, que pueden adelantarse antes del lanzamiento. Los pagos reales, las revisiones de seguridad y el piloto con una función esperan al sitio en producción y a las respuestas del cine, su abogado y su contador.
 
+## Compras por la web: normas de Uruguay desde el 1/1/2027
+
+Agregado el 2026-12-16 a pedido de Maximiliano. Aplica cuando el módulo de entradas vende por la web ([`11-modulo-entradas.md`](11-modulo-entradas.md)). Las entradas con fecha no tienen derecho de arrepentimiento, pero un sitio que vende igual tiene que cumplir con esto:
+
+| # | Qué | Listo cuando |
+|---|---|---|
+| 1 | Botón de arrepentimiento visible en el inicio, que aclara que las entradas no se devuelven | se ve en el inicio sin bajar hasta el pie y el texto dice que las entradas con fecha no tienen devolución |
+| 2 | Resumen de la compra antes de pagar, con confirmación expresa | no se puede ir a Mercado Pago sin ver película, función, butacas, precios y total, y sin tocar "Confirmar" |
+| 3 | Términos y condiciones fáciles de abrir y de guardar | se abren desde la compra y se descargan o imprimen |
+| 4 | Dirección física y electrónica del vendedor, y reclamos en español | están en la compra, en el email y en los términos |
+| 5 | Aviso si Mercado Pago procesa el pago en el exterior | el aviso aparece antes de pagar cuando corresponde |
+| 6 | Aviso de uso de IA y de los datos que trata | la política de privacidad dice dónde se usa IA y con qué datos |
+
+**Choca con lo anterior:** la fila "Devoluciones" de `11-modulo-entradas.md` (sección 2) dice que las compras web se devuelven hasta que empieza la función. Con esta regla, el botón de arrepentimiento informa que las entradas no se devuelven, y las devoluciones quedan para la política del cine y las funciones suspendidas. La consulta al abogado sobre "cómo se aplica el arrepentimiento a una entrada con fecha" (sección 11) sigue en pie para confirmarlo antes del piloto con pagos reales.
+
+## MCP y seguridad
+
+Agregado el 2026-12-16. MCP es el protocolo con el que un asistente de IA (Claude u otro) usa herramientas: acá, leer o cargar contenido del sitio.
+
+| # | Qué | Listo cuando |
+|---|---|---|
+| 7 | MCP del equipo con `@payloadcms/plugin-mcp` (misma versión que `payload`) para noticias, cartelera y programación. Clave por usuario y registro de cada acción en el registro de actividad | un periodista carga un borrador de nota desde su asistente y la acción queda registrada con su nombre |
+| 8 | MCP público de solo lectura (noticias, cartelera, programación), con límite de pedidos en Cloudflare | un pedido de escritura falla y pasar el límite devuelve 429 |
+| 9 | **Después:** reserva por MCP que aparta butacas y devuelve el link al checkout. El pago se hace siempre en el sitio | la reserva vence como cualquier otra y el MCP nunca cobra. Espera al módulo de entradas |
+| 10 | Ningún dato de tarjeta pasa por el sitio: todo el cobro queda en Mercado Pago | revisión de seguridad sin datos de tarjeta en la base, los registros ni el MCP |
+| 11 | Campo "MCP habilitado" por usuario, que solo cambia el Owner. Permisos por sección y por lectura o edición, los mismos del gestor de permisos (`07-permisos-y-publicidad.md`) | en la demo, una clave con permiso solo de Noticias no puede leer ni tocar el cine |
+| 12 | Versiones con restaurar. Los cambios que hace la IA quedan como borrador y los publica una persona. El MCP no borra imágenes. Cada versión marca si vino del panel o de la IA, y de qué usuario | un cambio por MCP aparece como borrador marcado "IA · usuario" y se restaura desde el historial |
+| 13 | Panel en un subdominio propio con Cloudflare Access (lista de correos de la radio) más el login de Payload. Access protege solo el panel, no la API pública. El MCP del equipo entra con una credencial de servicio de Access por persona, que vence al año | sin Access el panel devuelve 403 y la API pública responde; una credencial vencida no entra |
+
+**Operación del punto 13:** Cloudflare lo maneja la agencia. La radio pide altas y bajas por ticket, y cada persona recibe un archivo de configuración listo para su asistente. Antes del vencimiento anual, la agencia renueva la credencial y manda el archivo nuevo.
+
+**Cambia lo anterior:** hoy el panel está en `/admin` del mismo dominio (fase 0). Pasa a un subdominio propio; la ruta de avisos de Mercado Pago y la API pública siguen fuera de Access.
+
+## Para la próxima radio
+
+Agregado el 2026-12-16. Checklist para arrancar el sitio de otra radio reutilizando lo hecho en Visión FM. La próxima vez, Maximiliano quiere empezar hablando del trabajo de identidad.
+
+- [ ] **Empezar por la identidad**, como se hizo acá: tipografías, colores, componentes y logos antes que cualquier página (referencia: carpeta `identidad/` del proyecto).
+- [ ] Repasar con la radio cómo salió el trabajo de identidad de Visión FM y qué cambiar.
+- [ ] Partir del repo plantilla de la agencia (`src/base` + infraestructura, ver "Después del lanzamiento").
+- [ ] Reutilizar los documentos `docs/01` a `docs/08` como punto de partida y ajustarlos.
+- [ ] Reutilizar el gestor de permisos, el registro de actividad y la publicidad por ubicaciones.
+- [ ] Reutilizar el MCP del equipo y el público, con las reglas de la sección "MCP y seguridad".
+- [ ] Si vende entradas: instalar el módulo de entradas y cumplir "Compras por la web".
+- [ ] Reutilizar el script de migración de WordPress si la radio viene de WordPress.
+- [ ] Reutilizar la guía de cuentas (`08-guia-cuentas-radio.md`) y la configuración de Cloudflare.
+
 ## Dependencias externas
 
 | Necesitamos | De quién | Para la fase |
