@@ -3,7 +3,7 @@
 import { IconoCargando, IconoPausa, IconoPlay, IconoPlayRedondo } from '../ui/iconos'
 import { useRadio } from './Radio'
 
-const TEXTOS = ['Escuchar en vivo', 'Conectando…', 'Reconectando…', 'Pausar'] as const
+const TEXTOS = ['Escuchar en vivo', 'Conectando…', 'Pausar'] as const
 
 /**
  * Los textos de todos los estados, uno encima del otro (estilos.css, .pila): el botón mide lo que el más
@@ -59,15 +59,10 @@ export function BotonEnVivo({
   variante: 'header' | 'redondo' | 'hero' | 'inicio'
   compacto?: boolean
 }) {
-  const { sonando, cargando, reconectando, alternar } = useRadio()
+  const { sonando, cargando, alternar } = useRadio()
   const activo = sonando || cargando
-  const texto = reconectando
-    ? 'Reconectando…'
-    : cargando
-      ? 'Conectando…'
-      : sonando
-        ? 'Pausar'
-        : 'Escuchar en vivo'
+  // Mientras busca la señal, al dar play o si se cortó, dice siempre «Conectando…» (16/12/2026)
+  const texto = cargando ? 'Conectando…' : sonando ? 'Pausar' : 'Escuchar en vivo'
   const estado = cargando ? 'cargando' : sonando ? 'pausa' : 'play'
 
   if (variante === 'redondo') {

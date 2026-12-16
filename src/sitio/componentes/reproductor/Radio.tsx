@@ -176,7 +176,7 @@ export function Radio({
   const subirAlSonar = useRef(false)
   // El vivo llegó a sonar en esta conexión: si ahora no avanza, quedó mudo
   const vivoAndando = useRef(false)
-  // El vivo ya sonó desde el último play: recién ahí un corte dice «Reconectando…»; antes es «Conectando…»
+  // El vivo ya sonó desde el último play: recién ahí un corte cuenta como reconexión (el sitio dice siempre «Conectando…»)
   const yaSono = useRef(false)
   // El sistema pausó el vivo (un audio de WhatsApp, una llamada) sin que la persona lo pidiera
   const pausaAjena = useRef(false)
@@ -295,7 +295,7 @@ export function Radio({
       return
     }
     const espera = REINTENTOS[reintentos.current++]
-    // Si todavía no sonó, para la persona sigue conectando: «Reconectando…» confunde (16/12/2026)
+    // Si todavía no sonó, para la persona sigue conectando (16/12/2026)
     setReconectando(yaSono.current)
     setCargando(true)
     setError(false)

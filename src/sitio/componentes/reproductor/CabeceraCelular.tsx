@@ -52,7 +52,7 @@ export function CabeceraCelular() {
                     aria-hidden
                     className="size-1.5 shrink-0 bg-vivo motion-safe:animate-pulse"
                   />
-                  {reconectando ? 'Reconectando…' : cargando ? 'Conectando…' : 'Al aire · FM 96.5'}
+                  {cargando ? 'Conectando…' : 'Al aire · FM 96.5'}
                 </span>
                 <span className="block h-[18px] truncate text-sm leading-[18px] font-bold">
                   <AlAireTexto conConduccion={false} />
