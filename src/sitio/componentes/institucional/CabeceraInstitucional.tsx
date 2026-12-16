@@ -29,8 +29,9 @@ export function CabeceraInstitucional({
       <div className="contenedor">
         {miga ? (
           <nav aria-label="Ruta" className="pt-5 text-[13px] text-meta md:pt-8">
-            <Link href="/institucional" className="text-meta md:hidden">
-              ← Institucional
+            {/* En el celular, la vuelta con la misma flechita que la película en Cinevisión (15/12/2026) */}
+            <Link href="/institucional" className="font-bold text-meta no-underline md:hidden">
+              <span aria-hidden>‹</span> Institucional
             </Link>
             <span className="hidden gap-2 md:flex">
               <Link href="/institucional" className="text-meta">

@@ -80,10 +80,18 @@ export default async function Entrevista({ params }: Parametros) {
         <Publicidad ubicacion="radio-entrevista" aviso={ajustes.avisoPropio} />
       </div>
       <div className="contenedor pt-4 md:pt-9">
-        <nav aria-label="Ruta" className="mb-4 flex flex-wrap gap-2 text-[13px] text-meta md:mb-6">
-          <Link href="/radio/entrevistas" className="text-meta">
-            ← Todas las entrevistas
+        {/* Como la película en Cinevisión (15/12/2026): en el celular «‹ Entrevistas» y en web la ruta */}
+        <nav aria-label="Ruta" className="mb-4 text-[13px] text-meta md:mb-6">
+          <Link href="/radio/entrevistas" className="font-bold text-meta no-underline md:hidden">
+            <span aria-hidden>‹</span> Entrevistas
           </Link>
+          <span className="hidden flex-wrap gap-2 md:flex">
+            <Link href="/radio/entrevistas" className="text-meta">
+              Entrevistas
+            </Link>
+            <span aria-hidden>/</span>
+            <span aria-current="page">{e.entrevistado}</span>
+          </span>
         </nav>
         {/* La tarjeta de la entrevista y, en web, un cuadrado de publicidad a la par, en la columna de la
             derecha (14/12/2026). El cuadrado va al pie de la tarjeta: así queda a 48 px del de abajo, lo mismo
