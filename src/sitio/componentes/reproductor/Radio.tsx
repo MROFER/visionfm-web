@@ -89,7 +89,11 @@ const ESPERA_MAXIMA = 5000
 const ESPERA_EXTRA_POR_REINTENTO = 2500
 /** Cuántos segundos antes de que termine una entrevista se prepara la conexión para volver al vivo. */
 const ANTES_DEL_FIN = 10
-const PORTADA = [{ src: '/marca/icono-512.png', sizes: '512x512', type: 'image/png' }]
+// La imagen del reproductor del teléfono (pantalla bloqueada, notificaciones): el logo redondo violeta
+const PORTADA = [
+  { src: '/marca/icono-circular-256.png', sizes: '256x256', type: 'image/png' },
+  { src: '/marca/icono-circular-512.png', sizes: '512x512', type: 'image/png' },
+]
 /** Cada cuánto se vuelve a pedir la grilla, por si cargaron un cambio con la página abierta. */
 const CADA_DIEZ_MINUTOS = 10 * 60_000
 /** Cuánto tarda el vivo en bajar o subir el volumen al dar paso a una entrevista y al volver. */

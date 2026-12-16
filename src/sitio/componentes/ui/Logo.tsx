@@ -1,6 +1,6 @@
 import { useId } from 'react'
 
-import { FM, V, VISION } from '../../marca'
+import { FM, VISION } from '../../marca'
 
 /**
  * El logo de la radio en trazos: "FM 96.5" debajo de "Visión", terminando en el borde de la N. `tamano` es
@@ -72,20 +72,13 @@ function Ola({ id, colores: [borde, centro], desde, dy }: { id: string; colores:
 }
 
 /**
- * El logo comprimido, del tamaño de un botón (44 px): la V y, al lado, "FM" con "96.5" debajo, los dos
- * del alto de la V. Lo usa el encabezado del celular mientras suena la radio.
+ * El logo comprimido, del tamaño de un botón (44 px): el logo redondo de la radio (FM Visión 96.5 en
+ * violeta), el mismo que se ve en el reproductor del teléfono. Lo usa el encabezado del celular mientras
+ * suena la radio (15/12/2026).
  */
 export function LogoCompacto({ className }: { className?: string }) {
-  const texto = { fontFamily: 'var(--font-titulos)', fontWeight: 800 }
   return (
-    <svg viewBox="0 0 44 44" width={44} height={44} aria-hidden className={className}>
-      <path fill="currentColor" transform="translate(-1.75 6.11) scale(0.662)" d={V} />
-      <text x="25.8" y="20.9" textLength="14.2" lengthAdjust="spacingAndGlyphs" fill="var(--color-acento)" style={{ ...texto, fontSize: 11 }}>
-        FM
-      </text>
-      <text x="25.8" y="31" textLength="14.2" lengthAdjust="spacingAndGlyphs" fill="var(--color-acento)" style={{ ...texto, fontSize: 7.5 }}>
-        96.5
-      </text>
-    </svg>
+    // eslint-disable-next-line @next/next/no-img-element -- un SVG fijo y chico: next/image no suma nada
+    <img src="/marca/icono-circular.svg" alt="" width={44} height={44} className={className} />
   )
 }
