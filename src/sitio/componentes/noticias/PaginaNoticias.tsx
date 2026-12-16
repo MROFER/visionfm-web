@@ -66,11 +66,18 @@ export async function PaginaNoticias({
 
   // La destacada sale del archivo en todas las páginas, así la paginación no se corre al pasar de la 1 a la 2
   const [destacada, ultimas] = seccion
-    ? await destacadaDeSeccion(seccion).then(async (d) => [
-        d,
-        d ? (await listarNoticias({ seccion, pagina: 1, excluir: d.id })).notas.slice(0, 5) : [],
-      ] as const)
-    : await ultimasNoticias(6, portada.notaDestacada).then((u) => [u.destacada, u.resto.slice(0, 5)] as const)
+    ? await destacadaDeSeccion(seccion).then(
+        async (d) =>
+          [
+            d,
+            d
+              ? (await listarNoticias({ seccion, pagina: 1, excluir: d.id })).notas.slice(0, 5)
+              : [],
+          ] as const,
+      )
+    : await ultimasNoticias(6, portada.notaDestacada).then(
+        (u) => [u.destacada, u.resto.slice(0, 5)] as const,
+      )
 
   // Con búsqueda o fechas elegidas no hay destacada: se listan todas las que coinciden
   const filtrando = Boolean(q || desde)
@@ -103,7 +110,13 @@ export async function PaginaNoticias({
   // así que con la destacada va solo, sobre la línea que la separa del resto
   const filtro =
     dias.length > 0 || desde ? (
-      <FiltroFechas dias={dias} desde={desde} hasta={hasta} hoy={hoy} cosa={{ una: 'nota', varias: 'notas' }} />
+      <FiltroFechas
+        dias={dias}
+        desde={desde}
+        hasta={hasta}
+        hoy={hoy}
+        cosa={{ una: 'nota', varias: 'notas' }}
+      />
     ) : null
 
   // La página del archivo, o cuántas notas encontró la búsqueda
@@ -127,7 +140,8 @@ export async function PaginaNoticias({
         <Publicidad
           ubicacion={seccion ? 'noticias-seccion' : 'noticias-listado'}
           seccion={seccion}
-          aviso={ajustes.avisoPropio} />
+          aviso={ajustes.avisoPropio}
+        />
       </div>
       <div className="contenedor pt-5 md:pt-9">
         <div className="mb-2 flex flex-col gap-3 md:mb-5 md:flex-row md:flex-wrap md:items-end md:justify-between md:gap-5">
@@ -170,12 +184,10 @@ export async function PaginaNoticias({
                   'Archivo'
                 )}
               </h2>
-              <div className="flex items-center gap-4">
-                {cuenta && <span className="text-[13px] whitespace-nowrap text-meta md:hidden">{cuenta}</span>}
-                {filtro}
-              </div>
+              {filtro}
             </div>
-            {cuenta && <CuentaBajoLinea>{cuenta}</CuentaBajoLinea>}
+            {/* En el celular también va debajo, a la derecha bajo «Filtrar», y no en su misma fila (16/12/2026) */}
+            {cuenta && <CuentaBajoLinea enCelular>{cuenta}</CuentaBajoLinea>}
           </>
         ) : (
           archivo.notas.length > 0 && (
@@ -212,7 +224,9 @@ export async function PaginaNoticias({
         ) : (
           !destacada && (
             <p className="py-8 text-texto-2">
-              {actual ? `Todavía no hay noticias publicadas en ${actual.nombre}.` : 'Todavía no hay noticias publicadas.'}
+              {actual
+                ? `Todavía no hay noticias publicadas en ${actual.nombre}.`
+                : 'Todavía no hay noticias publicadas.'}
             </p>
           )
         )}
@@ -238,6 +252,18 @@ export async function PaginaNoticias({
  * En web, la página del archivo (o la cuenta de la búsqueda) va debajo de la línea, a la derecha y a la
  * misma distancia que el filtro está arriba de ella, como en Entrevistas.
  */
-function CuentaBajoLinea({ children }: { children: ReactNode }) {
-  return <p className="m-0 hidden pt-[11px] text-right text-[13px] leading-4 text-meta md:block">{children}</p>
+function CuentaBajoLinea({
+  children,
+  enCelular = false,
+}: {
+  children: ReactNode
+  enCelular?: boolean
+}) {
+  return (
+    <p
+      className={`m-0 pt-[11px] text-right text-[13px] leading-4 text-meta ${enCelular ? 'max-md:pt-1.5 max-md:pb-2' : 'hidden md:block'}`}
+    >
+      {children}
+    </p>
+  )
 }
