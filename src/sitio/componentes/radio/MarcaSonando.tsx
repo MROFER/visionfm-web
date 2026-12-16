@@ -23,13 +23,14 @@ export function MarcaSonando({ id }: { id: number }) {
         data-fila-sonando
         className="pointer-events-none relative col-start-1 row-start-1 rounded-[6px] border border-suave"
       >
-        <span
-          data-sonando={suena}
-          className="indicador-al-aire absolute top-2.5 right-2.5 size-2.5"
-        >
-          <span />
-          <span />
-          <span />
+        {/* La esquina va en un span aparte: .indicador-al-aire (estilos.css, fuera de las capas) es relative y
+            le ganaría a `absolute` */}
+        <span className="absolute top-2.5 right-2.5 flex">
+          <span data-sonando={suena} className="indicador-al-aire size-2.5">
+            <span />
+            <span />
+            <span />
+          </span>
         </span>
       </div>
     </>
