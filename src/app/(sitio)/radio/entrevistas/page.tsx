@@ -16,7 +16,7 @@ import {
   obtenerAjustes,
   obtenerGrilla,
 } from '@/sitio/datos'
-import { diasDelMes, esDia, esMes, hoyEnMontevideo, nombreDelRango } from '@/sitio/lib/fecha'
+import { diasDelMes, esDia, esMes, hoyEnMontevideo, nombreDelRango, rangoCorto } from '@/sitio/lib/fecha'
 
 export const metadata: Metadata = {
   title: 'Entrevistas',
@@ -136,7 +136,17 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
 
         <div className="flex items-end justify-between gap-4 border-b-[3px] border-tinta pb-2.5">
           <h2 className="etiqueta m-0 text-xs md:text-[13px]">
-            {q ? `Resultados para “${q}”` : rango ? `Entrevistas ${rango}` : 'Todas las entrevistas'}
+            {q ? (
+              `Resultados para “${q}”`
+            ) : rango && desde && hasta ? (
+              <>
+                {/* En el celular, el rango corto: el largo no entra en una línea junto a «Filtrar» */}
+                <span className="md:hidden">{rangoCorto(desde, hasta)}</span>
+                <span className="hidden md:inline">{`Entrevistas ${rango}`}</span>
+              </>
+            ) : (
+              'Todas las entrevistas'
+            )}
           </h2>
           {(dias.length > 0 || desde) && <FiltroFechas dias={dias} desde={desde} hasta={hasta} hoy={hoy} />}
         </div>

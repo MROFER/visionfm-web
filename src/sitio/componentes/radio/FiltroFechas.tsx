@@ -113,7 +113,11 @@ export function FiltroFechas({
         }`}
       >
         <IconoCalendario tamano={14} />
-        {/* En el celular va solo el ícono: el título de la lista ya dice el rango */}
+        {/* En el celular dice siempre «Filtrar» (15/12/2026: el ícono solo no se entendía); el rango ya lo dice
+            el título de la lista. En web, «Filtrar» o el rango elegido */}
+        <span aria-hidden className="md:hidden">
+          Filtrar
+        </span>
         <span aria-hidden className="hidden md:inline">
           {etiqueta}
         </span>
