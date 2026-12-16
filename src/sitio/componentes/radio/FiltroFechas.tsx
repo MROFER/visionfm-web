@@ -242,15 +242,17 @@ function Panel({
         {opciones.map((a, i) => fila(i, a.nombre, cuantas(dias, a.rango)))}
         {fila('propio', 'Elegir las fechas', null)}
       </div>
+      {/* minmax(0,1fr) y min-w-0: el iPhone le da a los campos de fecha un ancho mínimo propio y, si no
+          se los deja achicar, el de "Hasta" se monta sobre el de "Desde" */}
       {eleccion === 'propio' && (
-        <div className="grid grid-cols-2 gap-3 px-4 pt-1 pb-4 md:px-5">
+        <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-3 px-4 pt-1 pb-4 md:px-5">
           {(
             [
               ['Desde', desde, setDesde],
               ['Hasta', hasta, setHasta],
             ] as const
           ).map(([nombre, valor, cambiar]) => (
-            <label key={nombre} className="flex flex-col gap-1">
+            <label key={nombre} className="flex min-w-0 flex-col gap-1">
               <span className="text-[11px] font-extrabold tracking-[0.1em] text-blanco/60 uppercase md:text-meta">
                 {nombre}
               </span>
@@ -260,7 +262,7 @@ function Panel({
                 min={dias.at(-1)}
                 max={hoy}
                 onChange={(e) => cambiar(e.target.value)}
-                className="min-h-12 w-full rounded-[8px] border border-blanco/15 bg-blanco/10 px-3 text-[15px] font-bold text-blanco [color-scheme:dark] focus:border-blanco/50 md:border-[#e3e1dc] md:bg-blanco md:text-tinta md:[color-scheme:light] md:focus:border-tinta"
+                className="block min-h-12 w-full min-w-0 appearance-none rounded-[8px] text-left [&::-webkit-date-and-time-value]:text-left [&::-webkit-calendar-picker-indicator]:invert md:[&::-webkit-calendar-picker-indicator]:invert-0 border border-blanco/15 bg-blanco/10 px-3 text-[15px] font-bold text-blanco [color-scheme:dark] focus:border-blanco/50 md:border-[#e3e1dc] md:bg-blanco md:text-tinta md:[color-scheme:light] md:focus:border-tinta"
               />
             </label>
           ))}
