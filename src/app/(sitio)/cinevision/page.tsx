@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { CarruselCine } from '@/sitio/componentes/cine/CarruselCine'
 import { CarteleraDias } from '@/sitio/componentes/cine/CarteleraDias'
 import { CompraRapida } from '@/sitio/componentes/cine/CompraRapida'
+import { MapaCine } from '@/sitio/componentes/cine/MapaCine'
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
 import { Foto } from '@/sitio/componentes/ui/Foto'
@@ -157,7 +158,18 @@ export default async function Cinevision() {
             <h2 id="titulo-como-llegar" className="sr-only">
               Cómo llegar
             </h2>
-            <Mapa direccion={direccion} />
+            <MapaCine
+              direccion={direccion}
+              imagen={
+                cine.comoLlegar.mapa ? (
+                  <Foto
+                    imagen={cine.comoLlegar.mapa}
+                    sizes="(min-width: 1280px) 1200px, 100vw"
+                    className="h-full w-full"
+                  />
+                ) : undefined
+              }
+            />
             <p className="m-0 text-right text-xs font-medium text-meta md:text-sm">{direccion}</p>
           </section>
         )}
@@ -166,18 +178,3 @@ export default async function Cinevision() {
   )
 }
 
-/**
- * El mapa de Google con la dirección que se carga en el panel (Cinevisión → Cómo llegar). Se puede mover y
- * agrandar, y carga recién cuando se acerca a la pantalla.
- */
-function Mapa({ direccion }: { direccion: string }) {
-  return (
-    <iframe
-      title={`Mapa: ${direccion}`}
-      src={`https://www.google.com/maps?q=${encodeURIComponent(direccion)}&output=embed`}
-      loading="lazy"
-      referrerPolicy="no-referrer-when-downgrade"
-      className="block h-[220px] w-full border-0 bg-sin-foto md:h-[320px]"
-    />
-  )
-}

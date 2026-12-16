@@ -141,6 +141,8 @@ for (const ancho of [390, 1440]) {
       'src',
       /^https:\/\/www\.google\.com\/maps\?q=.+&output=embed$/,
     )
+    // Carga recién al acercarse, para no sumarle peso a la página; mientras, se ve la foto fija (15/12/2026)
+    await expect(mapa).toHaveAttribute('loading', 'lazy')
     const direccion = seccion.locator('p')
     await expect(direccion).toHaveCSS('text-align', 'right')
     const m = (await mapa.boundingBox())!
