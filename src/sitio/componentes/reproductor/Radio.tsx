@@ -74,13 +74,18 @@ export function useRadio() {
 
 /** Cada cuánto se recalcula qué programa está al aire. */
 const CADA_MINUTO = 30_000
-/** Esperas entre reintentos cuando se corta el vivo; después del último, se avisa el error. */
-const REINTENTOS = [1000, 2000, 4000, 8000, 15_000, 30_000]
+/**
+ * Esperas entre reintentos cuando se corta el vivo; después del último, se avisa el error. El primero
+ * es enseguida: casi siempre es una conexión colgada y una nueva arranca al toque.
+ */
+const REINTENTOS = [0, 1000, 2000, 4000, 8000, 15_000, 30_000]
 /**
  * Si el vivo queda cargando más que esto, se da por cortado y se abre otra conexión. A veces el
  * servidor del stream deja colgada la primera conexión; una nueva arranca enseguida.
  */
-const ESPERA_MAXIMA = 5000
+const ESPERA_MAXIMA = 3000
+/** Cuántos segundos antes de que termine una entrevista se prepara la conexión para volver al vivo. */
+const ANTES_DEL_FIN = 10
 const PORTADA = [{ src: '/marca/icono-512.png', sizes: '512x512', type: 'image/png' }]
 /** Cada cuánto se vuelve a pedir la grilla, por si cargaron un cambio con la página abierta. */
 const CADA_DIEZ_MINUTOS = 10 * 60_000
@@ -90,6 +95,24 @@ const FUNDIDO = 500
 const CONTROL_VIVO = 2000
 /** Velocidades de las entrevistas, en el orden en que pasa el botón. */
 const VELOCIDADES = [1, 1.25, 1.5, 2]
+
+/**
+ * Abre de antemano la conexión con el servidor del stream (nombre, conexión y cifrado), así el play
+ * del vivo no espera eso. El navegador la guarda unos segundos: se vuelve a pedir cuando hace falta.
+ */
+function calentarVivo(url: string) {
+  let origen: string
+  try {
+    origen = new URL(url).origin
+  } catch {
+    return
+  }
+  const enlace = document.createElement('link')
+  enlace.rel = 'preconnect'
+  enlace.href = origen
+  document.head.append(enlace)
+  setTimeout(() => enlace.remove(), 15_000)
+}
 
 /** Al cambiar de fuente el navegador vuelve a la velocidad por defecto: se fijan las dos. */
 function fijarVelocidad(a: HTMLAudioElement, valor: number) {
@@ -149,6 +172,8 @@ export function Radio({
   // El sistema pausó el vivo (un audio de WhatsApp, una llamada) sin que la persona lo pidiera
   const pausaAjena = useRef(false)
   const reintentos = useRef(0)
+  // Ya se preparó la conexión para volver al vivo al final de esta entrevista
+  const vivoCalentado = useRef(false)
   const temporizador = useRef<ReturnType<typeof setTimeout>>(undefined)
   // El HTML puede venir de la caché: apenas carga, el navegador recalcula con su reloj
   const [ahora, setAhora] = useState(() => new Date(ahoraInicial))
@@ -193,7 +218,13 @@ export function Radio({
     }
   }, [])
 
+  // Al abrir la página se deja lista la conexión con el stream para el primer play
+  useEffect(() => {
+    if (streamUrl) calentarVivo(streamUrl)
+  }, [streamUrl])
+
   const arrancar = useCallback((a: HTMLAudioElement, src: string, nueva: Pista) => {
+    vivoCalentado.current = false
     setPista(nueva)
     setError(false)
     setCargando(true)
@@ -552,7 +583,19 @@ export function Radio({
         // Solo las entrevistas muestran el tiempo. Con el vivo, actualizarlo varias veces por segundo volvía a
         // dibujar todo lo que usa la radio (en el Inicio, el hero entero) y trababa el deslizar de costado
         onTimeUpdate={(e) => {
-          if (pista?.tipo === 'entrevista') setActual(e.currentTarget.currentTime)
+          if (pista?.tipo !== 'entrevista') return
+          const a = e.currentTarget
+          setActual(a.currentTime)
+          // Cerca del final, si después vuelve el vivo, se abre la conexión para que entre enseguida
+          if (
+            volverAlVivo.current &&
+            !vivoCalentado.current &&
+            streamUrl &&
+            a.duration - a.currentTime < ANTES_DEL_FIN
+          ) {
+            vivoCalentado.current = true
+            calentarVivo(streamUrl)
+          }
         }}
         onDurationChange={(e) => {
           const d = e.currentTarget.duration
