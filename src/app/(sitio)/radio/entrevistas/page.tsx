@@ -135,7 +135,9 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
         {destacada && pagina === 1 && <EntrevistaDestacadaEnFila entrevista={destacada} />}
 
         <div className="flex items-end justify-between gap-4 border-b-[3px] border-tinta pb-2.5">
-          <h2 className="etiqueta m-0 text-xs md:text-[13px]">
+          {/* Sin búsqueda ni fechas, «Todas las entrevistas» queda solo para lectores de pantalla: ya lo dicen las
+              pestañas de arriba (16/12/2026) */}
+          <h2 className={`etiqueta m-0 text-xs md:text-[13px] ${q || (rango && desde && hasta) ? '' : 'sr-only'}`}>
             {q ? (
               `Resultados para “${q}”`
             ) : rango && desde && hasta ? (
@@ -148,7 +150,11 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
               'Todas las entrevistas'
             )}
           </h2>
-          {(dias.length > 0 || desde) && <FiltroFechas dias={dias} desde={desde} hasta={hasta} hoy={hoy} />}
+          {(dias.length > 0 || desde) && (
+            <div className="ml-auto">
+              <FiltroFechas dias={dias} desde={desde} hasta={hasta} hoy={hoy} />
+            </div>
+          )}
         </div>
         {/* En web, la página va debajo de la línea, a la derecha y a la misma distancia que el filtro arriba */}
         {archivo.paginas > 1 && (

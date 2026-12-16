@@ -171,7 +171,11 @@ export async function PaginaNoticias({
         {q || !conPortada ? (
           <>
             <div className="flex items-center justify-between gap-4 pt-6 pb-1 md:items-end md:border-b-[3px] md:border-tinta md:pb-2.5">
-              <h2 className="etiqueta m-0 text-[13px]">
+              {/* Sin búsqueda ni fechas, «Archivo» queda solo para lectores de pantalla: ya lo dicen las secciones
+                  de arriba (16/12/2026) */}
+              <h2
+                className={`etiqueta m-0 text-[13px] ${q || (rango && desde && hasta) ? '' : 'sr-only'}`}
+              >
                 {q ? (
                   `Resultados para “${q}”`
                 ) : rango && desde && hasta ? (
@@ -184,17 +188,18 @@ export async function PaginaNoticias({
                   'Archivo'
                 )}
               </h2>
-              {filtro}
+              {filtro && <div className="ml-auto">{filtro}</div>}
             </div>
-            {/* En el celular también va debajo, a la derecha bajo «Filtrar», y no en su misma fila (16/12/2026) */}
-            {cuenta && <CuentaBajoLinea enCelular>{cuenta}</CuentaBajoLinea>}
+            {/* En el celular, la página no va arriba: ya está abajo, en la paginación. La cuenta de la búsqueda sí,
+                debajo de «Filtrar» (16/12/2026) */}
+            {cuenta && <CuentaBajoLinea enCelular={!!q}>{cuenta}</CuentaBajoLinea>}
           </>
         ) : (
           archivo.notas.length > 0 && (
             <>
               <div className="hidden items-end justify-between gap-4 border-b-[3px] border-tinta pt-6 pb-2.5 md:flex lg:pt-0">
-                <h2 className="etiqueta m-0 text-[13px]">Archivo</h2>
-                {filtro}
+                <h2 className="sr-only">Archivo</h2>
+                {filtro && <div className="ml-auto">{filtro}</div>}
               </div>
               <CuentaBajoLinea>{cuenta}</CuentaBajoLinea>
             </>
