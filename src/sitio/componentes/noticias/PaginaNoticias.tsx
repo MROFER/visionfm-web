@@ -171,10 +171,10 @@ export async function PaginaNoticias({
         {q || !conPortada ? (
           <>
             <div className="flex items-center justify-between gap-4 pt-6 pb-1 md:items-end md:border-b-[3px] md:border-tinta md:pb-2.5">
-              {/* Sin búsqueda ni fechas, «Archivo» queda solo para lectores de pantalla: ya lo dicen las secciones
-                  de arriba (16/12/2026) */}
+              {/* En el celular, sin búsqueda ni fechas, «Archivo» queda solo para lectores de pantalla y «Filtrar»
+                  va solo, como en Entrevistas (16/12/2026). En web sigue */}
               <h2
-                className={`etiqueta m-0 text-[13px] ${q || (rango && desde && hasta) ? '' : 'sr-only'}`}
+                className={`etiqueta m-0 text-[13px] ${q || (rango && desde && hasta) ? '' : 'max-md:sr-only'}`}
               >
                 {q ? (
                   `Resultados para “${q}”`
@@ -198,7 +198,7 @@ export async function PaginaNoticias({
           archivo.notas.length > 0 && (
             <>
               <div className="hidden items-end justify-between gap-4 border-b-[3px] border-tinta pt-6 pb-2.5 md:flex lg:pt-0">
-                <h2 className="sr-only">Archivo</h2>
+                <h2 className="etiqueta m-0 text-[13px]">Archivo</h2>
                 {filtro && <div className="ml-auto">{filtro}</div>}
               </div>
               <CuentaBajoLinea>{cuenta}</CuentaBajoLinea>
