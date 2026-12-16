@@ -81,9 +81,12 @@ const CADA_MINUTO = 30_000
 const REINTENTOS = [0, 1000, 2000, 4000, 8000, 15_000, 30_000]
 /**
  * Si el vivo queda cargando más que esto, se da por cortado y se abre otra conexión. A veces el
- * servidor del stream deja colgada la primera conexión; una nueva arranca enseguida.
+ * servidor del stream deja colgada la primera conexión; una nueva arranca enseguida. No puede ser corto:
+ * el servidor tarda unos segundos en mandar el primer audio, y con 3 s cortaba conexiones que estaban
+ * por sonar y el play tardaba más (15/12/2026). Cada reintento espera un poco más que el anterior.
  */
-const ESPERA_MAXIMA = 3000
+const ESPERA_MAXIMA = 5000
+const ESPERA_EXTRA_POR_REINTENTO = 2500
 /** Cuántos segundos antes de que termine una entrevista se prepara la conexión para volver al vivo. */
 const ANTES_DEL_FIN = 10
 const PORTADA = [{ src: '/marca/icono-512.png', sizes: '512x512', type: 'image/png' }]
@@ -307,7 +310,10 @@ export function Radio({
   const esperarVivo = useCallback(() => {
     if (!quiereVivo.current) return
     clearTimeout(temporizador.current)
-    temporizador.current = setTimeout(reconectar, ESPERA_MAXIMA)
+    temporizador.current = setTimeout(
+      reconectar,
+      ESPERA_MAXIMA + reintentos.current * ESPERA_EXTRA_POR_REINTENTO,
+    )
   }, [reconectar])
 
   // Cuando vuelve la conexión del equipo, no esperar al próximo reintento
