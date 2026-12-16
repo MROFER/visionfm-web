@@ -39,7 +39,7 @@ export function Transcripcion({ larga, children }: { larga: boolean; children: R
               document.getElementById('transcripcion')?.scrollIntoView({ block: 'start' })
             setAbierta(!abierta)
           }}
-          className="etiqueta mt-5 flex min-h-11 cursor-pointer self-start items-center gap-2 border-2 border-tinta bg-blanco px-5 text-tinta hover:bg-tinta hover:text-blanco md:mt-6"
+          className="etiqueta mt-5 flex min-h-11 cursor-pointer items-center gap-2 self-center rounded-[8px] border-2 border-tinta bg-blanco px-5 text-tinta hover:bg-tinta hover:text-blanco md:mt-6 md:self-start"
         >
           {abierta ? 'Plegar la transcripción' : 'Leer la transcripción completa'}
           <IconoFlechaAbajo className={abierta ? 'rotate-180' : ''} />

@@ -49,21 +49,32 @@ export default async function Entrevista({ params }: Parametros) {
   if (!e) notFound()
   // Más del mismo programa; si es la única, las últimas de todos
   const delPrograma = e.programa
-    ? (await listarEntrevistas({ pagina: 1, cantidad: 4, programa: e.programa.slug, excluir: e.id }))
-        .entrevistas
+    ? (
+        await listarEntrevistas({
+          pagina: 1,
+          cantidad: 4,
+          programa: e.programa.slug,
+          excluir: e.id,
+        })
+      ).entrevistas
     : []
   const otras = delPrograma.length
     ? delPrograma
     : (await listarEntrevistas({ pagina: 1, cantidad: 4, excluir: e.id })).entrevistas
   const deDonde =
     delPrograma.length && e.programa
-      ? { nombre: `Más de ${e.programa.nombre}`, href: `/radio/entrevistas?programa=${e.programa.slug}` }
+      ? {
+          nombre: `Más de ${e.programa.nombre}`,
+          href: `/radio/entrevistas?programa=${e.programa.slug}`,
+        }
       : { nombre: 'Más entrevistas', href: '/radio/entrevistas' }
   const transcripcion = parrafosDeTranscripcion(e.transcripcion)
 
   return (
     <main className="overflow-x-clip pb-10 md:pb-20">
-      <Migas pasos={[{ nombre: 'Entrevistas', ruta: '/radio/entrevistas' }, { nombre: e.entrevistado }]} />
+      <Migas
+        pasos={[{ nombre: 'Entrevistas', ruta: '/radio/entrevistas' }, { nombre: e.entrevistado }]}
+      />
       <DatosEstructurados nodos={[nodoEntrevista(urlDelSitio().origin, e)]} />
       <div className="contenedor pt-4 md:pt-8">
         <Publicidad ubicacion="radio-entrevista" aviso={ajustes.avisoPropio} />
@@ -75,15 +86,22 @@ export default async function Entrevista({ params }: Parametros) {
           </Link>
         </nav>
         {/* La tarjeta de la entrevista y, en web, un cuadrado de publicidad a la par, en la columna de la
-            derecha (14/12/2026) */}
-        <div className="mb-6 md:mb-10 lg:mb-12 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center lg:gap-16">
+            derecha (14/12/2026). El cuadrado va al pie de la tarjeta: así queda a 48 px del de abajo, lo mismo
+            que separa a los otros dos (15/12/2026) */}
+        <div className="mb-6 md:mb-10 lg:mb-12 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-16">
           <EntrevistaDestacada entrevista={e} enPagina />
           <div className="hidden lg:flex lg:justify-center">
-            <Publicidad ubicacion="radio-entrevista-titulo" aviso={ajustes.avisoPropio} costado={1} />
+            <Publicidad
+              ubicacion="radio-entrevista-titulo"
+              aviso={ajustes.avisoPropio}
+              costado={1}
+            />
           </div>
         </div>
 
-        <div className={`flex flex-col gap-10 ${transcripcion.length ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16' : ''}`}>
+        <div
+          className={`flex flex-col gap-10 ${transcripcion.length ? 'lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16' : ''}`}
+        >
           {transcripcion.length > 0 && (
             <section aria-labelledby="transcripcion" className="lg:flex lg:flex-col">
               <h2
@@ -107,9 +125,13 @@ export default async function Entrevista({ params }: Parametros) {
             {/* En web, dos cuadrados entre el reproductor y "Más entrevistas": en la columna de la derecha
                 si hay transcripción y, si no, uno al lado del otro */}
             <div
-              className={`hidden lg:block ${transcripcion.length ? '' : '[&>aside]:flex-row [&>aside]:justify-center'}`}
+              className={`hidden lg:block [&>aside]:gap-12 ${transcripcion.length ? '' : '[&>aside]:flex-row [&>aside]:justify-center'}`}
             >
-              <Publicidad ubicacion="radio-entrevista-costado" aviso={ajustes.avisoPropio} costado={2} />
+              <Publicidad
+                ubicacion="radio-entrevista-costado"
+                aviso={ajustes.avisoPropio}
+                costado={2}
+              />
             </div>
             {otras.length > 0 && (
               <aside aria-labelledby="mas-entrevistas">
@@ -126,7 +148,10 @@ export default async function Entrevista({ params }: Parametros) {
                     </li>
                   ))}
                 </ul>
-                <Link href={deDonde.href} className="etiqueta mt-4 inline-flex items-center gap-2 text-[11px] no-underline">
+                <Link
+                  href={deDonde.href}
+                  className="etiqueta mt-4 inline-flex items-center gap-2 text-[11px] no-underline"
+                >
                   Ver todas
                   <IconoFlecha />
                 </Link>
