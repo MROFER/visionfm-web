@@ -62,7 +62,9 @@ test('se cierra con la cruz, con Esc y tocando afuera', async ({ page }) => {
 
 // En la película (4/12/2026): "Comprar entrada" a la derecha de Funciones abre la misma ventana con esa
 // película ya elegida, y arranca por el día
-test('en la película, Comprar entrada abre la ventana con la película ya elegida', async ({ page }) => {
+test('en la película, Comprar entrada abre la ventana con la película ya elegida', async ({
+  page,
+}) => {
   await page.setViewportSize({ width: 390, height: 844 })
   await page.goto('/cinevision')
   const tarjeta = page.locator('#cartelera a[href^="/cinevision/"]').first()
@@ -73,7 +75,8 @@ test('en la película, Comprar entrada abre la ventana con la película ya elegi
   const boton = page.locator('#funciones').getByRole('button', { name: 'Comprar entrada' })
   test.skip((await boton.count()) === 0, 'Hace falta una función esta semana')
   await boton.click()
-  const ventana = page.getByRole('dialog', { name: 'Compra rápida' })
+  // Arriba, la ventana dice lo mismo que el botón (15/12/2026)
+  const ventana = page.getByRole('dialog', { name: 'Comprar entrada' })
   await expect(ventana).toBeVisible()
   const pelicula = ventana.getByLabel('Película')
   test.skip((await pelicula.count()) === 0, 'Hace falta una función que todavía no empezó')
