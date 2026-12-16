@@ -110,8 +110,11 @@ export default async function Pelicula({ params }: Parametros) {
         }
       />
 
-      <div className="contenedor flex flex-col gap-7 pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_490px] lg:gap-x-12 lg:gap-y-14 lg:pt-12">
-        <section id="funciones" aria-labelledby="titulo-funciones" className="flex scroll-mt-4 flex-col gap-4 lg:col-start-2 lg:row-start-1">
+      {/* Tráiler y funciones lado a lado recién desde 1280 px (16/12/2026): con los títulos de 52 px, a 1024 el
+          tráiler quedaba chico al lado de letras enormes. Entre 1024 y 1279 van uno debajo del otro, como en
+          el celular */}
+      <div className="contenedor flex flex-col gap-7 pt-6 lg:gap-14 lg:pt-12 xl:grid xl:grid-cols-[minmax(0,1fr)_490px] xl:gap-x-12 xl:gap-y-14">
+        <section id="funciones" aria-labelledby="titulo-funciones" className="flex scroll-mt-4 flex-col gap-4 xl:col-start-2 xl:row-start-1">
           {/* Como CARTELERA: a la derecha, Comprar entrada abre la Compra rápida con esta película ya elegida,
               y la fecha va chica debajo del botón. Sin la línea gruesa de abajo (4/12/2026) */}
           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pb-2 lg:pb-2.5">
@@ -144,13 +147,13 @@ export default async function Pelicula({ params }: Parametros) {
               </p>
             )}
           </div>
-          <Precios datos={cine} className="lg:mt-auto" />
+          <Precios datos={cine} className="xl:mt-auto" />
         </section>
 
         <section
           id="trailer"
           aria-labelledby="titulo-trailer"
-          className={`min-w-0 scroll-mt-4 flex-col gap-3 lg:col-start-1 lg:row-start-1 lg:flex lg:gap-4 ${pelicula.trailer ? 'flex' : 'hidden'}`}
+          className={`min-w-0 scroll-mt-4 flex-col gap-3 lg:flex lg:gap-4 xl:col-start-1 xl:row-start-1 ${pelicula.trailer ? 'flex' : 'hidden'}`}
         >
           <h2 id="titulo-trailer" className={titulo2}>
             Tráiler
@@ -172,7 +175,7 @@ export default async function Pelicula({ params }: Parametros) {
         </section>
 
         {tieneFicha && (
-          <section aria-labelledby="titulo-ficha" className="flex flex-col lg:col-span-2">
+          <section aria-labelledby="titulo-ficha" className="flex flex-col xl:col-span-2">
             <h2 id="titulo-ficha" className={titulo2}>
               Ficha técnica
             </h2>
