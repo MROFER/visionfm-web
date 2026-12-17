@@ -8,7 +8,21 @@ export const Institucional: GlobalConfig = {
   admin: { group: 'Institucional' },
   access: accesoFichaPorArea('institucional'),
   fields: [
-    { name: 'quienesSomos', label: 'Quiénes somos', type: 'richText' },
+    {
+      name: 'fraseQuienesSomos',
+      label: 'Quiénes somos: frase de apertura',
+      type: 'textarea',
+      admin: { description: 'Una sola oración que dice qué es Visión. Va debajo del título.' },
+    },
+    {
+      name: 'quienesSomos',
+      label: 'Quiénes somos: relato',
+      type: 'richText',
+      admin: {
+        description:
+          'La historia de la radio, en párrafos cortos. Se pueden sumar fotos de archivo y, para cerrar, una cita.',
+      },
+    },
     {
       name: 'hitos',
       label: 'Historia',

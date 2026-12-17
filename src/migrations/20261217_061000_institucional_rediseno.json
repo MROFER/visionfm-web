@@ -11282,6 +11282,12 @@
           "primaryKey": true,
           "notNull": true
         },
+        "frase_quienes_somos": {
+          "name": "frase_quienes_somos",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        },
         "quienes_somos": {
           "name": "quienes_somos",
           "type": "jsonb",

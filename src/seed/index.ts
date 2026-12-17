@@ -466,7 +466,11 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
     await payload.updateGlobal({
       slug: 'institucional',
       data: {
-        quienesSomos: parrafos(['Texto de ejemplo: acá va la historia de la radio.']),
+        fraseQuienesSomos: 'Frase de ejemplo: qué es Visión, en una sola oración.',
+        quienesSomos: parrafos([
+          'Texto de ejemplo: acá va la historia de la radio.',
+          'Otro párrafo de ejemplo, con lo que vino después.',
+        ]),
         hitos: HITOS,
       },
     })

@@ -2171,6 +2171,13 @@ export interface PortadaCinevision {
  */
 export interface Institucional {
   id: number;
+  /**
+   * Una sola oración que dice qué es Visión. Va debajo del título.
+   */
+  fraseQuienesSomos?: string | null;
+  /**
+   * La historia de la radio, en párrafos cortos. Se pueden sumar fotos de archivo y, para cerrar, una cita.
+   */
   quienesSomos?: {
     root: {
       type: string;
@@ -2431,6 +2438,7 @@ export interface PortadaCinevisionSelect<T extends boolean = true> {
  * via the `definition` "institucional_select".
  */
 export interface InstitucionalSelect<T extends boolean = true> {
+  fraseQuienesSomos?: T;
   quienesSomos?: T;
   hitos?:
     | T

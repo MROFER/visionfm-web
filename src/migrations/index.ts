@@ -38,7 +38,7 @@ import * as migration_20261204_170436_precio_en_tipo from './20261204_170436_pre
 import * as migration_20261211_042457_entrevista_publicada_en from './20261211_042457_entrevista_publicada_en';
 import * as migration_20261213_061500_programa_logo from './20261213_061500_programa_logo';
 import * as migration_20261214_053006_publicidad_titulo_entrevista from './20261214_053006_publicidad_titulo_entrevista';
-import * as migration_20261217_061000_equipo_ficha from './20261217_061000_equipo_ficha';
+import * as migration_20261217_061000_institucional_rediseno from './20261217_061000_institucional_rediseno';
 
 export const migrations = [
   {
@@ -242,8 +242,8 @@ export const migrations = [
     name: '20261214_053006_publicidad_titulo_entrevista',
   },
   {
-    up: migration_20261217_061000_equipo_ficha.up,
-    down: migration_20261217_061000_equipo_ficha.down,
-    name: '20261217_061000_equipo_ficha',
+    up: migration_20261217_061000_institucional_rediseno.up,
+    down: migration_20261217_061000_institucional_rediseno.down,
+    name: '20261217_061000_institucional_rediseno',
   },
 ];

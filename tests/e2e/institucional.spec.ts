@@ -70,6 +70,26 @@ test('Quiénes somos lleva la historia, con los años en 32 px en web', async ({
   await expect(page).toHaveURL(/\/institucional$/)
 })
 
+// Quiénes somos (17/12/2026): la frase de apertura debajo del título, el relato, la línea de tiempo y un
+// cierre con tres caminos
+test('Quiénes somos lleva la frase, el relato y tres caminos para seguir', async ({ page }) => {
+  await page.goto('/institucional/nosotros')
+  await expect(
+    page.getByText('Frase de ejemplo: qué es Visión, en una sola oración.', { exact: true }),
+  ).toBeVisible()
+  await expect(page.getByRole('region', { name: 'Nuestro relato' }).locator('p')).toHaveCount(2)
+  const caminos = page.getByRole('region', { name: 'Seguí conociendo Visión' })
+  await expect(caminos.getByRole('button', { name: 'Escuchar en vivo' })).toBeVisible()
+  await expect(caminos.getByRole('link', { name: /Conocé al equipo/ })).toHaveAttribute(
+    'href',
+    '/institucional/equipo',
+  )
+  await expect(caminos.getByRole('link', { name: /Sumate a Visión/ })).toHaveAttribute(
+    'href',
+    '/institucional/sumarse',
+  )
+})
+
 test('Programación lleva a la página del equipo', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/radio/programacion')

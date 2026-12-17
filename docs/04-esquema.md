@@ -311,7 +311,7 @@ Se cargan en la migración de WordPress y las crean los hooks de noticias. Acces
 `carrusel` (array: `imagenWeb` 2480×768 (se muestra a 1240×384 como máximo, el doble para pantallas retina), `imagenMovil` 390×240, `alt`*, `link`, `orden`), `precios` (array: `concepto`, `precio`; con el módulo de entradas y algún tipo de entrada en venta, el sitio muestra esos precios en su lugar), `promociones` (array), `comoSeCompran` (textarea), `comoLlegar` (`direccion`, `mapaImagen`, `mapaLink`, `telefono`). Acceso: área Cinevisión.
 
 ### institucional
-`quienesSomos` (rich text), `hitos` (array: `anio`, `titulo`, `texto`), `serParte` (rich text), `tuMusica` (rich text), `publicidad` (rich text), `kitComercial` (→ archivos, PDF). Acceso: área Institucional.
+`fraseQuienesSomos` (texto: la oración de apertura, debajo del título), `quienesSomos` (rich text: el relato, con fotos de archivo y una cita si hacen falta), `hitos` (array: `anio`, `titulo`, `texto`), `serParte` (rich text), `tuMusica` (rich text), `publicidad` (rich text), `kitComercial` (→ archivos, PDF). Acceso: área Institucional.
 
 ---
 
