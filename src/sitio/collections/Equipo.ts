@@ -34,7 +34,54 @@ export const Equipo: CollectionConfig = {
       ],
     },
     { name: 'foto', type: 'upload', relationTo: 'medios' },
-    { name: 'bio', type: 'textarea' },
+    {
+      name: 'bio',
+      label: 'Biografía',
+      type: 'textarea',
+      admin: {
+        description:
+          'Lo que se lee al abrir su ficha en Equipo. Los programas que conduce salen solos de cada programa (campo Conductores).',
+      },
+    },
+    {
+      name: 'frase',
+      type: 'textarea',
+      admin: {
+        description: 'Una frase suya, sin comillas. Va destacada al final de la ficha. Opcional.',
+      },
+    },
+    {
+      name: 'frecuencia',
+      type: 'select',
+      options: [
+        { label: 'Todas las semanas', value: 'semanal' },
+        { label: 'Una vez al mes', value: 'mensual' },
+      ],
+      admin: {
+        description: 'Cada cuánto sale su columna.',
+        condition: (datos) => datos?.grupo === 'columnistas',
+        width: '50%',
+      },
+    },
+    {
+      name: 'dia',
+      label: 'Día',
+      type: 'select',
+      options: [
+        { label: 'Lunes', value: 'lunes' },
+        { label: 'Martes', value: 'martes' },
+        { label: 'Miércoles', value: 'miercoles' },
+        { label: 'Jueves', value: 'jueves' },
+        { label: 'Viernes', value: 'viernes' },
+        { label: 'Sábado', value: 'sabado' },
+        { label: 'Domingo', value: 'domingo' },
+      ],
+      admin: {
+        description: 'Qué día sale su columna, si es semanal.',
+        condition: (datos) => datos?.grupo === 'columnistas' && datos?.frecuencia === 'semanal',
+        width: '50%',
+      },
+    },
     {
       name: 'redes',
       type: 'array',

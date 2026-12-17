@@ -185,11 +185,14 @@ Acceso: área Radio. `/api/grilla` incluye las excepciones de los próximos 7 d�
 | `rol`* | texto | ej. "Producción y conducción" |
 | `grupo`* | select | direccion · produccion-general · conduccion · columnistas · tecnico |
 | `foto` | relación → `medios` | |
-| `bio` | textarea | |
+| `bio` | textarea | lo que se lee en su ficha de Equipo |
+| `frase` | textarea | una frase suya, al final de la ficha |
+| `frecuencia` | select | solo columnistas: semanal · mensual |
+| `dia` | select | solo columnistas semanales: lunes … domingo |
 | `redes` | array | `red` (select), `url` |
 | `orden`* | número | orden dentro del grupo |
 
-Acceso: área Radio.
+Acceso: área Radio. Cada persona se carga una vez, en su área principal. Los programas que conduce salen del campo `conductores` de cada programa activo: si alguien de otra área también conduce, su tarjeta en Equipo suma «Conducción» (17/12/2026).
 
 ## peliculas ✎
 

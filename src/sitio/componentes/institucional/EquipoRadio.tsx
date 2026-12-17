@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 
 import type { GrupoEquipo, Integrante } from '../../datos/institucional'
 import { iniciales } from '../../lib/iniciales'
+import { enumerar } from '../../lib/texto'
 import { Foto } from '../ui/Foto'
 import { IconoCerrar } from '../ui/iconos'
 
@@ -20,7 +21,7 @@ const AREAS: { grupo: GrupoEquipo; titulo: string }[] = [
 type Persona = Integrante & { area: string }
 
 /**
- * El equipo (boceto del 17/12/2026): una sola grilla de tarjetas, en el orden de las áreas, con el área arriba
+ * El equipo (17/12/2026): una sola grilla de tarjetas, en el orden de las áreas, con el área arriba
  * del nombre. Al tocar una tarjeta se abre su ficha, con la biografía, el programa que conduce y su frase. Los
  * columnistas van al final con la misma tarjeta, con su tema y su día o «una vez al mes». Sin foto, las iniciales.
  */
@@ -45,9 +46,19 @@ export function EquipoRadio({ grupos }: { grupos: Record<GrupoEquipo, Integrante
   )
 }
 
+const DIAS: Record<NonNullable<Integrante['dia']>, string> = {
+  lunes: 'los lunes',
+  martes: 'los martes',
+  miercoles: 'los miércoles',
+  jueves: 'los jueves',
+  viernes: 'los viernes',
+  sabado: 'los sábados',
+  domingo: 'los domingos',
+}
+
 /** Cada cuánto sale una columna: el día si es semanal. */
 const cuando = (p: Integrante) =>
-  p.frecuencia === 'mensual' ? 'una vez al mes' : p.dia ? `los ${p.dia}` : ''
+  p.frecuencia === 'mensual' ? 'una vez al mes' : p.dia ? DIAS[p.dia] : ''
 
 /**
  * Debajo del nombre: el programa que conduce o el puesto, y en los columnistas, cuándo salen. Si además de
@@ -56,7 +67,7 @@ const cuando = (p: Integrante) =>
 const detalle = (p: Persona) => {
   const c = cuando(p)
   if (c) return `${p.rol} · ${c}`
-  const programas = p.programas?.map((x) => x.nombre).join(' y ')
+  const programas = enumerar(p.programas?.map((x) => x.nombre) ?? [])
   if (!programas) return p.rol
   return p.area.endsWith(' · Conducción') ? `${p.rol} · ${programas}` : programas
 }
@@ -159,8 +170,8 @@ function Ficha({ persona: p, cerrar }: { persona: Persona | null; cerrar: () => 
               <div className="flex flex-wrap gap-2">
                 {p.programas.map((x) => (
                   <Link
-                    key={x.slug}
-                    href={`/radio/programacion#${x.slug}`}
+                    key={x.nombre}
+                    href="/radio/programacion"
                     className="flex items-center gap-2 rounded-full border border-linea bg-suave py-1.5 pr-3.5 pl-3 text-sm font-semibold text-tinta no-underline hover:border-tinta/30"
                   >
                     <span aria-hidden className="size-2 rounded-full bg-acento" />

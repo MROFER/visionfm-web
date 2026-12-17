@@ -1,58 +1,89 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
-// El Equipo (su página desde el 3/12/2026) va por áreas, con tarjetas iguales: la foto llena el cuadro y el nombre y el
-// puesto van en una franja oscura sobre la parte de abajo (8/11/2026)
-test('el equipo va por áreas, en el orden del diseño', async ({ page }) => {
+// El Equipo (17/12/2026): una sola grilla de tarjetas blancas, en el orden de las áreas de la página de la radio,
+// con el área arriba del nombre. Al tocar una tarjeta se abre la ficha de esa persona.
+const tarjetas = (page: Page) => page.locator('#equipo').getByRole('button', { name: /Ver ficha/ })
+
+test('el equipo va en una grilla, en el orden de las áreas de la radio', async ({ page }) => {
   await page.goto('/institucional/equipo')
-  await expect(page.locator('#equipo h3')).toHaveText([
-    'Dirección',
-    'Producción general',
-    'Conducción',
-    'Columnistas y colaboradores',
-    'Equipo técnico',
+  await expect(page.locator('#equipo h3')).toHaveCount(0)
+  await expect(tarjetas(page)).toHaveText([
+    /Producción general · ConducciónMartín Sosa/,
+    /DirecciónLaura Benítez/,
+    /ConducciónCarolina Píriz/,
+    /ConducciónDiego Olivera/,
+    /ConducciónValeria Méndez/,
+    /Equipo técnicoGonzalo Ríos/,
+    /ColumnistasAndrés Cabrera/,
+    /ColumnistasSofía Duarte/,
   ])
 })
 
-test('en web, todas las tarjetas son iguales y la franja va sobre la parte de abajo de la foto', async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 })
+// Quien tiene un puesto y además conduce va una sola vez, en su primera área, con las dos
+test('quien además conduce tiene una sola tarjeta, con su puesto y su programa', async ({
+  page,
+}) => {
   await page.goto('/institucional/equipo')
-  const tarjetas = page.locator('#equipo li')
-  const cajas = await tarjetas.evaluateAll((lis) =>
-    lis.map((li) => {
-      const t = li.getBoundingClientRect()
-      const f = li.lastElementChild!.getBoundingClientRect()
-      return { ancho: t.width, alto: t.height, abajo: t.bottom, franjaAncho: f.width, franjaAbajo: f.bottom }
-    }),
-  )
-  expect(cajas.length).toBeGreaterThan(1)
-  for (const c of cajas) {
-    // Cuatro por fila en los 1240 px del contenido, en 4:5
-    expect(c.ancho).toBeCloseTo(292, 0)
-    expect(c.alto / c.ancho).toBeCloseTo(1.25, 1)
-    expect(c.franjaAncho).toBeCloseTo(c.ancho, 0)
-    expect(c.franjaAbajo).toBeCloseTo(c.abajo, 0)
-  }
-  const franja = tarjetas.first().locator('> div')
-  await expect(franja).toHaveCSS('background-color', 'rgb(19, 22, 29)')
-  await expect(franja).toHaveCSS('border-top-width', '4px')
-  await expect(franja).toHaveCSS('border-top-color', 'rgb(192, 58, 11)')
+  const martin = tarjetas(page).filter({ hasText: 'Martín Sosa' })
+  await expect(martin).toHaveCount(1)
+  await expect(martin).toContainText('Producción general · Folklore de mujer')
 })
 
-test('en el celular, las tarjetas son todas iguales y van de a dos', async ({ page }) => {
-  await page.setViewportSize({ width: 390, height: 844 })
+test('los columnistas dicen qué día salen o si es una vez al mes', async ({ page }) => {
+  await page.goto('/institucional/equipo')
+  await expect(tarjetas(page).filter({ hasText: 'Andrés Cabrera' })).toContainText(
+    'Columnista de economía · los martes',
+  )
+  await expect(tarjetas(page).filter({ hasText: 'Sofía Duarte' })).toContainText(
+    'Columnista de cultura · una vez al mes',
+  )
+})
+
+test('la ficha muestra la biografía, el programa y la frase, y se cierra con Escape', async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/institucional/equipo')
+  await tarjetas(page).filter({ hasText: 'Martín Sosa' }).click()
+  const ficha = page.getByRole('dialog', { name: 'Martín Sosa' })
+  await expect(ficha).toBeVisible()
+  await expect(ficha).toContainText('Arma la programación de la radio')
+  await expect(ficha.getByRole('link', { name: 'Conduce Folklore de mujer' })).toHaveAttribute(
+    'href',
+    '/radio/programacion',
+  )
+  await expect(ficha.locator('blockquote')).toHaveText('«La radio se hace entre todos.»')
+  await page.keyboard.press('Escape')
+  await expect(ficha).toBeHidden()
+
+  // Sin biografía, la ficha lo dice; la cruz también la cierra
+  await tarjetas(page).filter({ hasText: 'Laura Benítez' }).click()
+  const laura = page.getByRole('dialog', { name: 'Laura Benítez' })
+  await expect(laura).toContainText('Pronto vamos a sumar su historia.')
+  await laura.getByRole('button', { name: 'Cerrar la ficha' }).click()
+  await expect(laura).toBeHidden()
+})
+
+test('en web van de a cuatro por fila, todas del mismo ancho', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/institucional/equipo')
   const cajas = await page
     .locator('#equipo li')
     .evaluateAll((lis) => lis.map((li) => li.getBoundingClientRect().toJSON()))
-  expect(cajas.length).toBeGreaterThan(1)
-  for (const caja of cajas) {
-    // Dos por fila en los 358 px del contenido, con 12 px entre las dos
-    expect(caja.width).toBeCloseTo(173, 0)
-    expect(caja.height / caja.width).toBeCloseTo(1.25, 1)
-  }
-  const conduccion = page.locator('#equipo h3:text-is("Conducción") + ul > li')
-  await expect(conduccion).toHaveCount(3)
-  const [a, b, c] = await conduccion.evaluateAll((lis) => lis.map((li) => li.getBoundingClientRect().toJSON()))
+  expect(cajas.length).toBeGreaterThan(4)
+  for (const c of cajas) expect(c.width).toBeCloseTo(292, 0)
+  expect(new Set(cajas.slice(0, 4).map((c) => c.top)).size).toBe(1)
+  expect(cajas[4].top).toBeGreaterThan(cajas[0].bottom)
+})
+
+test('en el celular van de a dos', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/institucional/equipo')
+  const [a, b, c] = await page
+    .locator('#equipo li')
+    .evaluateAll((lis) => lis.map((li) => li.getBoundingClientRect().toJSON()))
+  // Dos por fila en los 358 px del contenido, con 12 px entre las dos
+  expect(a.width).toBeCloseTo(173, 0)
   expect(b.top).toBe(a.top)
   expect(b.left).toBeGreaterThan(a.right)
   expect(c.top).toBeGreaterThan(a.bottom)
