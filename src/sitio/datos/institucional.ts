@@ -33,8 +33,8 @@ export type Integrante = {
   foto: Imagen | null
   /** Lo que se lee en su ficha (boceto del 17/12/2026) */
   bio?: string
-  /** El programa que conduce, con su página */
-  programa?: { nombre: string; slug: string } | null
+  /** Los programas que conduce, con su lugar en la grilla */
+  programas?: { nombre: string; slug: string }[]
   /** Una frase suya, entre comillas */
   frase?: string
   /** Columnistas: cada cuánto y qué día */

@@ -8,10 +8,10 @@ import { iniciales } from '../../lib/iniciales'
 import { Foto } from '../ui/Foto'
 import { IconoCerrar } from '../ui/iconos'
 
-/** Las áreas del equipo, en el orden del diseño (design/LEEME.md, sección 7). */
+/** Las áreas del equipo, en el orden de la página de la radio (17/12/2026). */
 const AREAS: { grupo: GrupoEquipo; titulo: string }[] = [
-  { grupo: 'direccion', titulo: 'Dirección' },
   { grupo: 'produccion-general', titulo: 'Producción general' },
+  { grupo: 'direccion', titulo: 'Dirección' },
   { grupo: 'conduccion', titulo: 'Conducción' },
   { grupo: 'tecnico', titulo: 'Equipo técnico' },
   { grupo: 'columnistas', titulo: 'Columnistas' },
@@ -48,7 +48,7 @@ const cuando = (p: Integrante) =>
 /** Debajo del nombre: el programa que conduce o el puesto, y en los columnistas, cuándo salen. */
 const detalle = (p: Integrante) => {
   const c = cuando(p)
-  return c ? `${p.rol} · ${c}` : (p.programa?.nombre ?? p.rol)
+  return c ? `${p.rol} · ${c}` : p.programas?.length ? p.programas.map((x) => x.nombre).join(' y ') : p.rol
 }
 
 const sombra = 'shadow-[0_2px_6px_rgb(1_16_35/0.05),0_8px_20px_rgb(1_16_35/0.05)]'
@@ -145,15 +145,20 @@ function Ficha({ persona: p, cerrar }: { persona: Persona | null; cerrar: () => 
                 <span className="text-sm text-meta md:text-[15px]">{cuando(p) ? `${p.rol} · ${cuando(p)}` : p.rol}</span>
               </div>
             </div>
-            {p.programa && (
-              <Link
-                href={`/radio/programacion#${p.programa.slug}`}
-                className="flex items-center gap-2 self-start rounded-full border border-linea bg-suave py-1.5 pr-3.5 pl-3 text-sm font-semibold text-tinta no-underline hover:border-tinta/30"
-              >
-                <span aria-hidden className="size-2 rounded-full bg-acento" />
-                Conduce {p.programa.nombre}
-              </Link>
-            )}
+            {p.programas?.length ? (
+              <div className="flex flex-wrap gap-2">
+                {p.programas.map((x) => (
+                  <Link
+                    key={x.slug}
+                    href={`/radio/programacion#${x.slug}`}
+                    className="flex items-center gap-2 rounded-full border border-linea bg-suave py-1.5 pr-3.5 pl-3 text-sm font-semibold text-tinta no-underline hover:border-tinta/30"
+                  >
+                    <span aria-hidden className="size-2 rounded-full bg-acento" />
+                    Conduce {x.nombre}
+                  </Link>
+                ))}
+              </div>
+            ) : null}
             {p.bio ? (
               <p className="m-0 text-base leading-[1.65] text-texto-2 md:text-[17px]">{p.bio}</p>
             ) : (
