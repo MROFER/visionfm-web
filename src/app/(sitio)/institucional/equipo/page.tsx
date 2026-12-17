@@ -28,8 +28,8 @@ export default async function Equipo() {
       <div className="contenedor">
         <section
           id="equipo"
-          aria-label="Equipo por áreas"
-          className="mt-6 border-t border-linea pt-6 md:mt-11 md:border-t-[3px] md:border-tinta md:pt-9"
+          aria-label="Equipo"
+          className="mt-7 md:mt-12"
         >
           <EquipoRadio grupos={equipo} />
         </section>

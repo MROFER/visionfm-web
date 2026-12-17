@@ -145,9 +145,9 @@ export function Formulario({
         ref={recuadroEnviado}
         tabIndex={-1}
         role="status"
-        className="flex flex-col gap-2 border-2 border-tinta p-5 outline-none md:p-8"
+        className="flex flex-col gap-2 rounded-[12px] border border-linea bg-suave p-5 outline-none md:p-8"
       >
-        <span className="etiqueta text-acento">Enviado</span>
+        <span className="text-[11px] font-extrabold tracking-[0.12em] text-acento uppercase md:text-xs">Enviado</span>
         <p className="m-0 font-titulos text-2xl leading-tight font-extrabold md:text-[32px]">{confirmacion}</p>
       </div>
     )
@@ -174,7 +174,7 @@ export function Formulario({
               value="si"
               aria-invalid={Boolean(errores.consentimiento)}
               aria-describedby={errores.consentimiento ? 'error-consentimiento' : undefined}
-              className="mt-0.5 size-5 shrink-0 accent-tinta"
+              className="mt-0.5 size-[18px] shrink-0 accent-acento"
             />
             <span>
               Acepto la{' '}
@@ -198,7 +198,7 @@ export function Formulario({
           <button
             type="submit"
             disabled={estado === 'enviando'}
-            className={`etiqueta inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[3px] px-7 text-blanco disabled:cursor-wait disabled:opacity-70 md:min-h-[52px] md:self-start ${
+            className={`etiqueta inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-[8px] px-7 text-blanco disabled:cursor-wait disabled:opacity-70 md:min-h-[52px] md:self-start ${
               oscuro ? 'bg-tinta hover:bg-acento' : 'bg-acento hover:bg-acento-hover'
             }`}
           >
@@ -227,9 +227,9 @@ function enfocarPrimerError(form: HTMLFormElement, errores: Record<string, strin
   primero?.focus()
 }
 
-const etiqueta = 'text-[11px] font-extrabold tracking-[0.1em] uppercase md:text-xs'
+const etiqueta = 'text-sm font-semibold text-tinta md:text-[15px]'
 const caja =
-  'w-full min-h-12 border-0 border-b-2 border-tinta bg-suave px-3.5 text-base text-tinta placeholder:text-meta focus:outline-2 focus:outline-offset-2 focus:outline-acento aria-[invalid=true]:border-acento md:px-4'
+  'w-full min-h-12 rounded-[8px] border border-linea bg-blanco px-3.5 text-base text-tinta shadow-[inset_0_1px_2px_rgb(1_16_35/0.04)] transition-[border-color,box-shadow] duration-150 placeholder:text-meta hover:border-tinta/30 focus:border-acento focus:shadow-[0_0_0_3px_rgb(192_58_11/0.14)] focus:outline-none aria-[invalid=true]:border-acento md:px-4'
 
 function MensajeError({ id, texto }: { id: string; texto?: string }) {
   if (!texto) return null
@@ -349,8 +349,8 @@ export function Casillas({
         {opciones.map((o) => (
           <label
             key={o.valor}
-            className={`flex cursor-pointer border-2 border-tinta has-[:checked]:bg-tinta has-[:checked]:text-blanco has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-acento ${
-              tarjetas ? 'items-start gap-3 p-4 md:p-5' : 'min-h-12 items-center gap-3 px-4 text-[15px] font-bold'
+            className={`flex cursor-pointer border border-linea bg-blanco transition-colors duration-150 hover:border-tinta/30 has-[:checked]:border-acento has-[:checked]:bg-[#FFF4EC] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-acento ${
+              tarjetas ? 'items-start gap-3 rounded-[12px] p-4 md:p-5' : 'min-h-11 items-center gap-2.5 rounded-full pr-4 pl-3.5 text-[15px] font-semibold'
             }`}
           >
             <input
@@ -358,12 +358,12 @@ export function Casillas({
               name={nombre}
               value={o.valor}
               aria-invalid={Boolean(error)}
-              className={`size-5 shrink-0 accent-vivo ${tarjetas ? 'mt-1' : ''}`}
+              className={`size-[18px] shrink-0 accent-acento ${tarjetas ? 'mt-1' : ''}`}
             />
             {tarjetas ? (
               <span className="flex flex-col gap-1">
-                <span className="font-titulos text-2xl leading-none font-extrabold">{o.nombre}</span>
-                <span className="text-sm leading-[1.5] opacity-80">{o.detalle}</span>
+                <span className="font-titulos text-xl leading-none font-bold md:text-[22px]">{o.nombre}</span>
+                <span className="text-sm leading-[1.5] text-texto-2">{o.detalle}</span>
               </span>
             ) : (
               o.nombre
@@ -390,7 +390,7 @@ export function Casilla({ nombre, children }: { nombre: string; children: React.
           value="si"
           aria-invalid={Boolean(error)}
           aria-describedby={error ? `${id}-error` : undefined}
-          className="mt-0.5 size-5 shrink-0 accent-tinta"
+          className="mt-0.5 size-[18px] shrink-0 accent-acento"
         />
         <span>{children}</span>
       </label>
@@ -434,7 +434,7 @@ export function Adjunto({ texto, rotulo = 'Adjuntar archivo' }: { texto: string;
       <div className="flex items-stretch gap-2">
         <label
           htmlFor={id}
-          className="flex min-h-14 flex-1 cursor-pointer items-center gap-3 border-2 border-dashed border-aviso-borde bg-suave px-3.5 text-[15px] text-texto-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-acento md:px-4"
+          className="flex min-h-14 flex-1 cursor-pointer items-center gap-3 rounded-[10px] border border-dashed border-tinta/25 bg-suave px-3.5 transition-colors duration-150 hover:border-tinta/45 text-[15px] text-texto-2 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-acento md:px-4"
         >
           <IconoClip />
           <span className="min-w-0 py-2">
@@ -462,7 +462,7 @@ export function Adjunto({ texto, rotulo = 'Adjuntar archivo' }: { texto: string;
           <button
             type="button"
             onClick={quitar}
-            className="etiqueta cursor-pointer border-2 border-tinta px-3 hover:bg-tinta hover:text-blanco"
+            className="cursor-pointer rounded-[8px] border border-linea bg-blanco px-3.5 text-sm font-semibold hover:border-tinta/30"
           >
             Quitar
           </button>

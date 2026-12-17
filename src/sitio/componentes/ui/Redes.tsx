@@ -39,10 +39,10 @@ export function Redes({
             key={r.red}
             href={r.url}
             aria-label={`${NOMBRE_RED[r.red] ?? r.red} de Visión`}
-            className={`flex size-11 items-center justify-center rounded-full border-2 no-underline ${
+            className={`flex size-11 items-center justify-center rounded-full no-underline ${
               claro
-                ? 'border-tinta text-tinta hover:bg-tinta hover:text-blanco'
-                : 'border-oscuro-borde text-blanco hover:border-blanco'
+                ? 'border border-linea bg-blanco text-tinta hover:border-tinta/30 hover:text-acento'
+                : 'border-2 border-oscuro-borde text-blanco hover:border-blanco'
             }`}
           >
             <Icono />
