@@ -2172,11 +2172,7 @@ export interface PortadaCinevision {
 export interface Institucional {
   id: number;
   /**
-   * Una sola oración que dice qué es Visión. Va debajo del título.
-   */
-  fraseQuienesSomos?: string | null;
-  /**
-   * La historia de la radio, en párrafos cortos. Se pueden sumar fotos de archivo y, para cerrar, una cita.
+   * El texto de la página, con un subtítulo para cada parte. La línea de tiempo va donde esté el bloque «Línea de tiempo» (se suma escribiendo "/"); si el texto no lo tiene, va al final.
    */
   quienesSomos?: {
     root: {
@@ -2193,6 +2189,9 @@ export interface Institucional {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * La línea de tiempo de Quiénes somos, en orden por año. El último dice «Hoy» si es de este año.
+   */
   hitos?:
     | {
         anio: number;
@@ -2438,7 +2437,6 @@ export interface PortadaCinevisionSelect<T extends boolean = true> {
  * via the `definition` "institucional_select".
  */
 export interface InstitucionalSelect<T extends boolean = true> {
-  fraseQuienesSomos?: T;
   quienesSomos?: T;
   hitos?:
     | T
@@ -2648,6 +2646,15 @@ export interface BloqueEntrevista {
   id?: string | null;
   blockName?: string | null;
   blockType: 'entrevista';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloqueLineaDeTiempo".
+ */
+export interface BloqueLineaDeTiempo {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'lineaDeTiempo';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

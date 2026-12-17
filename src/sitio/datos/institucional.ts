@@ -11,10 +11,9 @@ const publico = { overrideAccess: false } as const
 export const obtenerInstitucional = unstable_cache(
   async () => {
     const p = await payload()
-    // Profundidad 1: las fotos de archivo del relato de Quiénes somos llegan con su imagen
+    // Profundidad 1: las fotos que se pongan en el texto de Quiénes somos llegan con su imagen
     const g = await p.findGlobal({ slug: 'institucional', depth: 1, ...publico })
     return {
-      fraseQuienesSomos: g.fraseQuienesSomos || null,
       quienesSomos: g.quienesSomos ?? null,
       hitos: (g.hitos ?? []).map(({ anio, titulo, texto }) => ({ anio, titulo, texto: texto ?? '' })),
       serParte: g.serParte ?? null,

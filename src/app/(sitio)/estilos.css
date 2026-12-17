@@ -90,6 +90,11 @@
   .cuerpo-nota hr {
     @apply w-full border-0 border-t border-linea;
   }
+
+  /* Quiénes somos (17/12/2026): más aire antes de cada parte del texto */
+  .quienes-somos > div > h2:not(:first-child) {
+    @apply mt-6 md:mt-10;
+  }
 }
 
 /* Barra de avance de una entrevista: línea de 4 px con un cuadrado para arrastrar */

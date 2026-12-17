@@ -343,14 +343,3 @@ export const AJUSTES = {
     { red: 'facebook', url: 'https://facebook.com/' },
   ],
 }
-
-export const HITOS = [
-  {
-    anio: 1990,
-    titulo: 'Primera transmisión',
-    texto: 'Visión sale al aire desde un estudio en el centro.',
-  },
-  { anio: 2005, titulo: 'Nuevo estudio', texto: 'La radio se muda a su sede actual.' },
-  { anio: 2015, titulo: 'Cinevisión', texto: 'Abre la sala de cine en Fray Bentos.' },
-  { anio: 2026, titulo: 'Sitio nuevo', texto: 'Radio, noticias y cine en un mismo lugar.' },
-]

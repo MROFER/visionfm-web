@@ -54,12 +54,12 @@ test('en el celular las tarjetas van una debajo de la otra', async ({ page }) =>
   expect(new Set(xs).size).toBe(1)
 })
 
-// Quiénes somos tiene su página, con «Nuestra historia». Los años van en 32 px en web (6/11/2026)
+// Quiénes somos tiene su página, con la línea de tiempo. Los años van en 32 px en web (6/11/2026)
 test('Quiénes somos lleva la historia, con los años en 32 px en web', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/institucional/nosotros')
   await expect(page.getByRole('heading', { level: 1, name: 'Quiénes somos' })).toBeVisible()
-  const historia = page.locator('section[aria-labelledby="titulo-historia"]')
+  const historia = page.getByRole('region', { name: 'Línea de tiempo' })
   const anio = historia.locator('ol li > span:not([aria-hidden])').first()
   await expect(anio).toHaveCSS('font-size', '32px')
   await page
@@ -70,24 +70,39 @@ test('Quiénes somos lleva la historia, con los años en 32 px en web', async ({
   await expect(page).toHaveURL(/\/institucional$/)
 })
 
-// Quiénes somos (17/12/2026): la frase de apertura debajo del título, el relato, la línea de tiempo y un
-// cierre con tres caminos
-test('Quiénes somos lleva la frase, el relato y tres caminos para seguir', async ({ page }) => {
+// Quiénes somos, versión corta (17/12/2026): solo el texto, en tres partes con su subtítulo, y la línea de tiempo
+// dentro de la segunda, sin título propio. Sin botones.
+test('Quiénes somos lleva el texto en tres partes, con la línea de tiempo en la segunda', async ({
+  page,
+}) => {
   await page.goto('/institucional/nosotros')
-  await expect(
-    page.getByText('Frase de ejemplo: qué es Visión, en una sola oración.', { exact: true }),
-  ).toBeVisible()
-  await expect(page.getByRole('region', { name: 'Nuestro relato' }).locator('p')).toHaveCount(2)
-  const caminos = page.getByRole('region', { name: 'Seguí conociendo Visión' })
-  await expect(caminos.getByRole('button', { name: 'Escuchar en vivo' })).toBeVisible()
-  await expect(caminos.getByRole('link', { name: /Conocé al equipo/ })).toHaveAttribute(
-    'href',
-    '/institucional/equipo',
-  )
-  await expect(caminos.getByRole('link', { name: /Sumate a Visión/ })).toHaveAttribute(
-    'href',
-    '/institucional/sumarse',
-  )
+  const main = page.getByRole('main')
+  await expect(main.getByRole('heading', { level: 2 })).toHaveText([
+    'Una voz propia. Una historia compartida.',
+    'Una historia construida a través del tiempo',
+    'Una radio con identidad propia',
+  ])
+  await expect(main.locator('blockquote')).toHaveText('Visión FM 96.5 es una de esas voces.')
+  await expect(main.getByRole('listitem').filter({ hasText: 'Feminista y plural.' })).toBeVisible()
+
+  // La línea de tiempo va entre la segunda parte y la tercera, con sus seis hitos y el último como «Hoy»
+  const linea = main.getByRole('region', { name: 'Línea de tiempo' })
+  await expect(linea.locator('ol > li')).toHaveCount(6)
+  await expect(linea.locator('ol > li').last()).toContainText('Hoy')
+  await expect(linea.locator('ol > li').first()).toContainText('2000')
+  const enOrden = await main.evaluate((m) => {
+    const [, segunda, tercera] = [...m.querySelectorAll('h2')]
+    const l = m.querySelector('section[aria-label="Línea de tiempo"]')
+    const sigue = (a: Node, b: Node) =>
+      Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING)
+    return Boolean(l && sigue(segunda, l) && sigue(l, tercera))
+  })
+  expect(enOrden).toBe(true)
+  await expect(page.getByRole('heading', { name: 'Nuestra historia' })).toHaveCount(0)
+
+  // Por ahora, solo el texto: sin botones ni caminos para seguir
+  await expect(main.getByRole('button', { name: 'Escuchar en vivo' })).toHaveCount(0)
+  await expect(main.getByRole('region', { name: 'Seguí conociendo Visión' })).toHaveCount(0)
 })
 
 // Programación ya no lleva "Las voces de Visión" ni el enlace al equipo (17/12/2026): el equipo está en Institucional

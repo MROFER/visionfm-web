@@ -5,17 +5,31 @@ type Hito = { anio: number; titulo: string; texto: string }
  * banda oscura de borde a borde). Horizontal en web, en dos columnas en tablet y vertical en el celular. La
  * línea es gris y termina en naranja; el último hito va relleno y, si es de este año, dice "Hoy".
  */
-export function Historia({ hitos, anioActual }: { hitos: Hito[]; anioActual: number }) {
+export function Historia({
+  hitos,
+  anioActual,
+  titulo = 'Nuestra historia',
+}: {
+  hitos: Hito[]
+  anioActual: number
+  /** Sin título cuando va dentro del texto de Quiénes somos, debajo de un subtítulo que ya lo dice */
+  titulo?: string | null
+}) {
   if (!hitos.length) return null
   const orden = [...hitos].sort((a, b) => a.anio - b.anio)
   return (
-    <section aria-labelledby="titulo-historia" className="rounded-[14px] bg-suave px-5 pt-6 pb-1 md:px-10 md:pt-10 md:pb-12">
-      <h2
-        id="titulo-historia"
-        className="m-0 mb-6 font-titulos text-2xl leading-tight font-bold md:mb-10 md:text-[28px]"
-      >
-        Nuestra historia
-      </h2>
+    <section
+      {...(titulo ? { 'aria-labelledby': 'titulo-historia' } : { 'aria-label': 'Línea de tiempo' })}
+      className={`rounded-[14px] bg-suave px-5 pb-1 md:px-10 md:pb-12 ${titulo ? 'pt-6 md:pt-10' : 'pt-7 md:pt-12'}`}
+    >
+      {titulo && (
+        <h2
+          id="titulo-historia"
+          className="m-0 mb-6 font-titulos text-2xl leading-tight font-bold md:mb-10 md:text-[28px]"
+        >
+          {titulo}
+        </h2>
+      )}
       <div className="relative">
         {/* Línea que une los hitos en web: gris y termina en naranja */}
         <span
