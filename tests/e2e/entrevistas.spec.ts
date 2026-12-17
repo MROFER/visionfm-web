@@ -136,15 +136,24 @@ test('en web, cada entrevista lleva un cuadrado a la par de la tarjeta', async (
   await expect(page).toHaveURL(/\/radio\/entrevistas\/[a-z0-9-]+$/)
   const aviso = page.locator('aside[data-ubicacion="radio-entrevista-titulo"]')
   await expect(aviso).toBeVisible()
-  const cuadro = (await aviso.locator('[data-aviso] > :last-child').boundingBox())!
-  expect(`${Math.round(cuadro.width)}×${Math.round(cuadro.height)}`).toBe('300×250')
-  // A la par: el cuadrado queda dentro de la altura de la tarjeta y a su derecha
+  // El aviso rota y se vuelve a dibujar: entre una pieza y la otra el cuadro puede no estar. Se mide con
+  // reintento, como los dos cuadrados de más abajo
   const tarjeta = (await page
     .getByRole('heading', { level: 1 })
     .locator('xpath=ancestor::article')
     .boundingBox())!
-  expect(cuadro.x).toBeGreaterThan(tarjeta.x + tarjeta.width)
-  expect(cuadro.y).toBeLessThan(tarjeta.y + tarjeta.height)
+  await expect
+    .poll(() =>
+      aviso.evaluate((a, t) => {
+        const r = a.querySelector('[data-aviso] > :last-child')?.getBoundingClientRect()
+        if (!r) return 'sin cuadro'
+        const tamano = `${Math.round(r.width)}×${Math.round(r.height)}`
+        // A la par: el cuadrado queda dentro de la altura de la tarjeta y a su derecha
+        const aLaPar = r.x > t.x + t.width && r.y < t.y + t.height
+        return `${tamano}${aLaPar ? '' : ' fuera de lugar'}`
+      }, tarjeta),
+    )
+    .toBe('300×250')
 
   await page.setViewportSize({ width: 390, height: 844 })
   await expect(aviso).toBeHidden()

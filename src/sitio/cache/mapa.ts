@@ -32,9 +32,17 @@ export const mapaDeCache: MapaDeCache = {
       etiquetas: ['entrevistas'],
       rutas: ['/', '/radio/entrevistas', '/sitemap.xml', '/sitemaps/entrevistas.xml'],
     }),
+    // Equipo muestra en cada ficha los programas que conduce esa persona
     programas: () => ({
-      etiquetas: ['grilla', 'programas'],
-      rutas: ['/', '/radio/en-vivo', '/radio/programacion', '/api/grilla', '/llms.txt'],
+      etiquetas: ['grilla', 'programas', 'institucional'],
+      rutas: [
+        '/',
+        '/radio/en-vivo',
+        '/radio/programacion',
+        '/api/grilla',
+        '/llms.txt',
+        '/institucional/equipo',
+      ],
     }),
     excepcionesGrilla: () => ({
       etiquetas: ['grilla'],

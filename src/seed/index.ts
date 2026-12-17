@@ -9,7 +9,6 @@ import {
   ANUNCIANTES,
   ENTREVISTAS,
   EQUIPO,
-  HITOS,
   HORARIOS_FUNCIONES,
   NOTICIAS,
   PELICULAS,
@@ -18,6 +17,7 @@ import {
 } from './datos'
 import { fotoRealDePrograma } from './fotos-programas'
 import { COLORES, imagenDeEjemplo, silencioMp3 } from './imagenes'
+import { cargarQuienesSomos } from './quienes-somos'
 
 /** Lexical: un párrafo por texto. */
 const LEGALES_EJEMPLO = [
@@ -461,15 +461,10 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
     await payload.updateGlobal({ slug: 'ajustes', data: AJUSTES as never })
     cuenta.creados++
   }
+  // Quiénes somos va con el texto de la radio y su línea de tiempo, no con uno de ejemplo
   const institucional = await payload.findGlobal({ slug: 'institucional', depth: 0 })
   if (!institucional.hitos?.length) {
-    await payload.updateGlobal({
-      slug: 'institucional',
-      data: {
-        quienesSomos: parrafos(['Texto de ejemplo: acá va la historia de la radio.']),
-        hitos: HITOS,
-      },
-    })
+    await cargarQuienesSomos(payload, hoy)
     cuenta.creados++
   }
   // Cinevisión: cada parte se completa por separado, así una demo ya cargada suma lo que le falte

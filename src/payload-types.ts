@@ -424,7 +424,22 @@ export interface Equipo {
   rol: string;
   grupo: 'direccion' | 'produccion-general' | 'conduccion' | 'columnistas' | 'tecnico';
   foto?: (number | null) | Medio;
+  /**
+   * Lo que se lee al abrir su ficha en Equipo. Los programas que conduce salen solos de cada programa (campo Conductores).
+   */
   bio?: string | null;
+  /**
+   * Una frase suya, sin comillas. Va destacada al final de la ficha. Opcional.
+   */
+  frase?: string | null;
+  /**
+   * Cada cuánto sale su columna.
+   */
+  frecuencia?: ('semanal' | 'mensual') | null;
+  /**
+   * Qué día sale su columna, si es semanal.
+   */
+  dia?: ('lunes' | 'martes' | 'miercoles' | 'jueves' | 'viernes' | 'sabado' | 'domingo') | null;
   redes?:
     | {
         red: 'instagram' | 'facebook' | 'x' | 'youtube' | 'tiktok' | 'linkedin' | 'web';
@@ -1508,6 +1523,9 @@ export interface EquipoSelect<T extends boolean = true> {
   grupo?: T;
   foto?: T;
   bio?: T;
+  frase?: T;
+  frecuencia?: T;
+  dia?: T;
   redes?:
     | T
     | {
@@ -2153,6 +2171,9 @@ export interface PortadaCinevision {
  */
 export interface Institucional {
   id: number;
+  /**
+   * El texto de la página, con un subtítulo para cada parte. La línea de tiempo va donde esté el bloque «Línea de tiempo» (se suma escribiendo "/"); si el texto no lo tiene, va al final.
+   */
   quienesSomos?: {
     root: {
       type: string;
@@ -2168,6 +2189,9 @@ export interface Institucional {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * La línea de tiempo de Quiénes somos, en orden por año. El último dice «Hoy» si es de este año.
+   */
   hitos?:
     | {
         anio: number;
@@ -2622,6 +2646,15 @@ export interface BloqueEntrevista {
   id?: string | null;
   blockName?: string | null;
   blockType: 'entrevista';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloqueLineaDeTiempo".
+ */
+export interface BloqueLineaDeTiempo {
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'lineaDeTiempo';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
