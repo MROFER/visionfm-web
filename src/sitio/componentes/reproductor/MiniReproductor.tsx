@@ -18,7 +18,8 @@ import { CAJA_DIBUJO, CAJA_TAPA, CONTORNO_TAPA } from './tapa'
  *   abajo, como la consola se pasa de su sección: 24 px en web y 12 px en el celular. Lleva el play y, donde la
  *   consola tiene los botones, el tiempo escuchado.
  * - Alrededor de la barra y la tapa juntas, una cinta de luz de colores que gira sin parar.
- * - El avance es naranja con el brillo del riel de la consola. En web, arriba van −15 s, velocidad y +15 s,
+ * - El avance es naranja con el brillo del riel de la consola, un punto menos brillante que la consola
+ *   (boceto del 17/12/2026), igual que la tapa. En web, arriba van −15 s, velocidad y +15 s,
  *   en pastillas que terminan donde termina el avance. En el celular no entran y no van.
  * - La cruz de la esquina de arriba a la izquierda corta la entrevista y saca la barra.
  *
@@ -294,27 +295,27 @@ function Avance() {
       <span aria-hidden className="absolute inset-x-0 top-1.5 h-1 rounded-full bg-tinta/12" />
       <span
         aria-hidden
-        className="absolute top-0 left-0 h-4 rounded-full bg-[#F9530A] opacity-[.16] blur-[6px]"
+        className="absolute top-0 left-0 h-4 rounded-full bg-[#D85217] opacity-[.16] blur-[6px]"
         style={{ width: hecho }}
       />
       <span
         aria-hidden
-        className="absolute top-1 left-0 h-2 rounded-full bg-[#F9530A] opacity-[.42] blur-[3px]"
+        className="absolute top-1 left-0 h-2 rounded-full bg-[#D85217] opacity-[.42] blur-[3px]"
         style={{ width: hecho }}
       />
       <span
         aria-hidden
-        className="absolute top-1.5 left-0 h-1 rounded-full bg-[#F4601F]"
+        className="absolute top-1.5 left-0 h-1 rounded-full bg-[#E0591D]"
         style={{ width: hecho }}
       />
       <span
         aria-hidden
-        className="absolute top-[7px] left-0 h-0.5 rounded-full bg-[#FFA36E] blur-[.5px]"
+        className="absolute top-[7px] left-0 h-0.5 rounded-full bg-[#F2945E] blur-[.5px]"
         style={{ width: hecho }}
       />
       <span aria-hidden className="absolute top-2 size-0" style={{ left: hecho }}>
-        <span className="absolute -top-[13px] -left-[13px] size-[26px] rounded-full bg-[#F9530A] opacity-40 blur-[4px]" />
-        <span className="absolute -top-[7px] -left-[7px] size-[14px] rounded-full bg-[radial-gradient(circle_at_38%_34%,#FFB27A,#FC8A42_55%,#F0621E)] shadow-[0_1px_2px_rgb(138_44_4/0.4)]" />
+        <span className="absolute -top-[13px] -left-[13px] size-[26px] rounded-full bg-[#D85217] opacity-40 blur-[4px]" />
+        <span className="absolute -top-[7px] -left-[7px] size-[14px] rounded-full bg-[radial-gradient(circle_at_38%_34%,#F4A46A,#EC7E39_55%,#D95C20)] shadow-[0_1px_2px_rgb(138_44_4/0.4)]" />
         <span className="absolute -top-[2.5px] -left-[2.5px] size-[5px] rounded-full bg-[radial-gradient(circle_at_42%_38%,#FFFBF2,#FEF0D6_70%,#FCD9A8)]" />
       </span>
       <input
@@ -354,7 +355,7 @@ function Tapa({ medidas: m }: { medidas: Medidas }) {
     >
       {/* eslint-disable-next-line @next/next/no-img-element -- dibujo fijo de la consola, en SVG */}
       <img
-        src="/radio/consola-arriba.svg"
+        src="/radio/reproductor-tapa.svg"
         alt=""
         draggable={false}
         decoding="async"
