@@ -26,7 +26,21 @@ export const obtenerInstitucional = unstable_cache(
   { tags: ['institucional'] },
 )
 
-export type Integrante = { id: number; nombre: string; rol: string; foto: Imagen | null }
+export type Integrante = {
+  id: number
+  nombre: string
+  rol: string
+  foto: Imagen | null
+  /** Lo que se lee en su ficha (boceto del 17/12/2026) */
+  bio?: string
+  /** El programa que conduce, con su página */
+  programa?: { nombre: string; slug: string } | null
+  /** Una frase suya, entre comillas */
+  frase?: string
+  /** Columnistas: cada cuánto y qué día */
+  frecuencia?: 'semanal' | 'mensual'
+  dia?: string
+}
 export type GrupoEquipo = Equipo['grupo']
 
 /** Todo el equipo, agrupado y en el orden que le dio la radio. */

@@ -4,11 +4,13 @@ import Link from 'next/link'
 
 import { CabeceraInstitucional } from '@/sitio/componentes/institucional/CabeceraInstitucional'
 import { Historia } from '@/sitio/componentes/institucional/Historia'
+import { Foto } from '@/sitio/componentes/ui/Foto'
 import { IconoFlecha } from '@/sitio/componentes/ui/iconos'
 import { Migas } from '@/sitio/componentes/ui/Migas'
 import { obtenerAjustes } from '@/sitio/datos'
-import { obtenerInstitucional } from '@/sitio/datos/institucional'
+import { type GrupoEquipo, obtenerEquipo, obtenerInstitucional } from '@/sitio/datos/institucional'
 import { hoyEnMontevideo } from '@/sitio/lib/fecha'
+import { iniciales } from '@/sitio/lib/iniciales'
 
 export const metadata: Metadata = {
   title: 'Quiénes somos',
@@ -44,7 +46,9 @@ const PARTES = [
 // Quiénes somos (3/12/2026): el texto de la radio y la línea de tiempo de «Nuestra historia», en su propia
 // página. Antes era la primera sección de Institucional.
 export default async function QuienesSomos() {
-  const [ajustes, inst] = await Promise.all([obtenerAjustes(), obtenerInstitucional()])
+  const [ajustes, inst, equipo] = await Promise.all([obtenerAjustes(), obtenerInstitucional(), obtenerEquipo()])
+  // Boceto: los textos de las áreas todavía no están en el panel
+  const areas = (inst as { areas?: { grupo: GrupoEquipo; titulo: string; texto: string }[] }).areas ?? []
   return (
     <main className="pb-10 md:pb-20">
       <Migas
@@ -60,8 +64,8 @@ export default async function QuienesSomos() {
             <RichText data={inst.quienesSomos} />
           ) : (
             <p>
-              Visión es un medio de Fray Bentos que reúne una radio, la FM 96.5; una redacción de
-              noticias locales; y Cinevisión, el cine que funciona en el mismo edificio.
+              Visión FM 96.5 es la radio de Fray Bentos desde 2005. Hoy reúne la radio, una redacción de
+              noticias locales y Cinevisión, el cine que funciona en el mismo edificio.
             </p>
           )
         }
@@ -93,6 +97,50 @@ export default async function QuienesSomos() {
           </ul>
         </section>
         <Historia hitos={inst.hitos} anioActual={Number(hoyEnMontevideo().slice(0, 4))} />
+        {areas.length > 0 && (
+          <section aria-labelledby="titulo-trabajamos">
+            <h2 id="titulo-trabajamos" className="m-0 mb-3 font-titulos text-2xl leading-tight font-bold md:mb-5 md:text-[28px]">
+              Cómo trabajamos
+            </h2>
+            <div className="grid gap-3 md:grid-cols-2 md:gap-6">
+              {areas.map((a) => (
+                <article
+                  key={a.grupo}
+                  className="flex flex-col gap-3 rounded-[12px] border border-linea bg-blanco p-5 shadow-[0_2px_6px_rgb(1_16_35/0.05),0_8px_20px_rgb(1_16_35/0.05)] md:gap-4 md:p-7"
+                >
+                  <h3 className="m-0 font-titulos text-xl leading-tight font-bold md:text-2xl">{a.titulo}</h3>
+                  <p className="m-0 text-[15px] leading-[1.6] text-texto-2 md:text-base">{a.texto}</p>
+                  <ul className="m-0 mt-auto flex list-none flex-col gap-2 border-t border-linea p-0 pt-4">
+                    {equipo[a.grupo].map((p) => (
+                      <li key={p.id}>
+                        <Link
+                          href="/institucional/equipo"
+                          className="group flex items-center gap-3 rounded-[10px] p-1 text-tinta no-underline hover:bg-suave"
+                        >
+                          <span className="relative size-11 shrink-0 overflow-hidden rounded-full bg-sin-foto">
+                            <Foto
+                              imagen={p.foto}
+                              sizes="44px"
+                              textoSinFoto={iniciales(p.nombre)}
+                              className="absolute inset-0 size-full font-titulos text-sm! font-bold! text-meta/70"
+                            />
+                          </span>
+                          <span className="flex min-w-0 flex-col">
+                            <span className="text-[15px] font-bold">{p.nombre}</span>
+                            <span className="text-[13px] text-meta">{p.rol}</span>
+                          </span>
+                          <span className="ml-auto text-meta transition-transform group-hover:translate-x-0.5 group-hover:text-acento">
+                            <IconoFlecha />
+                          </span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
       </div>
     </main>
   )
