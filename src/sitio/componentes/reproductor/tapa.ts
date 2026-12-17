@@ -1,7 +1,8 @@
 // La tapa naranja de la consola (P3, design/reproductor-entrevista/LEEME.md) para la barra de abajo de las
 // entrevistas: el contorno es `upper` de design/reproductor-entrevista/consola.json, en unidades del dibujo de
-// la consola. La tapa a color es la capa de arriba de la consola (public/radio/consola-arriba.svg), que no
-// trae la placa blanca (P1).
+// la consola. La tapa a color es la capa de arriba de la consola, que no trae la placa blanca (P1), un punto
+// menos brillante (public/radio/reproductor-tapa.svg, boceto del 17/12/2026): los naranjas fuertes bajan un
+// 8 % de luz y un 15 % de color; los cremas, los brillos y los tornillos quedan como en la consola.
 
 /** Contorno de la tapa. */
 export const CONTORNO_TAPA =
