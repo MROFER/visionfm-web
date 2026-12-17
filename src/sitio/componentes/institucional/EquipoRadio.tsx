@@ -8,12 +8,13 @@ import { iniciales } from '../../lib/iniciales'
 import { Foto } from '../ui/Foto'
 import { IconoCerrar } from '../ui/iconos'
 
-/** Las áreas del equipo, en el orden del diseño (design/LEEME.md, sección 7). Columnistas va aparte. */
-const AREAS: { grupo: Exclude<GrupoEquipo, 'columnistas'>; titulo: string }[] = [
+/** Las áreas del equipo, en el orden del diseño (design/LEEME.md, sección 7). */
+const AREAS: { grupo: GrupoEquipo; titulo: string }[] = [
   { grupo: 'direccion', titulo: 'Dirección' },
   { grupo: 'produccion-general', titulo: 'Producción general' },
   { grupo: 'conduccion', titulo: 'Conducción' },
   { grupo: 'tecnico', titulo: 'Equipo técnico' },
+  { grupo: 'columnistas', titulo: 'Columnistas' },
 ]
 
 type Persona = Integrante & { area: string }
@@ -21,14 +22,13 @@ type Persona = Integrante & { area: string }
 /**
  * El equipo (boceto del 17/12/2026): una sola grilla de tarjetas, en el orden de las áreas, con el área arriba
  * del nombre. Al tocar una tarjeta se abre su ficha, con la biografía, el programa que conduce y su frase. Los
- * columnistas van después, en una lista: semanales con su día y mensuales. Sin foto, las iniciales.
+ * columnistas van al final con la misma tarjeta, con su tema y su día o «una vez al mes». Sin foto, las iniciales.
  */
 export function EquipoRadio({ grupos }: { grupos: Record<GrupoEquipo, Integrante[]> }) {
   const personas: Persona[] = AREAS.flatMap(({ grupo, titulo }) =>
     grupos[grupo].map((p) => ({ ...p, area: titulo })),
   )
   const [abierta, setAbierta] = useState<Persona | null>(null)
-  const columnistas = grupos.columnistas
   return (
     <div className="flex flex-col gap-10 md:gap-16">
       <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 md:gap-5 lg:grid-cols-4 lg:gap-6">
@@ -36,10 +36,19 @@ export function EquipoRadio({ grupos }: { grupos: Record<GrupoEquipo, Integrante
           <Tarjeta key={p.id} persona={p} abrir={() => setAbierta(p)} />
         ))}
       </ul>
-      {columnistas.length > 0 && <Columnistas lista={columnistas} />}
       <Ficha persona={abierta} cerrar={() => setAbierta(null)} />
     </div>
   )
+}
+
+/** Cada cuánto sale una columna: el día si es semanal. */
+const cuando = (p: Integrante) =>
+  p.frecuencia === 'mensual' ? 'una vez al mes' : p.dia ? `los ${p.dia}` : ''
+
+/** Debajo del nombre: el programa que conduce o el puesto, y en los columnistas, cuándo salen. */
+const detalle = (p: Integrante) => {
+  const c = cuando(p)
+  return c ? `${p.rol} · ${c}` : (p.programa?.nombre ?? p.rol)
 }
 
 const sombra = 'shadow-[0_2px_6px_rgb(1_16_35/0.05),0_8px_20px_rgb(1_16_35/0.05)]'
@@ -67,7 +76,7 @@ function Tarjeta({ persona: p, abrir }: { persona: Persona; abrir: () => void })
             {p.area}
           </span>
           <span className="font-titulos text-[15px] leading-tight font-bold md:text-lg">{p.nombre}</span>
-          <span className="text-xs leading-[1.35] text-meta md:text-sm">{p.programa?.nombre ?? p.rol}</span>
+          <span className="text-xs leading-[1.35] text-meta md:text-sm">{detalle(p)}</span>
           <span className="mt-auto flex items-center gap-1 pt-1.5 text-xs font-semibold text-tinta md:pt-2.5 md:text-[13px]">
             Ver ficha
             <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-0.5">
@@ -133,7 +142,7 @@ function Ficha({ persona: p, cerrar }: { persona: Persona | null; cerrar: () => 
                 <h2 id="ficha-nombre" className="m-0 font-titulos text-2xl leading-tight font-bold md:text-[30px]">
                   {p.nombre}
                 </h2>
-                <span className="text-sm text-meta md:text-[15px]">{p.rol}</span>
+                <span className="text-sm text-meta md:text-[15px]">{cuando(p) ? `${p.rol} · ${cuando(p)}` : p.rol}</span>
               </div>
             </div>
             {p.programa && (
@@ -159,53 +168,5 @@ function Ficha({ persona: p, cerrar }: { persona: Persona | null; cerrar: () => 
         </div>
       )}
     </dialog>
-  )
-}
-
-/** Los columnistas en una tarjeta: semanales con su día, mensuales aparte. Sin fotos. */
-function Columnistas({ lista }: { lista: Integrante[] }) {
-  const semanales = lista.filter((c) => c.frecuencia !== 'mensual')
-  const mensuales = lista.filter((c) => c.frecuencia === 'mensual')
-  return (
-    <section aria-labelledby="titulo-columnistas">
-      <h2 id="titulo-columnistas" className="m-0 mb-1.5 font-titulos text-2xl leading-tight font-bold md:text-[28px]">
-        Columnistas
-      </h2>
-      <p className="m-0 mb-4 text-[15px] text-texto-2 md:mb-6 md:text-base">
-        Las voces que se suman a los programas cada semana o cada mes.
-      </p>
-      <div className="grid gap-4 md:grid-cols-2 md:gap-6">
-        {[
-          { titulo: 'Cada semana', gente: semanales },
-          { titulo: 'Cada mes', gente: mensuales },
-        ].map(({ titulo, gente }) =>
-          gente.length ? (
-            <div key={titulo} className={`rounded-[14px] border border-linea bg-blanco p-2 md:p-3 ${sombra}`}>
-              <h3 className="m-0 px-3 pt-2 pb-1 text-[11px] font-extrabold tracking-[0.12em] text-meta uppercase md:text-xs">
-                {titulo}
-              </h3>
-              <ul className="m-0 list-none p-0">
-                {gente.map((c) => (
-                  <li
-                    key={c.id}
-                    className="flex items-start justify-between gap-3 border-b border-linea px-3 py-3 last:border-b-0"
-                  >
-                    <span className="flex min-w-0 flex-col gap-0.5">
-                      <span className="text-[15px] font-bold md:text-base">{c.nombre}</span>
-                      <span className="text-[13px] leading-[1.45] text-meta md:text-sm">{c.rol}</span>
-                    </span>
-                    {c.dia && (
-                      <span className="shrink-0 rounded-full bg-suave px-2.5 py-1 text-xs font-semibold text-tinta capitalize">
-                        {c.dia}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null,
-        )}
-      </div>
-    </section>
   )
 }
