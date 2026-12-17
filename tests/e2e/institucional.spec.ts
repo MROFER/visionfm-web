@@ -70,13 +70,13 @@ test('Quiénes somos lleva la historia, con los años en 32 px en web', async ({
   await expect(page).toHaveURL(/\/institucional$/)
 })
 
-test('Programación lleva a la página del equipo', async ({ page }) => {
+// Programación ya no lleva "Las voces de Visión" ni el enlace al equipo (17/12/2026): el equipo está en Institucional
+test('Programación no muestra «Las voces de Visión»', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/radio/programacion')
-  await expect(page.getByRole('link', { name: 'Todo el equipo' })).toHaveAttribute(
-    'href',
-    '/institucional/equipo',
-  )
+  await expect(page.getByRole('heading', { level: 1, name: 'Programación' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Las voces de Visión' })).toHaveCount(0)
+  await expect(page.getByRole('link', { name: 'Todo el equipo' })).toHaveCount(0)
 })
 
 test('el formulario de música pide el link para escucharla y la autorización', async ({ page }) => {
