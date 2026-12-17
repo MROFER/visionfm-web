@@ -5,17 +5,31 @@ type Hito = { anio: number; titulo: string; texto: string }
  * banda oscura de borde a borde). Horizontal en web, en dos columnas en tablet y vertical en el celular. La
  * línea es gris y termina en naranja; el último hito va relleno y, si es de este año, dice "Hoy".
  */
-export function Historia({ hitos, anioActual }: { hitos: Hito[]; anioActual: number }) {
+export function Historia({
+  hitos,
+  anioActual,
+  titulo = 'Nuestra historia',
+}: {
+  hitos: Hito[]
+  anioActual: number
+  /** Sin título cuando va dentro de una sección de Quiénes somos que ya lo tiene */
+  titulo?: string | null
+}) {
   if (!hitos.length) return null
   const orden = [...hitos].sort((a, b) => a.anio - b.anio)
   return (
-    <section aria-labelledby="titulo-historia" className="rounded-[14px] bg-suave px-5 pt-6 pb-1 md:px-10 md:pt-10 md:pb-12">
-      <h2
-        id="titulo-historia"
-        className="m-0 mb-6 font-titulos text-2xl leading-tight font-bold md:mb-10 md:text-[28px]"
-      >
-        Nuestra historia
-      </h2>
+    <section
+      {...(titulo ? { 'aria-labelledby': 'titulo-historia' } : { 'aria-label': 'Línea de tiempo' })}
+      className={`rounded-[14px] bg-suave px-5 pb-1 md:px-10 md:pb-12 ${titulo ? 'pt-6 md:pt-10' : 'pt-7 md:pt-12'}`}
+    >
+      {titulo && (
+        <h2
+          id="titulo-historia"
+          className="m-0 mb-6 font-titulos text-2xl leading-tight font-bold md:mb-10 md:text-[28px]"
+        >
+          {titulo}
+        </h2>
+      )}
       <div className="relative">
         {/* Línea que une los hitos en web: gris y termina en naranja */}
         <span
@@ -31,7 +45,10 @@ export function Historia({ hitos, anioActual }: { hitos: Hito[]; anioActual: num
                 className="relative pb-7 pl-9 lg:flex lg:w-[220px] lg:flex-1 lg:flex-col lg:gap-2 lg:pt-9 lg:pb-0 lg:pl-0"
               >
                 {!ultimo && (
-                  <span aria-hidden className="absolute top-5 -bottom-1 left-[8px] w-0.5 rounded-full bg-linea md:hidden" />
+                  <span
+                    aria-hidden
+                    className="absolute top-5 -bottom-1 left-[8px] w-0.5 rounded-full bg-linea md:hidden"
+                  />
                 )}
                 <span
                   aria-hidden
@@ -48,9 +65,13 @@ export function Historia({ hitos, anioActual }: { hitos: Hito[]; anioActual: num
                 >
                   {ultimo && h.anio >= anioActual ? 'Hoy' : h.anio}
                 </span>
-                <span className="mt-2 block font-titulos text-lg font-bold md:text-xl lg:mt-0">{h.titulo}</span>
+                <span className="mt-2 block font-titulos text-lg font-bold md:text-xl lg:mt-0">
+                  {h.titulo}
+                </span>
                 {h.texto && (
-                  <span className="mt-1 block text-sm leading-[1.55] text-texto-2 md:text-[15px] lg:mt-0">{h.texto}</span>
+                  <span className="mt-1 block text-sm leading-[1.55] text-texto-2 md:text-[15px] lg:mt-0">
+                    {h.texto}
+                  </span>
                 )}
               </li>
             )

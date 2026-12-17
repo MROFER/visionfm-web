@@ -90,6 +90,26 @@
   .cuerpo-nota hr {
     @apply w-full border-0 border-t border-linea;
   }
+
+  /* Texto principal de Quiénes somos (17/12/2026): el primer párrafo más grande y la cita como frase destacada */
+  .apertura {
+    @apply flex flex-col gap-5 text-lg leading-[1.7] text-tinta md:gap-6 md:text-[20px];
+  }
+  .apertura > div {
+    @apply contents;
+  }
+  .apertura :where(p, h2, h3, blockquote, figure) {
+    @apply m-0;
+  }
+  .apertura > div > p:first-child {
+    @apply font-titulos text-[22px] leading-[1.4] font-semibold md:text-[28px] md:leading-[1.35];
+  }
+  .apertura blockquote {
+    @apply border-l-[3px] border-acento py-0.5 pl-4 font-titulos text-2xl leading-[1.25] font-bold md:pl-5 md:text-[32px];
+  }
+  .apertura a {
+    @apply font-semibold text-acento hover:text-acento-hover;
+  }
 }
 
 /* Barra de avance de una entrevista: línea de 4 px con un cuadrado para arrastrar */

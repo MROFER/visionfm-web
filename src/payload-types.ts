@@ -2172,11 +2172,11 @@ export interface PortadaCinevision {
 export interface Institucional {
   id: number;
   /**
-   * Una sola oración que dice qué es Visión. Va debajo del título.
+   * Va grande, debajo del título. Por ejemplo, «Una voz propia. Una historia compartida.»
    */
   fraseQuienesSomos?: string | null;
   /**
-   * La historia de la radio, en párrafos cortos. Se pueden sumar fotos de archivo y, para cerrar, una cita.
+   * Va debajo de la frase de apertura. El primer párrafo sale más grande, y una cita sirve para destacar una frase.
    */
   quienesSomos?: {
     root: {
@@ -2193,6 +2193,46 @@ export interface Institucional {
     };
     [k: string]: unknown;
   } | null;
+  /**
+   * Cada una lleva su número, una etiqueta corta y un título, con el texto al lado. Van en este orden.
+   */
+  seccionesQuienesSomos?:
+    | {
+        etiqueta: string;
+        titulo: string;
+        texto?: {
+          root: {
+            type: string;
+            children: {
+              type: any;
+              version: number;
+              [k: string]: unknown;
+            }[];
+            direction: ('ltr' | 'rtl') | null;
+            format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
+            indent: number;
+            version: number;
+          };
+          [k: string]: unknown;
+        } | null;
+        agregado?: ('linea-de-tiempo' | 'pilares' | 'equipo') | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Van en la sección que tenga «Los pilares de la identidad» debajo del texto.
+   */
+  pilares?:
+    | {
+        titulo: string;
+        texto?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Va en el recuadro oscuro del final. Cada renglón es una línea, y la segunda sale en naranja.
+   */
+  cierreQuienesSomos?: string | null;
   hitos?:
     | {
         anio: number;
@@ -2440,6 +2480,23 @@ export interface PortadaCinevisionSelect<T extends boolean = true> {
 export interface InstitucionalSelect<T extends boolean = true> {
   fraseQuienesSomos?: T;
   quienesSomos?: T;
+  seccionesQuienesSomos?:
+    | T
+    | {
+        etiqueta?: T;
+        titulo?: T;
+        texto?: T;
+        agregado?: T;
+        id?: T;
+      };
+  pilares?:
+    | T
+    | {
+        titulo?: T;
+        texto?: T;
+        id?: T;
+      };
+  cierreQuienesSomos?: T;
   hitos?:
     | T
     | {

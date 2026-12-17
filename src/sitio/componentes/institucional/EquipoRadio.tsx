@@ -36,7 +36,7 @@ export function EquipoRadio({ grupos }: { grupos: Record<GrupoEquipo, Integrante
   const [abierta, setAbierta] = useState<Persona | null>(null)
   return (
     <div className="flex flex-col gap-10 md:gap-16">
-      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 sm:grid-cols-3 md:gap-5 lg:grid-cols-4 lg:gap-6">
+      <ul className="m-0 grid list-none grid-cols-2 gap-3 p-0 md:grid-cols-3 md:gap-5 lg:grid-cols-4 lg:gap-6">
         {personas.map((p) => (
           <Tarjeta key={p.id} persona={p} abrir={() => setAbierta(p)} />
         ))}

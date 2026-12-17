@@ -18,7 +18,8 @@ export function CabeceraInstitucional({
   /** Nombre de la página en la ruta; sin él no hay ruta (Contacto) */
   miga?: string
   titulo: string
-  bajada: React.ReactNode
+  /** Sin bajada en Quiénes somos, donde la frase de apertura va en su propia sección */
+  bajada?: React.ReactNode
   publicidad?: 'institucional' | 'institucional-formularios'
 }) {
   return (
@@ -48,9 +49,11 @@ export function CabeceraInstitucional({
           <h1 className="m-0 font-titulos text-[34px] leading-[1.05] font-extrabold tracking-[-0.01em] md:text-[64px] md:leading-none md:tracking-[-0.02em]">
             {titulo}
           </h1>
-          <div className="mt-1 flex flex-col gap-3 text-[17px] leading-[1.6] text-texto-2 md:mt-2 md:text-lg [&_p]:m-0">
-            {bajada}
-          </div>
+          {bajada ? (
+            <div className="mt-1 flex flex-col gap-3 text-[17px] leading-[1.6] text-texto-2 md:mt-2 md:text-lg [&_p]:m-0">
+              {bajada}
+            </div>
+          ) : null}
         </div>
       </div>
     </>

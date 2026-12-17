@@ -11272,6 +11272,195 @@
       "checkConstraints": {},
       "isRLSEnabled": false
     },
+    "public.institucional_secciones_quienes_somos": {
+      "name": "institucional_secciones_quienes_somos",
+      "schema": "",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "varchar",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "etiqueta": {
+          "name": "etiqueta",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "texto": {
+          "name": "texto",
+          "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "agregado": {
+          "name": "agregado",
+          "type": "enum_institucional_secciones_quienes_somos_agregado",
+          "typeSchema": "public",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "institucional_secciones_quienes_somos_order_idx": {
+          "name": "institucional_secciones_quienes_somos_order_idx",
+          "columns": [
+            {
+              "expression": "_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "institucional_secciones_quienes_somos_parent_id_idx": {
+          "name": "institucional_secciones_quienes_somos_parent_id_idx",
+          "columns": [
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "institucional_secciones_quienes_somos_parent_id_fk": {
+          "name": "institucional_secciones_quienes_somos_parent_id_fk",
+          "tableFrom": "institucional_secciones_quienes_somos",
+          "tableTo": "institucional",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
+    "public.institucional_pilares": {
+      "name": "institucional_pilares",
+      "schema": "",
+      "columns": {
+        "_order": {
+          "name": "_order",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "_parent_id": {
+          "name": "_parent_id",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "id": {
+          "name": "id",
+          "type": "varchar",
+          "primaryKey": true,
+          "notNull": true
+        },
+        "titulo": {
+          "name": "titulo",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": true
+        },
+        "texto": {
+          "name": "texto",
+          "type": "varchar",
+          "primaryKey": false,
+          "notNull": false
+        }
+      },
+      "indexes": {
+        "institucional_pilares_order_idx": {
+          "name": "institucional_pilares_order_idx",
+          "columns": [
+            {
+              "expression": "_order",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        },
+        "institucional_pilares_parent_id_idx": {
+          "name": "institucional_pilares_parent_id_idx",
+          "columns": [
+            {
+              "expression": "_parent_id",
+              "isExpression": false,
+              "asc": true,
+              "nulls": "last"
+            }
+          ],
+          "isUnique": false,
+          "concurrently": false,
+          "method": "btree",
+          "with": {}
+        }
+      },
+      "foreignKeys": {
+        "institucional_pilares_parent_id_fk": {
+          "name": "institucional_pilares_parent_id_fk",
+          "tableFrom": "institucional_pilares",
+          "tableTo": "institucional",
+          "columnsFrom": [
+            "_parent_id"
+          ],
+          "columnsTo": [
+            "id"
+          ],
+          "onDelete": "cascade",
+          "onUpdate": "no action"
+        }
+      },
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "policies": {},
+      "checkConstraints": {},
+      "isRLSEnabled": false
+    },
     "public.institucional": {
       "name": "institucional",
       "schema": "",
@@ -11291,6 +11480,12 @@
         "quienes_somos": {
           "name": "quienes_somos",
           "type": "jsonb",
+          "primaryKey": false,
+          "notNull": false
+        },
+        "cierre_quienes_somos": {
+          "name": "cierre_quienes_somos",
+          "type": "varchar",
           "primaryKey": false,
           "notNull": false
         },
@@ -11961,6 +12156,15 @@
         "viernes",
         "sabado",
         "domingo"
+      ]
+    },
+    "public.enum_institucional_secciones_quienes_somos_agregado": {
+      "name": "enum_institucional_secciones_quienes_somos_agregado",
+      "schema": "public",
+      "values": [
+        "linea-de-tiempo",
+        "pilares",
+        "equipo"
       ]
     },
     "public.enum_peliculas_idiomas": {
