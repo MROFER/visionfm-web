@@ -2615,6 +2615,16 @@ export interface BloqueGaleria {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "BloqueEntrevista".
+ */
+export interface BloqueEntrevista {
+  entrevista: number | Entrevista;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'entrevista';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "auth".
  */
 export interface Auth {

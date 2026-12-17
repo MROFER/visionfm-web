@@ -5,7 +5,11 @@ import { notFound } from 'next/navigation'
 
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
 import { Compartir } from '@/sitio/componentes/noticias/Compartir'
-import { convertidoresNota, pieDeFoto } from '@/sitio/componentes/noticias/convertidores'
+import {
+  convertidoresNota,
+  entrevistasDelTexto,
+  pieDeFoto,
+} from '@/sitio/componentes/noticias/convertidores'
 import { EntrevistaEnNota } from '@/sitio/componentes/noticias/EntrevistaEnNota'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
 import { Foto } from '@/sitio/componentes/ui/Foto'
@@ -49,10 +53,15 @@ export default async function Nota({ params }: Parametros) {
   const { seccion, slug } = await params
   const [nota, ajustes] = await Promise.all([obtenerNota(seccion, slug), obtenerAjustes()])
   if (!nota) notFound()
-  const [relacionadas, entrevista] = await Promise.all([
+  const [relacionadas, entrevista, enElTexto] = await Promise.all([
     notasRelacionadas(nota.id, seccion, 3),
     nota.entrevista ? obtenerEntrevista(nota.entrevista) : null,
+    // Las que la redacción puso dentro del texto («/» › Entrevista)
+    Promise.all(entrevistasDelTexto(nota.cuerpo).map((s) => obtenerEntrevista(s))),
   ])
+  const convertidores = convertidoresNota(
+    new Map(enElTexto.flatMap((e) => (e ? [[e.slug, e] as const] : []))),
+  )
   const minutos = minutosDeLectura(palabrasDeLexical(nota.cuerpo))
   // La del medio va solo en notas de 6 párrafos o más (docs/07-permisos-y-publicidad.md, sección 3)
   const mitades = partirEnLaMitad(nota.cuerpo)
@@ -175,7 +184,7 @@ export default async function Nota({ params }: Parametros) {
               {entrevista && <EntrevistaEnNota entrevista={entrevista} />}
               {mitades ? (
                 <>
-                  <RichText data={mitades[0]} converters={convertidoresNota} />
+                  <RichText data={mitades[0]} converters={convertidores} />
                   {/* `block`: el cuerpo deja sin caja a los div del editor, y este necesita la suya */}
                   <div className="block py-2 md:py-3">
                     <Publicidad
@@ -186,10 +195,10 @@ export default async function Nota({ params }: Parametros) {
                       segunAnuncio
                     />
                   </div>
-                  <RichText data={mitades[1]} converters={convertidoresNota} />
+                  <RichText data={mitades[1]} converters={convertidores} />
                 </>
               ) : (
-                <RichText data={nota.cuerpo} converters={convertidoresNota} />
+                <RichText data={nota.cuerpo} converters={convertidores} />
               )}
             </div>
 
