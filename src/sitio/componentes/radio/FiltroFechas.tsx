@@ -147,9 +147,9 @@ export function FiltroFechas({
             aria-labelledby={titulo}
             className="fixed inset-x-0 bottom-0 z-[61] flex max-h-[88vh] flex-col overflow-y-auto filtro-hoja rounded-t-[18px] text-blanco normal-case shadow-[0_-8px_30px_rgba(1,16,35,0.35)] md:bg-blanco md:text-tinta md:absolute md:inset-x-auto md:top-full md:right-3 md:bottom-auto md:mt-2 md:max-h-none md:w-max md:rounded-[14px] md:border md:border-[#e3e1dc] md:shadow-[0_12px_32px_rgba(19,22,29,0.12),0_2px_6px_rgba(19,22,29,0.06)]"
           >
-            {/* La rayita de arriba: en el celular el panel es una hoja que sube desde abajo */}
-            <span aria-hidden className="mx-auto mt-2 block h-1 w-9 shrink-0 rounded-full bg-blanco/30 md:hidden" />
-            <div className="flex items-center justify-between gap-4 border-b border-blanco/10 px-4 py-3 md:border-linea md:px-5">
+            {/* Sin la rayita de arriba de las hojas: invita a arrastrar para cerrar y acá se cierra con la cruz
+                (17/12/2026) */}
+            <div className="flex items-center justify-between gap-4 border-b border-blanco/10 px-4 pt-4 pb-3 md:border-linea md:px-5 md:pt-3">
               <h3 id={titulo} className="etiqueta m-0">
                 Filtrar por fecha
               </h3>
