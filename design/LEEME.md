@@ -116,7 +116,7 @@ URLs sugeridas:
 ```
 /                         Inicio
 /en-vivo                  Reproductor (pantalla dedicada en mobile)
-/programacion             Programación (+ #conductores)
+/programacion             Programación
 /entrevistas              Entrevistas (archivo con buscador)
 /noticias                 Noticias (+ /noticias/{seccion})
 /noticias/{slug}          Nota
@@ -183,7 +183,7 @@ En mobile el orden es el mismo; la película destacada **debe mostrar género, d
 
 **Nota:** sección, título, bajada, autor y fecha, foto principal con epígrafe, cuerpo con cita, "Seguí leyendo". En mobile el header es el estándar (hamburguesa); no hay botón de compartir propio porque el teléfono ya lo trae.
 
-**Programación:** banda "Al aire ahora" con botón en vivo, pestañas por día (Lunes a Domingo) y grilla horario · programa · descripción · conducción, con estado "Al aire" en el programa actual: va en una tarjeta de vidrio sobre la foto del programa desenfocada, con el ecualizador naranja y "Al aire" en negro, sin play (14/12/2026; antes, fondo oscuro con marca naranja a la izquierda). Debajo, "Las voces de Visión" (conductores) con link al equipo.
+**Programación:** banda "Al aire ahora" con botón en vivo, pestañas por día (Lunes a Domingo) y grilla horario · programa · descripción · conducción, con estado "Al aire" en el programa actual: va en una tarjeta de vidrio sobre la foto del programa desenfocada, con el ecualizador naranja y "Al aire" en negro, sin play (14/12/2026; antes, fondo oscuro con marca naranja a la izquierda). Sin "Las voces de Visión" debajo (17/12/2026): el equipo está en Institucional.
 
 **Entrevistas:** buscador, entrevista destacada con reproductor, listado con fecha, programa y duración, y paginación.
 - El encabezado de cada entrevista (14/12/2026) es una tarjeta con el título primero, todo parejo, y abajo el programa, la fecha y el play; en web es de vidrio sobre la foto del programa desenfocada, con un cuadrado de publicidad a la par. No hay reproductor grande: el reproductor es la barra de abajo. La consola naranja del 13/12/2026 quedó guardada para otra cosa; diseño y decisiones en [`reproductor-entrevista/`](reproductor-entrevista/LEEME.md).
