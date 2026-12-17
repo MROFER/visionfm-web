@@ -154,7 +154,7 @@ Son los espacios que tiene el diseño. Desde el 5/11/2026 casi todas las página
 | Radio · En vivo | Debajo del reproductor |
 | Radio · En vivo · Abajo (solo web) | Entre la radio y el pie; en el celular el reproductor es a pantalla completa y no aparece |
 | Radio · Programación | Debajo de la banda "Al aire" |
-| Radio · Programación · Abajo | Al final de la grilla, antes de "Las voces de Visión" |
+| Radio · Programación · Abajo | Al final de la grilla |
 | Radio · Entrevistas | Arriba del listado |
 | Radio · Cada entrevista · Arriba | Arriba de la entrevista |
 | Radio · Cada entrevista · Al lado del título (solo web) | A la par de la tarjeta de la entrevista, en la columna de la derecha: un cuadrado de 300×250 elegido por peso; si no hay, el aviso propio. Necesita la imagen de 300×250. En el celular no aparece (14/12/2026) |
