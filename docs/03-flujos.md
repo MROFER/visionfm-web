@@ -8,7 +8,7 @@ Recorridos paso a paso del sitio público y del panel. Las pantallas son las del
 /                                   Inicio
 ├─ /radio                           → redirige a /radio/programacion
 │  ├─ /radio/en-vivo                Pantalla del vivo
-│  ├─ /radio/programacion           Grilla por día + #conductores
+│  ├─ /radio/programacion           Grilla por día
 │  └─ /radio/entrevistas            Archivo con buscador y filtro por programa
 ├─ /noticias                        Destacada, últimas, archivo, buscador
 │  ├─ /noticias/[seccion]           locales · nacionales · policiales · deportes · cultura · opinion

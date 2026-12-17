@@ -9,7 +9,7 @@ import { enumerar } from '../lib/texto'
 import { hoyEnMontevideo, rangoDeDias } from '../lib/fecha'
 import { diaEnMontevideo, sumarDias } from '../publicidad/fechas'
 import { aImagen, aTarjetaEntrevista, aTarjetaNota, aTarjetaPelicula } from './formas'
-import type { ProgramaCompleto, ProgramaGrilla, Voz } from './tipos'
+import type { ProgramaCompleto, ProgramaGrilla } from './tipos'
 
 // Lecturas del sitio público con la Local API. Cada una queda en la caché de Next con las etiquetas que
 // los hooks refrescan al guardar (src/sitio/cache/mapa.ts), así la base solo se consulta cuando algo cambia.
@@ -435,26 +435,6 @@ export const obtenerProgramacion = unstable_cache(
   },
   ['programacion'],
   { tags: ['grilla', 'programas'] },
-)
-
-/** "Las voces de Visión": quienes conducen, en el orden que les dio la radio. */
-export const obtenerVoces = unstable_cache(
-  async (): Promise<Voz[]> => {
-    const p = await payload()
-    const { docs } = await p.find({
-      collection: 'equipo',
-      where: { grupo: { equals: 'conduccion' } },
-      sort: 'orden',
-      limit: 50,
-      depth: 1,
-      select: { nombre: true, rol: true, foto: true },
-      ...publico,
-    })
-    return docs.map((e) => ({ id: e.id, nombre: e.nombre, rol: e.rol, foto: aImagen(e.foto) }))
-  },
-  ['voces'],
-  // Los cambios en Equipo refrescan la etiqueta de programas (src/sitio/cache/mapa.ts)
-  { tags: ['programas'] },
 )
 
 /** Notas por página del archivo de Noticias: 12 llenan las filas de a tres (web) y de a dos (tablet). */
