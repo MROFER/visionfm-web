@@ -199,7 +199,9 @@ export default async function Nota({ params }: Parametros) {
           </article>
         </div>
 
-        <div className="hidden w-[300px] shrink-0 pt-8 xl:block">
+        {/* El primer cuadrado, a 80 px de la publicidad grande de arriba: el mismo aire que en la página de cada
+            entrevista, donde entre las dos van la ruta y su espacio (17/12/2026; antes 32 px) */}
+        <div className="hidden w-[300px] shrink-0 pt-20 xl:block">
           {/* Al bajar acompaña la nota sin pegarse a la barra: la barra de estado (36 px) y el encabezado
               (64 px) suman unos 100 px, y queda aire debajo (15/12/2026) */}
           <div className="sticky top-32">
