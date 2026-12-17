@@ -26,7 +26,11 @@ type Persona = Integrante & { area: string }
  */
 export function EquipoRadio({ grupos }: { grupos: Record<GrupoEquipo, Integrante[]> }) {
   const personas: Persona[] = AREAS.flatMap(({ grupo, titulo }) =>
-    grupos[grupo].map((p) => ({ ...p, area: titulo })),
+    grupos[grupo].map((p) => ({
+      ...p,
+      // Quien tiene otro puesto y además conduce va una sola vez, en su primera área, con las dos.
+      area: grupo !== 'conduccion' && grupo !== 'columnistas' && p.programas?.length ? `${titulo} · Conducción` : titulo,
+    })),
   )
   const [abierta, setAbierta] = useState<Persona | null>(null)
   return (
@@ -45,10 +49,16 @@ export function EquipoRadio({ grupos }: { grupos: Record<GrupoEquipo, Integrante
 const cuando = (p: Integrante) =>
   p.frecuencia === 'mensual' ? 'una vez al mes' : p.dia ? `los ${p.dia}` : ''
 
-/** Debajo del nombre: el programa que conduce o el puesto, y en los columnistas, cuándo salen. */
-const detalle = (p: Integrante) => {
+/**
+ * Debajo del nombre: el programa que conduce o el puesto, y en los columnistas, cuándo salen. Si además de
+ * conducir tiene otro puesto, los dos.
+ */
+const detalle = (p: Persona) => {
   const c = cuando(p)
-  return c ? `${p.rol} · ${c}` : p.programas?.length ? p.programas.map((x) => x.nombre).join(' y ') : p.rol
+  if (c) return `${p.rol} · ${c}`
+  const programas = p.programas?.map((x) => x.nombre).join(' y ')
+  if (!programas) return p.rol
+  return p.area.endsWith(' · Conducción') ? `${p.rol} · ${programas}` : programas
 }
 
 const sombra = 'shadow-[0_2px_6px_rgb(1_16_35/0.05),0_8px_20px_rgb(1_16_35/0.05)]'
