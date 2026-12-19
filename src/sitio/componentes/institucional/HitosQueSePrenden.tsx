@@ -7,7 +7,13 @@ import { useEffect, useRef } from 'react'
  * el punto y el año se apagan hasta que el hito llega a la parte de arriba de la pantalla. Sin JavaScript, o con
  * "reducir movimiento", quedan todos prendidos.
  */
-export function HitosQueSePrenden({ className, children }: { className: string; children: React.ReactNode }) {
+export function HitosQueSePrenden({
+  className,
+  children,
+}: {
+  className: string
+  children: React.ReactNode
+}) {
   const lista = useRef<HTMLOListElement>(null)
   useEffect(() => {
     const ol = lista.current
