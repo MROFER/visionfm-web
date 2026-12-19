@@ -138,6 +138,22 @@ docker compose up -d --force-recreate app
 
 Termina con `Quiénes somos: texto y línea de tiempo cargados.` **Reemplaza** el texto de Quiénes somos y la Historia que haya en el panel (**Institucional → Institucional**); Ser parte, Tu música, Publicidad y el kit comercial no se tocan. En una demo nueva no hace falta: los datos de ejemplo ya lo traen.
 
+## Datos de contacto
+
+Para poner en la demo los datos reales de la radio: teléfono, WhatsApp, dirección, correo y redes (Instagram, Facebook, YouTube y Spotify). Con la demo levantada:
+
+```powershell
+docker compose pull app
+docker compose up -d app
+docker compose --profile semilla pull semilla
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-contacto.ts
+docker compose up -d --force-recreate app
+```
+
+Las dos primeras líneas actualizan la app, que al arrancar suma Spotify a las redes que acepta el sitio. Termina con `Contacto: teléfono, WhatsApp, dirección, correo y redes cargados.` **Reemplaza** esos datos en el panel (**Sistema → Ajustes generales**); el stream, los correos de los formularios y el aviso propio no se tocan. Los datos están en `src/seed/contacto.ts`. En una demo nueva no hace falta: los datos de ejemplo ya los traen.
+
+Para cambiar un dato suelto, mejor desde el panel: al guardar ahí, el sitio lo muestra enseguida. Un cambio hecho directo en la base no se ve hasta que se reinicia la app, porque el sitio guarda los Ajustes en memoria.
+
 ## Noticias de prueba
 
 Para ver cómo se ven Noticias y sus páginas con muchas notas: carga 84 noticias inventadas, 14 por sección, con fecha de los días anteriores a las de ejemplo y una foto de color cada una. "Todas" pasa a tener 8 páginas y cada sección 2. Con la demo levantada:

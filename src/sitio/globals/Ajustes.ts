@@ -23,7 +23,7 @@ export const Ajustes: GlobalConfig = {
           name: 'red',
           type: 'select',
           required: true,
-          options: ['instagram', 'facebook', 'x', 'youtube', 'tiktok', 'whatsapp'],
+          options: ['instagram', 'facebook', 'x', 'youtube', 'tiktok', 'whatsapp', 'spotify'],
         },
         { name: 'url', type: 'text', required: true },
       ],

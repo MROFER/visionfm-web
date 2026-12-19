@@ -299,7 +299,7 @@ Se cargan en la migración de WordPress y las crean los hooks de noticias. Acces
 ## Fichas globales
 
 ### ajustes
-`streamUrl`*, `telefono`*, `whatsapp`*, `direccion`, `email`, `redes` (array red/url), `emailsFormularios` (contacto, sumarse, tarifas, musica; no se publican), `avisoPropio` (`imagenWeb` 970×90, `imagenMovil` 320×100, `imagenRectangulo` 300×250, `link`: el aviso de la radio que ocupa las ubicaciones sin anuncios). Acceso: área Sistema.
+`streamUrl`*, `telefono`*, `whatsapp`*, `direccion`, `email`, `redes` (array red/url; red: instagram · facebook · x · youtube · tiktok · whatsapp · spotify), `emailsFormularios` (contacto, sumarse, tarifas, musica; no se publican), `avisoPropio` (`imagenWeb` 970×90, `imagenMovil` 320×100, `imagenRectangulo` 300×250, `link`: el aviso de la radio que ocupa las ubicaciones sin anuncios). Acceso: área Sistema.
 
 ### portada
 `notaDestacada` (→ noticias, solo publicadas; vacía = automática: la última marcada como destacada o la última publicada). Acceso: área Noticias (Publicar).

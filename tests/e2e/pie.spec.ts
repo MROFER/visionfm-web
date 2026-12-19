@@ -20,11 +20,23 @@ test('en web, el pie repite el menú y tiene redes y legales', async ({ page }) 
   await expect(pie.getByRole('link', { name: 'Entradas y precios' })).toHaveCount(0)
   await expect(pie.getByRole('link', { name: 'Opinión' })).toBeVisible()
 
-  // Las otras redes dependen de lo cargado en el panel; el WhatsApp sale del número de la radio
-  await expect(pie.getByRole('link', { name: 'WhatsApp de Visión' })).toHaveAttribute(
-    'href',
-    /^https:\/\/wa\.me\//,
-  )
+  // Las redes salen de Ajustes, en el orden cargado, y el WhatsApp sale del número de la radio y va al final. Los datos
+  // de ejemplo traen los de la radio (src/seed/contacto.ts). Cada una lleva su logo, no el ícono genérico de enlace.
+  const redes = pie.getByRole('link', { name: / de Visión$/ })
+  await expect(redes).toHaveCount(5)
+  expect(
+    await redes.evaluateAll((els) =>
+      els.map((e) => `${e.getAttribute('aria-label')} ${e.getAttribute('href')}`),
+    ),
+  ).toEqual([
+    'Instagram de Visión https://www.instagram.com/radiovisionfm96.5/',
+    'Facebook de Visión https://www.facebook.com/VisionFMFrayBentos/',
+    'YouTube de Visión https://www.youtube.com/@RADIOVISION96.5',
+    'Spotify de Visión https://open.spotify.com/show/1pmlD3VB81CJiQLLJ0SW5e',
+    // El número lo cambia la prueba de integración de la caché, que corre antes en la misma base
+    expect.stringMatching(/^WhatsApp de Visión https:\/\/wa\.me\/598\d{8}$/),
+  ])
+  await expect(redes.locator('svg[fill="currentColor"]')).toHaveCount(5)
 
   const legales = pie.getByRole('navigation', { name: 'Legal' }).getByRole('link')
   await expect(legales).toHaveText(['Aviso legal', 'Privacidad', 'Cookies', 'Condiciones de uso'])
