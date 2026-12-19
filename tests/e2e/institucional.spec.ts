@@ -105,6 +105,21 @@ test('Quiénes somos lleva el texto en tres partes, con la línea de tiempo en l
   await expect(main.getByRole('region', { name: 'Seguí conociendo Visión' })).toHaveCount(0)
 })
 
+// En el celular la línea de tiempo se enciende siguiendo el dedo (19/12/2026): los puntos de más abajo arrancan
+// apagados y al bajar hasta el final quedan todos prendidos
+test('En el celular la línea de tiempo se va encendiendo al bajar', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/institucional/nosotros')
+  const hitos = page.getByRole('region', { name: 'Línea de tiempo' }).locator('ol > li')
+  await hitos
+    .first()
+    .evaluate((li) => window.scrollTo(0, li.getBoundingClientRect().top + scrollY - 400))
+  await expect(hitos.first()).not.toHaveAttribute('data-apagado')
+  await expect(hitos.last()).toHaveAttribute('data-apagado', '')
+  await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight))
+  await expect(page.locator('ol > li[data-apagado]')).toHaveCount(0)
+})
+
 // Programación ya no lleva "Las voces de Visión" ni el enlace al equipo (17/12/2026): el equipo está en Institucional
 test('Programación no muestra «Las voces de Visión»', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
