@@ -51,14 +51,14 @@ export function Historia({
                 )}
                 <span
                   aria-hidden
-                  className={`absolute top-0.5 left-0 size-[18px] rounded-full transition-[background-color,border-color,box-shadow] duration-500 lg:top-0 lg:size-5 ${
+                  className={`absolute top-0.5 left-0 z-[2] size-[18px] rounded-full transition-[background-color,border-color,box-shadow] duration-300 ease-out lg:top-0 lg:size-5 ${
                     ultimo
                       ? 'bg-acento shadow-[0_0_0_5px_rgb(192_58_11/0.15)] max-lg:group-data-apagado:bg-linea max-lg:group-data-apagado:shadow-none'
                       : 'border-2 border-acento bg-blanco max-lg:group-data-apagado:border-linea'
                   }`}
                 />
                 <span
-                  className={`block font-titulos text-2xl leading-none font-extrabold transition-colors duration-500 md:text-[28px] lg:text-[32px] lg:tracking-[-0.01em] max-lg:group-data-apagado:text-meta ${
+                  className={`block font-titulos text-2xl leading-none font-extrabold transition-colors duration-300 ease-out md:text-[28px] lg:text-[32px] lg:tracking-[-0.01em] max-lg:group-data-apagado:text-meta ${
                     ultimo ? 'text-tinta' : 'text-acento'
                   }`}
                 >
