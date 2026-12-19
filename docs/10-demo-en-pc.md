@@ -138,6 +138,18 @@ docker compose up -d --force-recreate app
 
 Termina con `Quiénes somos: texto y línea de tiempo cargados.` **Reemplaza** el texto de Quiénes somos y la Historia que haya en el panel (**Institucional → Institucional**); Ser parte, Tu música, Publicidad y el kit comercial no se tocan. En una demo nueva no hace falta: los datos de ejemplo ya lo traen.
 
+## Equipo
+
+El equipo real de Visión (los nombres, roles, biografías y columnistas de «Quiénes somos» del sitio viejo) viene en `src/seed/equipo.ts`, junto con quién conduce cada programa. `pnpm seed` ya lo usa en una base nueva. Para cambiar el equipo de ejemplo por el real en la demo:
+
+```powershell
+docker compose --profile semilla pull semilla
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-equipo.ts
+docker compose up -d --force-recreate app
+```
+
+Termina con `Equipo: … integrantes borrados y … cargados.` **Borra a todos los integrantes** del panel (**Radio → Equipo**) y los vuelve a crear sin fotos, porque el sitio viejo no las tiene: la ficha muestra las iniciales hasta que se suba la foto desde el panel. También pone los conductores de cada programa cargado.
+
 ## Datos de contacto
 
 Para poner en la demo los datos reales de la radio: teléfono, WhatsApp, dirección, correo y redes (Instagram, Facebook, YouTube y Spotify). Con la demo levantada:
