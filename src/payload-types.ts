@@ -480,6 +480,14 @@ export interface Entrevista {
    */
   resumen?: string | null;
   /**
+   * El episodio de esta entrevista. Si queda vacío, el botón lleva al canal.
+   */
+  spotify?: string | null;
+  /**
+   * El video de esta entrevista. Si queda vacío, el botón lleva al canal.
+   */
+  youtube?: string | null;
+  /**
    * Lo que se dijo, en texto. Al subir el audio se completa sola con IA, si el servidor tiene la clave: revisá los nombres. Un párrafo por intervención, separados por una línea en blanco. Si un párrafo empieza con "Nombre:", el nombre sale en negrita.
    */
   transcripcion?: string | null;
@@ -1462,6 +1470,8 @@ export interface EntrevistasSelect<T extends boolean = true> {
   duracion?: T;
   foto?: T;
   resumen?: T;
+  spotify?: T;
+  youtube?: T;
   transcripcion?: T;
   destacada?: T;
   autor?: T;

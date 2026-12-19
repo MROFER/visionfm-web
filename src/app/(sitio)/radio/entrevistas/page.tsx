@@ -9,6 +9,7 @@ import { PestanasProgramas } from '@/sitio/componentes/radio/PestanasProgramas'
 import { Buscador } from '@/sitio/componentes/ui/Buscador'
 import { Migas } from '@/sitio/componentes/ui/Migas'
 import { Paginacion } from '@/sitio/componentes/ui/Paginacion'
+import { canales, TambienEn } from '@/sitio/componentes/ui/Plataformas'
 import {
   entrevistaDestacada,
   indiceEntrevistas,
@@ -120,6 +121,7 @@ export default async function Entrevistas({ searchParams }: { searchParams: Busq
             <p className="m-0 hidden text-[17px] text-texto-2 md:block">
               Las voces de Fray Bentos que pasaron por el 96.5.
             </p>
+            <TambienEn {...canales(ajustes)} className="mt-1 md:mt-2 md:gap-2.5" />
           </div>
           <Buscador
             accion="/radio/entrevistas"

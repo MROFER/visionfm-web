@@ -6,6 +6,7 @@ import { HeroInicio } from '@/sitio/componentes/inicio/HeroInicio'
 import { NoticiasInicio } from '@/sitio/componentes/inicio/NoticiasInicio'
 import { Participa } from '@/sitio/componentes/globales/Participa'
 import { Publicidad } from '@/sitio/componentes/globales/Publicidad'
+import { canales } from '@/sitio/componentes/ui/Plataformas'
 import {
   obtenerAjustes,
   obtenerCartelera,
@@ -56,7 +57,7 @@ export default async function Inicio() {
       <div className="contenedor py-7 md:py-12">
         <Publicidad ubicacion="inicio-cine" aviso={ajustes.avisoPropio} anchoCelular />
       </div>
-      <EntrevistasInicio entrevistas={entrevistas} />
+      <EntrevistasInicio entrevistas={entrevistas} canales={canales(ajustes)} />
       <div className="contenedor py-7 md:py-12">
         <Publicidad ubicacion="inicio-participa" aviso={ajustes.avisoPropio} anchoCelular />
       </div>

@@ -9,6 +9,7 @@ import { Transcripcion } from '@/sitio/componentes/radio/Transcripcion'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
 import { IconoFlecha } from '@/sitio/componentes/ui/iconos'
 import { Migas } from '@/sitio/componentes/ui/Migas'
+import { canales, EscucharEn } from '@/sitio/componentes/ui/Plataformas'
 import { listarEntrevistas, obtenerAjustes, obtenerEntrevista } from '@/sitio/datos'
 import { imagenParaCompartir, OPEN_GRAPH, urlDelSitio } from '@/sitio/lib/compartir'
 import { parrafosDeTranscripcion } from '@/sitio/lib/texto'
@@ -97,7 +98,14 @@ export default async function Entrevista({ params }: Parametros) {
             derecha (14/12/2026). El cuadrado va al pie de la tarjeta: así queda a 48 px del de abajo, lo mismo
             que separa a los otros dos (15/12/2026) */}
         <div className="mb-6 md:mb-10 lg:mb-12 lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:items-end lg:gap-16">
-          <EntrevistaDestacada entrevista={e} enPagina />
+          <div>
+            <EntrevistaDestacada entrevista={e} enPagina />
+            {/* El episodio o el video de esta entrevista; si no están cargados, el canal de la radio */}
+            <EscucharEn
+              spotify={e.spotify ?? canales(ajustes).spotify}
+              youtube={e.youtube ?? canales(ajustes).youtube}
+            />
+          </div>
           <div className="hidden lg:flex lg:justify-center">
             <Publicidad
               ubicacion="radio-entrevista-titulo"

@@ -87,6 +87,30 @@ export const Entrevistas: CollectionConfig = {
     { name: 'foto', type: 'upload', relationTo: 'medios' },
     { name: 'resumen', type: 'textarea', admin: { description: 'Para Google y el buscador.' } },
     {
+      // Si quedan vacíos, los botones de la página llevan al canal de la radio (Ajustes → Redes)
+      type: 'row',
+      fields: [
+        {
+          name: 'spotify',
+          label: 'Enlace en Spotify',
+          type: 'text',
+          validate: enlaceOpcional,
+          admin: {
+            description: 'El episodio de esta entrevista. Si queda vacío, el botón lleva al canal.',
+          },
+        },
+        {
+          name: 'youtube',
+          label: 'Enlace en YouTube',
+          type: 'text',
+          validate: enlaceOpcional,
+          admin: {
+            description: 'El video de esta entrevista. Si queda vacío, el botón lleva al canal.',
+          },
+        },
+      ],
+    },
+    {
       // Los asistentes de IA no escuchan audio: sin texto, para ellos la entrevista no existe
       name: 'transcripcion',
       label: 'Transcripción',
@@ -121,4 +145,9 @@ export const Entrevistas: CollectionConfig = {
     },
     campoBusqueda(['entrevistado', 'tema', 'resumen']),
   ],
+}
+
+function enlaceOpcional(valor: string | null | undefined): true | string {
+  if (!valor || /^https:\/\/\S+$/.test(valor)) return true
+  return 'Tiene que ser un enlace que empiece con https://'
 }

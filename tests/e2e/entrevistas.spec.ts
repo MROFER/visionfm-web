@@ -203,3 +203,39 @@ test('en el Inicio, Entrevistas lleva solo «Todas las entrevistas», sin buscad
   await expect(seccion.getByRole('searchbox')).toHaveCount(0)
   await expect(seccion.locator('form')).toHaveCount(0)
 })
+
+// Spotify y YouTube (19/12/2026): debajo del título, los canales de la radio, y en cada entrevista, su episodio y su
+// video. Las de ejemplo no tienen enlaces propios, así que llevan a los canales de Ajustes (src/seed/contacto.ts)
+const SPOTIFY = 'https://open.spotify.com/show/1pmlD3VB81CJiQLLJ0SW5e'
+const YOUTUBE = 'https://www.youtube.com/@RADIOVISION96.5'
+for (const ancho of [390, 1280]) {
+  test(`a ${ancho} px, Entrevistas y cada entrevista llevan a Spotify y YouTube`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: ancho, height: 900 })
+    await page.goto('/radio/entrevistas')
+    const encabezado = page.getByRole('main')
+    await expect(encabezado.getByText('También en', { exact: true })).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Spotify', exact: true })).toHaveAttribute(
+      'href',
+      SPOTIFY,
+    )
+    await expect(page.getByRole('link', { name: 'YouTube', exact: true })).toHaveAttribute(
+      'href',
+      YOUTUBE,
+    )
+
+    await page.locator('ol li a').first().click()
+    await expect(page).toHaveURL(/\/radio\/entrevistas\/[a-z0-9-]+$/)
+    const [spotify, youtube] =
+      ancho < 768 ? ['Spotify', 'YouTube'] : ['Escuchar en Spotify', 'Ver en YouTube']
+    await expect(page.getByRole('link', { name: spotify, exact: true })).toHaveAttribute(
+      'href',
+      SPOTIFY,
+    )
+    await expect(page.getByRole('link', { name: youtube, exact: true })).toHaveAttribute(
+      'href',
+      YOUTUBE,
+    )
+  })
+}

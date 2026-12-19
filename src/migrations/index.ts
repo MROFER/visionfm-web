@@ -40,6 +40,7 @@ import * as migration_20261213_061500_programa_logo from './20261213_061500_prog
 import * as migration_20261214_053006_publicidad_titulo_entrevista from './20261214_053006_publicidad_titulo_entrevista';
 import * as migration_20261217_061000_institucional_rediseno from './20261217_061000_institucional_rediseno';
 import * as migration_20261219_172000_redes_spotify from './20261219_172000_redes_spotify';
+import * as migration_20261219_180000_entrevistas_plataformas from './20261219_180000_entrevistas_plataformas';
 
 export const migrations = [
   {
@@ -251,5 +252,10 @@ export const migrations = [
     up: migration_20261219_172000_redes_spotify.up,
     down: migration_20261219_172000_redes_spotify.down,
     name: '20261219_172000_redes_spotify',
+  },
+  {
+    up: migration_20261219_180000_entrevistas_plataformas.up,
+    down: migration_20261219_180000_entrevistas_plataformas.down,
+    name: '20261219_180000_entrevistas_plataformas',
   },
 ];
