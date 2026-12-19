@@ -111,8 +111,9 @@ function Tarjeta({ persona: p, abrir }: { persona: Persona; abrir: () => void })
 }
 
 /**
- * La ficha de una persona, en una ventana: centrada en web, con la foto a la izquierda, y como hoja que sube
- * desde abajo en el celular. Se cierra con la cruz, con Escape o tocando afuera.
+ * La ficha de una persona, en una ventana emergente centrada: en web con la foto a la izquierda, y en el
+ * celular más angosta, con la foto redonda junto al nombre (19/12/2026: antes era una hoja pegada abajo).
+ * Se cierra con la cruz, con Escape o tocando afuera.
  */
 function Ficha({ persona: p, cerrar }: { persona: Persona | null; cerrar: () => void }) {
   const ventana = useRef<HTMLDialogElement>(null)
@@ -128,7 +129,7 @@ function Ficha({ persona: p, cerrar }: { persona: Persona | null; cerrar: () => 
       onClose={cerrar}
       onClick={(e) => e.target === e.currentTarget && cerrar()}
       aria-labelledby="ficha-nombre"
-      className="m-0 mt-auto max-h-[88dvh] w-full max-w-none overflow-y-auto rounded-t-[18px] border-0 bg-blanco p-0 text-tinta shadow-[0_-10px_40px_rgb(1_16_35/0.2)] backdrop:bg-tinta/45 backdrop:backdrop-blur-[2px] md:m-auto md:max-h-[86dvh] md:w-[min(760px,calc(100%-48px))] md:rounded-[16px] md:shadow-[0_24px_60px_rgb(1_16_35/0.28)]"
+      className="m-auto max-h-[86dvh] w-[calc(100%-32px)] max-w-[480px] overflow-y-auto rounded-[16px] border-0 bg-blanco p-0 text-tinta shadow-[0_24px_60px_rgb(1_16_35/0.28)] backdrop:bg-tinta/45 backdrop:backdrop-blur-[2px] open:animate-[aparecer_180ms_cubic-bezier(0.23,1,0.32,1)] motion-reduce:open:animate-none md:w-[min(760px,calc(100%-48px))] md:max-w-none"
     >
       {p && (
         <div className="relative grid md:grid-cols-[240px_minmax(0,1fr)]">
