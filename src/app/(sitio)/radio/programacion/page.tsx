@@ -7,7 +7,7 @@ import { Migas } from '@/sitio/componentes/ui/Migas'
 import { DatosEstructurados } from '@/sitio/componentes/ui/DatosEstructurados'
 import { obtenerAjustes, obtenerExcepciones, obtenerProgramacion } from '@/sitio/datos'
 import { urlDelSitio } from '@/sitio/lib/compartir'
-import { franjasDelDia } from '@/sitio/lib/franjas'
+import { franjasDelDia, type ClaveFranja } from '@/sitio/lib/franjas'
 import { programacionDelDia, proximaSemana } from '@/sitio/lib/grilla'
 import { emisiones } from '@/sitio/seo/estructurados'
 
@@ -20,8 +20,25 @@ export const metadata: Metadata = {
 const SUBTITULO =
   'Un mosaico de voces y sonidos diseñado para resonar con los intereses y necesidades de nuestra comunidad.'
 
-/** Textos de las insignias, del sitio original. La de excelencia todavía no tiene texto propio. */
+/**
+ * Textos de las franjas (19/12/2026). El sitio original repite en las cuatro el de las madrugadas; las otras
+ * tres son propuestas a partir de los programas de cada franja, para que la radio las ajuste.
+ */
+const TEXTOS_FRANJAS: Record<ClaveFranja, string> = {
+  mananas:
+    'Arrancamos el día con calma y compañía: espiritualidad, folklore hecho por mujeres, la actualidad de Fray Bentos y la región, y conversaciones que nos conectan con la comunidad.',
+  tardes:
+    'Tardes para disfrutar y para pensar: entrevistas, magazines, cultura y bienestar, con voces diversas y mucha música que acompaña el trabajo y la vuelta a casa.',
+  noches:
+    'Cuando baja el sol, la música toma el centro: reggae, rock, jazz y lo mejor de la música uruguaya, en programas hechos por quienes la conocen y la quieren.',
+  madrugadas:
+    'Ponemos un especial énfasis en la programación de las madrugadas. Es la hora más difícil para quien atraviesa una depresión, y la acompañamos con una programación nutritiva y sanadora: meditaciones, mantras, audiolibros y contenidos sobre salud psicoemocional y espiritual.',
+}
+
+/** Textos de las insignias. El de género es del sitio original; el de excelencia, una propuesta. */
 const TEXTOS_INSIGNIAS = {
+  excelencia:
+    'Cuidamos cada programa como si fuera el único: voces que saben de lo que hablan, contenidos diversos que reflejan a toda nuestra comunidad y una producción a la altura de quienes nos escuchan.',
   genero:
     'Nuestros programas musicales son creados con perspectiva de género, con contenido paritario. La música también es patriarcal, y desde Visión estamos comprometidas a dar también esta batalla.',
 }
@@ -63,7 +80,7 @@ export default async function Programacion() {
           <GrillaSemanal programas={programas} />
         </div>
 
-        <RadioDiversa franjas={franjasDelDia(programas)} />
+        <RadioDiversa franjas={franjasDelDia(programas).map((f) => ({ ...f, texto: TEXTOS_FRANJAS[f.clave] }))} />
 
         <InsigniasExplicadas textos={TEXTOS_INSIGNIAS} />
 

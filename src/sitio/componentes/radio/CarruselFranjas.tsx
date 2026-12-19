@@ -8,7 +8,7 @@ import { IconoChevron } from '../ui/iconos'
 /**
  * Un día en Visión: las cuatro franjas (mañanas, tardes, noches y madrugadas) en un carrusel justo debajo de
  * los pilares, sin título aparte (boceto del 19/12/2026). Mañanas y tardes en claro, noches y madrugadas en
- * oscuro; cada una con sus programas de la grilla. No avanza solo: en web se pasa con las flechas y en el
+ * oscuro; cada una con su texto y, en web, sus programas de la grilla a la derecha (en el celular, solo el texto). No avanza solo: en web se pasa con las flechas y en el
  * celular deslizando, y los puntitos llevan a cada franja. En el celular asoma la siguiente.
  */
 export function CarruselFranjas({ franjas }: { franjas: (Franja & { texto?: string })[] }) {
@@ -67,12 +67,12 @@ export function CarruselFranjas({ franjas }: { franjas: (Franja & { texto?: stri
                 {f.titulo}
               </h3>
               {f.texto && (
-                <p className={`m-0 mt-1 text-sm leading-normal md:text-[15px] ${f.oscura ? 'text-oscuro-1' : 'text-texto-2'}`}>
+                <p className={`m-0 mt-1 text-[15px] leading-[1.55] md:text-base ${f.oscura ? 'text-oscuro-1' : 'text-texto-2'}`}>
                   {f.texto}
                 </p>
               )}
             </div>
-            <ol className="m-0 list-none p-0 md:w-[44%] md:shrink-0">
+            <ol className="m-0 hidden list-none p-0 md:block md:w-[44%] md:shrink-0">
               {f.programas.length ? (
                 f.programas.map((p) => (
                   <li
