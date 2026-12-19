@@ -56,7 +56,7 @@ export default async function QuienesSomos() {
           <Fragment key={i}>
             {i > 0 && <Historia hitos={inst.hitos} anioActual={anioActual} titulo={null} />}
             {parte.root.children.length > 0 && (
-              <div className="cuerpo-nota quienes-somos max-w-[728px]">
+              <div className="cuerpo-nota quienes-somos">
                 <RichText data={parte} converters={convertidoresNota()} />
               </div>
             )}
