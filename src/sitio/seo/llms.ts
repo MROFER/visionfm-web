@@ -20,6 +20,7 @@ const REDES: Record<string, string> = {
   youtube: 'YouTube',
   tiktok: 'TikTok',
   whatsapp: 'WhatsApp',
+  spotify: 'Spotify',
 }
 
 const link = (origen: string, texto: string, ruta: string, detalle?: string) =>

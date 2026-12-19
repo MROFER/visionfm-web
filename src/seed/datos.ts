@@ -1,5 +1,6 @@
-// Contenido de ejemplo para local, staging y la demo. La grilla, de lunes a domingo, es la real de Visión;
-// el resto (personas, comercios y hechos) es inventado.
+// Contenido de ejemplo para local, staging y la demo. La grilla, de lunes a domingo, y los datos de contacto son los
+// reales de Visión; el resto (personas, comercios y hechos) es inventado.
+import { CONTACTO } from './contacto'
 
 export const SECCIONES = [
   { nombre: 'Locales', descripcion: 'Lo que pasa en Fray Bentos y en Río Negro.' },
@@ -332,14 +333,8 @@ export const ANUNCIANTES = [
   { anunciante: 'Óptica Central', color: '#1d4ed8' },
 ] as const
 
+// El contacto y las redes son los reales de la radio (contacto.ts); el stream es de ejemplo
 export const AJUSTES = {
   streamUrl: 'https://stream.ejemplo.uy/visionfm',
-  telefono: '4562 0000',
-  whatsapp: '099 000 000',
-  direccion: '18 de Julio 1000, Fray Bentos',
-  email: 'contacto@example.com',
-  redes: [
-    { red: 'instagram', url: 'https://instagram.com/' },
-    { red: 'facebook', url: 'https://facebook.com/' },
-  ],
+  ...CONTACTO,
 }

@@ -2262,7 +2262,7 @@ export interface Ajuste {
   email?: string | null;
   redes?:
     | {
-        red: 'instagram' | 'facebook' | 'x' | 'youtube' | 'tiktok' | 'whatsapp';
+        red: 'instagram' | 'facebook' | 'x' | 'youtube' | 'tiktok' | 'whatsapp' | 'spotify';
         url: string;
         id?: string | null;
       }[]
