@@ -141,6 +141,8 @@ Hooks: al publicar o cambiar → revalidar nota, sección, `/noticias`, `/`, RSS
 | `duracion` | número (segundos) | se calcula del archivo |
 | `foto` | relación → `medios` | |
 | `resumen` | textarea | para SEO y buscador |
+| `spotify` | texto (https) | el episodio en Spotify; vacío, el botón «Escuchar en Spotify» lleva al canal de la radio (Ajustes → Redes) |
+| `youtube` | texto (https) | el video en YouTube; vacío, «Ver en YouTube» lleva al canal |
 | `destacada` | checkbox | |
 
 Índices: `fecha desc`, `programa`, búsqueda de texto sobre `entrevistado + tema + resumen`.

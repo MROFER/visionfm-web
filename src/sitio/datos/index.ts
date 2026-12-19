@@ -397,6 +397,8 @@ export const obtenerEntrevista = unstable_cache(
     return {
       ...aTarjetaEntrevista(e),
       transcripcion: e.transcripcion ?? '',
+      spotify: e.spotify ?? null,
+      youtube: e.youtube ?? null,
       actualizada: e.updatedAt,
     }
   },

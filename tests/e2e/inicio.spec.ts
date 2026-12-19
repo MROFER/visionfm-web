@@ -25,8 +25,8 @@ test('en el Inicio, el nombre de cada entrevista lleva a su página', async ({ p
 })
 
 // En el celular, según el boceto del 8/12/2026: cada noticia es un solo enlace del tamaño justo de la foto
-// y el texto, con la foto a la derecha tan alta como el texto; "Ver todas las noticias" es naranja y
-// "Escuchá de nuevo todas las entrevistas" lleva sus dos renglones del mismo largo
+// y el texto, con la foto a la derecha tan alta como el texto; "Ver todas las noticias" es naranja y,
+// debajo de "Escuchá de nuevo todas las entrevistas", van los canales de Spotify y YouTube (19/12/2026)
 test('en el celular, cada noticia es un solo enlace y los botones del Inicio siguen el boceto', async ({
   page,
 }) => {
@@ -53,12 +53,18 @@ test('en el celular, cada noticia es un solo enlace y los botones del Inicio sig
   }
   const verTodas = page.getByRole('link', { name: /^Ver todas las noticias/ }).filter({ visible: true })
   expect(await verTodas.evaluate((a) => getComputedStyle(a).backgroundColor)).toBe('rgb(192, 58, 11)')
-  const renglones = await page
-    .getByRole('link', { name: /^Escuchá de nuevo todas las entrevistas/ })
-    .filter({ visible: true })
-    .evaluate((a) => [...a.querySelectorAll('.inline-flex > span')].map((s) => s.getBoundingClientRect().width))
-  expect(renglones).toHaveLength(2)
-  expect(Math.abs(renglones[0] - renglones[1])).toBeLessThan(4)
+  await expect(
+    page.getByRole('link', { name: 'Escuchá de nuevo todas las entrevistas', exact: true }).filter({ visible: true }),
+  ).toBeVisible()
+  const radio = page.locator('#radio')
+  await expect(radio.getByRole('link', { name: 'Spotify', exact: true })).toHaveAttribute(
+    'href',
+    'https://open.spotify.com/show/1pmlD3VB81CJiQLLJ0SW5e',
+  )
+  await expect(radio.getByRole('link', { name: 'YouTube', exact: true })).toHaveAttribute(
+    'href',
+    'https://www.youtube.com/@RADIOVISION96.5',
+  )
   // Entre bloques, también la de abajo del hero, la tira de publicidad va a todo el ancho, con la proporción de 320×100
   for (const ubicacion of ['inicio', 'inicio-noticias', 'inicio-cine', 'inicio-participa']) {
     const tira = page.locator(`aside[data-ubicacion="${ubicacion}"] [data-aviso] > *`).filter({ visible: true })
