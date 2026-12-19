@@ -41,28 +41,19 @@ export default async function PedirTarifas() {
             ]}
           />
           {inst.hayKitComercial && (
-            <>
+            <div className="flex flex-col gap-1.5 rounded-[14px] bg-tinta p-5 text-blanco md:p-6">
+              <span className="text-[11px] font-extrabold tracking-[0.12em] text-vivo-claro uppercase">¿Lo necesitás ya?</span>
+              <span className="font-titulos text-xl leading-tight font-bold md:text-[22px]">Descargá el kit comercial</span>
+              <span className="text-sm text-oscuro-1">PDF con formatos y tarifas vigentes.</span>
               {/* Descarga de un archivo, no una página: va con <a> (la regla se confunde por la ruta [...ruta]) */}
               {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
               <a
                 href="/api/kit-comercial"
-                className="etiqueta flex min-h-12 items-center justify-center border-2 border-tinta px-4 text-center no-underline hover:bg-tinta hover:text-blanco md:hidden"
+                className="mt-3 flex min-h-11 items-center justify-center gap-2 self-stretch rounded-[8px] bg-blanco px-4 text-sm font-bold text-tinta no-underline hover:bg-suave md:self-start"
               >
-                Descargar kit comercial (PDF) ↓
+                Descargar PDF <span aria-hidden>↓</span>
               </a>
-              <div className="hidden flex-col gap-2 bg-tinta p-6 text-blanco md:flex">
-                <span className="text-[11px] font-extrabold tracking-[0.1em] text-vivo-claro uppercase">¿Lo necesitás ya?</span>
-                <span className="font-titulos text-[22px] leading-tight font-extrabold">Descargá el kit comercial</span>
-                <span className="text-sm text-oscuro-1">PDF con formatos y tarifas vigentes.</span>
-                {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
-                <a
-                  href="/api/kit-comercial"
-                  className="etiqueta mt-2 flex min-h-12 items-center self-start border-2 border-blanco px-4 text-blanco no-underline hover:bg-blanco hover:text-tinta"
-                >
-                  Descargar PDF ↓
-                </a>
-              </div>
-            </>
+            </div>
           )}
         </>
       }

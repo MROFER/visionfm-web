@@ -185,11 +185,14 @@ Acceso: área Radio. `/api/grilla` incluye las excepciones de los próximos 7 d�
 | `rol`* | texto | ej. "Producción y conducción" |
 | `grupo`* | select | direccion · produccion-general · conduccion · columnistas · tecnico |
 | `foto` | relación → `medios` | |
-| `bio` | textarea | |
+| `bio` | textarea | lo que se lee en su ficha de Equipo |
+| `frase` | textarea | una frase suya, al final de la ficha |
+| `frecuencia` | select | solo columnistas: semanal · mensual |
+| `dia` | select | solo columnistas semanales: lunes … domingo |
 | `redes` | array | `red` (select), `url` |
 | `orden`* | número | orden dentro del grupo |
 
-Acceso: área Radio.
+Acceso: área Radio. Cada persona se carga una vez, en su área principal. Los programas que conduce salen del campo `conductores` de cada programa activo: si alguien de otra área también conduce, su tarjeta en Equipo suma «Conducción» (17/12/2026).
 
 ## peliculas ✎
 
@@ -308,7 +311,7 @@ Se cargan en la migración de WordPress y las crean los hooks de noticias. Acces
 `carrusel` (array: `imagenWeb` 2480×768 (se muestra a 1240×384 como máximo, el doble para pantallas retina), `imagenMovil` 390×240, `alt`*, `link`, `orden`), `precios` (array: `concepto`, `precio`; con el módulo de entradas y algún tipo de entrada en venta, el sitio muestra esos precios en su lugar), `promociones` (array), `comoSeCompran` (textarea), `comoLlegar` (`direccion`, `mapaImagen`, `mapaLink`, `telefono`). Acceso: área Cinevisión.
 
 ### institucional
-`quienesSomos` (rich text), `hitos` (array: `anio`, `titulo`, `texto`), `serParte` (rich text), `tuMusica` (rich text), `publicidad` (rich text), `kitComercial` (→ archivos, PDF). Acceso: área Institucional.
+`quienesSomos` (rich text: el texto de Quiénes somos, con un subtítulo para cada parte; el bloque «Línea de tiempo» marca dónde van los `hitos`, y sin él van al final), `hitos` (array: `anio`, `titulo`, `texto`; el último dice «Hoy» si es de este año), `serParte` (rich text), `tuMusica` (rich text), `publicidad` (rich text), `kitComercial` (→ archivos, PDF). Acceso: área Institucional.
 
 ---
 

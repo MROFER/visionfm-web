@@ -126,6 +126,18 @@ docker compose up -d --force-recreate app
 
 El primer comando baja la semilla nueva: `docker compose pull` solo no la trae, porque va en el perfil `semilla`. Si se corre antes de que GitHub Actions termine de publicarla, da `Cannot find module`. Termina con `Fotos de programas: … puestas, … ya estaban.` y lista los programas sin placa, que siguen con la imagen de ejemplo. Solo reemplaza la imagen de ejemplo: si a un programa ya se le subió una foto desde el panel, no la toca. Las placas van como **Foto** del programa; el **Logo** queda vacío, así el reproductor de entrevistas usa la placa recortada en círculo.
 
+## Quiénes somos
+
+Para poner en la demo el texto de Quiénes somos (la versión corta, en tres partes) y su línea de tiempo, de 2000 a hoy. Con la demo levantada:
+
+```powershell
+docker compose --profile semilla pull semilla
+docker compose run --rm semilla node_modules/.bin/payload run src/seed/cargar-quienes-somos.ts
+docker compose up -d --force-recreate app
+```
+
+Termina con `Quiénes somos: texto y línea de tiempo cargados.` **Reemplaza** el texto de Quiénes somos y la Historia que haya en el panel (**Institucional → Institucional**); Ser parte, Tu música, Publicidad y el kit comercial no se tocan. En una demo nueva no hace falta: los datos de ejemplo ya lo traen.
+
 ## Noticias de prueba
 
 Para ver cómo se ven Noticias y sus páginas con muchas notas: carga 84 noticias inventadas, 14 por sección, con fecha de los días anteriores a las de ejemplo y una foto de color cada una. "Todas" pasa a tener 8 páginas y cada sección 2. Con la demo levantada:

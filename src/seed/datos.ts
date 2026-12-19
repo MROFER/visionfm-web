@@ -12,12 +12,26 @@ export const SECCIONES = [
 
 export const EQUIPO = [
   { nombre: 'Laura Benítez', rol: 'Dirección', grupo: 'direccion', orden: 1 },
-  { nombre: 'Martín Sosa', rol: 'Producción general', grupo: 'produccion-general', orden: 2 },
+  {
+    nombre: 'Martín Sosa',
+    rol: 'Producción general',
+    grupo: 'produccion-general',
+    orden: 2,
+    bio: 'Arma la programación de la radio y además conduce la primera mañana.',
+    frase: 'La radio se hace entre todos.',
+  },
   { nombre: 'Carolina Píriz', rol: 'Conducción', grupo: 'conduccion', orden: 3 },
   { nombre: 'Diego Olivera', rol: 'Conducción y deportes', grupo: 'conduccion', orden: 4 },
   { nombre: 'Valeria Méndez', rol: 'Conducción', grupo: 'conduccion', orden: 5 },
-  { nombre: 'Andrés Cabrera', rol: 'Columnista de economía', grupo: 'columnistas', orden: 6 },
-  { nombre: 'Sofía Duarte', rol: 'Columnista de cultura', grupo: 'columnistas', orden: 7 },
+  {
+    nombre: 'Andrés Cabrera',
+    rol: 'Columnista de economía',
+    grupo: 'columnistas',
+    orden: 6,
+    frecuencia: 'semanal',
+    dia: 'martes',
+  },
+  { nombre: 'Sofía Duarte', rol: 'Columnista de cultura', grupo: 'columnistas', orden: 7, frecuencia: 'mensual' },
   { nombre: 'Gonzalo Ríos', rol: 'Operación técnica', grupo: 'tecnico', orden: 8 },
 ] as const
 
@@ -40,7 +54,7 @@ export const PROGRAMAS: {
     nombre: 'Misión de vida',
     horarios: [deLunesAViernes('06:00', '06:15'), { dias: ['sab'], inicio: '08:00', fin: '09:00' }],
   },
-  { nombre: 'Folklore de mujer', horarios: [deLunesAViernes('06:15', '07:30')] },
+  { nombre: 'Folklore de mujer', conductores: ['Martín Sosa'], horarios: [deLunesAViernes('06:15', '07:30')] },
   {
     nombre: 'Bocaditos',
     horarios: [
@@ -329,14 +343,3 @@ export const AJUSTES = {
     { red: 'facebook', url: 'https://facebook.com/' },
   ],
 }
-
-export const HITOS = [
-  {
-    anio: 1990,
-    titulo: 'Primera transmisión',
-    texto: 'Visión sale al aire desde un estudio en el centro.',
-  },
-  { anio: 2005, titulo: 'Nuevo estudio', texto: 'La radio se muda a su sede actual.' },
-  { anio: 2015, titulo: 'Cinevisión', texto: 'Abre la sala de cine en Fray Bentos.' },
-  { anio: 2026, titulo: 'Sitio nuevo', texto: 'Radio, noticias y cine en un mismo lugar.' },
-]

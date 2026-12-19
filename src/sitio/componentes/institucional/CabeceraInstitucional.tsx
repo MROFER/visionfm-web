@@ -5,7 +5,8 @@ import { Publicidad } from '../globales/Publicidad'
 
 /**
  * Cabecera de las páginas de adentro de Institucional (3/12/2026): publicidad, ruta, título y bajada
- * (sin kicker desde el 11/12/2026). La usan Quiénes somos y Equipo, y el armazón de los formularios.
+ * (sin kicker desde el 11/12/2026). La usan Quiénes somos (sin bajada desde el 17/12/2026) y Equipo, y el
+ * armazón de los formularios.
  */
 export function CabeceraInstitucional({
   ajustes,
@@ -18,7 +19,8 @@ export function CabeceraInstitucional({
   /** Nombre de la página en la ruta; sin él no hay ruta (Contacto) */
   miga?: string
   titulo: string
-  bajada: React.ReactNode
+  /** Quiénes somos no lleva: su texto arranca con el subtítulo de la primera parte */
+  bajada?: React.ReactNode
   publicidad?: 'institucional' | 'institucional-formularios'
 }) {
   return (
@@ -48,9 +50,11 @@ export function CabeceraInstitucional({
           <h1 className="m-0 font-titulos text-[34px] leading-[1.05] font-extrabold tracking-[-0.01em] md:text-[64px] md:leading-none md:tracking-[-0.02em]">
             {titulo}
           </h1>
-          <div className="mt-1 flex flex-col gap-3 text-[17px] leading-[1.6] text-texto-2 md:mt-2 md:text-lg [&_p]:m-0">
-            {bajada}
-          </div>
+          {bajada ? (
+            <div className="mt-1 flex flex-col gap-3 text-[17px] leading-[1.6] text-texto-2 md:mt-2 md:text-lg [&_p]:m-0">
+              {bajada}
+            </div>
+          ) : null}
         </div>
       </div>
     </>
