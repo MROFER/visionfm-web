@@ -1,5 +1,6 @@
 import type { AjustesSitio } from '../../datos'
 import { CabeceraInstitucional } from '../institucional/CabeceraInstitucional'
+import { LateralFijo } from './LateralFijo'
 
 /**
  * Armazón de Quiero sumarme, Enviá tu música, Pedir tarifas y Contacto (design/LEEME.md, sección 7):
@@ -31,7 +32,7 @@ export function PaginaFormulario({
           <div className="min-w-0 rounded-[14px] border border-linea bg-blanco p-4 shadow-[0_2px_6px_rgb(1_16_35/0.05),0_12px_32px_rgb(1_16_35/0.06)] sm:p-6 md:p-8 lg:p-10">
             {children}
           </div>
-          <div className="flex flex-col gap-4 md:sticky md:top-6">{lateral}</div>
+          <LateralFijo>{lateral}</LateralFijo>
         </div>
       </div>
     </main>
