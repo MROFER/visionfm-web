@@ -32,7 +32,7 @@ const TEXTOS_FRANJAS: Record<ClaveFranja, string> = {
   noches:
     'Cuando baja el sol, la música toma el centro: reggae, rock, jazz y lo mejor de la música uruguaya, en programas hechos por quienes la conocen y la quieren.',
   madrugadas:
-    'Ponemos un especial énfasis en la programación de las madrugadas. Es la hora más difícil para quien atraviesa una depresión, y la acompañamos con una programación nutritiva y sanadora: meditaciones, mantras, audiolibros y contenidos sobre salud psicoemocional y espiritual.',
+    'Ponemos un especial énfasis en las madrugadas: los estudios dicen que es la hora más peligrosa para la depresión, y estamos dispuestas a combatirla con meditaciones, mantras, audiolibros y contenido para la salud psicoemocional y espiritual.',
 }
 
 /** Textos de las insignias. El de género es del sitio original; el de excelencia, una propuesta. */
