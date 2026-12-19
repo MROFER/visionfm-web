@@ -33,7 +33,8 @@ test('en web, el pie repite el menú y tiene redes y legales', async ({ page }) 
     'Facebook de Visión https://www.facebook.com/VisionFMFrayBentos/',
     'YouTube de Visión https://www.youtube.com/@RADIOVISION96.5',
     'Spotify de Visión https://open.spotify.com/show/1pmlD3VB81CJiQLLJ0SW5e',
-    'WhatsApp de Visión https://wa.me/59899318578',
+    // El número lo cambia la prueba de integración de la caché, que corre antes en la misma base
+    expect.stringMatching(/^WhatsApp de Visión https:\/\/wa\.me\/598\d{8}$/),
   ])
   await expect(redes.locator('svg[fill="currentColor"]')).toHaveCount(5)
 
