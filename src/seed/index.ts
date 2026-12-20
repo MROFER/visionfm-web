@@ -8,7 +8,6 @@ import {
   AJUSTES,
   ANUNCIANTES,
   ENTREVISTAS,
-  EQUIPO,
   HORARIOS_FUNCIONES,
   NOTICIAS,
   PELICULAS,
@@ -16,6 +15,7 @@ import {
   SECCIONES,
 } from './datos'
 import { fotoRealDePrograma } from './fotos-programas'
+import { EQUIPO } from './equipo'
 import { COLORES, imagenDeEjemplo, silencioMp3 } from './imagenes'
 import { cargarQuienesSomos } from './quienes-somos'
 
@@ -117,20 +117,10 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
 
   // Equipo y programas
   const equipo = new Map<string, number>()
+  // El equipo real, sin fotos: el sitio viejo no las tiene y la ficha muestra las iniciales
   for (const [i, p] of EQUIPO.entries()) {
-    const doc = await buscarOCrear<{ id: number }>(
-      'equipo',
-      { nombre: { equals: p.nombre } },
-      async () =>
-        payload.create({
-          collection: 'equipo',
-          data: {
-            ...p,
-            foto: (
-              await imagen(`Foto de ${p.nombre}`, 600, 600, p.nombre, COLORES[i % COLORES.length])
-            ).id,
-          },
-        }),
+    const doc = await buscarOCrear<{ id: number }>('equipo', { nombre: { equals: p.nombre } }, () =>
+      payload.create({ collection: 'equipo', data: { ...p, orden: i + 1 } }),
     )
     equipo.set(p.nombre, doc.id)
   }

@@ -8,14 +8,29 @@ test('el equipo va en una grilla, en el orden de las áreas de la radio', async 
   await page.goto('/institucional/equipo')
   await expect(page.locator('#equipo h3')).toHaveCount(0)
   await expect(tarjetas(page)).toHaveText([
-    /Producción general · ConducciónMartín Sosa/,
-    /DirecciónLaura Benítez/,
-    /ConducciónCarolina Píriz/,
-    /ConducciónDiego Olivera/,
-    /ConducciónValeria Méndez/,
-    /Equipo técnicoGonzalo Ríos/,
-    /ColumnistasAndrés Cabrera/,
-    /ColumnistasSofía Duarte/,
+    /Producción general · ConducciónIdilia Rodríguez/,
+    /DirecciónAntonella Sburlati/,
+    /DirecciónGermán Sburlatti/,
+    /ConducciónLeandro Cavil/,
+    /ConducciónLuper Orellano/,
+    /ConducciónMariana Ferreyra/,
+    /ConducciónMeylin Cóceres/,
+    /ConducciónAntonio Albarracín/,
+    /ConducciónRoberto «Titi» Medina/,
+    /ConducciónPaolo Piazzoli/,
+    /ConducciónMatías Miñán/,
+    /ConducciónEnrique Machado/,
+    /ConducciónNicolás Umpierrez/,
+    /Equipo técnicoMarisa Arias Portela/,
+    /Equipo técnicoFabián Villalba/,
+    /Equipo técnicoLucía Gezn/,
+    /ColumnistasDemir Pereyra/,
+    /ColumnistasAna Nela Portela/,
+    /ColumnistasAna Fumon/,
+    /ColumnistasMoira Secco/,
+    /ColumnistasAdriana Tiscornia y Laura Cruz/,
+    /ColumnistasDaniela Calcagno/,
+    /ColumnistasCarlos Sobrino/,
   ])
 })
 
@@ -24,18 +39,18 @@ test('quien además conduce tiene una sola tarjeta, con su puesto y su programa'
   page,
 }) => {
   await page.goto('/institucional/equipo')
-  const martin = tarjetas(page).filter({ hasText: 'Martín Sosa' })
-  await expect(martin).toHaveCount(1)
-  await expect(martin).toContainText('Producción general · Folklore de mujer')
+  const idilia = tarjetas(page).filter({ hasText: 'Idilia Rodríguez' })
+  await expect(idilia).toHaveCount(1)
+  await expect(idilia).toContainText('Producción general · Divas y Visión temprana')
 })
 
 test('los columnistas dicen qué día salen o si es una vez al mes', async ({ page }) => {
   await page.goto('/institucional/equipo')
-  await expect(tarjetas(page).filter({ hasText: 'Andrés Cabrera' })).toContainText(
-    'Columnista de economía · los martes',
+  await expect(tarjetas(page).filter({ hasText: 'Demir Pereyra' })).toContainText(
+    'Periodista corresponsal · los martes',
   )
-  await expect(tarjetas(page).filter({ hasText: 'Sofía Duarte' })).toContainText(
-    'Columnista de cultura · una vez al mes',
+  await expect(tarjetas(page).filter({ hasText: 'Moira Secco' })).toContainText(
+    'Columna de arte y tarot · una vez al mes',
   )
 })
 
@@ -44,24 +59,24 @@ test('la ficha muestra la biografía, el programa y la frase, y se cierra con Es
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.goto('/institucional/equipo')
-  await tarjetas(page).filter({ hasText: 'Martín Sosa' }).click()
-  const ficha = page.getByRole('dialog', { name: 'Martín Sosa' })
+  await tarjetas(page).filter({ hasText: 'Idilia Rodríguez' }).click()
+  const ficha = page.getByRole('dialog', { name: 'Idilia Rodríguez' })
   await expect(ficha).toBeVisible()
-  await expect(ficha).toContainText('Arma la programación de la radio')
-  await expect(ficha.getByRole('link', { name: 'Conduce Folklore de mujer' })).toHaveAttribute(
+  await expect(ficha).toContainText('crea la grilla de programación')
+  await expect(ficha.getByRole('link', { name: 'Conduce Visión temprana' })).toHaveAttribute(
     'href',
     '/radio/programacion',
   )
-  await expect(ficha.locator('blockquote')).toHaveText('«La radio se hace entre todos.»')
+  await expect(ficha.locator('blockquote')).toHaveText('«¡Gracias por estar del otro lado!»')
   await page.keyboard.press('Escape')
   await expect(ficha).toBeHidden()
 
   // Sin biografía, la ficha lo dice; la cruz también la cierra
-  await tarjetas(page).filter({ hasText: 'Laura Benítez' }).click()
-  const laura = page.getByRole('dialog', { name: 'Laura Benítez' })
-  await expect(laura).toContainText('Pronto vamos a sumar su historia.')
-  await laura.getByRole('button', { name: 'Cerrar la ficha' }).click()
-  await expect(laura).toBeHidden()
+  await tarjetas(page).filter({ hasText: 'Enrique Machado' }).click()
+  const enrique = page.getByRole('dialog', { name: 'Enrique Machado' })
+  await expect(enrique).toContainText('Pronto vamos a sumar su historia.')
+  await enrique.getByRole('button', { name: 'Cerrar la ficha' }).click()
+  await expect(enrique).toBeHidden()
 })
 
 test('en web van de a cuatro por fila, todas del mismo ancho', async ({ page }) => {
@@ -87,4 +102,16 @@ test('en el celular van de a dos', async ({ page }) => {
   expect(b.top).toBe(a.top)
   expect(b.left).toBeGreaterThan(a.right)
   expect(c.top).toBeGreaterThan(a.bottom)
+})
+
+// 19/12/2026: en el celular la ficha también es una ventana emergente, centrada, y no una hoja pegada abajo
+test('en el celular la ficha se abre centrada, con aire a los costados', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/institucional/equipo')
+  await tarjetas(page).filter({ hasText: 'Enrique Machado' }).click()
+  const caja = await page.getByRole('dialog', { name: 'Enrique Machado' }).boundingBox()
+  expect(caja!.width).toBeCloseTo(358, 0)
+  expect(caja!.x).toBeCloseTo(16, 0)
+  // Tanto aire arriba como abajo: no queda pegada al borde de abajo
+  expect(Math.abs(caja!.y - (844 - caja!.y - caja!.height))).toBeLessThan(2)
 })
