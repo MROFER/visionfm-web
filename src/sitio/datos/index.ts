@@ -8,7 +8,13 @@ import type { ExcepcionEnGrilla } from '../lib/grilla'
 import { enumerar } from '../lib/texto'
 import { hoyEnMontevideo, rangoDeDias } from '../lib/fecha'
 import { diaEnMontevideo, sumarDias } from '../publicidad/fechas'
-import { aImagen, aTarjetaEntrevista, aTarjetaNota, aTarjetaPelicula } from './formas'
+import {
+  aImagen,
+  aTarjetaEntrevista,
+  aTarjetaNota,
+  aTarjetaPelicula,
+  comoEnSeccion,
+} from './formas'
 import type { ProgramaCompleto, ProgramaGrilla } from './tipos'
 
 // Lecturas del sitio público con la Local API. Cada una queda en la caché de Next con las etiquetas que
@@ -57,7 +63,11 @@ export const obtenerSecciones = unstable_cache(
     const conNotas = await Promise.all(
       docs.map((s) =>
         p
-          .count({ collection: 'noticias', where: { seccion: { equals: s.id } }, ...publico })
+          .count({
+            collection: 'noticias',
+            where: { or: [{ seccion: { equals: s.id } }, { otrasSecciones: { in: [s.id] } }] },
+            ...publico,
+          })
           .then((r) => r.totalDocs > 0),
       ),
     )
@@ -439,6 +449,11 @@ export const obtenerProgramacion = unstable_cache(
   { tags: ['grilla', 'programas'] },
 )
 
+/** Las notas de una sección: las que la tienen como principal y las que la suman entre las otras (21/12/2026). */
+const enSeccion = (seccion: string): Where => ({
+  or: [{ 'seccion.slug': { equals: seccion } }, { 'otrasSecciones.slug': { equals: seccion } }],
+})
+
 /** Notas por página del archivo de Noticias: 12 llenan las filas de a tres (web) y de a dos (tablet). */
 export const POR_PAGINA = 12
 
@@ -465,7 +480,7 @@ export const listarNoticias = unstable_cache(
   }) => {
     const p = await payload()
     const condiciones: Where[] = []
-    if (seccion) condiciones.push({ 'seccion.slug': { equals: seccion } })
+    if (seccion) condiciones.push(enSeccion(seccion))
     if (desde && hasta) {
       const rango = rangoDeDias(desde, hasta)
       condiciones.push(
@@ -489,7 +504,7 @@ export const listarNoticias = unstable_cache(
       ...publico,
     })
     return {
-      notas: r.docs.map(aTarjetaNota),
+      notas: r.docs.map((d) => (seccion ? comoEnSeccion(d, seccion) : aTarjetaNota(d))),
       pagina: r.page ?? pagina,
       paginas: Math.max(r.totalPages, 1),
       total: r.totalDocs,
@@ -512,7 +527,7 @@ export const diasDeNoticias = unstable_cache(
       pagination: false,
       depth: 0,
       select: { fechaPublicacion: true },
-      where: seccion ? { 'seccion.slug': { equals: seccion } } : undefined,
+      where: seccion ? enSeccion(seccion) : undefined,
       ...publico,
     })
     return docs.flatMap((d) =>

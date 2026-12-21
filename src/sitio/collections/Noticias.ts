@@ -5,6 +5,7 @@ import {
   type Block,
   type CollectionBeforeChangeHook,
   type CollectionConfig,
+  type FieldHook,
   type TextField,
   type Where,
 } from 'payload'
@@ -49,6 +50,22 @@ const soloEnSeccionesPermitidas: CollectionBeforeChangeHook = ({ data, req }) =>
     throw new Forbidden(req.t)
   }
   return data
+}
+
+/** Cuántas secciones además de la principal puede tener una nota. */
+export const OTRAS_SECCIONES = 2
+
+/** Las otras secciones van sin la principal y sin repetirse. */
+export const sinRepetirLaPrincipal: FieldHook = ({ value, siblingData }) => {
+  if (!Array.isArray(value)) return value
+  const principal = String(idDe((siblingData as { seccion?: unknown } | undefined)?.seccion) ?? '')
+  const vistas = new Set<string>()
+  return value.filter((v) => {
+    const id = String(idDe(v))
+    if (id === principal || vistas.has(id)) return false
+    vistas.add(id)
+    return true
+  })
 }
 
 const epigrafe: TextField = { name: 'epigrafe', label: 'Epígrafe', type: 'text' }
@@ -153,7 +170,30 @@ export const Noticias: CollectionConfig = {
       type: 'relationship',
       relationTo: 'secciones',
       required: true,
-      admin: { position: 'sidebar' },
+      admin: {
+        position: 'sidebar',
+        description: 'La principal: la que se ve en Todas y la que va en la dirección de la nota.',
+      },
+    },
+    {
+      // Una nota puede salir también en otras secciones: un suceso policial que además es local (21/12/2026).
+      // Al filtrar por una de ellas aparece ahí con ese nombre. Quien está limitado a ciertas secciones
+      // puede sumar cualquiera: el permiso para editar la nota depende solo de la principal
+      name: 'otrasSecciones',
+      label: 'Otras secciones',
+      type: 'relationship',
+      relationTo: 'secciones',
+      hasMany: true,
+      maxRows: OTRAS_SECCIONES,
+      filterOptions: ({ siblingData }) => {
+        const principal = idDe((siblingData as { seccion?: unknown } | undefined)?.seccion)
+        return principal ? { id: { not_equals: principal } } : true
+      },
+      hooks: { beforeValidate: [sinRepetirLaPrincipal] },
+      admin: {
+        position: 'sidebar',
+        description: `Hasta ${OTRAS_SECCIONES} más donde también aparece la nota.`,
+      },
     },
     { name: 'autor', type: 'relationship', relationTo: 'usuarios', admin: { position: 'sidebar' } },
     {

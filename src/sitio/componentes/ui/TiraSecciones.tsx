@@ -35,6 +35,8 @@ export function TiraSecciones({
         <Link
           key={s.href}
           href={s.href}
+          // Filtrar no lleva al principio de la página: queda donde estaba leyendo (21/12/2026)
+          scroll={false}
           aria-current={elegida === s.slug ? 'page' : undefined}
           className={`relative isolate flex min-h-11 shrink-0 items-center px-3 text-xs tracking-[0.08em] uppercase no-underline hover:text-acento md:text-[13px] ${
             elegida === s.slug ? 'font-extrabold' : todas ? 'font-semibold' : 'font-extrabold'

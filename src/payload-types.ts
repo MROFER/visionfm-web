@@ -222,7 +222,14 @@ export interface Noticia {
   };
   foto: number | Medio;
   epigrafe?: string | null;
+  /**
+   * La principal: la que se ve en Todas y la que va en la dirección de la nota.
+   */
   seccion: number | Seccione;
+  /**
+   * Hasta 2 más donde también aparece la nota.
+   */
+  otrasSecciones?: (number | Seccione)[] | null;
   autor?: (number | null) | Usuario;
   /**
    * Si la nota tiene una entrevista de la radio, su reproductor va arriba del texto.
@@ -1414,6 +1421,7 @@ export interface NoticiasSelect<T extends boolean = true> {
   foto?: T;
   epigrafe?: T;
   seccion?: T;
+  otrasSecciones?: T;
   autor?: T;
   entrevista?: T;
   fechaPublicacion?: T;

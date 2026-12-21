@@ -31,6 +31,8 @@ export function PestanasProgramas({ pestanas }: { pestanas: Pestana[] }) {
         <Link
           key={p.href}
           href={p.href}
+          // Filtrar no lleva al principio de la página: queda donde estaba leyendo (21/12/2026)
+          scroll={false}
           aria-current={p.elegida ? 'page' : undefined}
           className={`relative isolate flex min-h-11 shrink-0 items-center px-3 text-xs tracking-[0.08em] uppercase no-underline hover:text-acento md:min-h-12 md:text-sm ${
             p.elegida ? 'font-extrabold' : 'font-semibold'
