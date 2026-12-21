@@ -110,7 +110,8 @@ Acceso: área Noticias (Editar todo).
 | `cuerpo`* | rich text (Lexical) | párrafos, subtítulos H2/H3, citas, listas, links, imágenes, embeds de YouTube |
 | `foto`* | relación → `medios` | |
 | `epigrafe` | texto | |
-| `seccion`* | relación → `secciones` | |
+| `seccion`* | relación → `secciones` | la principal: se ve en Todas y va en la dirección de la nota |
+| `otrasSecciones` | relación múltiple → `secciones` | hasta 2 más, sin la principal; al filtrar por una de ellas la nota sale ahí con ese nombre. La destacada de cada sección sale solo de las notas con esa sección como principal |
 | `autor`* | relación → `usuarios` | por defecto, quien crea |
 | `fechaPublicacion`* | fecha y hora | por defecto, al publicar; si es futura, la nota se programa |
 | `fechaActualizacion` | fecha y hora | se completa al corregir una nota publicada; se muestra "Actualizado …" |
@@ -122,7 +123,7 @@ Acceso: área Noticias (Editar todo).
 | `seo` | grupo | `titulo`, `descripcion`, `imagen` (opcionales; caen a título, bajada y foto) |
 
 Índices: `(seccion, fechaPublicacion desc)`, `estadoEditorial`, `slug`, búsqueda de texto completo en español con `unaccent` sobre `titulo + bajada + cuerpo`.
-Acceso: área Noticias, limitada a `seccionesPermitidas`. Con Crear y Editar lo propio se cargan y editan las propias; con Publicar se publica o programa, si no, se envía a revisión; con Aprobar se aprueba o devuelve; con Editar todo se editan las de otros.
+Acceso: área Noticias, limitada a `seccionesPermitidas` según la sección principal (las otras secciones se pueden sumar libremente). Con Crear y Editar lo propio se cargan y editan las propias; con Publicar se publica o programa, si no, se envía a revisión; con Aprobar se aprueba o devuelve; con Editar todo se editan las de otros.
 Regla en el servidor (hook `beforeChange`): un periodista sin permiso no puede guardar `_status: published` ni `estadoEditorial: publicada|aprobada`; si edita una nota publicada, su cambio queda como borrador pendiente y la versión publicada sigue en línea hasta que un editor apruebe.
 Avisos: dentro del panel, el inicio y el menú muestran contadores calculados en vivo (notas `en-revision` para editores, `devuelta` para el autor, mensajes `nuevo`); no hace falta una tabla de notificaciones. Por email, según `avisosEmail` de cada usuario: al pasar a `en-revision` → editores con `recibeAvisosRevision`; al pasar a `devuelta` o `publicada` → el autor.
 Hooks: al publicar o cambiar → revalidar nota, sección, `/noticias`, `/`, RSS y purgar Cloudflare. Si cambia sección o slug → crear redirección 301.

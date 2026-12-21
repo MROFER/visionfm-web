@@ -222,6 +222,54 @@ describe('noticias', () => {
     expect(enCultura.id).toBeDefined()
   })
 
+  it('el colaborador suma otras secciones fuera de las suyas, sin repetir la principal', async () => {
+    const creada = await payload.create({
+      collection: 'noticias',
+      data: {
+        ...nota('Festival en el estadio', cultura),
+        otrasSecciones: [deportes.id, cultura.id, deportes.id],
+      },
+      user: colaborador,
+      overrideAccess: false,
+      draft: true,
+      depth: 0,
+    })
+    expect(creada.otrasSecciones).toEqual([deportes.id])
+    await payload.delete({ collection: 'noticias', id: creada.id, overrideAccess: true })
+  })
+
+  it('una nota sale también en sus otras secciones', async () => {
+    const creada = await payload.create({
+      collection: 'noticias',
+      data: { ...nota('Partido a beneficio', deportes), otrasSecciones: [cultura.id] },
+      overrideAccess: true,
+      draft: true,
+      depth: 0,
+    })
+    const enCultura = await payload.find({
+      collection: 'noticias',
+      where: {
+        or: [
+          { 'seccion.slug': { equals: cultura.slug } },
+          { 'otrasSecciones.slug': { equals: cultura.slug } },
+        ],
+      },
+      draft: true,
+      overrideAccess: true,
+      limit: 100,
+    })
+    expect(enCultura.docs.map((d) => d.id)).toContain(creada.id)
+    const contadas = await payload.count({
+      collection: 'noticias',
+      where: {
+        or: [{ seccion: { equals: cultura.id } }, { otrasSecciones: { in: [cultura.id] } }],
+      },
+      overrideAccess: true,
+    })
+    expect(contadas.totalDocs).toBeGreaterThan(0)
+    await payload.delete({ collection: 'noticias', id: creada.id, overrideAccess: true })
+  })
+
   it('el público ve solo las publicadas', async () => {
     await payload.create({
       collection: 'noticias',

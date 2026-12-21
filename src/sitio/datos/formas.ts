@@ -48,6 +48,19 @@ export function aTarjetaNota(n: Noticia): TarjetaNota {
   }
 }
 
+/**
+ * Tarjeta de una nota en el archivo de una sección: si la sección es una de sus otras, la tarjeta dice esa
+ * (una nota policial que también es local, en Locales dice «Locales»). El enlace sigue siendo el de la principal.
+ */
+export function comoEnSeccion(n: Noticia, seccion: string): TarjetaNota {
+  const tarjeta = aTarjetaNota(n)
+  if (tarjeta.seccion?.slug === seccion) return tarjeta
+  const otra = n.otrasSecciones?.find((s) => typeof s === 'object' && s.slug === seccion)
+  return otra && typeof otra === 'object'
+    ? { ...tarjeta, seccion: { nombre: otra.nombre, slug: otra.slug } }
+    : tarjeta
+}
+
 export type TarjetaPelicula = {
   id: number
   titulo: string

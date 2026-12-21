@@ -8,6 +8,7 @@ import sharp from 'sharp'
 
 import { bajadaDe, fechaWp, recortar, rutaDe, slugDe, textoPlano, tituloDe } from './contenido'
 import { aLexical, imagenesDe, prepararHtml, resolverImagenes, textoDelDocumento } from './lexical'
+import { OTRAS_SECCIONES } from '@/sitio/collections/Noticias'
 import { REVISION, SECCION_DE_CATEGORIA } from './revision'
 import { esRutaSpam, limpiarSpam, motivoSpam } from './spam'
 import { imagenDestacada, terminosDe, type ClienteWp, type PostWp } from './wordpress'
@@ -156,6 +157,15 @@ export async function importarNotas(payload: Payload, opciones: OpcionesImportar
     return idSeccion.has(elegida) ? elegida : opciones.seccionPorDefecto
   }
 
+  /** Las demás categorías del post viejo que tienen sección, sin la principal: van en «Otras secciones». */
+  function otrasSeccionesDe(post: PostWp, principal: string) {
+    const slugs = terminosDe(post)
+      .filter((t) => t.taxonomy === 'category')
+      .map((t) => SECCION_DE_CATEGORIA[t.slug])
+      .filter((s): s is string => !!s && s !== principal && idSeccion.has(s))
+    return [...new Set(slugs)].slice(0, OTRAS_SECCIONES).map((s) => idSeccion.get(s)!)
+  }
+
   async function slugLibre(slug: string, seccion: number, idPost: number) {
     const { docs } = await payload.find({
       collection: 'noticias',
@@ -215,6 +225,20 @@ export async function importarNotas(payload: Payload, opciones: OpcionesImportar
         return { ...fila, resultado: 'editada-en-el-panel', seccion: seccionActual, ruta }
       }
       if (existente.wordpress?.modificada === modificada) {
+        // Las notas importadas antes de que hubiera «Otras secciones» las reciben sin tocar nada más
+        const otras = seccionActual ? otrasSeccionesDe(post, seccionActual) : []
+        if (!seco && otras.length && !existente.otrasSecciones?.length) {
+          await payload.update({
+            collection: 'noticias',
+            id: existente.id,
+            data: {
+              otrasSecciones: otras,
+              wordpress: { ...existente.wordpress, importada: new Date().toISOString() },
+            },
+            context: { migracion: true },
+            depth: 0,
+          })
+        }
         await redirigir(desde, ruta)
         return { ...fila, resultado: 'sin-cambios', seccion: seccionActual, ruta }
       }
@@ -263,6 +287,7 @@ export async function importarNotas(payload: Payload, opciones: OpcionesImportar
       foto,
       epigrafe: epigrafe ? recortar(epigrafe, 200) : null,
       seccion: idDeSeccion,
+      otrasSecciones: otrasSeccionesDe(post, seccion),
       fechaPublicacion: publicada,
       // Solo si se corrigió después del día en que salió
       fechaActualizacion:
