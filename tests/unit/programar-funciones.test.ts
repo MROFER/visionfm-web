@@ -140,10 +140,13 @@ describe('Programar funciones en el menú', () => {
     expect(cine?.nuevo).toBeUndefined()
   })
 
-  it('arriba del título dice Cinevisión · Funciones y vuelve a la semana', () => {
+  it('arriba del título van las migas Inicio › Cinevisión › Funciones', () => {
     expect(ubicar(armarAreas(entidades), '/admin/collections/funciones/programar')).toEqual({
-      sobre: 'Cinevisión · Funciones',
-      volver: '/admin/collections/funciones',
+      migas: [
+        { nombre: 'Inicio', href: '/admin' },
+        { nombre: 'Cinevisión' },
+        { nombre: 'Funciones', href: '/admin/collections/funciones' },
+      ],
     })
   })
 })
