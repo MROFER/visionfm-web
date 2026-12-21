@@ -47,7 +47,7 @@ html[data-theme='dark'] {
   gap: 10px;
   height: 56px;
   padding: 0 26px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   border: 1px solid transparent;
   font: inherit;
   font-weight: 600;

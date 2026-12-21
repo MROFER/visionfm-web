@@ -212,7 +212,7 @@ header.list-header.mp-con-volver {
 .doc-tabs__tabs {
   gap: 2px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   border: 1px solid var(--mp-linea);
   background: var(--mp-sup);
 }
@@ -222,7 +222,7 @@ header.list-header.mp-con-volver {
   height: 34px;
   min-height: 0;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-chico);
   background: transparent;
   color: var(--mp-tinta);
   font-size: 14px;
@@ -245,7 +245,7 @@ header.list-header.mp-con-volver {
   }
   .pill-version-count {
     padding: 2px 7px;
-    border-radius: 999px;
+    border-radius: 6px;
     font-size: 12px;
     line-height: 16px;
   }
@@ -266,7 +266,7 @@ header.list-header.mp-con-volver {
 .mp-nota {
   margin-left: auto;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--mp-sup-2);
   color: var(--mp-meta);
   font-size: 12px;
@@ -421,7 +421,7 @@ button.mp-pronto {
   gap: 12px;
   height: 62px;
   padding: 0 20px 0 6px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   border: 1px solid var(--mp-linea);
   background: transparent;
   color: var(--mp-tinta);

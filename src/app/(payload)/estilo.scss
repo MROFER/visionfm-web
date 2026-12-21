@@ -15,7 +15,7 @@ html[data-theme='dark'] {
 
 /* Botones: negro para la acción principal, con borde para las demás, siempre redondos */
 .btn {
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   font-weight: 600;
 }
 .btn--style-primary,
@@ -31,6 +31,7 @@ html[data-theme='dark'] {
   --hover-color: var(--mp-tinta);
 }
 .btn--style-pill {
+  border-radius: var(--mp-r-chico);
   --bg-color: transparent;
   --hover-bg: transparent;
   --btn-border: 1px solid var(--mp-linea);
@@ -56,10 +57,10 @@ html[data-theme='dark'] {
 .btn--withPopup {
   display: inline-flex;
   align-items: stretch;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
 
   > .btn {
-    border-radius: 999px 0 0 999px;
+    border-radius: var(--mp-r-control) 0 0 var(--mp-r-control);
     --btn-padding-inline-end: 16px;
   }
   .popup,
@@ -74,7 +75,7 @@ html[data-theme='dark'] {
     width: 40px;
     height: auto;
     padding: 0 4px 0 0;
-    border-radius: 0 999px 999px 0;
+    border-radius: 0 var(--mp-r-control) var(--mp-r-control) 0;
     border-left: 1px solid color-mix(in srgb, var(--mp-sobre-negro) 25%, transparent);
   }
 }
@@ -486,7 +487,7 @@ body:has(.doc-controls) .app-header::after {
 .search-bar {
   --search-bg: var(--mp-sup);
   border: 1px solid var(--mp-linea);
-  border-radius: 999px;
+  border-radius: 14px;
   min-height: 54px;
   padding-inline: 8px 6px;
 
@@ -605,7 +606,7 @@ body:has(.doc-controls) .app-header::after {
   border-radius: 7px;
 }
 .pill {
-  border-radius: 999px;
+  border-radius: var(--mp-r-chico);
 }
 
 // Avisos de Payload (guardado, errores): negros como en el boceto
@@ -679,7 +680,7 @@ body:has(.doc-controls) .app-header::after {
     display: none;
   }
   .btn {
-    border-radius: var(--style-radius-l, 999px);
+    border-radius: var(--mp-r-control);
   }
 }
 // Despublicar y eliminar: aparte, en una tarjeta con su aviso
@@ -716,7 +717,7 @@ body:has(.doc-controls) .app-header::after {
     min-height: 40px;
     padding: 0 18px;
     border: 1px solid var(--mp-linea);
-    border-radius: 999px;
+    border-radius: var(--mp-r-chico);
     background: var(--mp-sup);
     color: var(--theme-text);
     font-size: 14px;
@@ -766,9 +767,15 @@ body:has(#action-save-cuenta) .doc-controls__controls-wrapper {
   padding: 0;
 
   thead th {
-    background: var(--mp-caja-2);
-    color: var(--theme-elevation-650);
+    background: var(--mp-cabecera);
+    color: var(--mp-cabecera-texto);
     font-weight: 600;
+
+    // Las flechitas de ordenar, del mismo color
+    button,
+    svg {
+      color: inherit;
+    }
 
     &:first-child {
       border-top-left-radius: 20px;

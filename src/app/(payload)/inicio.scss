@@ -97,7 +97,7 @@ html[data-theme='dark'] {
   gap: 10px;
   height: 54px;
   padding: 0 22px 0 16px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-chico);
   border: 1px solid var(--mp-linea);
   font-size: 19px;
   background: color-mix(in srgb, var(--mp-sup) 50%, transparent);

@@ -91,7 +91,7 @@ html[data-theme='dark'] {
   gap: 10px;
   height: 56px;
   padding: 0 26px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   border: 1px solid transparent;
   font: inherit;
   font-weight: 600;
@@ -160,7 +160,7 @@ html[data-theme='dark'] {
   min-width: 0;
   height: 54px;
   padding: 0 20px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   border: 1px solid var(--mp-linea);
   background: transparent;
   color: var(--mp-tinta);
@@ -446,7 +446,7 @@ select.pf-entrada {
   gap: 8px;
   height: 46px;
   padding: 0 18px 0 14px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   border: 1px dashed var(--mp-linea);
   background: transparent;
   color: var(--mp-tinta);
@@ -928,7 +928,7 @@ select.pf-entrada {
   gap: 8px;
   height: 40px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-chico);
   background: var(--pf-ok-suave);
   color: var(--pf-ok);
   font-weight: 600;
@@ -1055,7 +1055,7 @@ select.pf-entrada {
   }
   &.pf-confirmar {
     padding: 10px 18px;
-    border-radius: 999px;
+    border-radius: var(--mp-r-control);
     text-decoration: none;
   }
 }
@@ -1108,7 +1108,7 @@ select.pf-entrada {
   align-items: center;
   height: 40px;
   padding: 0 16px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-chico);
   border: 1px solid var(--mp-linea);
   color: var(--mp-tinta);
   font-weight: 600;
