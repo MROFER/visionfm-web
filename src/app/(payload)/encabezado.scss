@@ -14,7 +14,7 @@
   // Fondo blanco liso: lo que se apoya encima (tablas, tarjetas) se separa con un borde fino, no con sombra
   --mp-fondo: #fff;
   --mp-fondo-luz: #fff;
-  --mp-borde-fino: 0 0 0 1px #e4e4e0;
+  --mp-borde-fino: 0 0 0 1px var(--mp-borde-caja);
   --mp-acento: #c03a0b;
   --mp-sombra-pop: 0 30px 70px -28px rgba(20, 20, 20, 0.35), 0 4px 14px rgba(20, 20, 20, 0.07);
 }
@@ -701,7 +701,7 @@ button.mp-pronto {
   padding: 14px 10px;
   border: 1px solid var(--mp-linea);
   border-radius: 22px;
-  background: var(--mp-sup);
+  background: var(--mp-caja);
 
   h2 {
     margin: 0 0 6px;

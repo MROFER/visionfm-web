@@ -81,9 +81,9 @@ html[data-theme='dark'] {
 
 /* Campos: píldoras con borde fino, etiqueta gris arriba */
 .field-label {
-  color: var(--mp-meta);
-  font-size: 15px;
-  font-weight: 500;
+  color: var(--theme-elevation-750);
+  font-size: 14px;
+  font-weight: 600;
 }
 .field-description {
   color: var(--mp-meta);
@@ -93,20 +93,20 @@ html[data-theme='dark'] {
   input:not([type='checkbox']):not([type='radio']):not([type='color']),
   .rs__control,
   .react-datepicker__input-container input {
-    min-height: 50px;
-    padding-inline: 20px;
-    border-radius: 999px;
-    border-color: var(--mp-linea);
+    min-height: 46px;
+    padding-inline: 16px;
+    border-radius: 12px;
+    border-color: var(--mp-borde-campo);
     background: var(--mp-sup);
     box-shadow: none;
 
     &:hover {
-      border-color: var(--theme-elevation-300);
+      border-color: var(--mp-tinta);
     }
     &:focus,
     &:focus-within {
       border-color: var(--mp-tinta);
-      box-shadow: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--mp-tinta) 12%, transparent);
     }
   }
   .rs__control {
@@ -129,13 +129,13 @@ html[data-theme='dark'] {
   // Un campo de relación con el "+" al costado: la píldora abarca los dos
   .relationship-add-new + *,
   .relationship__wrap .rs__control {
-    border-radius: 999px;
+    border-radius: 12px;
   }
   textarea {
-    border-radius: 22px;
-    border-color: var(--mp-linea);
+    border-radius: 12px;
+    border-color: var(--mp-borde-campo);
     background: var(--mp-sup);
-    padding: 14px 20px;
+    padding: 12px 16px;
     box-shadow: none;
 
     &:focus {
@@ -146,11 +146,13 @@ html[data-theme='dark'] {
   input:not([type='checkbox']):not([type='radio']):read-only,
   input:not([type='checkbox']):not([type='radio']):disabled,
   .rs--is-disabled .rs__control {
-    background: var(--mp-sup-2);
+    border-color: var(--mp-borde-caja);
+    background: var(--mp-caja-2);
   }
 }
 .relationship-add-new__add-button {
-  border-radius: 50%;
+  border-radius: 12px;
+  border-color: var(--mp-borde-campo);
 }
 
 // Las listas que se abren de los selectores
@@ -451,7 +453,7 @@ body:has(.doc-controls) .app-header::after {
     width: auto;
     padding: 10px 16px;
     border-radius: 22px;
-    background: var(--mp-sup);
+    background: var(--mp-caja);
     box-shadow: var(--mp-sombra);
   }
 }
@@ -460,7 +462,7 @@ body:has(.doc-controls) .app-header::after {
 .collection-list .no-results {
   padding: 32px;
   border-radius: 28px;
-  background: var(--mp-sup);
+  background: var(--mp-caja);
   box-shadow: var(--ee-sombra);
 
   h3 {
@@ -546,8 +548,8 @@ body:has(.doc-controls) .app-header::after {
 
 .collection-list__tables .table {
   padding: 8px 14px;
-  border-radius: 28px;
-  background: var(--mp-sup);
+  border-radius: 20px;
+  background: var(--mp-caja);
   box-shadow: var(--ee-sombra);
 }
 .table {
@@ -564,10 +566,10 @@ body:has(.doc-controls) .app-header::after {
     font-size: 15px;
   }
   tbody tr + tr td {
-    border-top: 1px solid var(--theme-elevation-100);
+    border-top: 1px solid var(--mp-borde-caja);
   }
   tbody tr:hover {
-    background: var(--mp-sup-2);
+    background: var(--mp-caja-2);
   }
   // Sí/no y otros valores cortos: texto común, no letra de código
   td code {
@@ -688,9 +690,9 @@ body:has(.doc-controls) .app-header::after {
   justify-content: space-between;
   gap: 12px 20px;
   padding: 16px 20px;
-  border: 1px solid var(--mp-linea);
-  border-radius: 22px;
-  background: var(--mp-sup);
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 20px;
+  background: var(--mp-caja);
 }
 .mp-final__aviso {
   margin: 0;
@@ -744,4 +746,90 @@ body:has(#action-save-cuenta) .doc-controls__controls-wrapper {
   body:has(.payload__modal-item) .mp-riel {
     display: none;
   }
+}
+
+/* Superficies sobre la página blanca (ver --mp-caja en menu.scss): lo que agrupa va en gris suave y lo que
+   se completa, en blanco con borde. Los menús que se abren encima siguen blancos con sombra. */
+
+// Buscador de las listas: la barra entera es la zona para escribir
+.search-bar {
+  border-color: var(--mp-borde-caja);
+  background: var(--mp-caja);
+}
+.list-controls__toggle-columns,
+.list-controls__toggle-where {
+  background: var(--mp-sup);
+}
+
+// Tabla: la cabecera un tono más
+.collection-list__tables .table {
+  padding: 0;
+
+  thead th {
+    background: var(--mp-caja-2);
+    color: var(--theme-elevation-650);
+    font-weight: 600;
+
+    &:first-child {
+      border-top-left-radius: 20px;
+    }
+    &:last-child {
+      border-top-right-radius: 20px;
+    }
+  }
+}
+
+// Fichas: el formulario y la columna de al lado, cada uno en su caja
+.document-fields__fields {
+  padding: 24px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 20px;
+  background: var(--mp-caja);
+}
+.document-fields__sidebar-fields > .render-fields {
+  padding: 24px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 20px;
+  background: var(--mp-caja);
+}
+.document-fields__sidebar-wrap,
+.document-fields__main {
+  border-color: transparent;
+}
+@media (max-width: 768px) {
+  .document-fields__fields,
+  .document-fields__sidebar-fields > .render-fields {
+    padding: 16px;
+  }
+}
+
+// Grupos y listas que se repiten (fotos de la galería, redes): encabezado un tono más, sin caja blanca
+.collapsible {
+  border-color: var(--mp-borde-caja);
+  border-radius: 16px;
+}
+.collapsible__toggle-wrap {
+  background: var(--mp-caja-2);
+  border-radius: 16px 16px 0 0;
+}
+.collapsible--collapsed .collapsible__toggle-wrap {
+  border-radius: 16px;
+}
+.collapsible__content {
+  background: transparent;
+}
+
+// Archivo elegido en un campo: tarjeta blanca, como un campo
+.upload-field-card {
+  border-color: var(--mp-borde-campo);
+  border-radius: 12px;
+  background: var(--mp-sup);
+}
+// Un grupo dentro de la columna de al lado (SEO): sigue en la misma caja, con una línea arriba
+.document-fields__sidebar-fields .group-field--top-level {
+  margin-inline: 0;
+  padding-inline: 0;
+  width: auto;
+  background: transparent;
+  border-color: var(--mp-borde-caja);
 }

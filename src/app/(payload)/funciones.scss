@@ -2,7 +2,7 @@
 // a la derecha "Copiar semana" y "Programar funciones". "Ver como lista" muestra la tabla de Payload.
 
 :root {
-  --fs-sup-3: var(--theme-elevation-100);
+  --fs-sup-3: var(--mp-caja-2);
   --fs-sombra: var(--mp-borde-fino);
 }
 html[data-theme='dark'] {
@@ -98,7 +98,7 @@ html[data-theme='dark'] {
   margin: 8px 0 var(--base);
   padding: 26px;
   border-radius: 34px;
-  background: var(--mp-sup);
+  background: var(--mp-caja);
   box-shadow: var(--fs-sombra);
   min-width: 0;
 }
@@ -224,7 +224,7 @@ html[data-theme='dark'] {
   gap: 1px;
   padding: 12px 14px;
   border-radius: 20px;
-  background: var(--mp-sup-2);
+  background: var(--mp-sup);
   color: var(--mp-tinta);
   text-decoration: none;
   min-width: 0;

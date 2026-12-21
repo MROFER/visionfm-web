@@ -8,7 +8,7 @@
   --pf-aviso: #6a4f00;
   --pf-ok: #1d7347;
   --pf-ok-suave: #dcf0e3;
-  --pf-linea-suave: var(--theme-elevation-100);
+  --pf-linea-suave: var(--mp-borde-caja);
   --pf-sombra: var(--mp-borde-fino);
   --pf-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b67' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
@@ -59,7 +59,7 @@ html[data-theme='dark'] {
   margin-bottom: 22px;
   padding: 26px;
   border-radius: 34px;
-  background: var(--mp-sup);
+  background: var(--mp-caja);
   box-shadow: var(--pf-sombra);
   min-width: 0;
 }
@@ -602,7 +602,7 @@ select.pf-entrada {
 .pf-dia-tl {
   padding: 14px 16px;
   border-radius: 24px;
-  background: var(--mp-sup-2);
+  background: var(--mp-caja-2);
 }
 .pf-dia-tl-cab {
   display: flex;
@@ -794,7 +794,7 @@ select.pf-entrada {
   margin: 0;
   padding: 28px 16px;
   border-radius: 24px;
-  background: var(--mp-sup-2);
+  background: var(--mp-caja-2);
   text-align: center;
   color: var(--mp-meta);
 }
