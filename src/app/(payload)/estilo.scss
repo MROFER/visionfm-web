@@ -953,8 +953,8 @@ html[data-theme='dark'] .doc-controls__status {
     font-size: 15px;
   }
 }
-.document-fields__sidebar-fields > .render-fields > .collapsible-field + .collapsible-field {
-  margin-top: 16px;
+.document-fields__sidebar-fields > .render-fields > .collapsible-field {
+  margin-bottom: 16px;
 }
 
 // Dirección web de la nota: el link armado, con un botón para editarlo
@@ -1033,4 +1033,32 @@ html[data-theme='dark'] .mp-google__titulo {
 }
 html[data-theme='dark'] .mp-google__texto {
   color: #bdc1c6;
+}
+
+// Las dos columnas juntas, como en el boceto: sin la raya del medio y con 24 px entre una y otra
+.document-fields--has-sidebar:has(.document-fields__fields > .collapsible-field) {
+  .document-fields__edit {
+    border-right-color: transparent;
+    padding-right: 12px;
+  }
+  .document-fields__sidebar-fields {
+    padding-left: 12px;
+  }
+}
+// Los títulos de las secciones, firmes; solo Más opciones se abre y se cierra
+.document-fields__fields > .collapsible-field > .collapsible,
+.document-fields__sidebar-fields > .render-fields > .collapsible-field > .collapsible {
+  > .collapsible__toggle-wrap .row-label {
+    font-weight: 700;
+    color: var(--theme-elevation-900);
+  }
+}
+.document-fields__fields > .collapsible-field > .collapsible,
+.document-fields__sidebar-fields > .render-fields > .collapsible-field:not(:last-child) > .collapsible {
+  > .collapsible__toggle-wrap {
+    pointer-events: none;
+    .collapsible__actions-wrap {
+      display: none;
+    }
+  }
 }
