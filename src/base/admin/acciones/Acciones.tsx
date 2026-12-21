@@ -113,41 +113,52 @@ export function PublicarAlFinal() {
 }
 
 /**
- * Guardar borrador: lo mismo que el botón de Payload (guarda sin publicar, sin validar), con el texto que
- * corresponde. Con la nota ya publicada dice "Guardar sin publicar": el sitio sigue con la versión publicada.
+ * Guardar sin publicar, como el botón de Payload (sin validar). `extra` suma valores al guardado: así la nota
+ * se envía a revisión o se devuelve en el mismo paso (src/sitio/admin/nota/PublicarNota.tsx).
  */
-export function BorradorAlFinal() {
+export function useGuardarBorrador() {
   const {
     config: {
       routes: { api },
     },
   } = useConfig()
-  const { id, collectionSlug, globalSlug, hasPublishedDoc, setUnpublishedVersionCount, uploadStatus } =
-    useDocumentInfo()
+  const { id, collectionSlug, globalSlug, setUnpublishedVersionCount, uploadStatus } = useDocumentInfo()
   const modificado = useFormModified()
   const { code: idioma } = useLocale()
-  const boton = useRef<HTMLButtonElement>(null)
-  const profundidad = useEditDepth()
   const { submit } = useForm()
   const operacion = useOperation()
   const apagado = (operacion === 'update' && !modificado) || uploadStatus === 'uploading'
 
-  const guardar = useCallback(async () => {
-    if (apagado) return
-    const busqueda = `?locale=${idioma}&depth=0&fallback-locale=null&draft=true`
-    let action: string | undefined
-    let method: 'PATCH' | 'POST' = 'POST'
-    if (collectionSlug) {
-      action = formatAdminURL({
-        apiRoute: api,
-        path: `/${collectionSlug}${id ? `/${id}` : ''}${busqueda}`,
-      })
-      if (id) method = 'PATCH'
-    }
-    if (globalSlug) action = formatAdminURL({ apiRoute: api, path: `/globals/${globalSlug}${busqueda}` })
-    await submit({ action, method, overrides: { _status: 'draft' }, skipValidation: true })
-    setUnpublishedVersionCount((n) => n + 1)
-  }, [apagado, idioma, collectionSlug, globalSlug, api, id, submit, setUnpublishedVersionCount])
+  const guardar = useCallback(
+    async (extra: Record<string, unknown> = {}) => {
+      const busqueda = `?locale=${idioma}&depth=0&fallback-locale=null&draft=true`
+      let action: string | undefined
+      let method: 'PATCH' | 'POST' = 'POST'
+      if (collectionSlug) {
+        action = formatAdminURL({
+          apiRoute: api,
+          path: `/${collectionSlug}${id ? `/${id}` : ''}${busqueda}`,
+        })
+        if (id) method = 'PATCH'
+      }
+      if (globalSlug) action = formatAdminURL({ apiRoute: api, path: `/globals/${globalSlug}${busqueda}` })
+      await submit({ action, method, overrides: { ...extra, _status: 'draft' }, skipValidation: true })
+      setUnpublishedVersionCount((n) => n + 1)
+    },
+    [idioma, collectionSlug, globalSlug, api, id, submit, setUnpublishedVersionCount],
+  )
+  return { guardar, apagado }
+}
+
+/**
+ * Guardar borrador: lo mismo que el botón de Payload (guarda sin publicar, sin validar), con el texto que
+ * corresponde. Con la nota ya publicada dice "Guardar sin publicar": el sitio sigue con la versión publicada.
+ */
+export function BorradorAlFinal() {
+  const { hasPublishedDoc } = useDocumentInfo()
+  const { guardar, apagado } = useGuardarBorrador()
+  const boton = useRef<HTMLButtonElement>(null)
+  const profundidad = useEditDepth()
 
   useHotkey({ cmdCtrlKey: true, editDepth: profundidad, keyCodes: ['s'] }, (e) => {
     e.preventDefault()
@@ -162,7 +173,9 @@ export function BorradorAlFinal() {
         buttonStyle="secondary"
         className="save-draft"
         disabled={apagado}
-        onClick={() => void guardar()}
+        onClick={() => {
+          if (!apagado) void guardar()
+        }}
         ref={boton}
         size="medium"
         type="button"

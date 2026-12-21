@@ -24,6 +24,7 @@ import {
 } from '@/base/permisos'
 import { campoBusqueda } from '../busqueda/campo'
 import { aplicarFlujoEditorial, avisarCambioDeEstado } from '../hooks/flujo-noticias'
+import { notaProgramada } from '../hooks/programada'
 
 const usuarioDe = (req: { user?: unknown }) => req.user as UsuarioConPermisos | null
 
@@ -147,10 +148,18 @@ export const Noticias: CollectionConfig = {
     group: 'Noticias',
     useAsTitle: 'titulo',
     defaultColumns: ['titulo', 'seccion', 'autor', 'estadoEditorial', 'fechaPublicacion'],
-    // "Editar" no parece un lugar: junto a Versiones, la pestaña de la nota se llama Nota (21/12/2026)
-    components: { views: { edit: { default: { tab: { label: 'Nota' } } } } },
+    components: {
+      // "Editar" no parece un lugar: junto a Versiones, la pestaña de la nota se llama Nota (21/12/2026)
+      views: { edit: { default: { tab: { label: 'Nota' } } } },
+      // Guardar y publicar van en la caja Publicar, según quién mira (src/sitio/admin/nota/PublicarNota.tsx)
+      edit: {
+        SaveDraftButton: '@/base/admin/acciones/Acciones#Nada',
+        PublishButton: '@/base/admin/acciones/Acciones#Nada',
+      },
+    },
   },
   defaultSort: '-fechaPublicacion',
+  endpoints: [notaProgramada],
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 50 },
   access: {
     ...accesoPorArea('noticias', { campoAutor: 'autor' }),
@@ -242,39 +251,37 @@ export const Noticias: CollectionConfig = {
             { label: 'Aprobada', value: 'aprobada' },
             { label: 'Publicada', value: 'publicada' },
           ],
-          admin: { components: { Field: '@/sitio/admin/nota/EstadoEnPestanas#EstadoEnPestanas' } },
+          admin: { components: { Field: '@/sitio/admin/nota/PublicarNota#PublicarNota' } },
         },
         {
           name: 'fechaPublicacion',
           label: 'Fecha de publicación',
           type: 'date',
           index: true,
-          admin: {
-            components: { Field: '@/sitio/admin/nota/FechaDeLaNota#FechaDeLaNota' },
-            date: { pickerAppearance: 'dayAndTime' },
-          },
+          // La pone el servidor al publicar (o a la hora programada); no se elige a mano (21/12/2026)
+          admin: { hidden: true },
         },
         {
           name: 'comentarioEditor',
           label: 'Comentario del editor',
           type: 'textarea',
-          admin: { placeholder: 'Si la devolvés, qué hay que cambiar. Lo ve el autor.' },
+          // Se escribe al devolver, desde la caja Publicar
+          admin: { hidden: true },
         },
         {
           name: 'aprobadoPor',
           label: 'Aprobada por',
           type: 'relationship',
           relationTo: 'usuarios',
-          // Se completan solos; vacíos no dicen nada
-          admin: { readOnly: true, condition: (_, hermanos) => Boolean(hermanos?.['aprobadoPor']) },
+          // Los pone el servidor; la caja Publicar dice quién publicó
+          admin: { hidden: true },
         },
         {
           name: 'publicadoPor',
           label: 'Publicada por',
           type: 'relationship',
           relationTo: 'usuarios',
-          // Se completan solos; vacíos no dicen nada
-          admin: { readOnly: true, condition: (_, hermanos) => Boolean(hermanos?.['publicadoPor']) },
+          admin: { hidden: true },
         },
       ],
     },
@@ -350,7 +357,8 @@ export const Noticias: CollectionConfig = {
           label: 'Actualizada',
           type: 'date',
           admin: {
-            description: 'Se pone sola al corregir una nota publicada.',
+            readOnly: true,
+            description: 'Se pone sola al publicar una corrección.',
             date: { pickerAppearance: 'dayAndTime' },
           },
         },

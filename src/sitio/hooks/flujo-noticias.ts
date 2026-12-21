@@ -44,6 +44,11 @@ export const aplicarFlujoEditorial: CollectionBeforeChangeHook = ({
     return data
   }
 
+  // La fecha de la nota es siempre el momento en que salió, y Actualizada el de la última corrección
+  // publicada: nadie las elige a mano (21/12/2026). Las notas importadas traen la suya sin usuario
+  data.fechaPublicacion = originalDoc?.fechaPublicacion ?? null
+  data.fechaActualizacion = originalDoc?.fechaActualizacion ?? null
+
   const capacidades = {
     puedePublicar: tienePermiso(usuario, 'noticias', 'publicar'),
     puedeAprobar: tienePermiso(usuario, 'noticias', 'aprobar'),

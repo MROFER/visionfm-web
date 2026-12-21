@@ -1129,52 +1129,6 @@ html[data-theme='dark'] {
     color: #f0c674;
   }
 }
-.mp-estado__devolver {
-  margin-top: 8px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--theme-elevation-700);
-  font: inherit;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  cursor: pointer;
-}
-
-// Fecha de la nota: dos opciones; el calendario solo si se elige otra fecha
-.mp-fecha__opciones {
-  display: grid;
-  gap: 8px;
-}
-.mp-fecha__opcion {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 46px;
-  padding: 0 14px;
-  border: 1px solid var(--mp-borde-campo);
-  border-radius: var(--mp-r-control);
-  background: var(--mp-sup);
-  font-size: 14px;
-  cursor: pointer;
-  input {
-    margin: 0;
-    accent-color: var(--theme-elevation-900);
-  }
-}
-.mp-fecha__opcion--si {
-  border: 2px solid var(--theme-elevation-900);
-  padding: 0 13px;
-  font-weight: 600;
-}
-.mp-fecha .date-time-field {
-  margin-top: 8px;
-  > .field-label {
-    display: none;
-  }
-}
-
 // Candidata a destacada: un interruptor en su propia fila, como en el boceto
 .mp-interruptor.checkbox {
   .checkbox-input {
@@ -1261,5 +1215,124 @@ html[data-theme='dark'] {
   .field-type .rs__placeholder,
   .field-type .rs__input-container {
     font-size: 14px;
+  }
+}
+
+// Caja Publicar de la nota: tres pasos, un dato, el aviso si la devolvieron y los botones de quien mira
+.mp-publicar .mp-estado__pasos {
+  grid-template-columns: repeat(3, 1fr);
+}
+.mp-publicar span.mp-estado__paso {
+  text-align: center;
+  cursor: default;
+}
+.mp-estado__paso--programada {
+  background: #e7eefb;
+  color: #1f4c99;
+}
+html[data-theme='dark'] .mp-estado__paso--programada {
+  background: rgba(90, 140, 230, 0.2);
+  color: #a9c4f5;
+}
+.mp-publicar__dato {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--theme-elevation-600);
+  b {
+    color: var(--theme-elevation-900);
+  }
+}
+.mp-publicar__aviso {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--mp-r-control);
+  background: #fdf0d5;
+  color: #5c3f00;
+  font-size: 13px;
+  line-height: 1.45;
+}
+html[data-theme='dark'] .mp-publicar__aviso {
+  background: rgba(240, 180, 60, 0.18);
+  color: #f0c674;
+}
+.mp-publicar__botones {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+.mp-boton {
+  min-height: 44px;
+  padding: 8px 8px;
+  border: 1px solid var(--theme-elevation-900);
+  border-radius: var(--mp-r-control);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+.mp-boton--pri {
+  background: var(--theme-elevation-900);
+  color: var(--theme-elevation-0);
+}
+.mp-boton--sec {
+  border-color: var(--mp-borde-campo);
+  background: var(--mp-sup);
+  color: var(--theme-elevation-900);
+  &:hover:not(:disabled) {
+    background: var(--mp-caja-2);
+  }
+}
+// El Publicar de Payload (con su menú para programar) ocupa su mitad y no suma márgenes
+.mp-publicar__publicar {
+  display: flex;
+  .btn {
+    flex: 1;
+    margin: 0;
+  }
+  .btn--withPopup {
+    flex: 1;
+    margin: 0;
+  }
+  .btn .btn__content {
+    min-height: 42px;
+  }
+}
+.mp-publicar__devolver {
+  margin-top: 14px;
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--mp-borde-campo);
+    border-radius: var(--mp-r-control);
+    background: var(--mp-sup);
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+}
+.mp-publicar__link {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--theme-elevation-700);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
   }
 }

@@ -2,12 +2,19 @@ import type { Config, CustomComponent } from 'payload'
 
 const A = '@/base/admin/acciones/Acciones'
 
-function conAcciones<T extends { beforeDocumentControls?: CustomComponent[] }>(edit: T | undefined) {
+function conAcciones<
+  T extends {
+    beforeDocumentControls?: CustomComponent[]
+    SaveDraftButton?: CustomComponent
+    PublishButton?: CustomComponent
+  },
+>(edit: T | undefined) {
   return {
     ...edit,
     SaveButton: `${A}#GuardarAlFinal`,
-    SaveDraftButton: `${A}#BorradorAlFinal`,
-    PublishButton: `${A}#PublicarAlFinal`,
+    // Una colección puede traer los suyos: las notas los tienen en su caja Publicar
+    SaveDraftButton: edit?.SaveDraftButton ?? `${A}#BorradorAlFinal`,
+    PublishButton: edit?.PublishButton ?? `${A}#PublicarAlFinal`,
     UnpublishButton: `${A}#Nada`,
     beforeDocumentControls: [...(edit?.beforeDocumentControls ?? []), `${A}#ZonaAlFinal`],
   }
