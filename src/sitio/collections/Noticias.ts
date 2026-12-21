@@ -12,6 +12,7 @@ import {
 
 import { campoSeo } from '@/base/fields/seo'
 import { campoSlug } from '@/base/fields/slug'
+import { slugLibre } from '@/base/lib/slug'
 import {
   accesoPorArea,
   autorPorDefecto,
@@ -50,6 +51,33 @@ const soloEnSeccionesPermitidas: CollectionBeforeChangeHook = ({ data, req }) =>
     throw new Forbidden(req.t)
   }
   return data
+}
+
+/**
+ * Dos notas de la misma sección no pueden tener la misma dirección: si el slug ya está usado, se le suma
+ * `-2`, `-3`… en vez de dar error al guardar.
+ */
+export const slugSinRepetir: CollectionBeforeChangeHook = async ({ data, originalDoc, req }) => {
+  const slug = data?.slug as string | undefined
+  const seccion = idDe(data?.seccion ?? originalDoc?.seccion)
+  if (!slug || seccion === undefined || seccion === null) return data
+  const otras = await req.payload.find({
+    collection: 'noticias',
+    where: {
+      and: [
+        { seccion: { equals: seccion } },
+        { or: [{ slug: { equals: slug } }, { slug: { like: `${slug}-` } }] },
+        ...(originalDoc?.id !== undefined ? [{ id: { not_equals: originalDoc.id } }] : []),
+      ],
+    },
+    select: { slug: true },
+    depth: 0,
+    limit: 0,
+    pagination: false,
+    overrideAccess: true,
+    req,
+  })
+  return { ...data, slug: slugLibre(slug, otras.docs.map((d) => d.slug as string)) }
 }
 
 /** Cuántas secciones además de la principal puede tener una nota. */
@@ -115,6 +143,8 @@ export const Noticias: CollectionConfig = {
     group: 'Noticias',
     useAsTitle: 'titulo',
     defaultColumns: ['titulo', 'seccion', 'autor', 'estadoEditorial', 'fechaPublicacion'],
+    // "Editar" no parece un lugar: junto a Versiones, la pestaña de la nota se llama Nota (21/12/2026)
+    components: { views: { edit: { default: { tab: { label: 'Nota' } } } } },
   },
   defaultSort: '-fechaPublicacion',
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 50 },
@@ -128,6 +158,7 @@ export const Noticias: CollectionConfig = {
     beforeChange: [
       autorPorDefecto(),
       soloEnSeccionesPermitidas,
+      slugSinRepetir,
       soloPublicaQuienPuede('noticias'),
       aplicarFlujoEditorial,
     ],
@@ -138,142 +169,206 @@ export const Noticias: CollectionConfig = {
     { fields: ['seccion', 'fechaPublicacion'] },
   ],
   fields: [
-    { name: 'titulo', label: 'Título', type: 'text', required: true, maxLength: 120 },
-    campoSlug('titulo', {
-      admin: { description: 'Único dentro de la sección; cambiarlo cambia la URL.' },
-    }),
-    { name: 'bajada', type: 'textarea', required: true, minLength: 80, maxLength: 280 },
+    // A la izquierda la nota; a la derecha publicar, dónde sale y, cerrado, lo que se completa solo
+    // (21/12/2026). Las secciones son solo visuales: no cambian los datos.
     {
-      name: 'cuerpo',
-      type: 'richText',
-      required: true,
-      // Además del texto, fotos sueltas con su epígrafe, galerías y entrevistas de la radio, donde la redacción
-      // quiera ponerlas.
-      // Todo queda dentro del texto de la nota: no hay tablas nuevas en la base.
-      editor: lexicalEditor({
-        admin: {
-          hideGutter: true,
-          placeholder: 'Empezá a escribir, o escribí "/" para sumar fotos, galerías y entrevistas…',
+      type: 'collapsible',
+      label: 'La nota',
+      fields: [
+        { name: 'titulo', label: 'Título', type: 'text', required: true, maxLength: 120 },
+        { name: 'bajada', type: 'textarea', required: true, minLength: 80, maxLength: 280 },
+        {
+          name: 'foto',
+          label: 'Foto principal',
+          type: 'upload',
+          relationTo: 'medios',
+          required: true,
+          admin: { description: 'Va arriba de la nota y en su tarjeta de la portada.' },
         },
-        features: ({ defaultFeatures }) => [
-          ...defaultFeatures.filter((f) => f.key !== 'upload'),
-          UploadFeature({ collections: { medios: { fields: [epigrafe] } } }),
-          BlocksFeature({ blocks: [Galeria, EntrevistaEnTexto] }),
-        ],
-      }),
-    },
-    { name: 'foto', type: 'upload', relationTo: 'medios', required: true },
-    { name: 'epigrafe', label: 'Epígrafe', type: 'text' },
-    {
-      name: 'seccion',
-      label: 'Sección',
-      type: 'relationship',
-      relationTo: 'secciones',
-      required: true,
-      admin: {
-        position: 'sidebar',
-        description: 'La principal: la que se ve en Todas y la que va en la dirección de la nota.',
-      },
-    },
-    {
-      // Una nota puede salir también en otras secciones: un suceso policial que además es local (21/12/2026).
-      // Al filtrar por una de ellas aparece ahí con ese nombre. Quien está limitado a ciertas secciones
-      // puede sumar cualquiera: el permiso para editar la nota depende solo de la principal
-      name: 'otrasSecciones',
-      label: 'Otras secciones',
-      type: 'relationship',
-      relationTo: 'secciones',
-      hasMany: true,
-      maxRows: OTRAS_SECCIONES,
-      filterOptions: ({ siblingData }) => {
-        const principal = idDe((siblingData as { seccion?: unknown } | undefined)?.seccion)
-        return principal ? { id: { not_equals: principal } } : true
-      },
-      hooks: { beforeValidate: [sinRepetirLaPrincipal] },
-      admin: {
-        position: 'sidebar',
-        description: `Hasta ${OTRAS_SECCIONES} más donde también aparece la nota.`,
-      },
-    },
-    { name: 'autor', type: 'relationship', relationTo: 'usuarios', admin: { position: 'sidebar' } },
-    {
-      name: 'entrevista',
-      type: 'relationship',
-      relationTo: 'entrevistas',
-      admin: {
-        position: 'sidebar',
-        description:
-          'Su reproductor va arriba del texto. Para ponerla en otro lugar, en el texto escribí "/" y elegí «Entrevista».',
-      },
-    },
-    {
-      name: 'fechaPublicacion',
-      label: 'Fecha de publicación',
-      type: 'date',
-      index: true,
-      admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } },
-    },
-    {
-      name: 'fechaActualizacion',
-      label: 'Actualizada',
-      type: 'date',
-      admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } },
-    },
-    {
-      name: 'estadoEditorial',
-      label: 'Estado',
-      type: 'select',
-      required: true,
-      defaultValue: 'borrador',
-      index: true,
-      options: [
-        { label: 'Borrador', value: 'borrador' },
-        { label: 'En revisión', value: 'en-revision' },
-        { label: 'Devuelta', value: 'devuelta' },
-        { label: 'Aprobada', value: 'aprobada' },
-        { label: 'Publicada', value: 'publicada' },
+        { name: 'epigrafe', label: 'Epígrafe de la foto', type: 'text' },
+        {
+          name: 'cuerpo',
+          type: 'richText',
+          required: true,
+          // Además del texto, fotos sueltas con su epígrafe, galerías y entrevistas de la radio, donde la redacción
+          // quiera ponerlas.
+          // Todo queda dentro del texto de la nota: no hay tablas nuevas en la base.
+          editor: lexicalEditor({
+            admin: {
+              hideGutter: true,
+              placeholder: 'Empezá a escribir, o escribí "/" para sumar fotos, galerías y entrevistas…',
+            },
+            features: ({ defaultFeatures }) => [
+              ...defaultFeatures.filter((f) => f.key !== 'upload'),
+              UploadFeature({ collections: { medios: { fields: [epigrafe] } } }),
+              BlocksFeature({ blocks: [Galeria, EntrevistaEnTexto] }),
+            ],
+          }),
+        },
       ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Publicar',
       admin: { position: 'sidebar' },
+      fields: [
+        {
+          name: 'estadoEditorial',
+          label: 'Estado',
+          type: 'select',
+          required: true,
+          defaultValue: 'borrador',
+          index: true,
+          options: [
+            { label: 'Borrador', value: 'borrador' },
+            { label: 'En revisión', value: 'en-revision' },
+            { label: 'Devuelta', value: 'devuelta' },
+            { label: 'Aprobada', value: 'aprobada' },
+            { label: 'Publicada', value: 'publicada' },
+          ],
+        },
+        {
+          name: 'fechaPublicacion',
+          label: 'Fecha de publicación',
+          type: 'date',
+          index: true,
+          admin: {
+            description: 'Si la dejás vacía, se pone sola cuando se publica.',
+            date: { pickerAppearance: 'dayAndTime' },
+          },
+        },
+        {
+          name: 'fechaActualizacion',
+          label: 'Actualizada',
+          type: 'date',
+          admin: {
+            description: 'Solo si la nota cambió después de publicada.',
+            date: { pickerAppearance: 'dayAndTime' },
+          },
+        },
+        {
+          name: 'comentarioEditor',
+          label: 'Comentario del editor',
+          type: 'textarea',
+          admin: { description: 'Si la devolvés, escribí qué hay que cambiar. Lo ve el autor.' },
+        },
+        {
+          name: 'aprobadoPor',
+          label: 'Aprobada por',
+          type: 'relationship',
+          relationTo: 'usuarios',
+          // Se completan solos; vacíos no dicen nada
+          admin: { readOnly: true, condition: (_, hermanos) => Boolean(hermanos?.['aprobadoPor']) },
+        },
+        {
+          name: 'publicadoPor',
+          label: 'Publicada por',
+          type: 'relationship',
+          relationTo: 'usuarios',
+          // Se completan solos; vacíos no dicen nada
+          admin: { readOnly: true, condition: (_, hermanos) => Boolean(hermanos?.['publicadoPor']) },
+        },
+      ],
     },
     {
-      name: 'comentarioEditor',
-      label: 'Comentario del editor',
-      type: 'textarea',
-      admin: { description: 'Motivo al devolver la nota; lo ve el autor.' },
+      type: 'collapsible',
+      label: 'Dónde sale',
+      admin: { position: 'sidebar' },
+      fields: [
+        {
+          name: 'seccion',
+          label: 'Sección',
+          type: 'relationship',
+          relationTo: 'secciones',
+          required: true,
+          admin: {
+            description: 'La principal: la que se ve en Todas y la que va en la dirección de la nota.',
+          },
+        },
+        {
+          // Una nota puede salir también en otras secciones: un suceso policial que además es local (21/12/2026).
+          // Al filtrar por una de ellas aparece ahí con ese nombre. Quien está limitado a ciertas secciones
+          // puede sumar cualquiera: el permiso para editar la nota depende solo de la principal
+          name: 'otrasSecciones',
+          label: 'También en',
+          type: 'relationship',
+          relationTo: 'secciones',
+          hasMany: true,
+          maxRows: OTRAS_SECCIONES,
+          filterOptions: ({ siblingData }) => {
+            const principal = idDe((siblingData as { seccion?: unknown } | undefined)?.seccion)
+            return principal ? { id: { not_equals: principal } } : true
+          },
+          hooks: { beforeValidate: [sinRepetirLaPrincipal] },
+          admin: {
+            description: `Hasta ${OTRAS_SECCIONES} más donde también aparece la nota.`,
+          },
+        },
+        {
+          name: 'entrevista',
+          label: 'Entrevista de la radio',
+          type: 'relationship',
+          relationTo: 'entrevistas',
+          admin: {
+            description:
+              'Su reproductor va arriba del texto. Para ponerla en otro lugar, en el texto escribí "/" y elegí «Entrevista».',
+          },
+        },
+        {
+          name: 'destacada',
+          label: 'Candidata a destacada',
+          type: 'checkbox',
+          admin: { description: 'Puede ir arriba en la portada.' },
+        },
+      ],
     },
     {
-      name: 'aprobadoPor',
-      type: 'relationship',
-      relationTo: 'usuarios',
-      admin: { position: 'sidebar', readOnly: true },
-    },
-    {
-      name: 'publicadoPor',
-      type: 'relationship',
-      relationTo: 'usuarios',
-      admin: { position: 'sidebar', readOnly: true },
-    },
-    {
-      name: 'destacada',
-      type: 'checkbox',
-      admin: { position: 'sidebar', description: 'Candidata a destacada.' },
-    },
-    campoSeo,
-    {
-      // Notas traídas del WordPress viejo: el id permite volver a correr la migración sin duplicar
-      name: 'wordpress',
-      label: 'WordPress',
-      type: 'group',
+      type: 'collapsible',
+      label: 'Más opciones',
       admin: {
         position: 'sidebar',
-        readOnly: true,
-        condition: (data) => Boolean(data?.wordpress?.idPost),
+        initCollapsed: true,
       },
       fields: [
-        { name: 'idPost', label: 'Id del post', type: 'number', unique: true, index: true },
-        { name: 'enlace', label: 'Dirección vieja', type: 'text' },
-        { name: 'modificada', label: 'Última modificación allá', type: 'date' },
-        { name: 'importada', label: 'Importada', type: 'date' },
+        campoSlug('titulo', {
+          admin: {
+            position: undefined,
+            components: { Field: '@/sitio/admin/nota/DireccionDeLaNota#DireccionDeLaNota' },
+          },
+        }),
+        {
+          name: 'vistaEnGoogle',
+          type: 'ui',
+          admin: { components: { Field: '@/sitio/admin/nota/VistaEnGoogle#VistaEnGoogle' } },
+        },
+        {
+          type: 'collapsible',
+          label: 'Personalizar para Google y redes',
+          admin: { initCollapsed: true },
+          fields: [{ ...campoSeo, label: false, admin: {} }],
+        },
+        {
+          name: 'autor',
+          type: 'relationship',
+          relationTo: 'usuarios',
+          admin: { description: 'Si queda vacío, va quien la crea.' },
+        },
+        {
+          // Notas traídas del WordPress viejo: el id permite volver a correr la migración sin duplicar
+          name: 'wordpress',
+          label: 'WordPress',
+          type: 'group',
+          admin: {
+            readOnly: true,
+            condition: (data) => Boolean(data?.wordpress?.idPost),
+          },
+          fields: [
+            { name: 'idPost', label: 'Id del post', type: 'number', unique: true, index: true },
+            { name: 'enlace', label: 'Dirección vieja', type: 'text' },
+            { name: 'modificada', label: 'Última modificación allá', type: 'date' },
+            { name: 'importada', label: 'Importada', type: 'date' },
+          ],
+        },
       ],
     },
     campoBusqueda(['titulo', 'bajada', 'cuerpo']),

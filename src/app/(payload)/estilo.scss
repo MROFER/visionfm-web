@@ -918,3 +918,119 @@ html[data-theme='dark'] .doc-controls__status {
     color: #f2dc92;
   }
 }
+
+/* Fichas armadas por secciones (la nota): cada sección es su propia caja, sin la caja de afuera. A la
+   izquierda la nota en gris; a la derecha Publicar, Dónde sale y Más opciones, blancas con borde, como un
+   panel de ajustes (21/12/2026) */
+.document-fields__fields:has(> .collapsible-field),
+.document-fields__sidebar-fields > .render-fields:has(> .collapsible-field) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.document-fields__fields > .collapsible-field > .collapsible,
+.document-fields__sidebar-fields > .render-fields > .collapsible-field > .collapsible {
+  border: 0;
+  border-radius: 20px;
+  background: var(--mp-caja);
+
+  > .collapsible__toggle-wrap {
+    background: transparent;
+    border-radius: 20px;
+    padding-block: 8px;
+  }
+  > .collapsible__toggle-wrap .row-label {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--theme-elevation-800);
+  }
+}
+.document-fields__sidebar-fields > .render-fields > .collapsible-field > .collapsible {
+  border: 1px solid var(--mp-borde-caja);
+  background: var(--mp-sup);
+
+  > .collapsible__toggle-wrap .row-label {
+    font-size: 15px;
+  }
+}
+.document-fields__sidebar-fields > .render-fields > .collapsible-field + .collapsible-field {
+  margin-top: 16px;
+}
+
+// Dirección web de la nota: el link armado, con un botón para editarlo
+.mp-direccion__linea,
+.mp-google__caja {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: var(--mp-r-control);
+  background: var(--mp-sup);
+}
+.mp-direccion__url {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 13px;
+  color: var(--theme-elevation-750);
+}
+.mp-direccion--editando {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-bottom: var(--spacing-field, 24px);
+  > .field-type {
+    width: 100%;
+    margin-bottom: 0;
+  }
+}
+.mp-boton-chico {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: var(--mp-r-chico);
+  background: var(--mp-sup);
+  color: var(--theme-elevation-800);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    background: var(--mp-caja-2);
+  }
+}
+.mp-direccion .field-description,
+.mp-google .field-description {
+  margin-top: 6px;
+}
+
+// Cómo sale la nota en Google: una muestra con los colores de Google
+.mp-google__caja {
+  display: block;
+}
+.mp-google__url {
+  font-size: 12px;
+  color: var(--theme-elevation-750);
+}
+.mp-google__titulo {
+  margin: 4px 0;
+  font-size: 17px;
+  line-height: 1.3;
+  color: #1a0dab;
+}
+.mp-google__texto {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  color: #4d5156;
+}
+html[data-theme='dark'] .mp-google__titulo {
+  color: #8ab4f8;
+}
+html[data-theme='dark'] .mp-google__texto {
+  color: #bdc1c6;
+}

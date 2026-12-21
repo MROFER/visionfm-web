@@ -10,3 +10,15 @@ export function slugify(texto: string): string {
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '')
 }
+
+/**
+ * El primer slug libre: el mismo si nadie lo usa; si no, con `-2`, `-3`… al final.
+ * `slugLibre('rambla', ['rambla', 'rambla-2'])` → `rambla-3`
+ */
+export function slugLibre(slug: string, ocupados: Iterable<string>): string {
+  const usados = new Set(ocupados)
+  if (!usados.has(slug)) return slug
+  let n = 2
+  while (usados.has(`${slug}-${n}`)) n++
+  return `${slug}-${n}`
+}
