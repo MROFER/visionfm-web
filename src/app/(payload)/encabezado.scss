@@ -126,29 +126,16 @@ body {
   display: none;
 }
 
-/* Un solo criterio para el encabezado de todas las pantallas (listas, fichas, Programar, una función): la
-   línea gris arriba, el título del mismo tamaño, la flecha a la altura del título y el botón de la derecha
-   centrado con el título. Todo cuelga de estas medidas */
+/* Un solo criterio para el encabezado de todas las pantallas (listas, fichas, Programar, una función): las
+   migas arriba, el título del mismo tamaño y el botón de la derecha centrado con el título. Todo cuelga de
+   estas medidas */
 :root {
   --mp-tit-fs: clamp(36px, 4.2vw, 62px);
   --mp-tit-lh: calc(var(--mp-tit-fs) * 1.08);
-  --mp-sobre-h: 23px; // la línea gris: 16px × 1,3 más 2px de margen
-  --mp-volver-t: 62px;
+  --mp-sobre-h: 26px; // las migas: 14px × 1,4 más 6px de margen
   // Lo que se le suma o resta arriba y abajo a un botón para que quede centrado con el título sin hacer
   // más alto el renglón
   --mp-cab-btn: 48px;
-}
-@media (min-width: 761px) and (max-width: 1024px) {
-  :root {
-    --mp-volver-t: 52px;
-    --mp-volver-sep: 18px;
-  }
-}
-@media (max-width: 760px) {
-  :root {
-    --mp-volver-t: 44px;
-    --mp-volver-sep: 14px;
-  }
 }
 .list-header__title,
 .doc-header__title {
@@ -161,50 +148,65 @@ body {
   margin-top: 0;
 }
 
-// Flecha para volver y área en gris, arriba del título de cada pantalla
-.mp-con-volver {
-  position: relative;
-}
-header.list-header.mp-con-volver {
-  padding-left: calc(var(--mp-volver-t) + var(--mp-volver-sep, 22px));
-}
-.doc-header.mp-con-volver {
-  padding-left: calc(var(--gutter-h) + var(--mp-volver-t) + var(--mp-volver-sep, 22px));
-}
-.mp-cab-extra {
-  display: contents;
-}
-.mp-volver {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: var(--mp-volver-t);
-  height: var(--mp-volver-t);
-  border-radius: 50%;
-  border: 1px solid var(--mp-linea);
-  display: grid;
-  place-items: center;
-  color: var(--mp-tinta);
-  transition: border-color 0.2s;
-  // A la altura del título, debajo de la línea gris
-  .mp-con-volver > .mp-cab-extra > &,
-  .mp-con-volver & {
-    top: calc(var(--mp-sobre-h) + (var(--mp-tit-lh) - var(--mp-volver-t)) / 2);
-    transform: none;
-  }
+// Migas arriba del título de cada pantalla ("Inicio › Noticias › La rambla…"): las anteriores se tocan para
+// volver ahí, la última es la pantalla en la que se está
+.mp-migas {
+  margin: 0 0 6px;
+  min-width: 0;
 
-  &:hover,
-  &:focus-visible {
-    border-color: var(--mp-tinta);
+  ol {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--mp-meta);
   }
-  .mp-i {
-    width: 22px;
-    height: 22px;
+  li {
+    display: flex;
+    flex: none;
+  }
+  a {
+    margin: -2px -4px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    color: var(--mp-meta);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--mp-tinta);
+      background: var(--mp-caja-2);
+    }
+  }
+  .mp-migas-sep {
+    color: var(--theme-elevation-350);
+
+    .mp-i {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  .mp-migas-actual {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--mp-tinta);
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 }
-.doc-header .mp-volver {
-  left: var(--gutter-h);
+// En una ficha, las migas ocupan su propio renglón arriba del título y los botones de Editar y Versiones
+.doc-header.mp-con-migas {
+  flex-wrap: wrap;
+
+  > .mp-migas {
+    flex: 1 0 100%;
+  }
 }
 
 // Editar y Versiones de una ficha: una píldora chica con las dos opciones a la misma altura, la que se
@@ -250,13 +252,6 @@ header.list-header.mp-con-volver {
     line-height: 16px;
   }
 }
-.mp-sobre {
-  margin: 0 0 2px;
-  font-size: 16px;
-  line-height: 1.3;
-  color: var(--mp-meta);
-}
-
 // Ventanas del menú: bajada, notas chicas y los últimos mensajes
 .mp-fly-bajada {
   margin: 0;

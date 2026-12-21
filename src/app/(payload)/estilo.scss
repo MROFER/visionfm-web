@@ -840,3 +840,81 @@ body:has(#action-save-cuenta) .doc-controls__controls-wrapper {
   background: transparent;
   border-color: var(--mp-borde-caja);
 }
+
+/* Fichas: el estado y las fechas, en una línea debajo del título y sin las rayas de arriba y abajo. El
+   estado va como etiqueta de color; las rayas solo aparecen al bajar, para separar la barra fija de lo que
+   pasa por detrás */
+html:not([data-theme='dark']) .doc-header::after {
+  display: none;
+}
+.doc-controls::after {
+  opacity: 0;
+}
+@supports (animation-timeline: scroll()) {
+  .doc-controls::after {
+    animation: mp-linea-al-bajar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 1px;
+  }
+}
+@keyframes mp-linea-al-bajar {
+  to {
+    opacity: 1;
+  }
+}
+.doc-controls__meta {
+  align-items: center;
+  gap: 6px 18px;
+  font-size: 14px;
+  color: var(--mp-meta);
+}
+.doc-controls__label {
+  color: var(--mp-meta);
+}
+.doc-controls__value {
+  color: var(--theme-elevation-750);
+}
+// El estado: sin "Estado:", como etiqueta. Payload solo lo dice en el título del elemento, así que el color
+// sale de ahí
+.doc-controls__status {
+  .status__label {
+    display: none;
+  }
+  .status__value {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--mp-r-chico);
+    background: var(--mp-caja-2);
+    color: var(--theme-elevation-750);
+    font-size: 13px;
+    font-weight: 600;
+
+    &::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+  .status[title$='Publicado'] .status__value {
+    background: #e3f3e8;
+    color: #1d6b40;
+  }
+  .status[title$='Borrador'] .status__value {
+    background: #fdf0d5;
+    color: #7a5300;
+  }
+}
+html[data-theme='dark'] .doc-controls__status {
+  .status[title$='Publicado'] .status__value {
+    background: #173a29;
+    color: #7fd4a6;
+  }
+  .status[title$='Borrador'] .status__value {
+    background: #3b3010;
+    color: #f2dc92;
+  }
+}

@@ -71,18 +71,20 @@ describe('menú del panel', () => {
     expect(conPendientes(areas, { noticias: 1 })[0].bajada).toBe('1 nota espera revisión')
   })
 
-  it('arriba del título va el área, y en un documento también la lista', () => {
-    expect(ubicar(areas, '/admin/collections/peliculas')).toEqual({
-      sobre: 'Cinevisión',
-      volver: '/admin',
+  it('arriba del título van las migas: Inicio, el área si tiene varias listas, y la lista en un documento', () => {
+    const inicio = { nombre: 'Inicio', href: '/admin' }
+    expect(ubicar(areas, '/admin/collections/noticias')).toEqual({ migas: [inicio], actual: 'Noticias' })
+    expect(ubicar(areas, '/admin/collections/noticias/7')).toEqual({
+      migas: [inicio, { nombre: 'Noticias', href: '/admin/collections/noticias' }],
     })
     expect(ubicar(areas, '/admin/collections/secciones/4')).toEqual({
-      sobre: 'Noticias · Secciones',
-      volver: '/admin/collections/secciones',
+      migas: [inicio, { nombre: 'Noticias' }, { nombre: 'Secciones', href: '/admin/collections/secciones' }],
     })
-    expect(ubicar(areas, '/admin/collections/noticias/7')?.sobre).toBe('Noticias')
-    expect(ubicar(areas, '/admin/collections/mensajes/2')?.sobre).toBe('Mensajes')
-    expect(ubicar(areas, '/admin/account')).toEqual({ sobre: 'Tu cuenta', volver: '/admin' })
+    expect(ubicar(areas, '/admin/collections/mensajes/2')?.migas.at(-1)).toEqual({
+      nombre: 'Todos los mensajes',
+      href: '/admin/collections/mensajes',
+    })
+    expect(ubicar(areas, '/admin/account')).toEqual({ migas: [inicio], actual: 'Tu cuenta' })
     expect(ubicar(areas, '/admin')).toBeNull()
   })
 })

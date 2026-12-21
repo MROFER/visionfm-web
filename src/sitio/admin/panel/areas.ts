@@ -195,25 +195,26 @@ export function conPendientes(
   }))
 }
 
-export type Ubicacion = { sobre: string; volver: string }
+/** Una parte de las migas de arriba del título: con `href` se puede tocar para ir ahí */
+export type Miga = { nombre: string; href?: string }
 
 /**
- * Lo que va arriba del título de cada pantalla (boceto del panel nuevo): el área, y en un documento
- * también la lista, más adónde lleva la flecha de volver.
+ * Las migas de cada pantalla, sin la pantalla misma: "Inicio › Noticias" en una nota, más el nombre de la
+ * pantalla en `actual` cuando se sabe acá (las listas). En un documento, lo último es su título, que pone
+ * la pantalla. El área solo aparece cuando tiene más de una lista ("Inicio › Noticias › Secciones").
  */
+export type Ubicacion = { migas: Miga[]; actual?: string }
+
 export function ubicar(areas: AreaMenu[], ruta: string, admin = '/admin'): Ubicacion | null {
   const limpia = ruta.replace(/\/+$/, '')
-  if (limpia === `${admin}/account` || limpia === `${admin}/avisos`) return { sobre: 'Tu cuenta', volver: admin }
+  const inicio: Miga = { nombre: 'Inicio', href: admin }
+  if (limpia === `${admin}/account`) return { migas: [inicio], actual: 'Tu cuenta' }
+  if (limpia === `${admin}/avisos`) return { migas: [inicio], actual: 'Todos los avisos' }
   for (const a of areas) {
     for (const i of a.items) {
-      if (limpia === i.href) {
-        return { sobre: a.nombre, volver: admin }
-      }
-      if (limpia.startsWith(`${i.href}/`)) {
-        const lista =
-          a.items.length > 1 && i.nombre !== a.nombre ? `${a.nombre} · ${i.nombre}` : a.nombre
-        return { sobre: lista, volver: i.href }
-      }
+      const area: Miga[] = a.items.length > 1 && i.nombre !== a.nombre ? [{ nombre: a.nombre }] : []
+      if (limpia === i.href) return { migas: [inicio, ...area], actual: i.nombre }
+      if (limpia.startsWith(`${i.href}/`)) return { migas: [inicio, ...area, { nombre: i.nombre, href: i.href }] }
     }
   }
   return null
