@@ -288,16 +288,16 @@ describe('noticias', () => {
     expect(docs.map((d) => d.titulo)).toEqual(['Nota publicada'])
   })
 
-  it('no permite el mismo slug dos veces en la misma sección', async () => {
-    await expect(
-      payload.create({
-        collection: 'noticias',
-        data: nota('Nota publicada', deportes),
-        user: editor,
-        overrideAccess: false,
-        draft: true,
-      }),
-    ).rejects.toSatisfy((e: { status?: number }) => e.status === 400)
+  it('el mismo título dos veces en la misma sección: la segunda dirección suma un número', async () => {
+    const segunda = await payload.create({
+      collection: 'noticias',
+      data: nota('Nota publicada', deportes),
+      user: editor,
+      overrideAccess: false,
+      draft: true,
+    })
+    expect(segunda.slug).toBe('nota-publicada-2')
+    await payload.delete({ collection: 'noticias', id: segunda.id, overrideAccess: true })
   })
 })
 

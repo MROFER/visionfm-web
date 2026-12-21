@@ -61,6 +61,9 @@ export const slugSinRepetir: CollectionBeforeChangeHook = async ({ data, origina
   const slug = data?.slug as string | undefined
   const seccion = idDe(data?.seccion ?? originalDoc?.seccion)
   if (!slug || seccion === undefined || seccion === null) return data
+  // La búsqueda corre los hooks de la colección, y `anotarSiEsBorrador` pisaría lo que se anotó para este
+  // guardado: se guarda y se repone
+  const guardandoBorrador = req.context.guardandoBorrador
   const otras = await req.payload.find({
     collection: 'noticias',
     where: {
@@ -77,6 +80,7 @@ export const slugSinRepetir: CollectionBeforeChangeHook = async ({ data, origina
     overrideAccess: true,
     req,
   })
+  req.context.guardandoBorrador = guardandoBorrador
   return { ...data, slug: slugLibre(slug, otras.docs.map((d) => d.slug as string)) }
 }
 
