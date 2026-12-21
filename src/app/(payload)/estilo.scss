@@ -6,7 +6,7 @@
   --style-radius-s: 14px;
   --style-radius-m: 18px;
   --style-radius-l: 28px;
-  --ee-sombra: 0 26px 60px -42px rgba(20, 20, 20, 0.4), 0 1px 3px rgba(20, 20, 20, 0.04);
+  --ee-sombra: var(--mp-borde-fino);
   --theme-input-bg: var(--mp-sup);
 }
 html[data-theme='dark'] {

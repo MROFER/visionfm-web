@@ -9,7 +9,7 @@
   --pf-ok: #1d7347;
   --pf-ok-suave: #dcf0e3;
   --pf-linea-suave: var(--theme-elevation-100);
-  --pf-sombra: 0 26px 60px -42px rgba(20, 20, 20, 0.4), 0 1px 3px rgba(20, 20, 20, 0.04);
+  --pf-sombra: var(--mp-borde-fino);
   --pf-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b67' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
 }
 html[data-theme='dark'] {

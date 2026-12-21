@@ -6,8 +6,8 @@
   --ini-tag-1-t: #3f3200;
   --ini-tag-2: #f7d5c2;
   --ini-tag-2-t: #5a2209;
-  --ini-vidrio: rgba(255, 255, 255, 0.62);
-  --ini-sombra-flota: 0 36px 70px -32px rgba(20, 20, 20, 0.34), 0 3px 10px rgba(20, 20, 20, 0.05);
+  --ini-vidrio: #fff;
+  --ini-sombra-flota: var(--mp-borde-fino);
 }
 html[data-theme='dark'] {
   --ini-tag-1: #4a3f15;
@@ -516,6 +516,7 @@ html[data-theme='dark'] {
   border-radius: 30px;
   background: var(--ini-vidrio);
   backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: var(--mp-borde-fino);
   text-align: center;
   animation: ini-sube 0.6s 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 

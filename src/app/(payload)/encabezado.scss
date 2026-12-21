@@ -11,8 +11,10 @@
 
 :root {
   --font-body: 'Urbanist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mp-fondo: #efefed;
-  --mp-fondo-luz: #f9f9f8;
+  // Fondo blanco liso: lo que se apoya encima (tablas, tarjetas) se separa con un borde fino, no con sombra
+  --mp-fondo: #fff;
+  --mp-fondo-luz: #fff;
+  --mp-borde-fino: 0 0 0 1px #e4e4e0;
   --mp-acento: #c03a0b;
   --mp-sombra-pop: 0 30px 70px -28px rgba(20, 20, 20, 0.35), 0 4px 14px rgba(20, 20, 20, 0.07);
 }
@@ -20,6 +22,7 @@
 html[data-theme='dark'] {
   --mp-fondo: #121313;
   --mp-fondo-luz: #1a1b1b;
+  --mp-borde-fino: 0 0 0 1px rgba(255, 255, 255, 0.08);
   --mp-sombra-pop: 0 30px 70px -28px rgba(0, 0, 0, 0.7), 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
@@ -706,5 +709,25 @@ button.mp-pronto {
     font-size: 15px;
     font-weight: 600;
     color: var(--mp-meta);
+  }
+}
+
+// Modo claro, fondo blanco: las barras fijas de arriba (la general y la de guardar de las fichas) son blancas
+// sólidas y se cortan con una línea fina; el vidrio borroso sobre blanco dejaba ver manchas de las fotos
+html:not([data-theme='dark']) {
+  .app-header__bg,
+  .doc-controls::before {
+    background: var(--mp-fondo);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .app-header::after,
+  .doc-controls::after {
+    height: 1px;
+    background: #ececea;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
   }
 }
