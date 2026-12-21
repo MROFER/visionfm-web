@@ -1403,7 +1403,8 @@ html[data-theme='dark'] .mp-publicar__aviso {
   color: var(--theme-elevation-500);
 }
 
-// Bajo el título de la nota, el estado y las fechas que ve el lector en vez de Última modificación y Creado
+// Bajo el título de la nota, junto al estado, cuándo se publicó y se actualizó; siguen Última modificación y
+// Creado (21/12/2026)
 .doc-controls__status:has(.mp-fechas-nota) {
   display: flex;
   align-items: center;
@@ -1413,9 +1414,6 @@ html[data-theme='dark'] .mp-publicar__aviso {
   font-size: 14px;
   color: var(--mp-meta);
   white-space: nowrap;
-}
-.doc-controls__meta:has(.mp-fechas-nota) > .doc-controls__value-wrap {
-  display: none;
 }
 
 // Conversación con el editor: en la columna, una caja que siempre mide lo mismo con lo último

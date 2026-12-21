@@ -3,7 +3,7 @@
 import { useDocumentInfo, useFormFields } from '@payloadcms/ui'
 import { useSyncExternalStore } from 'react'
 
-import { fechaDeLaNota, haceCuanto } from './fechas'
+import { fechaDeLaNota } from './fechas'
 
 const medioMinuto = () => Math.floor(Date.now() / 30000)
 const cadaMedioMinuto = (avisar: () => void) => {
@@ -21,17 +21,15 @@ function EtiquetaDeEstado({ publicada }: { publicada: boolean }) {
 }
 
 /**
- * Bajo el título de la nota, el estado y las fechas que ve el lector (21/12/2026): "Publicada el 21/12
- * 11:30 · Actualizada el 21/12 18:05". Sin publicar, cuándo se guardó. Reemplaza "Última modificación" y
- * "Creado", que son datos internos y cambian con cualquier borrador.
+ * Bajo el título de la nota, el estado y, si está publicada, las fechas que ve el lector (21/12/2026):
+ * "Publicada el 21/12 11:30 · Actualizada el 21/12 18:05". Al lado siguen Última modificación y Creado.
  */
 export function EstadoDeLaNota() {
-  const { hasPublishedDoc, unpublishedVersionCount, savedDocumentData } = useDocumentInfo()
+  const { hasPublishedDoc, unpublishedVersionCount } = useDocumentInfo()
   const publicada = useFormFields(([c]) => c.fechaPublicacion?.value as string | null | undefined)
   const actualizada = useFormFields(
     ([c]) => c.fechaActualizacion?.value as string | null | undefined,
   )
-  const guardada = savedDocumentData?.updatedAt as string | undefined
   // La hora se lee recién en el navegador (en el servidor daría otro "hace…") y se renueva cada 30 s
   const tic = useSyncExternalStore(cadaMedioMinuto, medioMinuto, () => null)
   const ahora = tic === null ? null : new Date(tic * 30000)
@@ -41,10 +39,7 @@ export function EstadoDeLaNota() {
   if (hasPublishedDoc && publicada) {
     partes.push(`Publicada el ${fechaDeLaNota(publicada, ahora)}`)
     if (actualizada) partes.push(`Actualizada el ${fechaDeLaNota(actualizada, ahora)}`)
-    if (unpublishedVersionCount > 0 && guardada)
-      partes.push(`Cambios sin publicar, guardados ${haceCuanto(guardada, ahora)}`)
-  } else if (guardada) {
-    partes.push(`Guardada ${haceCuanto(guardada, ahora)}`)
+    if (unpublishedVersionCount > 0) partes.push('Hay cambios sin publicar')
   }
 
   return (
