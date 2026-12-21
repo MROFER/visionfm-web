@@ -5,11 +5,7 @@ import { useSyncExternalStore } from 'react'
 
 import { fechaDeLaNota } from './fechas'
 
-const medioMinuto = () => Math.floor(Date.now() / 30000)
-const cadaMedioMinuto = (avisar: () => void) => {
-  const reloj = window.setInterval(avisar, 30000)
-  return () => window.clearInterval(reloj)
-}
+const sinCambios = () => () => {}
 
 /** Con las clases de la etiqueta de Payload, que ya tiene su color (estilo.scss). */
 function EtiquetaDeEstado({ publicada }: { publicada: boolean }) {
@@ -21,31 +17,49 @@ function EtiquetaDeEstado({ publicada }: { publicada: boolean }) {
 }
 
 /**
- * Bajo el título de la nota, el estado y, si está publicada, las fechas que ve el lector (21/12/2026):
- * "Publicada el 21/12 11:30 · Actualizada el 21/12 18:05". Al lado siguen Última modificación y Creado.
+ * Bajo el título de la nota, el estado y su historia en orden y con un solo formato (21/12/2026): Creada,
+ * Publicada (la que ve el lector), Actualizada si se publicó una corrección y, si hay algo guardado que el
+ * lector todavía no ve, "Cambios sin publicar". En un borrador, la última modificación.
  */
 export function EstadoDeLaNota() {
-  const { hasPublishedDoc, unpublishedVersionCount } = useDocumentInfo()
+  const { hasPublishedDoc, unpublishedVersionCount, data } = useDocumentInfo()
   const publicada = useFormFields(([c]) => c.fechaPublicacion?.value as string | null | undefined)
   const actualizada = useFormFields(
     ([c]) => c.fechaActualizacion?.value as string | null | undefined,
   )
-  // La hora se lee recién en el navegador (en el servidor daría otro "hace…") y se renueva cada 30 s
-  const tic = useSyncExternalStore(cadaMedioMinuto, medioMinuto, () => null)
-  const ahora = tic === null ? null : new Date(tic * 30000)
+  const creada = data?.createdAt as string | undefined
+  const guardada = data?.updatedAt as string | undefined
+  // El año se compara con el de hoy recién en el navegador, para no diferir del servidor
+  const enNavegador = useSyncExternalStore(
+    sinCambios,
+    () => true,
+    () => false,
+  )
+  const ahora = enNavegador ? new Date() : null
 
   const partes: string[] = []
-  if (!ahora) return <EtiquetaDeEstado publicada={hasPublishedDoc} />
-  if (hasPublishedDoc && publicada) {
-    partes.push(`Publicada el ${fechaDeLaNota(publicada, ahora)}`)
-    if (actualizada) partes.push(`Actualizada el ${fechaDeLaNota(actualizada, ahora)}`)
-    if (unpublishedVersionCount > 0) partes.push('Hay cambios sin publicar')
+  if (ahora) {
+    if (creada) partes.push(`Creada ${fechaDeLaNota(creada, ahora)}`)
+    if (hasPublishedDoc) {
+      if (publicada) partes.push(`Publicada ${fechaDeLaNota(publicada, ahora)}`)
+      if (actualizada) partes.push(`Actualizada ${fechaDeLaNota(actualizada, ahora)}`)
+      if (unpublishedVersionCount > 0)
+        partes.push(
+          `Cambios sin publicar${guardada ? ` (guardado ${fechaDeLaNota(guardada, ahora)})` : ''}`,
+        )
+    } else if (guardada) {
+      partes.push(`Última modificación ${fechaDeLaNota(guardada, ahora)}`)
+    }
   }
 
   return (
     <>
       <EtiquetaDeEstado publicada={hasPublishedDoc} />
-      {partes.length > 0 && <span className="mp-fechas-nota">{partes.join(' · ')}</span>}
+      {partes.map((parte) => (
+        <span key={parte} className="mp-fechas-nota">
+          {parte}
+        </span>
+      ))}
     </>
   )
 }

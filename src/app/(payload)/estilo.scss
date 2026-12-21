@@ -1403,17 +1403,25 @@ html[data-theme='dark'] .mp-publicar__aviso {
   color: var(--theme-elevation-500);
 }
 
-// Bajo el título de la nota, junto al estado, cuándo se publicó y se actualizó; siguen Última modificación y
-// Creado (21/12/2026)
+// Bajo el título de la nota, el estado y su historia en orden (EstadoDeLaNota.tsx): reemplaza Última
+// modificación y Creado de Payload, que van con otro formato y en el orden inverso (21/12/2026)
 .doc-controls__status:has(.mp-fechas-nota) {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 6px 0;
 }
 .mp-fechas-nota {
   font-size: 14px;
   color: var(--mp-meta);
   white-space: nowrap;
+  &::before {
+    content: '·';
+    margin: 0 8px;
+  }
+}
+.doc-controls__meta:has(.mp-fechas-nota) > .doc-controls__value-wrap {
+  display: none;
 }
 
 // Conversación con el editor: en la columna, una caja que siempre mide lo mismo con lo último

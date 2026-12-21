@@ -30,16 +30,6 @@ const fechaCorta = (iso: string) =>
     timeZone: 'America/Montevideo',
   }).format(new Date(iso))
 
-const fechaLarga = (iso: string) =>
-  new Intl.DateTimeFormat('es-UY', {
-    day: '2-digit',
-    month: '2-digit',
-    year: 'numeric',
-    hour: '2-digit',
-    minute: '2-digit',
-    timeZone: 'America/Montevideo',
-  }).format(new Date(iso))
-
 /** Si la nota tiene una publicación programada, cuándo (src/sitio/hooks/programada.ts). */
 function useProgramada(id: number | string | undefined) {
   const {
@@ -77,10 +67,6 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
     return v && typeof v === 'object' ? (v as { id: unknown }).id : v
   })
   const { datos: conversacion } = useConversacion()
-  const fecha = useFormFields(([c]) => c.fechaPublicacion?.value as string | null | undefined)
-  const actualizada = useFormFields(
-    ([c]) => c.fechaActualizacion?.value as string | null | undefined,
-  )
   const { user } = useAuth()
   const { id, hasPublishedDoc } = useDocumentInfo()
   const { guardar, apagado } = useGuardarBorrador()
@@ -138,15 +124,6 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
     dato = (
       <>
         Sale sola el <b>{fechaCorta(programada)}</b>. Esa será su fecha.
-      </>
-    )
-  else if (publicada && fecha)
-    dato = (
-      <>
-        Publicada el <b>{fechaLarga(fecha)}</b>.
-        {actualizada
-          ? ` Actualizada el ${fechaLarga(actualizada)}.`
-          : ' Si la corregís, muestra la hora de la corrección.'}
       </>
     )
   else if (enRevision)
