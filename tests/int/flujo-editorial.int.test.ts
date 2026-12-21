@@ -218,4 +218,49 @@ describe('flujo editorial', () => {
     const actualizada = await pasar(nota.id, { titulo: 'Actualizada' }, confiable, true)
     expect(actualizada.fechaActualizacion).toBeTruthy()
   })
+
+  it('la conversación anota quién creó, envió y devolvió la nota, con el motivo', async () => {
+    const nota = await crearBorrador('Con conversación', periodista)
+    await pasar(nota.id, { estadoEditorial: 'en-revision' }, periodista)
+    await pasar(nota.id, { estadoEditorial: 'devuelta', comentarioEditor: 'Falta la foto' }, editor)
+    const { docs } = await payload.find({
+      collection: 'conversacionNotas',
+      where: { nota: { equals: nota.id } },
+      sort: 'createdAt',
+      depth: 0,
+      overrideAccess: true,
+    })
+    expect(docs.map((m) => [m.tipo, m.autor, m.texto ?? null])).toEqual([
+      ['creo', periodista.id, null],
+      ['envio', periodista.id, null],
+      ['devolvio', editor.id, 'Falta la foto'],
+    ])
+    // El periodista ve la conversación de su nota
+    const suya = await payload.find({
+      collection: 'conversacionNotas',
+      where: { nota: { equals: nota.id } },
+      ...comoUsuario(periodista),
+    })
+    expect(suya.totalDocs).toBe(3)
+  })
+
+  it('nadie cambia el autor y solo quien la escribió elige la firma', async () => {
+    const nota = await crearBorrador('Firma propia', periodista)
+    const delEditor = await pasar(nota.id, { autor: editor.id, firma: 'redaccion' }, editor)
+    expect((delEditor.autor as Usuario).id).toBe(periodista.id)
+    expect(delEditor.firma).toBe('autor')
+    const delAutor = await pasar(nota.id, { firma: 'redaccion' }, periodista)
+    expect(delAutor.firma).toBe('redaccion')
+  })
+
+  it('al borrar una nota se borra su conversación', async () => {
+    const nota = await crearBorrador('Para borrar', periodista)
+    await payload.delete({ collection: 'noticias', id: nota.id, overrideAccess: true })
+    const { totalDocs } = await payload.count({
+      collection: 'conversacionNotas',
+      where: { nota: { equals: nota.id } },
+      overrideAccess: true,
+    })
+    expect(totalDocs).toBe(0)
+  })
 })

@@ -42,6 +42,7 @@ import * as migration_20261217_061000_institucional_rediseno from './20261217_06
 import * as migration_20261219_172000_redes_spotify from './20261219_172000_redes_spotify';
 import * as migration_20261219_180000_entrevistas_plataformas from './20261219_180000_entrevistas_plataformas';
 import * as migration_20261221_030000_otras_secciones from './20261221_030000_otras_secciones';
+import * as migration_20261221_230140_conversacion_notas from './20261221_230140_conversacion_notas';
 
 export const migrations = [
   {
@@ -263,5 +264,10 @@ export const migrations = [
     up: migration_20261221_030000_otras_secciones.up,
     down: migration_20261221_030000_otras_secciones.down,
     name: '20261221_030000_otras_secciones',
+  },
+  {
+    up: migration_20261221_230140_conversacion_notas.up,
+    down: migration_20261221_230140_conversacion_notas.down,
+    name: '20261221_230140_conversacion_notas',
   },
 ];

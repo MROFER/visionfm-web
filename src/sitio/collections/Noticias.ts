@@ -25,6 +25,11 @@ import {
 import { campoBusqueda } from '../busqueda/campo'
 import { aplicarFlujoEditorial, avisarCambioDeEstado } from '../hooks/flujo-noticias'
 import { notaProgramada } from '../hooks/programada'
+import {
+  anotarEnConversacion,
+  borrarConversacion,
+  endpointsConversacion,
+} from '../conversacion/servidor'
 
 const usuarioDe = (req: { user?: unknown }) => req.user as UsuarioConPermisos | null
 
@@ -51,6 +56,19 @@ const soloEnSeccionesPermitidas: CollectionBeforeChangeHook = ({ data, req }) =>
   ) {
     throw new Forbidden(req.t)
   }
+  return data
+}
+
+/**
+ * La nota es siempre de quien la crea: nadie cambia el autor, ni un editor (21/12/2026). Y solo quien la
+ * escribió elige si sale con su firma o como Redacción. Las importaciones, sin usuario, traen los suyos.
+ */
+const autorYFirmaFijos: CollectionBeforeChangeHook = ({ data, originalDoc, req, operation }) => {
+  if (operation !== 'update' || !req.user || !originalDoc) return data
+  const autor = idDe(originalDoc.autor) ?? null
+  data.autor = autor
+  if (autor == null || String(autor) !== String(req.user.id))
+    data.firma = originalDoc.firma ?? 'autor'
   return data
 }
 
@@ -82,7 +100,13 @@ export const slugSinRepetir: CollectionBeforeChangeHook = async ({ data, origina
     req,
   })
   req.context.guardandoBorrador = guardandoBorrador
-  return { ...data, slug: slugLibre(slug, otras.docs.map((d) => d.slug as string)) }
+  return {
+    ...data,
+    slug: slugLibre(
+      slug,
+      otras.docs.map((d) => d.slug as string),
+    ),
+  }
 }
 
 /** Cuántas secciones además de la principal puede tener una nota. */
@@ -135,7 +159,10 @@ const EntrevistaEnTexto: Block = {
       type: 'relationship',
       relationTo: 'entrevistas',
       required: true,
-      admin: { description: 'Se busca por nombre. Solo se ve en la nota cuando la entrevista está publicada.' },
+      admin: {
+        description:
+          'Se busca por nombre. Solo se ve en la nota cuando la entrevista está publicada.',
+      },
     },
   ],
 }
@@ -155,11 +182,13 @@ export const Noticias: CollectionConfig = {
       edit: {
         SaveDraftButton: '@/base/admin/acciones/Acciones#Nada',
         PublishButton: '@/base/admin/acciones/Acciones#Nada',
+        // Bajo el título, las fechas que ve el lector en vez de las internas del sistema
+        Status: '@/sitio/admin/nota/EstadoDeLaNota#EstadoDeLaNota',
       },
     },
   },
   defaultSort: '-fechaPublicacion',
-  endpoints: [notaProgramada],
+  endpoints: [notaProgramada, ...endpointsConversacion],
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 50 },
   access: {
     ...accesoPorArea('noticias', { campoAutor: 'autor' }),
@@ -170,12 +199,14 @@ export const Noticias: CollectionConfig = {
     beforeOperation: [anotarSiEsBorrador],
     beforeChange: [
       autorPorDefecto(),
+      autorYFirmaFijos,
       soloEnSeccionesPermitidas,
       slugSinRepetir,
       soloPublicaQuienPuede('noticias'),
       aplicarFlujoEditorial,
     ],
-    afterChange: [avisarCambioDeEstado],
+    afterChange: [avisarCambioDeEstado, anotarEnConversacion],
+    beforeDelete: [borrarConversacion],
   },
   indexes: [
     { fields: ['seccion', 'slug'], unique: true },
@@ -221,7 +252,8 @@ export const Noticias: CollectionConfig = {
           editor: lexicalEditor({
             admin: {
               hideGutter: true,
-              placeholder: 'Empezá a escribir, o escribí "/" para sumar fotos, galerías y entrevistas…',
+              placeholder:
+                'Empezá a escribir, o escribí "/" para sumar fotos, galerías y entrevistas…',
             },
             features: ({ defaultFeatures }) => [
               ...defaultFeatures.filter((f) => f.key !== 'upload'),
@@ -283,7 +315,29 @@ export const Noticias: CollectionConfig = {
           relationTo: 'usuarios',
           admin: { hidden: true },
         },
+        {
+          // Con la firma de quien la escribió (su nombre en el equipo) o como Redacción. Se elige en la
+          // caja Publicar y solo la cambia quien la escribió
+          name: 'firma',
+          label: 'Firma en el sitio',
+          type: 'select',
+          defaultValue: 'autor',
+          options: [
+            { label: 'Con mi firma', value: 'autor' },
+            { label: 'Redacción', value: 'redaccion' },
+          ],
+          admin: { hidden: true },
+        },
       ],
+    },
+    {
+      // Lo último de la conversación con el editor; la conversación entera se abre en un panel al costado
+      name: 'conversacion',
+      type: 'ui',
+      admin: {
+        position: 'sidebar',
+        components: { Field: '@/sitio/admin/nota/Conversacion#Conversacion' },
+      },
     },
     {
       type: 'collapsible',
@@ -356,17 +410,15 @@ export const Noticias: CollectionConfig = {
           name: 'fechaActualizacion',
           label: 'Actualizada',
           type: 'date',
-          admin: {
-            readOnly: true,
-            description: 'Se pone sola al publicar una corrección.',
-            date: { pickerAppearance: 'dayAndTime' },
-          },
+          // Se pone sola al publicar una corrección y se lee debajo del título (21/12/2026)
+          admin: { hidden: true },
         },
         {
           name: 'autor',
           type: 'relationship',
           relationTo: 'usuarios',
-          admin: { allowCreate: false, description: 'Si queda vacío, va quien la crea.' },
+          // Es siempre quien la crea; la caja Publicar dice "Escrita por…" (21/12/2026)
+          admin: { hidden: true },
         },
         {
           // Notas traídas del WordPress viejo: el id permite volver a correr la migración sin duplicar

@@ -30,6 +30,7 @@ import { ExcepcionesGrilla } from './sitio/collections/ExcepcionesGrilla'
 import { Funciones } from './sitio/collections/Funciones'
 import { Mensajes } from './sitio/collections/Mensajes'
 import { HistorialAvisos } from './sitio/collections/HistorialAvisos'
+import { ConversacionNotas } from './sitio/collections/ConversacionNotas'
 import { Noticias } from './sitio/collections/Noticias'
 import { FORMATOS, Peliculas } from './sitio/collections/Peliculas'
 import { Programas } from './sitio/collections/Programas'
@@ -135,6 +136,7 @@ export default buildConfig({
     Redirecciones,
     RegistroActividad,
     HistorialAvisos,
+    ConversacionNotas,
   ],
   globals: [Portada, Cinevision, PortadaCinevision, Institucional, Ajustes],
   // Sin la línea gris de la izquierda: el texto arranca donde arranca el de los demás campos

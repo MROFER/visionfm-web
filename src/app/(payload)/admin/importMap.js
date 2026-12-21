@@ -23,6 +23,8 @@ import { BlockquoteFeatureClient as BlockquoteFeatureClient_e70f5e05f09f93e00b99
 import { HorizontalRuleFeatureClient as HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { InlineToolbarFeatureClient as InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { PublicarNota as PublicarNota_84561e20d8c71bc5b516f69fa4e7604d } from '@/sitio/admin/nota/PublicarNota'
+import { Conversacion as Conversacion_e3f0794ca1da471e51e7e0580c26a18d } from '@/sitio/admin/nota/Conversacion'
+import { EstadoDeLaNota as EstadoDeLaNota_ade25b93b23f9f87d8752f919f0d94ee } from '@/sitio/admin/nota/EstadoDeLaNota'
 import { DireccionDeLaNota as DireccionDeLaNota_9cb34a3317f37625ef2899437aab325c } from '@/sitio/admin/nota/DireccionDeLaNota'
 import { VistaEnGoogle as VistaEnGoogle_85d3550689d86f8764e657a68950ab06 } from '@/sitio/admin/nota/VistaEnGoogle'
 import { ZonaAlFinal as ZonaAlFinal_578336ce1d49882ca028017cd28f1780 } from '@/base/admin/acciones/Acciones'
@@ -79,6 +81,8 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#HorizontalRuleFeatureClient": HorizontalRuleFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#InlineToolbarFeatureClient": InlineToolbarFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@/sitio/admin/nota/PublicarNota#PublicarNota": PublicarNota_84561e20d8c71bc5b516f69fa4e7604d,
+  "@/sitio/admin/nota/Conversacion#Conversacion": Conversacion_e3f0794ca1da471e51e7e0580c26a18d,
+  "@/sitio/admin/nota/EstadoDeLaNota#EstadoDeLaNota": EstadoDeLaNota_ade25b93b23f9f87d8752f919f0d94ee,
   "@/sitio/admin/nota/DireccionDeLaNota#DireccionDeLaNota": DireccionDeLaNota_9cb34a3317f37625ef2899437aab325c,
   "@/sitio/admin/nota/VistaEnGoogle#VistaEnGoogle": VistaEnGoogle_85d3550689d86f8764e657a68950ab06,
   "@/base/admin/acciones/Acciones#ZonaAlFinal": ZonaAlFinal_578336ce1d49882ca028017cd28f1780,

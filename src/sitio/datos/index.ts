@@ -570,11 +570,13 @@ export const obtenerNota = unstable_cache(
     if (!n) return null
     // Los usuarios no son públicos: de quien escribió solo sale el nombre de su ficha del equipo
     const autorId = n.autor && typeof n.autor === 'object' ? n.autor.id : n.autor
-    const autor = autorId
-      ? await p
-          .findByID({ collection: 'usuarios', id: autorId, depth: 1, select: { equipo: true } })
-          .catch(() => null)
-      : null
+    // Quien la escribió puede elegir que salga como Redacción en vez de con su firma (21/12/2026)
+    const autor =
+      autorId && n.firma !== 'redaccion'
+        ? await p
+            .findByID({ collection: 'usuarios', id: autorId, depth: 1, select: { equipo: true } })
+            .catch(() => null)
+        : null
     const firma = autor?.equipo && typeof autor.equipo === 'object' ? autor.equipo.nombre : null
     const foto = typeof n.foto === 'object' ? n.foto : null
     return {

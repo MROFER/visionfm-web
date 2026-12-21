@@ -86,6 +86,7 @@ export interface Config {
     redirecciones: Redireccione;
     registroActividad: RegistroActividad;
     historialAvisos: HistorialAviso;
+    conversacionNotas: ConversacionNota;
     salas: Sala;
     cines: Cine;
     planosSala: PlanosSala;
@@ -120,6 +121,7 @@ export interface Config {
     redirecciones: RedireccionesSelect<false> | RedireccionesSelect<true>;
     registroActividad: RegistroActividadSelect<false> | RegistroActividadSelect<true>;
     historialAvisos: HistorialAvisosSelect<false> | HistorialAvisosSelect<true>;
+    conversacionNotas: ConversacionNotasSelect<false> | ConversacionNotasSelect<true>;
     salas: SalasSelect<false> | SalasSelect<true>;
     cines: CinesSelect<false> | CinesSelect<true>;
     planosSala: PlanosSalaSelect<false> | PlanosSalaSelect<true>;
@@ -244,6 +246,7 @@ export interface Noticia {
   comentarioEditor?: string | null;
   aprobadoPor?: (number | null) | Usuario;
   publicadoPor?: (number | null) | Usuario;
+  firma?: ('autor' | 'redaccion') | null;
   /**
    * Candidata a destacada.
    */
@@ -984,6 +987,20 @@ export interface HistorialAviso {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "conversacionNotas".
+ */
+export interface ConversacionNota {
+  id: number;
+  nota: number | Noticia;
+  autor?: (number | null) | Usuario;
+  tipo: 'mensaje' | 'creo' | 'envio' | 'reenvio' | 'correccion' | 'devolvio' | 'publico';
+  texto?: string | null;
+  leidoPor?: (number | Usuario)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "planosSala".
  */
 export interface PlanosSala {
@@ -1340,6 +1357,10 @@ export interface PayloadLockedDocument {
         value: number | HistorialAviso;
       } | null)
     | ({
+        relationTo: 'conversacionNotas';
+        value: number | ConversacionNota;
+      } | null)
+    | ({
         relationTo: 'salas';
         value: number | Sala;
       } | null)
@@ -1430,6 +1451,7 @@ export interface NoticiasSelect<T extends boolean = true> {
   comentarioEditor?: T;
   aprobadoPor?: T;
   publicadoPor?: T;
+  firma?: T;
   destacada?: T;
   seo?:
     | T
@@ -1885,6 +1907,19 @@ export interface HistorialAvisosSelect<T extends boolean = true> {
   href?: T;
   fecha?: T;
   resuelto?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "conversacionNotas_select".
+ */
+export interface ConversacionNotasSelect<T extends boolean = true> {
+  nota?: T;
+  autor?: T;
+  tipo?: T;
+  texto?: T;
+  leidoPor?: T;
   updatedAt?: T;
   createdAt?: T;
 }

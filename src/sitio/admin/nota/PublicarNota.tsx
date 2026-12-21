@@ -16,6 +16,7 @@ import { useEffect, useState } from 'react'
 
 import { useGuardarBorrador } from '@/base/admin/acciones/Acciones'
 import { tienePermiso, type UsuarioConPermisos } from '@/base/permisos/permisos'
+import { useConversacion } from './usarConversacion'
 
 type Paso = { nombre: string; clase: string }
 
@@ -69,9 +70,17 @@ function useProgramada(id: number | string | undefined) {
  */
 export function PublicarNota({ path, field }: SelectFieldClientProps) {
   const { value: estado, showError } = useField<string>({ path: path ?? field.name })
-  const { value: comentario, setValue: setComentario } = useField<string>({ path: 'comentarioEditor' })
+  const { setValue: setComentario } = useField<string>({ path: 'comentarioEditor' })
+  const { value: firma, setValue: setFirma } = useField<string>({ path: 'firma' })
+  const autorId = useFormFields(([c]) => {
+    const v = c.autor?.value as unknown
+    return v && typeof v === 'object' ? (v as { id: unknown }).id : v
+  })
+  const { datos: conversacion } = useConversacion()
   const fecha = useFormFields(([c]) => c.fechaPublicacion?.value as string | null | undefined)
-  const actualizada = useFormFields(([c]) => c.fechaActualizacion?.value as string | null | undefined)
+  const actualizada = useFormFields(
+    ([c]) => c.fechaActualizacion?.value as string | null | undefined,
+  )
   const { user } = useAuth()
   const { id, hasPublishedDoc } = useDocumentInfo()
   const { guardar, apagado } = useGuardarBorrador()
@@ -84,6 +93,11 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
   const publicada = estado === 'publicada' || hasPublishedDoc
   const enRevision = estado === 'en-revision' || estado === 'aprobada'
   const devuelta = estado === 'devuelta'
+  // La nota es de quien la crea; solo esa persona elige la firma (21/12/2026)
+  const esMia = id === undefined || (autorId != null && String(autorId) === String(user?.id))
+  const nombreAutor = esMia
+    ? String((user as { nombre?: string } | null)?.nombre ?? '')
+    : (conversacion?.autor?.nombre ?? '')
 
   const pasos: Paso[] = [
     { nombre: 'Borrador', clase: estado === 'borrador' && !publicada ? 'actual' : 'hecho' },
@@ -115,6 +129,11 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
   }
 
   let dato: React.ReactNode = null
+  const escrita = nombreAutor ? (
+    <>
+      Escrita por <b>{esMia ? 'vos' : nombreAutor}</b>.{' '}
+    </>
+  ) : null
   if (programada && !publicada)
     dato = (
       <>
@@ -125,7 +144,9 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
     dato = (
       <>
         Publicada el <b>{fechaLarga(fecha)}</b>.
-        {actualizada ? ` Actualizada el ${fechaLarga(actualizada)}.` : ' Si la corregís, muestra la hora de la corrección.'}
+        {actualizada
+          ? ` Actualizada el ${fechaLarga(actualizada)}.`
+          : ' Si la corregís, muestra la hora de la corrección.'}
       </>
     )
   else if (enRevision)
@@ -146,10 +167,17 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
           </span>
         ))}
       </div>
-      {dato && <p className="mp-publicar__dato">{dato}</p>}
-      {devuelta && comentario && (
+      {(escrita || dato) && (
+        <p className="mp-publicar__dato">
+          {escrita}
+          {dato}
+        </p>
+      )}
+      {devuelta && (
         <div className="mp-publicar__aviso">
-          <b>Qué hay que cambiar:</b> {comentario}
+          {esMia
+            ? 'Te la devolvieron: el pedido está en la conversación.'
+            : 'Devuelta al autor. El pedido está en la conversación.'}
         </div>
       )}
 
@@ -167,7 +195,11 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
             placeholder="Lo recibe por email."
           />
           <div className="mp-publicar__botones">
-            <button type="button" className="mp-boton mp-boton--sec" onClick={() => setDevolviendo(false)}>
+            <button
+              type="button"
+              className="mp-boton mp-boton--sec"
+              onClick={() => setDevolviendo(false)}
+            >
               Cancelar
             </button>
             <button
@@ -185,7 +217,11 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
           {editor ? (
             <>
               {enRevision ? (
-                <button type="button" className="mp-boton mp-boton--sec" onClick={() => setDevolviendo(true)}>
+                <button
+                  type="button"
+                  className="mp-boton mp-boton--sec"
+                  onClick={() => setDevolviendo(true)}
+                >
                   Devolver al autor
                 </button>
               ) : (
@@ -212,12 +248,22 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
               Enviar corrección a revisión
             </button>
           ) : enRevision ? (
-            <button type="button" className="mp-boton mp-boton--sec" disabled={apagado} onClick={guardarSimple}>
+            <button
+              type="button"
+              className="mp-boton mp-boton--sec"
+              disabled={apagado}
+              onClick={guardarSimple}
+            >
               Guardar cambios
             </button>
           ) : (
             <>
-              <button type="button" className="mp-boton mp-boton--sec" disabled={apagado} onClick={guardarSimple}>
+              <button
+                type="button"
+                className="mp-boton mp-boton--sec"
+                disabled={apagado}
+                onClick={guardarSimple}
+              >
                 Guardar borrador
               </button>
               <button
@@ -232,10 +278,41 @@ export function PublicarNota({ path, field }: SelectFieldClientProps) {
         </div>
       )}
       {editor && enRevision && !devolviendo && (
-        <button type="button" className="mp-publicar__link" disabled={apagado} onClick={guardarSimple}>
+        <button
+          type="button"
+          className="mp-publicar__link"
+          disabled={apagado}
+          onClick={guardarSimple}
+        >
           Guardar cambios sin publicar
         </button>
       )}
+
+      <div className="mp-firma">
+        <p className="mp-firma__titulo">Firma en el sitio</p>
+        <div className="mp-firma__opciones" role="radiogroup" aria-label="Firma en el sitio">
+          {[
+            { valor: 'autor', nombre: nombreAutor || 'Quien la escribió' },
+            { valor: 'redaccion', nombre: 'Redacción' },
+          ].map((o) => {
+            const elegida = (firma || 'autor') === o.valor
+            return (
+              <button
+                key={o.valor}
+                type="button"
+                role="radio"
+                aria-checked={elegida}
+                disabled={!esMia}
+                className={`mp-firma__opcion${elegida ? ' mp-firma__opcion--elegida' : ''}`}
+                onClick={() => setFirma(o.valor)}
+              >
+                {o.nombre}
+              </button>
+            )
+          })}
+        </div>
+        <p className="mp-firma__nota">Solo la elige quien escribió la nota.</p>
+      </div>
     </div>
   )
 }
