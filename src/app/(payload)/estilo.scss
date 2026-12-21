@@ -953,8 +953,11 @@ html[data-theme='dark'] .doc-controls__status {
     font-size: 15px;
   }
 }
-.document-fields__sidebar-fields > .render-fields > .collapsible-field {
+.document-fields__sidebar-fields > .render-fields > .field-type.collapsible-field {
   margin-bottom: 16px;
+}
+.document-fields__sidebar-fields > .render-fields > .field-type.collapsible-field + .field-type {
+  margin-top: 0;
 }
 
 // Dirección web de la nota: el link armado, con un botón para editarlo
@@ -1063,42 +1066,200 @@ html[data-theme='dark'] .mp-google__texto {
   }
 }
 
-// Estado de la nota: pestañas en fila; la actual en oscuro
-.mp-estado__pestanas {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  padding: 4px;
+// Estado de la nota: los pasos en una fila pegada, como en el boceto. Hechos en verde, el actual en
+// oscuro, Devuelta en ámbar
+.mp-estado__pasos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   border: 1px solid var(--mp-borde-caja);
   border-radius: var(--mp-r-control);
-  background: var(--mp-caja);
+  overflow: hidden;
+  background: var(--mp-sup);
 }
-.mp-estado__pestana {
-  flex: 1 1 auto;
-  padding: 8px 10px;
+.mp-estado__paso {
+  min-width: 0;
+  padding: 12px 2px;
   border: 0;
-  border-radius: var(--mp-r-chico);
+  border-left: 1px solid var(--mp-borde-caja);
   background: transparent;
-  color: var(--theme-elevation-700);
+  color: var(--theme-elevation-500);
   font: inherit;
   font-size: 13px;
   font-weight: 600;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   cursor: pointer;
+  &:first-child {
+    border-left: 0;
+  }
   &:hover:not(:disabled) {
     background: var(--mp-caja-2);
   }
   &:disabled {
     cursor: default;
-    color: var(--theme-elevation-400);
   }
   &:focus-visible {
     outline: 2px solid var(--theme-elevation-800);
-    outline-offset: 1px;
+    outline-offset: -2px;
   }
 }
-.mp-estado__pestana--actual,
-.mp-estado__pestana--actual:disabled {
+.mp-estado__paso--hecho {
+  background: #e3f3e8;
+  color: #1d6b40;
+  &:hover:not(:disabled) {
+    background: #d3ecdc;
+  }
+}
+.mp-estado__paso--actual {
   background: var(--theme-elevation-900);
   color: var(--theme-elevation-0);
+}
+.mp-estado__paso--devuelta {
+  background: #fdf0d5;
+  color: #7a5300;
+}
+html[data-theme='dark'] {
+  .mp-estado__paso--hecho {
+    background: rgba(63, 185, 110, 0.18);
+    color: #8fdcaa;
+  }
+  .mp-estado__paso--devuelta {
+    background: rgba(240, 180, 60, 0.18);
+    color: #f0c674;
+  }
+}
+.mp-estado__devolver {
+  margin-top: 8px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--theme-elevation-700);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+// Fecha de la nota: dos opciones; el calendario solo si se elige otra fecha
+.mp-fecha__opciones {
+  display: grid;
+  gap: 8px;
+}
+.mp-fecha__opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 14px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: var(--mp-r-control);
+  background: var(--mp-sup);
+  font-size: 14px;
+  cursor: pointer;
+  input {
+    margin: 0;
+    accent-color: var(--theme-elevation-900);
+  }
+}
+.mp-fecha__opcion--si {
+  border: 2px solid var(--theme-elevation-900);
+  padding: 0 13px;
+  font-weight: 600;
+}
+.mp-fecha .date-time-field {
+  margin-top: 8px;
+  > .field-label {
+    display: none;
+  }
+}
+
+// Candidata a destacada: un interruptor en su propia fila, como en el boceto
+.mp-interruptor.checkbox {
+  .checkbox-input {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--mp-borde-caja);
+    border-radius: var(--mp-r-control);
+    background: var(--mp-sup);
+  }
+  .checkbox-input label.field-label {
+    padding-left: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .checkbox-input__input {
+    width: 40px;
+    height: 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--theme-elevation-200);
+    box-shadow: none;
+    transition: background 0.15s;
+    &::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.15s;
+    }
+  }
+  .checkbox-input__icon {
+    display: none;
+  }
+  .checkbox-input--checked .checkbox-input__input {
+    background: var(--theme-elevation-900);
+    &::after {
+      transform: translateX(16px);
+    }
+  }
+}
+
+// Más opciones: en vez de la flechita, un botón que dice Mostrar u Ocultar
+.document-fields__sidebar-fields > .render-fields > .collapsible-field:last-child > .collapsible {
+  > .collapsible__toggle-wrap .collapsible__actions-wrap {
+    display: none;
+  }
+  > .collapsible__toggle-wrap::after {
+    content: 'Ocultar';
+    position: absolute;
+    top: 50%;
+    right: 28px;
+    transform: translateY(-50%);
+    padding: 4px 10px;
+    border: 1px solid var(--mp-borde-campo);
+    border-radius: var(--mp-r-chico);
+    background: var(--mp-sup);
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+}
+.document-fields__sidebar-fields
+  > .render-fields
+  > .collapsible-field:last-child
+  > .collapsible--collapsed
+  > .collapsible__toggle-wrap::after {
+  content: 'Mostrar';
+}
+
+// Dentro de una ficha armada por secciones, lo escrito en los campos a 14 px, como en el boceto
+.document-fields:has(.document-fields__fields > .collapsible-field) {
+  .field-type input,
+  .field-type textarea,
+  .field-type .rs__single-value,
+  .field-type .rs__placeholder,
+  .field-type .rs__input-container {
+    font-size: 14px;
+  }
 }

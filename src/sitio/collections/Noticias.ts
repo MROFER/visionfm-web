@@ -191,6 +191,18 @@ export const Noticias: CollectionConfig = {
         },
         { name: 'epigrafe', label: 'Epígrafe de la foto', type: 'text' },
         {
+          name: 'entrevista',
+          label: 'Entrevista de la radio',
+          type: 'relationship',
+          relationTo: 'entrevistas',
+          admin: {
+            allowCreate: false,
+            allowEdit: false,
+            description:
+              'Su reproductor va arriba del texto. Para ponerla en otro lugar, en el texto escribí "/" y elegí «Entrevista».',
+          },
+        },
+        {
           name: 'cuerpo',
           type: 'richText',
           required: true,
@@ -238,16 +250,7 @@ export const Noticias: CollectionConfig = {
           type: 'date',
           index: true,
           admin: {
-            description: 'Si la dejás vacía, se pone sola cuando se publica.',
-            date: { pickerAppearance: 'dayAndTime' },
-          },
-        },
-        {
-          name: 'fechaActualizacion',
-          label: 'Actualizada',
-          type: 'date',
-          admin: {
-            description: 'Solo si la nota cambió después de publicada.',
+            components: { Field: '@/sitio/admin/nota/FechaDeLaNota#FechaDeLaNota' },
             date: { pickerAppearance: 'dayAndTime' },
           },
         },
@@ -255,7 +258,7 @@ export const Noticias: CollectionConfig = {
           name: 'comentarioEditor',
           label: 'Comentario del editor',
           type: 'textarea',
-          admin: { description: 'Si la devolvés, escribí qué hay que cambiar. Lo ve el autor.' },
+          admin: { placeholder: 'Si la devolvés, qué hay que cambiar. Lo ve el autor.' },
         },
         {
           name: 'aprobadoPor',
@@ -286,9 +289,7 @@ export const Noticias: CollectionConfig = {
           type: 'relationship',
           relationTo: 'secciones',
           required: true,
-          admin: {
-            description: 'La principal: la que se ve en Todas y la que va en la dirección de la nota.',
-          },
+          admin: { allowCreate: false, allowEdit: false },
         },
         {
           // Una nota puede salir también en otras secciones: un suceso policial que además es local (21/12/2026).
@@ -306,24 +307,16 @@ export const Noticias: CollectionConfig = {
           },
           hooks: { beforeValidate: [sinRepetirLaPrincipal] },
           admin: {
-            description: `Hasta ${OTRAS_SECCIONES} más donde también aparece la nota.`,
-          },
-        },
-        {
-          name: 'entrevista',
-          label: 'Entrevista de la radio',
-          type: 'relationship',
-          relationTo: 'entrevistas',
-          admin: {
-            description:
-              'Su reproductor va arriba del texto. Para ponerla en otro lugar, en el texto escribí "/" y elegí «Entrevista».',
+            allowCreate: false,
+            allowEdit: false,
+            placeholder: `Opcional, hasta ${OTRAS_SECCIONES} más`,
           },
         },
         {
           name: 'destacada',
           label: 'Candidata a destacada',
           type: 'checkbox',
-          admin: { description: 'Puede ir arriba en la portada.' },
+          admin: { className: 'mp-interruptor' },
         },
       ],
     },
@@ -353,10 +346,19 @@ export const Noticias: CollectionConfig = {
           fields: [{ ...campoSeo, label: false, admin: {} }],
         },
         {
+          name: 'fechaActualizacion',
+          label: 'Actualizada',
+          type: 'date',
+          admin: {
+            description: 'Se pone sola al corregir una nota publicada.',
+            date: { pickerAppearance: 'dayAndTime' },
+          },
+        },
+        {
           name: 'autor',
           type: 'relationship',
           relationTo: 'usuarios',
-          admin: { description: 'Si queda vacío, va quien la crea.' },
+          admin: { allowCreate: false, description: 'Si queda vacío, va quien la crea.' },
         },
         {
           // Notas traídas del WordPress viejo: el id permite volver a correr la migración sin duplicar
