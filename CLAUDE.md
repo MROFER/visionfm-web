@@ -19,3 +19,4 @@ Maximiliano tiene en su PC una copia del sitio en modo desarrollo, en `http://lo
 - El orden es: boceto, OK de Maximiliano, código en una rama, Maximiliano lo ve en localhost:3001, OK de Maximiliano, PR contra staging.
 - Ningún PR se mergea sin que Maximiliano lo haya visto antes en localhost:3001.
 - Los cambios de un mismo tema se juntan en la rama mientras se definen, y suben en un solo PR cuando el tema está cerrado, no un PR por cada ajuste.
+- Nunca se abre el navegador ni ninguna ventana en la PC de Maximiliano: él la está usando. El cambio se deja andando en localhost:3001 en segundo plano y se le pasa el enlace para que lo mire cuando quiera. Para revisar cómo se ve, se usan capturas con un navegador invisible.
