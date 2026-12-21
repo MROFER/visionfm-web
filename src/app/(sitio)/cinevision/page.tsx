@@ -158,18 +158,7 @@ export default async function Cinevision() {
             <h2 id="titulo-como-llegar" className="sr-only">
               Cómo llegar
             </h2>
-            <MapaCine
-              direccion={direccion}
-              imagen={
-                cine.comoLlegar.mapa ? (
-                  <Foto
-                    imagen={cine.comoLlegar.mapa}
-                    sizes="(min-width: 1280px) 1200px, 100vw"
-                    className="h-full w-full"
-                  />
-                ) : undefined
-              }
-            />
+            <MapaCine direccion={direccion} />
             <p className="m-0 text-right text-xs font-medium text-meta md:text-sm">{direccion}</p>
           </section>
         )}
