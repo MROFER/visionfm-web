@@ -230,6 +230,7 @@ export const Noticias: CollectionConfig = {
             { label: 'Aprobada', value: 'aprobada' },
             { label: 'Publicada', value: 'publicada' },
           ],
+          admin: { components: { Field: '@/sitio/admin/nota/EstadoEnPestanas#EstadoEnPestanas' } },
         },
         {
           name: 'fechaPublicacion',

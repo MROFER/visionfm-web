@@ -1062,3 +1062,43 @@ html[data-theme='dark'] .mp-google__texto {
     }
   }
 }
+
+// Estado de la nota: pestañas en fila; la actual en oscuro
+.mp-estado__pestanas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: var(--mp-r-control);
+  background: var(--mp-caja);
+}
+.mp-estado__pestana {
+  flex: 1 1 auto;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--mp-r-chico);
+  background: transparent;
+  color: var(--theme-elevation-700);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    background: var(--mp-caja-2);
+  }
+  &:disabled {
+    cursor: default;
+    color: var(--theme-elevation-400);
+  }
+  &:focus-visible {
+    outline: 2px solid var(--theme-elevation-800);
+    outline-offset: 1px;
+  }
+}
+.mp-estado__pestana--actual,
+.mp-estado__pestana--actual:disabled {
+  background: var(--theme-elevation-900);
+  color: var(--theme-elevation-0);
+}
