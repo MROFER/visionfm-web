@@ -421,7 +421,8 @@ button.mp-pronto {
   gap: 12px;
   height: 62px;
   padding: 0 20px 0 6px;
-  border-radius: var(--mp-r-control);
+  // La única píldora del panel, a pedido: el perfil en la barra de arriba
+  border-radius: 999px;
   border: 1px solid var(--mp-linea);
   background: transparent;
   color: var(--mp-tinta);
