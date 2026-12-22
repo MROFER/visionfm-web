@@ -778,3 +778,18 @@ html[data-theme='dark'] .doc-controls::after {
     linear-gradient(var(--mp-linea-vidrio), var(--mp-linea-vidrio)) top / 100% 1px no-repeat,
     linear-gradient(to bottom, rgb(0 0 0 / 0.3), transparent) 0 1px / 100% 11px no-repeat;
 }
+// En la compu, la fila del estado y las fechas de una ficha es parte de la página, no de la barra
+// (22/12/2026): baja con el contenido, sin fondo ni línea propia, y la línea queda siempre bajo la barra
+@media (min-width: 1025px) {
+  .template-default .doc-controls {
+    position: relative;
+    top: auto;
+  }
+  .template-default .doc-controls::before,
+  .template-default .doc-controls::after {
+    display: none;
+  }
+  html body:has(.doc-controls) .app-header::after {
+    display: block;
+  }
+}
