@@ -7,6 +7,7 @@ import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
 import { tienePermiso, type UsuarioConPermisos } from '@/base/permisos/permisos'
+import { useLaQueSale } from './sale'
 
 export type Destacable = 'entrevistas' | 'noticias'
 
@@ -59,16 +60,20 @@ function EstrellaDe({
   const puede = usePuedeDestacar(coleccion)
   const [enviando, setEnviando] = useState(false)
   const fila = rowData as Record<string, unknown>
+  // Elegida a mano, o la que sale sola en Automática: siempre hay una marcada
   const elegida = Boolean(cellData)
+  const sale = useLaQueSale(coleccion) === String(fila.id)
   const activa = puede && publicada(fila) && !enviando
 
   const titulo = !publicada(fila)
     ? 'Un borrador no se puede destacar'
     : elegida
       ? 'Destacada. Tocá para volver a la automática'
-      : puede
-        ? `Destacar ${QUE[coleccion]}`
-        : `Solo ${QUIEN[coleccion]} elige la destacada`
+      : sale
+        ? 'Automática: sale sola por ser la última. Tocá para fijarla a mano'
+        : puede
+          ? `Destacar ${QUE[coleccion]}`
+          : `Solo ${QUIEN[coleccion]} elige la destacada`
 
   const tocar = async () => {
     if (!activa) return
@@ -90,8 +95,8 @@ function EstrellaDe({
   return (
     <button
       type="button"
-      className={`mp-estrella${elegida ? ' mp-estrella--elegida' : ''}`}
-      aria-pressed={elegida}
+      className={`mp-estrella${elegida ? ' mp-estrella--elegida' : sale ? ' mp-estrella--auto' : ''}`}
+      aria-pressed={elegida || sale}
       aria-label={titulo}
       title={titulo}
       disabled={!activa}

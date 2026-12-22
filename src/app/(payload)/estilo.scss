@@ -1723,6 +1723,16 @@ html[data-theme='dark'] .mp-reemplaza {
     stroke: #e0a400;
   }
 }
+// En Automática, la que sale sola: amarilla suave, para distinguirla de la elegida a mano
+.mp-estrella--auto,
+.mp-estrella--auto:disabled {
+  color: #e0a400;
+  opacity: 1;
+  svg {
+    fill: color-mix(in srgb, #f5b700 35%, transparent);
+    stroke: #e0a400;
+  }
+}
 .mp-celda-entrevista {
   color: var(--theme-elevation-900);
   font-weight: 500;

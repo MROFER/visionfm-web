@@ -36,7 +36,7 @@ export async function ModoDestacada({ payload, user }: Props) {
       fuera={['_status', 'entrevistado', 'tema']}
       etiqueta="Destacada en Entrevistas"
       elegida={elegida ? { id: elegida.id, titulo: nombre(elegida) ?? '' } : null}
-      ultima={nombre(ultima)}
+      ultima={ultima ? { id: ultima.id, titulo: nombre(ultima) ?? '' } : null}
       automatica="la última que salió al aire"
       puede={tienePermiso(user as unknown as UsuarioConPermisos, 'radio', 'publicar')}
     />
@@ -70,7 +70,7 @@ export async function ModoPortada({ payload, user }: Props) {
       fijas={['enPortada', 'titulo', 'seccion', 'autor', 'fechaPublicacion', 'estadoEditorial']}
       etiqueta="Destacada en la portada"
       elegida={elegida ? { id: elegida.id, titulo: elegida.titulo } : null}
-      ultima={ultima?.titulo ?? null}
+      ultima={ultima ? { id: ultima.id, titulo: ultima.titulo } : null}
       automatica="la última publicada"
       puede={tienePermiso(user as unknown as UsuarioConPermisos, 'noticias', 'publicar')}
     />

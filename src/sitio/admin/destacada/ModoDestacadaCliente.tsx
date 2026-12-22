@@ -2,10 +2,11 @@
 
 import { toast, useConfig } from '@payloadcms/ui'
 import { useRouter } from 'next/navigation'
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import { ColumnasFijas } from './Columnas'
 import { elegirDestacada, type Destacable } from './Estrella'
+import { anotarLaQueSale } from './sale'
 
 type Props = {
   coleccion: Destacable
@@ -16,7 +17,7 @@ type Props = {
   /** Qué sale en Automática, por ejemplo "la última publicada". */
   automatica: string
   elegida: { id: number | string; titulo: string } | null
-  ultima: string | null
+  ultima: { id: number | string; titulo: string } | null
   puede: boolean
 }
 
@@ -34,17 +35,17 @@ export function ModoDestacadaCliente({
     config: { routes, serverURL },
   } = useConfig()
   const router = useRouter()
-  // "Elegida a mano" sin estrella todavía: espera a que se toque una
-  const [eligiendo, setEligiendo] = useState(false)
   const [enviando, setEnviando] = useState(false)
-  const aMano = Boolean(elegida) || eligiendo
+  const aMano = Boolean(elegida)
+  // La estrella marcada es siempre la que sale: la elegida o, sin elegir, la última
+  const queSale = elegida?.id ?? ultima?.id ?? null
+  useEffect(() => anotarLaQueSale(coleccion, queSale), [coleccion, queSale])
 
-  const automatica = async () => {
-    setEligiendo(false)
-    if (!elegida) return
+  // Pasar a mano fija la que está saliendo; volver a Automática la suelta. Nunca queda ninguna marcada
+  const cambiar = async (id: number | string | null) => {
     setEnviando(true)
     try {
-      await elegirDestacada(`${serverURL ?? ''}${routes.api}`, coleccion, null)
+      await elegirDestacada(`${serverURL ?? ''}${routes.api}`, coleccion, id)
       router.refresh()
     } catch (e) {
       toast.error((e as Error).message)
@@ -60,11 +61,10 @@ export function ModoDestacadaCliente({
         Sale <b>{elegida.titulo}</b>. Tocá otra estrella para cambiarla.
       </>
     )
-  else if (eligiendo) texto = 'Tocá la estrella de la que querés destacar.'
   else
     texto = ultima ? (
       <>
-        Sale {cualAuto}: <b>{ultima}</b>.
+        Sale {cualAuto}: <b>{ultima.titulo}</b>. La estrella la sigue sola.
       </>
     ) : (
       `Sale ${cualAuto}.`
@@ -90,7 +90,9 @@ export function ModoDestacadaCliente({
           aria-checked={!aMano}
           disabled={!puede || enviando}
           className={`mp-modo-destacada__opcion${!aMano ? ' mp-modo-destacada__opcion--elegida' : ''}`}
-          onClick={() => void automatica()}
+          onClick={() => {
+            if (elegida) void cambiar(null)
+          }}
         >
           Automática
         </button>
@@ -100,7 +102,9 @@ export function ModoDestacadaCliente({
           aria-checked={aMano}
           disabled={!puede || enviando}
           className={`mp-modo-destacada__opcion${aMano ? ' mp-modo-destacada__opcion--elegida' : ''}`}
-          onClick={() => setEligiendo(true)}
+          onClick={() => {
+            if (!elegida && ultima) void cambiar(ultima.id)
+          }}
         >
           Elegida a mano
         </button>
