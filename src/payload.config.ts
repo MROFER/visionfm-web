@@ -119,10 +119,10 @@ export default buildConfig({
   collections: [
     Noticias,
     Secciones,
-    Entrevistas,
+    // En Radio, en este orden: la grilla fija, sus cambios puntuales y las entrevistas (21/12/2026)
     Programas,
     ExcepcionesGrilla,
-    Equipo,
+    Entrevistas,
     Peliculas,
     Funciones,
     Anuncios,
@@ -130,6 +130,7 @@ export default buildConfig({
     AnunciosClicsHora,
     Mensajes,
     Paginas,
+    Equipo,
     Medios,
     Archivos,
     Usuarios,

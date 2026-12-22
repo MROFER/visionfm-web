@@ -8,7 +8,8 @@ const hora = (valor: unknown) => (esHora(valor) ? true : 'Formato HH:MM, por eje
 // docs/04-esquema.md (excepcionesGrilla): partidos, feriados o coberturas que reemplazan la grilla
 export const ExcepcionesGrilla: CollectionConfig = {
   slug: 'excepcionesGrilla',
-  labels: { singular: 'Excepción de grilla', plural: 'Excepciones de grilla' },
+  // "Excepciones de grilla" sonaba técnico (21/12/2026)
+  labels: { singular: 'Cambio de programación', plural: 'Cambios de programación' },
   admin: {
     group: 'Radio',
     useAsTitle: 'titulo',

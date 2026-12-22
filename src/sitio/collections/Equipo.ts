@@ -7,7 +7,8 @@ export const Equipo: CollectionConfig = {
   slug: 'equipo',
   labels: { singular: 'Integrante', plural: 'Equipo' },
   admin: {
-    group: 'Radio',
+    // Arma la página Institucional → Equipo del sitio: va con Institucional en el panel (21/12/2026)
+    group: 'Institucional',
     useAsTitle: 'nombre',
     defaultColumns: ['nombre', 'rol', 'grupo', 'orden'],
   },
