@@ -20,7 +20,7 @@ const queSaleSegunPrograma: CollectionBeforeValidateHook = ({ data }) => {
 }
 
 /**
- * Guarda solo lo que corresponde a lo elegido en "¿Qué sale?": un programa de la grilla (con su nombre como
+ * Guarda solo lo que corresponde a lo elegido en "¿Qué sale al aire?": un programa de la grilla (con su nombre como
  * título, para la lista) o algo especial con su título. Y no deja que dos cambios del mismo día se pisen,
  * porque el sitio no sabría cuál mostrar.
  */
@@ -101,7 +101,7 @@ export const ExcepcionesGrilla: CollectionConfig = {
     {
       // No se guarda: sale de si hay un programa elegido, y decide qué campos se ven
       name: 'queSale',
-      label: '¿Qué sale?',
+      label: '¿Qué sale al aire?',
       type: 'radio',
       virtual: true,
       // Payload deja los campos virtuales solo para leer, salvo que se diga lo contrario
