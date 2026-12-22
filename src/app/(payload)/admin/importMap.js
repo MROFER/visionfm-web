@@ -68,6 +68,14 @@ import { ColumnasProgramas as ColumnasProgramas_0aaebb868adc062e690035bc14064a1e
 import { Estrella as Estrella_c1f8273334ef10df2b0faab30bc909a6 } from '@/sitio/admin/destacada/Estrella'
 import { AvisoDestacada as AvisoDestacada_c1f8273334ef10df2b0faab30bc909a6 } from '@/sitio/admin/destacada/Estrella'
 import { ModoDestacada as ModoDestacada_c2e8f21d9f587e43d09ab68edcdd6415 } from '@/sitio/admin/destacada/ModoDestacada'
+import { Botones as Botones_0e3f36999bf76c9dd73f7b489e252df7 } from '@/sitio/admin/cine/Pelicula'
+import { PublicarPelicula as PublicarPelicula_d9a32ba5913f00f0e3aa08a47f8470c5 } from '@/sitio/admin/entrevistas/PublicarEntrevista'
+import { EstadoDelEstreno as EstadoDelEstreno_0e3f36999bf76c9dd73f7b489e252df7 } from '@/sitio/admin/cine/Pelicula'
+import { FuncionesDeLaPelicula as FuncionesDeLaPelicula_0e3f36999bf76c9dd73f7b489e252df7 } from '@/sitio/admin/cine/Pelicula'
+import { VistaEnGooglePelicula as VistaEnGooglePelicula_0e3f36999bf76c9dd73f7b489e252df7 } from '@/sitio/admin/cine/Pelicula'
+import { ColumnasPeliculas as ColumnasPeliculas_0aaebb868adc062e690035bc14064a1e } from '@/sitio/admin/destacada/Columnas'
+import { EstadoDeLaPelicula as EstadoDeLaPelicula_0e3f36999bf76c9dd73f7b489e252df7 } from '@/sitio/admin/cine/Pelicula'
+import { ColumnasFunciones as ColumnasFunciones_0aaebb868adc062e690035bc14064a1e } from '@/sitio/admin/destacada/Columnas'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -139,6 +147,14 @@ export const importMap = {
   "@/sitio/admin/destacada/Estrella#Estrella": Estrella_c1f8273334ef10df2b0faab30bc909a6,
   "@/sitio/admin/destacada/Estrella#AvisoDestacada": AvisoDestacada_c1f8273334ef10df2b0faab30bc909a6,
   "@/sitio/admin/destacada/ModoDestacada#ModoDestacada": ModoDestacada_c2e8f21d9f587e43d09ab68edcdd6415,
+  "@/sitio/admin/cine/Pelicula#Botones": Botones_0e3f36999bf76c9dd73f7b489e252df7,
+  "@/sitio/admin/entrevistas/PublicarEntrevista#PublicarPelicula": PublicarPelicula_d9a32ba5913f00f0e3aa08a47f8470c5,
+  "@/sitio/admin/cine/Pelicula#EstadoDelEstreno": EstadoDelEstreno_0e3f36999bf76c9dd73f7b489e252df7,
+  "@/sitio/admin/cine/Pelicula#FuncionesDeLaPelicula": FuncionesDeLaPelicula_0e3f36999bf76c9dd73f7b489e252df7,
+  "@/sitio/admin/cine/Pelicula#VistaEnGooglePelicula": VistaEnGooglePelicula_0e3f36999bf76c9dd73f7b489e252df7,
+  "@/sitio/admin/destacada/Columnas#ColumnasPeliculas": ColumnasPeliculas_0aaebb868adc062e690035bc14064a1e,
+  "@/sitio/admin/cine/Pelicula#EstadoDeLaPelicula": EstadoDeLaPelicula_0e3f36999bf76c9dd73f7b489e252df7,
+  "@/sitio/admin/destacada/Columnas#ColumnasFunciones": ColumnasFunciones_0aaebb868adc062e690035bc14064a1e,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

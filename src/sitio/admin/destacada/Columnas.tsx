@@ -99,3 +99,17 @@ export function EnGrillaCelda({ cellData }: DefaultCellComponentProps) {
 export function ColumnasProgramas() {
   return <ColumnasFijas fijas={['nombre', 'horario', 'activo']} />
 }
+
+/** Películas: el ID primero (la boletería lo usa), el título, el estreno y el estado al final. */
+export function ColumnasPeliculas() {
+  return (
+    <ColumnasFijas fijas={['codigo', 'titulo', 'fechaEstreno', 'estado']} fuera={['_status']} />
+  )
+}
+
+/** Funciones, en la vista de lista: el ID primero. */
+export function ColumnasFunciones() {
+  return (
+    <ColumnasFijas fijas={['codigo', 'pelicula', 'fechaHora', 'idioma', 'formato', 'borrador']} />
+  )
+}

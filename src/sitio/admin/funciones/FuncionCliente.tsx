@@ -258,7 +258,8 @@ export function FuncionCliente({
       <header className="list-header pf-cab-fn">
         <h1 className="list-header__title">{tituloGuardado}</h1>
         <p className="pf-sub-titulo">
-          {fechaLarga(diaGuardado)} · {horaDe(inicioGuardado)} a {horaDe(finDe(actual))} ·{' '}
+          <span className="mp-id">F-{funcion.id}</span> {fechaLarga(diaGuardado)} ·{' '}
+          {horaDe(inicioGuardado)} a {horaDe(finDe(actual))} ·{' '}
           {IDIOMA[funcion.idioma] ?? funcion.idioma} {FORMATO[funcion.formato] ?? funcion.formato}
         </p>
         <span className={`pf-estado-chip${funcion.borrador ? ' pf-es-borrador' : ''}`}>

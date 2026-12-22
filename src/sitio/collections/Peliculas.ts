@@ -1,4 +1,4 @@
-import type { CollectionConfig } from 'payload'
+import type { CollectionConfig, Field } from 'payload'
 
 import { campoSeo } from '@/base/fields/seo'
 import { campoSlug } from '@/base/fields/slug'
@@ -19,14 +19,38 @@ export const FORMATOS = [
   { label: '3D', value: '3d' },
 ]
 
-// docs/04-esquema.md (peliculas)
+/** El ID a la vista, con su letra (P-12): la boletería lo usa (22/12/2026). Se calcula, no se guarda. */
+export const campoId = (letra: 'P' | 'F'): Field => ({
+  name: 'codigo',
+  label: 'ID',
+  type: 'text',
+  virtual: true,
+  admin: { readOnly: true, components: { Field: '@/base/admin/acciones/Acciones#Nada' } },
+  hooks: { afterRead: [({ data }) => (data?.id != null ? `${letra}-${data.id}` : null)] },
+})
+
+const NADA = '@/base/admin/acciones/Acciones#Nada'
+const CINE = '@/sitio/admin/cine/Pelicula'
+
+// docs/04-esquema.md (peliculas). Armada como la nota (boceto del 22/12/2026): a la izquierda la película
+// y los créditos; a la derecha Publicar, Estreno, sus funciones y, cerrado, lo de Google y redes.
 export const Peliculas: CollectionConfig = {
   slug: 'peliculas',
   labels: { singular: 'Película', plural: 'Películas' },
   admin: {
     group: 'Cinevisión',
     useAsTitle: 'titulo',
-    defaultColumns: ['titulo', 'esEstreno', 'fechaEstreno', '_status'],
+    listSearchableFields: ['titulo', 'id'],
+    defaultColumns: ['codigo', 'titulo', 'fechaEstreno', 'estado'],
+    components: {
+      beforeListTable: ['@/sitio/admin/destacada/Columnas#ColumnasPeliculas'],
+      views: { edit: { default: { tab: { label: 'Película' } } } },
+      edit: {
+        SaveDraftButton: NADA,
+        PublishButton: NADA,
+        Status: `${CINE}#EstadoDeLaPelicula`,
+      },
+    },
   },
   versions: { drafts: true, maxPerDoc: 20 },
   access: {
@@ -38,68 +62,235 @@ export const Peliculas: CollectionConfig = {
     beforeChange: [soloPublicaQuienPuede('cinevision')],
   },
   fields: [
-    { name: 'titulo', label: 'Título', type: 'text', required: true },
-    campoSlug('titulo', { unique: true }),
-    { name: 'tituloOriginal', label: 'Título original', type: 'text' },
-    { name: 'anio', label: 'Año', type: 'number', min: 1890, max: 2100 },
-    { name: 'genero', label: 'Género', type: 'text', required: true },
-    { name: 'duracion', label: 'Duración (minutos)', type: 'number', required: true, min: 1 },
+    campoId('P'),
     {
-      name: 'calificacion',
-      label: 'Calificación',
-      type: 'select',
-      required: true,
-      options: [
-        { label: 'ATP', value: 'atp' },
-        { label: '+7', value: '7' },
-        { label: '+13', value: '13' },
-        { label: '+16', value: '16' },
-        { label: '+18', value: '18' },
-      ],
-    },
-    { name: 'idiomas', type: 'select', hasMany: true, required: true, options: IDIOMAS },
-    { name: 'formatos', type: 'select', hasMany: true, required: true, options: FORMATOS },
-    { name: 'sinopsis', type: 'textarea', required: true },
-    {
-      name: 'afiche',
-      type: 'upload',
-      relationTo: 'medios',
-      required: true,
-      admin: { description: 'Proporción 2:3.' },
-    },
-    {
-      name: 'trailer',
-      label: 'Tráiler',
-      type: 'text',
-      admin: { description: 'Link de YouTube; se guarda solo el ID del video.' },
-      hooks: { beforeValidate: [({ value }) => (value ? (idDeYouTube(value) ?? value) : value)] },
-      validate: (valor: unknown) =>
-        !valor || idDeYouTube(String(valor)) ? true : 'No es un link de YouTube.',
-    },
-    {
-      name: 'creditos',
-      label: 'Créditos',
-      type: 'group',
+      type: 'collapsible',
+      label: 'La película',
       fields: [
-        { name: 'direccion', label: 'Dirección', type: 'text' },
-        { name: 'reparto', type: 'text' },
-        { name: 'guion', label: 'Guion', type: 'text' },
-        { name: 'pais', label: 'País', type: 'text' },
-        { name: 'idiomaOriginal', label: 'Idioma original', type: 'text' },
-        { name: 'distribuidora', type: 'text' },
+        {
+          type: 'row',
+          fields: [
+            { name: 'titulo', label: 'Título', type: 'text', required: true },
+            { name: 'tituloOriginal', label: 'Título original', type: 'text' },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'genero',
+              label: 'Género',
+              type: 'text',
+              required: true,
+              admin: { width: '40%' },
+            },
+            {
+              name: 'duracion',
+              label: 'Duración (min)',
+              type: 'number',
+              required: true,
+              min: 1,
+              admin: { width: '20%' },
+            },
+            {
+              name: 'calificacion',
+              label: 'Calificación',
+              type: 'select',
+              required: true,
+              admin: { width: '20%' },
+              options: [
+                { label: 'ATP', value: 'atp' },
+                { label: '+7', value: '7' },
+                { label: '+13', value: '13' },
+                { label: '+16', value: '16' },
+                { label: '+18', value: '18' },
+              ],
+            },
+            {
+              name: 'anio',
+              label: 'Año',
+              type: 'number',
+              min: 1890,
+              max: 2100,
+              admin: { width: '20%' },
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'idiomas',
+              type: 'select',
+              hasMany: true,
+              required: true,
+              options: IDIOMAS,
+              admin: { width: '50%', components: { Field: `${CINE}#Botones` } },
+            },
+            {
+              name: 'formatos',
+              type: 'select',
+              hasMany: true,
+              required: true,
+              options: FORMATOS,
+              admin: { width: '50%', components: { Field: `${CINE}#Botones` } },
+            },
+          ],
+        },
+        { name: 'sinopsis', type: 'textarea', required: true },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'afiche',
+              type: 'upload',
+              relationTo: 'medios',
+              required: true,
+              admin: { description: 'Vertical, proporción 2:3.', width: '50%' },
+            },
+            {
+              name: 'trailer',
+              label: 'Tráiler',
+              type: 'text',
+              admin: { description: 'Pegá el link de YouTube.', width: '50%' },
+              hooks: {
+                beforeValidate: [({ value }) => (value ? (idDeYouTube(value) ?? value) : value)],
+              },
+              validate: (valor: unknown) =>
+                !valor || idDeYouTube(String(valor)) ? true : 'No es un link de YouTube.',
+            },
+          ],
+        },
       ],
     },
-    { name: 'esEstreno', label: 'Estreno', type: 'checkbox', admin: { position: 'sidebar' } },
     {
-      name: 'fechaEstreno',
-      label: 'Fecha de estreno',
-      type: 'date',
-      admin: {
-        position: 'sidebar',
-        date: { pickerAppearance: 'dayOnly' },
-        description: 'Si es futura, va a "Próximos estrenos".',
-      },
+      type: 'collapsible',
+      label: 'Créditos',
+      admin: { initCollapsed: true },
+      fields: [
+        {
+          name: 'creditos',
+          label: false,
+          type: 'group',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'direccion', label: 'Dirección', type: 'text' },
+                { name: 'guion', label: 'Guion', type: 'text' },
+              ],
+            },
+            { name: 'reparto', type: 'text' },
+            {
+              type: 'row',
+              fields: [
+                { name: 'pais', label: 'País', type: 'text' },
+                { name: 'idiomaOriginal', label: 'Idioma original', type: 'text' },
+                { name: 'distribuidora', type: 'text' },
+              ],
+            },
+          ],
+        },
+      ],
     },
-    campoSeo,
+    {
+      type: 'collapsible',
+      label: 'Publicar',
+      admin: { position: 'sidebar' },
+      fields: [
+        {
+          name: 'publicar',
+          type: 'ui',
+          admin: {
+            disableListColumn: true,
+            components: { Field: '@/sitio/admin/entrevistas/PublicarEntrevista#PublicarPelicula' },
+          },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Estreno',
+      admin: { position: 'sidebar' },
+      fields: [
+        {
+          name: 'fechaEstreno',
+          label: 'Se estrena el',
+          type: 'date',
+          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' } },
+        },
+        {
+          name: 'verEstreno',
+          type: 'ui',
+          admin: { disableListColumn: true, components: { Field: `${CINE}#EstadoDelEstreno` } },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Funciones',
+      admin: { position: 'sidebar' },
+      fields: [
+        {
+          name: 'verFunciones',
+          type: 'ui',
+          admin: {
+            disableListColumn: true,
+            components: { Field: `${CINE}#FuncionesDeLaPelicula` },
+          },
+        },
+      ],
+    },
+    {
+      type: 'collapsible',
+      label: 'Más opciones',
+      admin: { position: 'sidebar', initCollapsed: true },
+      fields: [
+        // La dirección sale del título y no se muestra (src/base/fields/slug.ts)
+        campoSlug('titulo', { unique: true }),
+        {
+          name: 'vistaEnGoogle',
+          type: 'ui',
+          admin: {
+            disableListColumn: true,
+            components: { Field: `${CINE}#VistaEnGooglePelicula` },
+          },
+        },
+        {
+          type: 'collapsible',
+          label: 'Personalizar para Google y redes',
+          admin: { initCollapsed: true },
+          fields: [
+            {
+              ...campoSeo,
+              label: false,
+              admin: {},
+              fields: [
+                { name: 'titulo', label: 'Título', type: 'text', maxLength: 70 },
+                { name: 'descripcion', label: 'Descripción', type: 'textarea', maxLength: 160 },
+                {
+                  name: 'imagen',
+                  label: 'Imagen para compartir',
+                  type: 'upload',
+                  relationTo: 'medios',
+                  admin: { description: 'Si no ponés una, usa el afiche.' },
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+    {
+      // El estado en la lista, como etiqueta de color
+      name: 'estado',
+      type: 'text',
+      virtual: true,
+      admin: {
+        readOnly: true,
+        components: { Field: NADA, Cell: '@/sitio/admin/destacada/Columnas#EstadoCelda' },
+      },
+      hooks: { afterRead: [({ data }) => data?._status ?? null] },
+    },
   ],
 }

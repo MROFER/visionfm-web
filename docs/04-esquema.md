@@ -214,7 +214,7 @@ Acceso: área Radio. Cada persona se carga una vez, en su área principal. Los p
 | `afiche`* | relación → `medios` | proporción 2:3 |
 | `trailer` | URL | YouTube; se guarda el ID |
 | `creditos` | grupo | `direccion`, `reparto`, `guion`, `pais`, `idiomaOriginal`, `distribuidora` |
-| `esEstreno` | checkbox | etiqueta "Estreno" |
+| ~~`esEstreno`~~ | — | se quitó el 22/12/2026: la etiqueta "Estreno" va sola la primera semana desde `fechaEstreno` (`src/sitio/cinevision/estreno.ts`) |
 | `fechaEstreno` | fecha | si es futura, va a "Próximos estrenos" |
 
 Acceso: área Cinevisión.

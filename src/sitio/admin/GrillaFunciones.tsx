@@ -253,7 +253,9 @@ export function GrillaFunciones() {
                         }
                         aria-label={`${tituloPelicula(f)}, ${DIAS_LARGO[i]} ${numeroDia(dia)} a las ${horaDe(f.fechaHora)}, ${f.idioma} ${f.formato.toUpperCase()}${f.borrador ? ', borrador sin publicar' : ''}`}
                       >
-                        <b>{horaDe(f.fechaHora)}</b>
+                        <b>
+                          {horaDe(f.fechaHora)} <code className="mp-id">F-{f.id}</code>
+                        </b>
                         <span>{tituloPelicula(f)}</span>
                         <small>
                           {f.borrador ? 'Borrador · ' : ''}

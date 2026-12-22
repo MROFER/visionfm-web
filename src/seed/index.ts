@@ -334,7 +334,6 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
                 COLORES[(i + 2) % COLORES.length],
               )
             ).id,
-            esEstreno: p.estreno > -7,
             fechaEstreno: mediodiaUTC(sumarDias(dia, p.estreno)),
             _status: 'published',
           },

@@ -1,4 +1,5 @@
 import type { Entrevista, Medio, Noticia, Pelicula } from '@/payload-types'
+import { estadoEstreno } from '@/sitio/cinevision/estreno'
 
 // Lo que viaja a los componentes: solo los campos que muestran, sin el documento entero de Payload.
 
@@ -20,7 +21,13 @@ export function aImagen(m: number | Medio | null | undefined): Imagen | null {
     .filter((t): t is { url: string; width: number } => Boolean(t?.url && t.width))
     .map((t) => ({ url: t.url, ancho: t.width }))
     .sort((a, b) => a.ancho - b.ancho)
-  const imagen: Imagen = { url: m.url, alt: m.alt ?? '', ancho: m.width ?? 0, alto: m.height ?? 0, tamanos }
+  const imagen: Imagen = {
+    url: m.url,
+    alt: m.alt ?? '',
+    ancho: m.width ?? 0,
+    alto: m.height ?? 0,
+    tamanos,
+  }
   if (compartir?.url) imagen.compartir = compartir.url
   return imagen
 }
@@ -36,7 +43,8 @@ export type TarjetaNota = {
 }
 
 export function aTarjetaNota(n: Noticia): TarjetaNota {
-  const seccion = typeof n.seccion === 'object' ? { nombre: n.seccion.nombre, slug: n.seccion.slug } : null
+  const seccion =
+    typeof n.seccion === 'object' ? { nombre: n.seccion.nombre, slug: n.seccion.slug } : null
   return {
     id: n.id,
     titulo: n.titulo,
@@ -82,7 +90,8 @@ export function aTarjetaPelicula(p: Pelicula): TarjetaPelicula {
     duracion: p.duracion,
     calificacion: p.calificacion,
     sinopsis: p.sinopsis,
-    esEstreno: Boolean(p.esEstreno),
+    // La etiqueta va sola la primera semana desde el estreno (src/sitio/cinevision/estreno.ts)
+    esEstreno: estadoEstreno(p.fechaEstreno) === 'estreno',
     afiche: aImagen(p.afiche),
   }
 }

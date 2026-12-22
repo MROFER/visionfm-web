@@ -4,7 +4,7 @@ import { accesoPorArea, lecturaSinBorradorOArea } from '@/base/permisos'
 import { endpointCopiarSemana } from '../cinevision/copiarSemana'
 import { controlarSuperposicion } from '../cinevision/ocupacion'
 import { endpointProgramar } from '../cinevision/programar'
-import { FORMATOS, IDIOMAS } from './Peliculas'
+import { campoId, FORMATOS, IDIOMAS } from './Peliculas'
 
 type Datos = { pelicula?: unknown }
 
@@ -31,9 +31,13 @@ export const Funciones: CollectionConfig = {
   labels: { singular: 'Función', plural: 'Funciones' },
   admin: {
     group: 'Cinevisión',
-    defaultColumns: ['pelicula', 'fechaHora', 'idioma', 'formato', 'borrador'],
+    listSearchableFields: ['id'],
+    defaultColumns: ['codigo', 'pelicula', 'fechaHora', 'idioma', 'formato', 'borrador'],
     components: {
-      beforeListTable: ['@/sitio/admin/GrillaFunciones#GrillaFunciones'],
+      beforeListTable: [
+        '@/sitio/admin/GrillaFunciones#GrillaFunciones',
+        '@/sitio/admin/destacada/Columnas#ColumnasFunciones',
+      ],
       // Programar funciones (boceto del panel nuevo): varias funciones de una película de una vez
       views: {
         // Una función como en el boceto: sus datos, si está en la cartelera y qué más hay ese día
@@ -52,6 +56,7 @@ export const Funciones: CollectionConfig = {
   hooks: { beforeChange: [controlarSuperposicion] },
   indexes: [{ fields: ['pelicula', 'fechaHora'] }],
   fields: [
+    campoId('F'),
     {
       name: 'pelicula',
       label: 'Película',
@@ -65,7 +70,7 @@ export const Funciones: CollectionConfig = {
       type: 'date',
       required: true,
       index: true,
-      admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: "d 'de' MMMM yyyy, HH:mm" } },
+      admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd/MM/yyyy HH:mm' } },
     },
     {
       name: 'idioma',

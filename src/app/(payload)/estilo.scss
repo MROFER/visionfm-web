@@ -1896,3 +1896,149 @@ html[data-theme='dark'] {
   font-size: 12px;
   color: var(--theme-elevation-500);
 }
+
+// ─── Cinevisión (22/12/2026) ───
+// El ID con su letra (P-12, F-345), siempre a la vista: la boletería lo usa
+.mp-id {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mp-tinta) 7%, transparent);
+  color: var(--mp-tinta);
+  font: 600 11.5px/1.4 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.doc-controls .mp-id,
+.collection-edit .mp-id {
+  margin-right: 8px;
+}
+.mp-botones .field-label .required {
+  margin-left: 4px;
+}
+.fs-fn b .mp-id {
+  margin-left: 4px;
+  padding: 0 5px;
+  font-size: 10.5px;
+  vertical-align: 2px;
+}
+.pf-sub-titulo .mp-id {
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+.collection-list--peliculas td.cell-codigo,
+.collection-list--funciones td.cell-codigo {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-weight: 600;
+  white-space: nowrap;
+  width: 1%;
+}
+// Las columnas fijas no se pueden sacar (como en Entrevistas y Noticias)
+.collection-list--peliculas .pill-selector {
+  #codigo,
+  #titulo,
+  #fechaEstreno,
+  #estado {
+    &.pill-selector__pill--selected {
+      display: none;
+    }
+  }
+  #_status {
+    display: none;
+  }
+}
+.collection-list--funciones .pill-selector #codigo.pill-selector__pill--selected {
+  display: none;
+}
+
+// Idiomas y formatos como botones
+.mp-botones__fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mp-boton-pastilla {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 20px;
+  border: 1px solid var(--mp-borde-caja);
+  background: var(--mp-sup);
+  color: var(--mp-tinta);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.mp-boton-pastilla:hover {
+  border-color: var(--mp-tinta);
+}
+.mp-boton-pastilla--on {
+  background: var(--mp-tinta);
+  border-color: var(--mp-tinta);
+  color: var(--mp-sup);
+}
+.mp-botones.error .mp-boton-pastilla {
+  border-color: var(--theme-error-500);
+}
+
+// Estreno y funciones de la película, en la columna de la derecha
+.mp-estreno {
+  margin-top: 4px;
+}
+.mp-estreno .field-description {
+  margin-top: 10px;
+  line-height: 1.45;
+}
+.mp-funciones-peli {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mp-funciones-peli__total {
+  font-size: 13px;
+  color: var(--theme-elevation-500);
+}
+.mp-funciones-peli__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mp-funciones-peli__lista li {
+  border-bottom: 1px solid color-mix(in srgb, var(--mp-tinta) 9%, transparent);
+}
+.mp-funciones-peli__lista li:last-child {
+  border-bottom: 0;
+}
+.mp-funciones-peli__lista a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+}
+.mp-funciones-peli__lista a:hover span {
+  text-decoration: underline;
+}
+.mp-funciones-peli__lista small {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--theme-elevation-500);
+}
+.mp-funciones-peli__mas {
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--theme-elevation-500);
+}
+.mp-funciones-peli__boton {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+}

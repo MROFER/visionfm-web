@@ -598,45 +598,43 @@ export interface ExcepcionesGrilla {
  */
 export interface Pelicula {
   id: number;
+  codigo?: string | null;
   titulo: string;
-  /**
-   * Se completa solo; cambiarlo cambia la URL.
-   */
-  slug: string;
   tituloOriginal?: string | null;
-  anio?: number | null;
   genero: string;
   duracion: number;
   calificacion: 'atp' | '7' | '13' | '16' | '18';
+  anio?: number | null;
   idiomas: ('subtitulada' | 'doblada')[];
   formatos: ('2d' | '3d')[];
   sinopsis: string;
   /**
-   * Proporción 2:3.
+   * Vertical, proporción 2:3.
    */
   afiche: number | Medio;
   /**
-   * Link de YouTube; se guarda solo el ID del video.
+   * Pegá el link de YouTube.
    */
   trailer?: string | null;
   creditos?: {
     direccion?: string | null;
-    reparto?: string | null;
     guion?: string | null;
+    reparto?: string | null;
     pais?: string | null;
     idiomaOriginal?: string | null;
     distribuidora?: string | null;
   };
-  esEstreno?: boolean | null;
-  /**
-   * Si es futura, va a "Próximos estrenos".
-   */
   fechaEstreno?: string | null;
+  slug: string;
   seo?: {
     titulo?: string | null;
     descripcion?: string | null;
+    /**
+     * Si no ponés una, usa el afiche.
+     */
     imagen?: (number | null) | Medio;
   };
+  estado?: string | null;
   updatedAt: string;
   createdAt: string;
   _status?: ('draft' | 'published') | null;
@@ -647,6 +645,7 @@ export interface Pelicula {
  */
 export interface Funcione {
   id: number;
+  codigo?: string | null;
   pelicula: number | Pelicula;
   fechaHora: string;
   idioma: 'subtitulada' | 'doblada';
@@ -1589,13 +1588,13 @@ export interface EquipoSelect<T extends boolean = true> {
  * via the `definition` "peliculas_select".
  */
 export interface PeliculasSelect<T extends boolean = true> {
+  codigo?: T;
   titulo?: T;
-  slug?: T;
   tituloOriginal?: T;
-  anio?: T;
   genero?: T;
   duracion?: T;
   calificacion?: T;
+  anio?: T;
   idiomas?: T;
   formatos?: T;
   sinopsis?: T;
@@ -1605,14 +1604,14 @@ export interface PeliculasSelect<T extends boolean = true> {
     | T
     | {
         direccion?: T;
-        reparto?: T;
         guion?: T;
+        reparto?: T;
         pais?: T;
         idiomaOriginal?: T;
         distribuidora?: T;
       };
-  esEstreno?: T;
   fechaEstreno?: T;
+  slug?: T;
   seo?:
     | T
     | {
@@ -1620,6 +1619,7 @@ export interface PeliculasSelect<T extends boolean = true> {
         descripcion?: T;
         imagen?: T;
       };
+  estado?: T;
   updatedAt?: T;
   createdAt?: T;
   _status?: T;
@@ -1629,6 +1629,7 @@ export interface PeliculasSelect<T extends boolean = true> {
  * via the `definition` "funciones_select".
  */
 export interface FuncionesSelect<T extends boolean = true> {
+  codigo?: T;
   pelicula?: T;
   fechaHora?: T;
   idioma?: T;

@@ -18,6 +18,15 @@ import { tienePermiso, type UsuarioConPermisos } from '@/base/permisos/permisos'
  * publica; quien no, guarda el borrador y la publica un editor. La fecha de publicación la pone el servidor.
  */
 export function PublicarEntrevista() {
+  return <CajaPublicar area="radio" nombreArea="Radio" />
+}
+
+/** La de una película: igual, para Cinevisión y sin quién la subió (22/12/2026). */
+export function PublicarPelicula() {
+  return <CajaPublicar area="cinevision" nombreArea="Cinevisión" />
+}
+
+function CajaPublicar({ area, nombreArea }: { area: 'radio' | 'cinevision'; nombreArea: string }) {
   const { user } = useAuth()
   const { id, hasPublishedDoc } = useDocumentInfo()
   const { guardar, apagado } = useGuardarBorrador()
@@ -28,9 +37,9 @@ export function PublicarEntrevista() {
   })
   const subidaPor = useFormFields(([c]) => c.subidaPor?.value as string | null | undefined)
 
-  const editor = tienePermiso(user as unknown as UsuarioConPermisos, 'radio', 'publicar')
+  const editor = tienePermiso(user as unknown as UsuarioConPermisos, area, 'publicar')
   const esMia = id === undefined || (autorId != null && String(autorId) === String(user?.id))
-  const nombre = esMia ? 'vos' : subidaPor
+  const nombre = area !== 'radio' ? null : esMia ? 'vos' : subidaPor
 
   const guardarSimple = () => {
     if (!apagado) void guardar()
@@ -43,7 +52,7 @@ export function PublicarEntrevista() {
 
   return (
     <div className="field-type mp-publicar">
-      <div className="mp-estado__pasos mp-estado__pasos--dos" aria-label="Estado de la entrevista">
+      <div className="mp-estado__pasos mp-estado__pasos--dos" aria-label="Estado">
         <span
           className={`mp-estado__paso mp-estado__paso--${hasPublishedDoc ? 'hecho' : 'actual'}`}
           aria-current={hasPublishedDoc ? undefined : 'step'}
@@ -64,7 +73,9 @@ export function PublicarEntrevista() {
           </>
         )}
         {!hasPublishedDoc &&
-          (editor ? 'La fecha se pone sola cuando se publica.' : 'La publica un editor de Radio.')}
+          (editor
+            ? 'La fecha se pone sola cuando se publica.'
+            : `La publica un editor de ${nombreArea}.`)}
       </p>
       <div className="mp-publicar__botones">
         <button
