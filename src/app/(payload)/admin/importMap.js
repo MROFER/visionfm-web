@@ -54,6 +54,13 @@ import { Inicio as Inicio_b6cc8c69a583706bcbab304c6d10298e } from '@/sitio/admin
 import { TodosLosAvisos as TodosLosAvisos_b97d0ae6d7f28e6185f50f020862293b } from '@/sitio/admin/avisos/TodosLosAvisos'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
 import { S3ClientUploadHandler as S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24 } from '@payloadcms/storage-s3/client'
+import { Duracion as Duracion_9ae7d00067ca6948289fcb0e9d64b606 } from '@/sitio/admin/entrevistas/Duracion'
+import { PublicarEntrevista as PublicarEntrevista_d9a32ba5913f00f0e3aa08a47f8470c5 } from '@/sitio/admin/entrevistas/PublicarEntrevista'
+import { CeldaEntrevista as CeldaEntrevista_b6843e3c8a10a375340f1a1567c2c54a } from '@/sitio/admin/entrevistas/Estrella'
+import { CeldaDuracion as CeldaDuracion_9ae7d00067ca6948289fcb0e9d64b606 } from '@/sitio/admin/entrevistas/Duracion'
+import { Estrella as Estrella_b6843e3c8a10a375340f1a1567c2c54a } from '@/sitio/admin/entrevistas/Estrella'
+import { AvisoDestacada as AvisoDestacada_b6843e3c8a10a375340f1a1567c2c54a } from '@/sitio/admin/entrevistas/Estrella'
+import { ModoDestacada as ModoDestacada_5f495f37b39af81db14d72d29d73db90 } from '@/sitio/admin/entrevistas/ModoDestacada'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -111,6 +118,13 @@ export const importMap = {
   "@/sitio/admin/panel/Acciones#Acciones": Acciones_e5bdf5177578164830264d81eba80ae1,
   "@/sitio/admin/inicio/Inicio#Inicio": Inicio_b6cc8c69a583706bcbab304c6d10298e,
   "@/sitio/admin/avisos/TodosLosAvisos#TodosLosAvisos": TodosLosAvisos_b97d0ae6d7f28e6185f50f020862293b,
+  "@/sitio/admin/entrevistas/Duracion#Duracion": Duracion_9ae7d00067ca6948289fcb0e9d64b606,
+  "@/sitio/admin/entrevistas/PublicarEntrevista#PublicarEntrevista": PublicarEntrevista_d9a32ba5913f00f0e3aa08a47f8470c5,
+  "@/sitio/admin/entrevistas/Estrella#CeldaEntrevista": CeldaEntrevista_b6843e3c8a10a375340f1a1567c2c54a,
+  "@/sitio/admin/entrevistas/Duracion#CeldaDuracion": CeldaDuracion_9ae7d00067ca6948289fcb0e9d64b606,
+  "@/sitio/admin/entrevistas/Estrella#Estrella": Estrella_b6843e3c8a10a375340f1a1567c2c54a,
+  "@/sitio/admin/entrevistas/Estrella#AvisoDestacada": AvisoDestacada_b6843e3c8a10a375340f1a1567c2c54a,
+  "@/sitio/admin/entrevistas/ModoDestacada#ModoDestacada": ModoDestacada_5f495f37b39af81db14d72d29d73db90,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

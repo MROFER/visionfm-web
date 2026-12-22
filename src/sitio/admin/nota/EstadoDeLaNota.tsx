@@ -23,7 +23,10 @@ function EtiquetaDeEstado({ publicada }: { publicada: boolean }) {
  */
 export function EstadoDeLaNota() {
   const { hasPublishedDoc, unpublishedVersionCount, data } = useDocumentInfo()
-  const publicada = useFormFields(([c]) => c.fechaPublicacion?.value as string | null | undefined)
+  // En una nota, fechaPublicacion; en una entrevista, publicadaEn
+  const publicada = useFormFields(
+    ([c]) => (c.fechaPublicacion?.value ?? c.publicadaEn?.value) as string | null | undefined,
+  )
   const actualizada = useFormFields(
     ([c]) => c.fechaActualizacion?.value as string | null | undefined,
   )

@@ -1222,6 +1222,9 @@ html[data-theme='dark'] {
 .mp-publicar .mp-estado__pasos {
   grid-template-columns: repeat(3, 1fr);
 }
+.mp-publicar .mp-estado__pasos--dos {
+  grid-template-columns: repeat(2, 1fr);
+}
 .mp-publicar span.mp-estado__paso {
   text-align: center;
   cursor: default;
@@ -1675,4 +1678,149 @@ html[data-theme='dark'] {
 html[data-theme='dark'] .mp-reemplaza {
   background: rgba(240, 180, 60, 0.18);
   color: #f0c674;
+}
+
+/* Entrevistas (21/12/2026): la estrella de la destacada, la franja del modo y los datos que se completan
+   solos, como texto y no como campos grises */
+.mp-estrella {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--theme-elevation-300);
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  &:hover:not(:disabled) {
+    color: #e0a400;
+    background: color-mix(in srgb, #f5b700 12%, transparent);
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--theme-elevation-900);
+    outline-offset: 1px;
+  }
+}
+.mp-estrella--elegida,
+.mp-estrella--elegida:disabled {
+  color: #f5b700;
+  opacity: 1;
+  svg {
+    fill: currentColor;
+    stroke: #e0a400;
+  }
+}
+.mp-celda-entrevista {
+  color: var(--theme-elevation-900);
+  font-weight: 500;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+.mp-modo-destacada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 20px;
+  background: var(--mp-caja);
+}
+.mp-modo-destacada__titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--theme-elevation-900);
+  svg {
+    fill: #f5b700;
+    stroke: #e0a400;
+    stroke-width: 1.4;
+  }
+}
+.mp-modo-destacada__opciones {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: 999px;
+  background: var(--mp-sup);
+}
+.mp-modo-destacada__opcion {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-elevation-700);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  &:disabled {
+    cursor: default;
+  }
+}
+.mp-modo-destacada__opcion--elegida {
+  background: var(--theme-elevation-900);
+  color: var(--theme-elevation-0);
+  font-weight: 600;
+}
+.mp-modo-destacada__texto {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--theme-elevation-600);
+  b {
+    color: var(--theme-elevation-900);
+  }
+}
+.mp-dato-auto {
+  margin: -8px 0 var(--spacing-field, 16px);
+  font-size: 13px;
+  color: var(--theme-elevation-600);
+  b {
+    color: var(--theme-elevation-900);
+    font-weight: 600;
+  }
+}
+.mp-dato-auto--destacada {
+  margin: 4px 0 0;
+  color: var(--theme-elevation-900);
+  span {
+    color: #f5b700;
+  }
+}
+// Columnas fijas de la lista de Entrevistas: no aparecen en Columnas, así nadie las saca
+.collection-list--entrevistas .pill-selector {
+  #destacada,
+  #titulo,
+  #programa,
+  #fecha,
+  #_status {
+    display: none;
+  }
+}
+// Lo mismo en Noticias: título, sección, autor, estado y fecha quedan siempre
+.collection-list--noticias .pill-selector {
+  #titulo,
+  #seccion,
+  #autor,
+  #estadoEditorial,
+  #fechaPublicacion {
+    display: none;
+  }
 }
