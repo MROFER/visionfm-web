@@ -37,8 +37,7 @@ export const CampoAfiche: UploadFieldClientComponent = ({ field, path }) => {
   const id = value && typeof value === 'object' ? (value as { id: number }).id : value
 
   useEffect(() => {
-    if (!id) return setMedio(null)
-    if (medio?.id === id) return
+    if (!id || medio?.id === id) return
     fetch(`${api}/${id}?depth=0`, { credentials: 'include' })
       .then((r) => (r.ok ? r.json() : null))
       .then((m) => m && setMedio(m))
@@ -72,7 +71,8 @@ export const CampoAfiche: UploadFieldClientComponent = ({ field, path }) => {
   }
 
   const etiqueta = typeof field.label === 'string' ? field.label : 'Afiche'
-  const miniatura = medio?.sizes?.w320?.url || medio?.url
+  const actual = medio?.id === id ? medio : null
+  const miniatura = actual?.sizes?.w320?.url || actual?.url
   return (
     <div
       className={`field-type mp-afiche${showError ? ' error' : ''}`}
@@ -95,12 +95,13 @@ export const CampoAfiche: UploadFieldClientComponent = ({ field, path }) => {
       {id ? (
         <div className="mp-afiche__elegido">
           {miniatura ? (
+            // eslint-disable-next-line @next/next/no-img-element -- miniatura del panel, ya es el tamaño de 320 px
             <img src={miniatura} alt="" className="mp-afiche__img" />
           ) : (
             <span className="mp-afiche__img" />
           )}
           <div className="mp-afiche__datos">
-            <span className="mp-afiche__nombre">{medio?.filename ?? 'Afiche'}</span>
+            <span className="mp-afiche__nombre">{actual?.filename ?? 'Afiche'}</span>
             <div className="mp-afiche__botones">
               <button
                 type="button"
