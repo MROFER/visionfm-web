@@ -66,7 +66,7 @@ export async function ModoPortada({ payload, user }: Props) {
   return (
     <ModoDestacadaCliente
       coleccion="noticias"
-      fijas={['enPortada', 'titulo', 'seccion', 'autor', 'estadoEditorial', 'fechaPublicacion']}
+      fijas={['enPortada', 'titulo', 'seccion', 'autor', 'fechaPublicacion', 'estadoEditorial']}
       etiqueta="Destacada en la portada"
       elegida={elegida ? { id: elegida.id, titulo: elegida.titulo } : null}
       ultima={ultima?.titulo ?? null}

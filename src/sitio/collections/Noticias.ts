@@ -314,8 +314,9 @@ export const Noticias: CollectionConfig = {
           label: 'Fecha de publicación',
           type: 'date',
           index: true,
-          // La pone el servidor al publicar (o a la hora programada); no se elige a mano (21/12/2026)
-          admin: { hidden: true },
+          // La pone el servidor al publicar (o a la hora programada); no se elige a mano (21/12/2026). En la
+          // lista, corta: 21/12/2026 16:55
+          admin: { hidden: true, date: { displayFormat: 'dd/MM/yyyy HH:mm' } },
         },
         {
           name: 'comentarioEditor',
