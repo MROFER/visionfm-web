@@ -298,7 +298,21 @@ export const Entrevistas: CollectionConfig = {
         },
       ],
     },
-    // Sin caja "Más opciones" (22/12/2026): lo que quedaba ahí no se muestra
+    {
+      type: 'collapsible',
+      label: 'Más opciones',
+      admin: { position: 'sidebar', initCollapsed: true },
+      fields: [
+        {
+          name: 'vistaEnGoogle',
+          type: 'ui',
+          admin: {
+            disableListColumn: true,
+            components: { Field: '@/sitio/admin/nota/VistaEnGoogle#VistaEnGoogleEntrevista' },
+          },
+        },
+      ],
+    },
     // La dirección sale del título armado (src/base/fields/slug.ts)
     campoSlug((d) => [d.entrevistado, d.tema].filter(Boolean).join(' '), { unique: true }),
     {

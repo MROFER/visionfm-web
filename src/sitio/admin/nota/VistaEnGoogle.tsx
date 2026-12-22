@@ -33,3 +33,26 @@ export function VistaEnGoogle() {
     </div>
   )
 }
+
+/** Cómo sale la entrevista en Google y al compartirla: el título armado, el resumen y la foto. */
+export function VistaEnGoogleEntrevista() {
+  const datos = useFormFields(([c]) => ({
+    titulo: [texto(c.entrevistado?.value), texto(c.tema?.value)].filter(Boolean).join(': '),
+    resumen: texto(c.resumen?.value),
+  }))
+  return (
+    <div className="field-type mp-google">
+      <span className="field-label">Cómo se ve en Google y redes</span>
+      <div className="mp-google__caja">
+        <div className="mp-google__url">{dominioDelSitio()} › radio › entrevistas</div>
+        <div className="mp-google__titulo">{datos.titulo || 'Entrevistado: tema'}</div>
+        <div className="mp-google__texto">
+          {datos.resumen || 'Entrevista en Visión 96.5 FM, para escuchar de nuevo.'}
+        </div>
+      </div>
+      <p className="field-description">
+        Usa a quién entrevistaron, de qué hablaron, el resumen y la foto.
+      </p>
+    </div>
+  )
+}

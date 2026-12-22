@@ -45,6 +45,7 @@ import { CeldaPrecio as CeldaPrecio_14058d8fc17fb6fee12335dce8d64b35 } from '@mr
 import { CeldaDias as CeldaDias_14058d8fc17fb6fee12335dce8d64b35 } from '@mrofer/entradas-cine/cliente'
 import { DiasDeVenta as DiasDeVenta_14058d8fc17fb6fee12335dce8d64b35 } from '@mrofer/entradas-cine/cliente'
 import { EstadoDeLaVenta as EstadoDeLaVenta_a466c89c3a89c7acfce0e78eced96d86 } from '@mrofer/entradas-cine/servidor'
+import { VistaEnGoogleEntrevista as VistaEnGoogleEntrevista_85d3550689d86f8764e657a68950ab06 } from '@/sitio/admin/nota/VistaEnGoogle'
 import { Menu as Menu_ad3d4ea72f0f01a8aacbddd3aaec8f0d } from '@/sitio/admin/panel/Menu'
 import { Icono as Icono_8538064caaf122a8936d7a1bebceba12 } from '@/sitio/admin/Marca'
 import { Logo as Logo_8538064caaf122a8936d7a1bebceba12 } from '@/sitio/admin/Marca'
@@ -99,6 +100,7 @@ export const importMap = {
   "@/sitio/admin/nota/Conversacion#Conversacion": Conversacion_e3f0794ca1da471e51e7e0580c26a18d,
   "@/sitio/admin/nota/EstadoDeLaNota#EstadoDeLaNota": EstadoDeLaNota_ade25b93b23f9f87d8752f919f0d94ee,
   "@/sitio/admin/nota/VistaEnGoogle#VistaEnGoogle": VistaEnGoogle_85d3550689d86f8764e657a68950ab06,
+  "@/sitio/admin/nota/VistaEnGoogle#VistaEnGoogleEntrevista": VistaEnGoogleEntrevista_85d3550689d86f8764e657a68950ab06,
   "@/base/admin/acciones/Acciones#ZonaAlFinal": ZonaAlFinal_578336ce1d49882ca028017cd28f1780,
   "@/base/admin/acciones/Acciones#PublicarAlFinal": PublicarAlFinal_578336ce1d49882ca028017cd28f1780,
   "@/base/admin/acciones/Acciones#GuardarAlFinal": GuardarAlFinal_578336ce1d49882ca028017cd28f1780,
