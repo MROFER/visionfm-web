@@ -114,5 +114,13 @@ describe('horario corto de un programa', () => {
         { dias: ['sab'], inicio: '10:00', fin: '12:00' },
       ]),
     ).toBe('Lun a Vie 07:00–09:00 · Sáb 10:00–12:00')
+    const semana = ['lun', 'mar', 'mie', 'jue', 'vie'] as const
+    expect(
+      horarioCorto([
+        { dias: [...semana], inicio: '13:00', fin: '14:00' },
+        { dias: [...semana], inicio: '07:00', fin: '09:00' },
+        { dias: ['dom'], inicio: '10:00', fin: '12:00' },
+      ]),
+    ).toBe('Lun a Vie 07:00–09:00 | 13:00–14:00 · Dom 10:00–12:00')
   })
 })

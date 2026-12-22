@@ -287,10 +287,16 @@ export function diasCortos(dias: readonly Dia[]): string {
     .join(', ')
 }
 
-/** Los horarios de un programa en una línea, para la lista: "Lun a Vie 07:00–09:00 · Sáb 10:00–12:00". */
+/**
+ * Los horarios de un programa en una línea, para la lista. Los que comparten días van juntos, con los
+ * días una sola vez: "Lun a Vie 07:00–09:00 | 13:00–14:00 · Sáb 10:00–12:00".
+ */
 export function horarioCorto(horarios: readonly Partial<Horario>[] | null | undefined): string {
-  return (horarios ?? [])
-    .filter((h) => h.dias?.length && h.inicio && h.fin)
-    .map((h) => `${diasCortos(h.dias!)} ${h.inicio}–${h.fin}`)
-    .join(' · ')
+  const grupos = new Map<string, string[]>()
+  for (const h of horarios ?? []) {
+    if (!h.dias?.length || !h.inicio || !h.fin) continue
+    const dias = diasCortos(h.dias)
+    grupos.set(dias, [...(grupos.get(dias) ?? []), `${h.inicio}–${h.fin}`])
+  }
+  return [...grupos].map(([dias, horas]) => `${dias} ${[...horas].sort().join(' | ')}`).join(' · ')
 }
