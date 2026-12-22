@@ -21,7 +21,19 @@ export const Programas: CollectionConfig = {
   admin: { group: 'Radio', useAsTitle: 'nombre', defaultColumns: ['nombre', 'activo'] },
   access: accesoPorArea('radio', { lecturaPublica: true }),
   fields: [
-    { name: 'nombre', type: 'text', required: true },
+    // Una sola columna (22/12/2026): Activo arriba, junto al nombre; la dirección no se muestra
+    {
+      type: 'row',
+      fields: [
+        { name: 'nombre', type: 'text', required: true },
+        {
+          name: 'activo',
+          type: 'checkbox',
+          defaultValue: true,
+          admin: { description: 'Si no está activo, no sale en la grilla.', width: '30%' },
+        },
+      ],
+    },
     campoSlug('nombre', { unique: true }),
     { name: 'descripcion', label: 'Descripción', type: 'textarea' },
     { name: 'conductores', type: 'relationship', relationTo: 'equipo', hasMany: true },
@@ -85,6 +97,5 @@ export const Programas: CollectionConfig = {
         return choques.length ? `Se superpone con: ${choques.join(', ')}.` : true
       },
     },
-    { name: 'activo', type: 'checkbox', defaultValue: true, admin: { position: 'sidebar' } },
   ],
 }

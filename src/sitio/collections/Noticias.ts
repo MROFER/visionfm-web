@@ -423,12 +423,8 @@ export const Noticias: CollectionConfig = {
         initCollapsed: true,
       },
       fields: [
-        campoSlug('titulo', {
-          admin: {
-            position: undefined,
-            components: { Field: '@/sitio/admin/nota/DireccionDeLaNota#DireccionDeLaNota' },
-          },
-        }),
+        // La dirección se arma sola con el título y no se muestra (src/base/fields/slug.ts)
+        campoSlug('titulo'),
         {
           name: 'vistaEnGoogle',
           type: 'ui',

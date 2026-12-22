@@ -960,8 +960,7 @@ html[data-theme='dark'] .doc-controls__status {
   margin-top: 0;
 }
 
-// Dirección web de la nota: el link armado, con un botón para editarlo
-.mp-direccion__linea,
+// La vista de Google de la nota
 .mp-google__caja {
   display: flex;
   align-items: center;
@@ -970,24 +969,6 @@ html[data-theme='dark'] .doc-controls__status {
   border: 1px solid var(--mp-borde-caja);
   border-radius: var(--mp-r-control);
   background: var(--mp-sup);
-}
-.mp-direccion__url {
-  flex: 1;
-  min-width: 0;
-  overflow-wrap: anywhere;
-  font-size: 13px;
-  color: var(--theme-elevation-750);
-}
-.mp-direccion--editando {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  margin-bottom: var(--spacing-field, 24px);
-  > .field-type {
-    width: 100%;
-    margin-bottom: 0;
-  }
 }
 .mp-boton-chico {
   flex: none;

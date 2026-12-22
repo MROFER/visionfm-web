@@ -303,7 +303,8 @@ export const Entrevistas: CollectionConfig = {
       label: 'Más opciones',
       admin: { position: 'sidebar', initCollapsed: true },
       fields: [
-        campoSlug('entrevistado', { unique: true, admin: { position: undefined } }),
+        // La dirección sale del título armado; no se muestra (src/base/fields/slug.ts)
+        campoSlug((d) => [d.entrevistado, d.tema].filter(Boolean).join(' '), { unique: true }),
         {
           // Entrevistas traídas del WordPress viejo, donde eran audios subidos a una nota
           name: 'wordpress',
