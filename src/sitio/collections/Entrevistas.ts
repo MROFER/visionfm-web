@@ -298,27 +298,18 @@ export const Entrevistas: CollectionConfig = {
         },
       ],
     },
+    // Sin caja "Más opciones" (22/12/2026): lo que quedaba ahí no se muestra
+    // La dirección sale del título armado (src/base/fields/slug.ts)
+    campoSlug((d) => [d.entrevistado, d.tema].filter(Boolean).join(' '), { unique: true }),
     {
-      type: 'collapsible',
-      label: 'Más opciones',
-      admin: { position: 'sidebar', initCollapsed: true },
+      // Entrevistas traídas del WordPress viejo, donde eran audios subidos a una nota. Solo para la importación
+      name: 'wordpress',
+      label: 'WordPress',
+      type: 'group',
+      admin: { hidden: true },
       fields: [
-        // La dirección sale del título armado; no se muestra (src/base/fields/slug.ts)
-        campoSlug((d) => [d.entrevistado, d.tema].filter(Boolean).join(' '), { unique: true }),
-        {
-          // Entrevistas traídas del WordPress viejo, donde eran audios subidos a una nota
-          name: 'wordpress',
-          label: 'WordPress',
-          type: 'group',
-          admin: {
-            readOnly: true,
-            condition: (data) => Boolean(data?.wordpress?.idMedio),
-          },
-          fields: [
-            { name: 'idMedio', label: 'Id del audio', type: 'number', unique: true, index: true },
-            { name: 'idPost', label: 'Id de la nota', type: 'number' },
-          ],
-        },
+        { name: 'idMedio', label: 'Id del audio', type: 'number', unique: true, index: true },
+        { name: 'idPost', label: 'Id de la nota', type: 'number' },
       ],
     },
     campoBusqueda(['entrevistado', 'tema', 'resumen']),
