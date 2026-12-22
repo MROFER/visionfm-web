@@ -111,7 +111,7 @@ Acceso: área Noticias (Editar todo).
 | `foto`* | relación → `medios` | |
 | `epigrafe` | texto | |
 | `seccion`* | relación → `secciones` | la principal: se ve en Todas y va en la dirección de la nota |
-| `otrasSecciones` | relación múltiple → `secciones` | hasta 2 más, sin la principal; al filtrar por una de ellas la nota sale ahí con ese nombre. La destacada de cada sección sale solo de las notas con esa sección como principal |
+| `otrasSecciones` | relación múltiple → `secciones` | hasta 2 más, sin la principal; al filtrar por una de ellas la nota sale ahí con ese nombre. La destacada de cada sección es la última publicada con esa sección como principal |
 | `autor`* | relación → `usuarios` | por defecto, quien crea |
 | `fechaPublicacion`* | fecha y hora | por defecto, al publicar; si es futura, la nota se programa |
 | `fechaActualizacion` | fecha y hora | se completa al corregir una nota publicada; se muestra "Actualizado …" |
@@ -119,7 +119,6 @@ Acceso: área Noticias (Editar todo).
 | `comentarioEditor` | textarea | motivo al devolver una nota; visible para el autor |
 | `aprobadoPor` | relación → `usuarios` | se completa al aprobar |
 | `publicadoPor` | relación → `usuarios` | se completa al publicar |
-| `destacada` | checkbox | candidata a destacada en Noticias |
 | `seo` | grupo | `titulo`, `descripcion`, `imagen` (opcionales; caen a título, bajada y foto) |
 
 Índices: `(seccion, fechaPublicacion desc)`, `estadoEditorial`, `slug`, búsqueda de texto completo en español con `unaccent` sobre `titulo + bajada + cuerpo`.
@@ -144,7 +143,8 @@ Hooks: al publicar o cambiar → revalidar nota, sección, `/noticias`, `/`, RSS
 | `resumen` | textarea | para SEO y buscador |
 | `spotify` | texto (https) | el episodio en Spotify; vacío, el botón «Escuchar en Spotify» lleva al canal de la radio (Ajustes → Redes) |
 | `youtube` | texto (https) | el video en YouTube; vacío, «Ver en YouTube» lleva al canal |
-| `destacada` | checkbox | |
+| `titulo` | texto | se arma solo: «entrevistado: tema» |
+| `destacada` | checkbox | se elige con la estrella de la lista; una sola a la vez. Ninguna = automática (la última que salió al aire) |
 
 Índices: `fecha desc`, `programa`, búsqueda de texto sobre `entrevistado + tema + resumen`.
 Acceso: área Radio (Periodista y Editor pueden crear).
@@ -305,7 +305,7 @@ Se cargan en la migración de WordPress y las crean los hooks de noticias. Acces
 `streamUrl`*, `telefono`*, `whatsapp`*, `direccion`, `email`, `redes` (array red/url; red: instagram · facebook · x · youtube · tiktok · whatsapp · spotify), `emailsFormularios` (contacto, sumarse, tarifas, musica; no se publican), `avisoPropio` (`imagenWeb` 970×90, `imagenMovil` 320×100, `imagenRectangulo` 300×250, `link`: el aviso de la radio que ocupa las ubicaciones sin anuncios). Acceso: área Sistema.
 
 ### portada
-`notaDestacada` (→ noticias, solo publicadas; vacía = automática: la última marcada como destacada o la última publicada). Acceso: área Noticias (Publicar).
+`notaDestacada` (→ noticias, solo publicadas; vacía = automática: la última publicada). Se elige con la estrella de la lista de Noticias; la ficha no está en el menú. Acceso: área Noticias (Publicar).
 
 ### portada-cinevision
 `peliculaDestacada` (→ peliculas, solo publicadas con funciones de hoy a 7 días; vacía = automática: la primera de la cartelera). Acceso: área Cinevisión (Editar todo).

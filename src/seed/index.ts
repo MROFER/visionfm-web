@@ -54,7 +54,15 @@ const idDeBloque = () => randomBytes(12).toString('hex')
 
 /** Lexical: una foto en el medio del texto, con su epígrafe. */
 export function fotoEnElTexto(foto: number, epigrafe: string): NodoLexical {
-  return { type: 'upload', version: 3, format: '', id: idDeBloque(), fields: { epigrafe }, relationTo: 'medios', value: foto }
+  return {
+    type: 'upload',
+    version: 3,
+    format: '',
+    id: idDeBloque(),
+    fields: { epigrafe },
+    relationTo: 'medios',
+    value: foto,
+  }
 }
 
 /** Lexical: una galería en el medio del texto. */
@@ -63,7 +71,12 @@ export function galeriaEnElTexto(fotos: { foto: number; epigrafe: string }[]): N
     type: 'block',
     version: 2,
     format: '',
-    fields: { id: idDeBloque(), blockName: '', blockType: 'galeria', fotos: fotos.map((f) => ({ id: idDeBloque(), ...f })) },
+    fields: {
+      id: idDeBloque(),
+      blockName: '',
+      blockType: 'galeria',
+      fotos: fotos.map((f) => ({ id: idDeBloque(), ...f })),
+    },
   }
 }
 
@@ -142,8 +155,15 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
             horarios: p.horarios,
             foto:
               (await fotoRealDePrograma(payload, p.nombre)) ??
-              (await imagen(`Programa ${p.nombre}`, 1280, 720, p.nombre, COLORES[i % COLORES.length]))
-                .id,
+              (
+                await imagen(
+                  `Programa ${p.nombre}`,
+                  1280,
+                  720,
+                  p.nombre,
+                  COLORES[i % COLORES.length],
+                )
+              ).id,
           },
         }),
     ).catch((err: Error) => {
@@ -172,7 +192,8 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
 
   // La primera nota trae una foto en el medio del texto y una galería, para verlas en el sitio
   const conFotos = async (titulo: string, textos: string[]) => {
-    const foto = async (k: number, color: string) => (await imagen(`${titulo} (foto ${k})`, 1600, 900, `Foto ${k}`, color)).id
+    const foto = async (k: number, color: string) =>
+      (await imagen(`${titulo} (foto ${k})`, 1600, 900, `Foto ${k}`, color)).id
     const cuerpo = parrafos(textos)
     const [primero, ...resto] = cuerpo.root.children
     cuerpo.root.children = [
@@ -206,7 +227,6 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
             seccion,
             foto: (await imagen(n.titulo, 1600, 900, n.seccion, COLORES[i % COLORES.length])).id,
             epigrafe: 'Imagen de ejemplo.',
-            destacada: n.destacada ?? false,
             estadoEditorial: 'publicada',
             fechaPublicacion: enMontevideo(sumarDias(dia, -n.diasAtras), '08:30'),
             _status: 'published',
@@ -256,26 +276,33 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
   const entrevistas: { id: number }[] = []
   for (const e of ENTREVISTAS) {
     if (!programas.has(e.programa)) continue
-    const doc = await buscarOCrear<{ id: number }>('entrevistas', { tema: { equals: e.tema } }, () =>
-      payload.create({
-        collection: 'entrevistas',
-        data: {
-          entrevistado: e.entrevistado,
-          tema: e.tema,
-          slug: '',
-          programa: programas.get(e.programa)!,
-          fecha: mediodiaUTC(sumarDias(dia, -e.diasAtras)),
-          audio: audio.id,
-          resumen: `${e.entrevistado} habló sobre ${e.tema.toLowerCase()}.`,
-          _status: 'published',
-        },
-      }),
+    const doc = await buscarOCrear<{ id: number }>(
+      'entrevistas',
+      { tema: { equals: e.tema } },
+      () =>
+        payload.create({
+          collection: 'entrevistas',
+          data: {
+            entrevistado: e.entrevistado,
+            tema: e.tema,
+            slug: '',
+            programa: programas.get(e.programa)!,
+            fecha: mediodiaUTC(sumarDias(dia, -e.diasAtras)),
+            audio: audio.id,
+            resumen: `${e.entrevistado} habló sobre ${e.tema.toLowerCase()}.`,
+            _status: 'published',
+          },
+        }),
     )
     entrevistas.push(doc)
   }
   // La primera nota lleva una entrevista, para ver su reproductor arriba del texto
   if (notas[0] && entrevistas[0]) {
-    await payload.update({ collection: 'noticias', id: notas[0].id, data: { entrevista: entrevistas[0].id } })
+    await payload.update({
+      collection: 'noticias',
+      id: notas[0].id,
+      data: { entrevista: entrevistas[0].id },
+    })
   }
 
   // Películas y funciones de esta semana

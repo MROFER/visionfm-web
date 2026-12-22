@@ -25,6 +25,7 @@ import {
 import { campoBusqueda } from '../busqueda/campo'
 import { aplicarFlujoEditorial, avisarCambioDeEstado } from '../hooks/flujo-noticias'
 import { notaProgramada } from '../hooks/programada'
+import { endpointPortada, esLaDePortada } from '../portada/destacada'
 import {
   anotarEnConversacion,
   borrarConversacion,
@@ -174,8 +175,17 @@ export const Noticias: CollectionConfig = {
   admin: {
     group: 'Noticias',
     useAsTitle: 'titulo',
-    defaultColumns: ['titulo', 'seccion', 'autor', 'estadoEditorial', 'fechaPublicacion'],
+    // La estrella elige la nota grande del Inicio; esas columnas quedan fijas (estilo.scss)
+    defaultColumns: [
+      'enPortada',
+      'titulo',
+      'seccion',
+      'autor',
+      'estadoEditorial',
+      'fechaPublicacion',
+    ],
     components: {
+      beforeListTable: ['@/sitio/admin/destacada/ModoDestacada#ModoPortada'],
       // "Editar" no parece un lugar: junto a Versiones, la pestaña de la nota se llama Nota (21/12/2026)
       views: { edit: { default: { tab: { label: 'Nota' } } } },
       // Guardar y publicar van en la caja Publicar, según quién mira (src/sitio/admin/nota/PublicarNota.tsx)
@@ -188,7 +198,7 @@ export const Noticias: CollectionConfig = {
     },
   },
   defaultSort: '-fechaPublicacion',
-  endpoints: [notaProgramada, ...endpointsConversacion],
+  endpoints: [notaProgramada, endpointPortada, ...endpointsConversacion],
   versions: { drafts: { schedulePublish: true }, maxPerDoc: 50 },
   access: {
     ...accesoPorArea('noticias', { campoAutor: 'autor' }),
@@ -219,7 +229,15 @@ export const Noticias: CollectionConfig = {
       type: 'collapsible',
       label: 'La nota',
       fields: [
-        { name: 'titulo', label: 'Título', type: 'text', required: true, maxLength: 120 },
+        {
+          name: 'titulo',
+          label: 'Título',
+          type: 'text',
+          required: true,
+          maxLength: 120,
+          // En la lista abre la nota, aunque la estrella vaya primero
+          admin: { components: { Cell: '@/sitio/admin/destacada/Estrella#CeldaTitulo' } },
+        },
         { name: 'bajada', type: 'textarea', required: true, minLength: 80, maxLength: 280 },
         {
           name: 'foto',
@@ -374,10 +392,19 @@ export const Noticias: CollectionConfig = {
           },
         },
         {
-          name: 'destacada',
-          label: 'Candidata a destacada',
+          // La nota grande del Inicio: se elige con la estrella de la lista y se guarda en Portada (22/12/2026)
+          name: 'enPortada',
+          label: 'Portada',
           type: 'checkbox',
-          admin: { className: 'mp-interruptor' },
+          virtual: true,
+          admin: {
+            disableBulkEdit: true,
+            components: {
+              Field: '@/sitio/admin/destacada/Estrella#AvisoPortada',
+              Cell: '@/sitio/admin/destacada/Estrella#EstrellaPortada',
+            },
+          },
+          hooks: { afterRead: [esLaDePortada] },
         },
       ],
     },

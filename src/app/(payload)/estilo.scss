@@ -1798,29 +1798,34 @@ html[data-theme='dark'] .mp-reemplaza {
   }
 }
 .mp-dato-auto--destacada {
-  margin: 4px 0 0;
+  margin: 12px 0 0;
   color: var(--theme-elevation-900);
   span {
     color: #f5b700;
   }
 }
-// Columnas fijas de la lista de Entrevistas: no aparecen en Columnas, así nadie las saca
+// Columnas fijas: no se pueden sacar desde Columnas. Si alguien ya la había sacado antes, la sigue viendo
+// para volver a ponerla
 .collection-list--entrevistas .pill-selector {
   #destacada,
   #titulo,
   #programa,
   #fecha,
   #_status {
-    display: none;
+    &.pill-selector__pill--selected {
+      display: none;
+    }
   }
 }
-// Lo mismo en Noticias: título, sección, autor, estado y fecha quedan siempre
 .collection-list--noticias .pill-selector {
+  #enPortada,
   #titulo,
   #seccion,
   #autor,
   #estadoEditorial,
   #fechaPublicacion {
-    display: none;
+    &.pill-selector__pill--selected {
+      display: none;
+    }
   }
 }

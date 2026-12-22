@@ -79,7 +79,7 @@ export const Entrevistas: CollectionConfig = {
     // Las cinco primeras quedan fijas en la lista (estilo.scss); las demás se suman desde Columnas
     defaultColumns: ['destacada', 'titulo', 'programa', 'fecha', '_status'],
     components: {
-      beforeListTable: ['@/sitio/admin/entrevistas/ModoDestacada#ModoDestacada'],
+      beforeListTable: ['@/sitio/admin/destacada/ModoDestacada#ModoDestacada'],
       views: { edit: { default: { tab: { label: 'Entrevista' } } } },
       edit: {
         SaveDraftButton: '@/base/admin/acciones/Acciones#Nada',
@@ -217,7 +217,7 @@ export const Entrevistas: CollectionConfig = {
             readOnly: true,
             components: {
               Field: '@/base/admin/acciones/Acciones#Nada',
-              Cell: '@/sitio/admin/entrevistas/Estrella#CeldaEntrevista',
+              Cell: '@/sitio/admin/destacada/Estrella#CeldaTitulo',
             },
           },
         },
@@ -276,8 +276,8 @@ export const Entrevistas: CollectionConfig = {
           type: 'checkbox',
           admin: {
             components: {
-              Field: '@/sitio/admin/entrevistas/Estrella#AvisoDestacada',
-              Cell: '@/sitio/admin/entrevistas/Estrella#Estrella',
+              Field: '@/sitio/admin/destacada/Estrella#AvisoDestacada',
+              Cell: '@/sitio/admin/destacada/Estrella#Estrella',
             },
           },
         },

@@ -8,9 +8,22 @@ import { useState } from 'react'
 
 import { tienePermiso, type UsuarioConPermisos } from '@/base/permisos/permisos'
 
-/** Pide al servidor que esta sea la destacada (o ninguna, con null): src/sitio/entrevistas/destacada.ts */
-export async function elegirDestacada(api: string, id: number | string | null) {
-  const r = await fetch(`${api}/entrevistas/destacada`, {
+export type Destacable = 'entrevistas' | 'noticias'
+
+const AREA = { entrevistas: 'radio', noticias: 'noticias' } as const
+const QUIEN = { entrevistas: 'quien publica en Radio', noticias: 'quien publica noticias' }
+const QUE = { entrevistas: 'esta entrevista', noticias: 'esta nota' }
+
+/**
+ * Pide al servidor que esta sea la destacada, o ninguna con null (src/sitio/entrevistas/destacada.ts y
+ * src/sitio/portada/destacada.ts).
+ */
+export async function elegirDestacada(
+  api: string,
+  coleccion: Destacable,
+  id: number | string | null,
+) {
+  const r = await fetch(`${api}/${coleccion}/destacada`, {
     method: 'POST',
     credentials: 'include',
     headers: { 'Content-Type': 'application/json' },
@@ -22,24 +35,31 @@ export async function elegirDestacada(api: string, id: number | string | null) {
   }
 }
 
+export function usePuedeDestacar(coleccion: Destacable) {
+  const { user } = useAuth()
+  return tienePermiso(user as unknown as UsuarioConPermisos, AREA[coleccion], 'publicar')
+}
+
 const publicada = (fila: Record<string, unknown>) =>
   fila._status === 'published' || fila._displayStatus === 'changed'
 
 /**
- * La columna Destacada de la lista de Entrevistas (21/12/2026): una estrella por fila. Llena y amarilla en
- * la destacada; tocar otra la pasa a esa y apaga la anterior. Solo la tocan quienes publican en Radio, y
- * solo en las publicadas: un borrador no puede salir destacado.
+ * La columna de la estrella (21/12/2026): llena y amarilla en la destacada; tocar otra la pasa a esa y
+ * apaga la anterior. Solo la tocan quienes publican, y solo en lo publicado: un borrador no sale destacado.
  */
-export function Estrella({ cellData, rowData }: DefaultCellComponentProps) {
-  const { user } = useAuth()
+function EstrellaDe({
+  coleccion,
+  cellData,
+  rowData,
+}: DefaultCellComponentProps & { coleccion: Destacable }) {
   const {
     config: { routes, serverURL },
   } = useConfig()
   const router = useRouter()
+  const puede = usePuedeDestacar(coleccion)
   const [enviando, setEnviando] = useState(false)
   const fila = rowData as Record<string, unknown>
   const elegida = Boolean(cellData)
-  const puede = tienePermiso(user as unknown as UsuarioConPermisos, 'radio', 'publicar')
   const activa = puede && publicada(fila) && !enviando
 
   const titulo = !publicada(fila)
@@ -47,14 +67,18 @@ export function Estrella({ cellData, rowData }: DefaultCellComponentProps) {
     : elegida
       ? 'Destacada. Tocá para volver a la automática'
       : puede
-        ? 'Destacar esta entrevista'
-        : 'Solo quien publica en Radio elige la destacada'
+        ? `Destacar ${QUE[coleccion]}`
+        : `Solo ${QUIEN[coleccion]} elige la destacada`
 
   const tocar = async () => {
     if (!activa) return
     setEnviando(true)
     try {
-      await elegirDestacada(`${serverURL ?? ''}${routes.api}`, elegida ? null : (fila.id as number))
+      await elegirDestacada(
+        `${serverURL ?? ''}${routes.api}`,
+        coleccion,
+        elegida ? null : (fila.id as number),
+      )
       router.refresh()
     } catch (e) {
       toast.error((e as Error).message)
@@ -80,8 +104,16 @@ export function Estrella({ cellData, rowData }: DefaultCellComponentProps) {
   )
 }
 
-/** La columna Entrevista: el título armado, y es la que abre la ficha (la estrella va primero). */
-export function CeldaEntrevista({ cellData, rowData, collectionSlug }: DefaultCellComponentProps) {
+export function Estrella(props: DefaultCellComponentProps) {
+  return <EstrellaDe {...props} coleccion="entrevistas" />
+}
+
+export function EstrellaPortada(props: DefaultCellComponentProps) {
+  return <EstrellaDe {...props} coleccion="noticias" />
+}
+
+/** La columna del título: es la que abre la ficha, porque la estrella va primero. */
+export function CeldaTitulo({ cellData, rowData, collectionSlug }: DefaultCellComponentProps) {
   const {
     config: { routes },
   } = useConfig()
@@ -98,13 +130,21 @@ export function CeldaEntrevista({ cellData, rowData, collectionSlug }: DefaultCe
   )
 }
 
-/** En la ficha, en Dónde sale: si es la destacada, lo dice. Se cambia desde la lista. */
-export function AvisoDestacada() {
-  const { value } = useField<boolean>({ path: 'destacada' })
+function Aviso({ path, texto }: { path: string; texto: string }) {
+  const { value } = useField<boolean>({ path })
   if (!value) return null
   return (
     <p className="mp-dato-auto mp-dato-auto--destacada">
-      <span aria-hidden="true">★</span> Destacada en Entrevistas
+      <span aria-hidden="true">★</span> {texto}
     </p>
   )
+}
+
+/** En la ficha, en Dónde sale: si es la destacada, lo dice. Se cambia desde la lista. */
+export function AvisoDestacada() {
+  return <Aviso path="destacada" texto="Destacada en Entrevistas" />
+}
+
+export function AvisoPortada() {
+  return <Aviso path="enPortada" texto="Destacada en la portada" />
 }

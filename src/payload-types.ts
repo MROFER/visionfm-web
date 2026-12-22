@@ -232,6 +232,7 @@ export interface Noticia {
    * Hasta 2 más donde también aparece la nota.
    */
   otrasSecciones?: (number | Seccione)[] | null;
+  enPortada?: boolean | null;
   autor?: (number | null) | Usuario;
   /**
    * Si la nota tiene una entrevista de la radio, su reproductor va arriba del texto.
@@ -247,10 +248,6 @@ export interface Noticia {
   aprobadoPor?: (number | null) | Usuario;
   publicadoPor?: (number | null) | Usuario;
   firma?: ('autor' | 'redaccion') | null;
-  /**
-   * Candidata a destacada.
-   */
-  destacada?: boolean | null;
   seo?: {
     titulo?: string | null;
     descripcion?: string | null;
@@ -1445,6 +1442,7 @@ export interface NoticiasSelect<T extends boolean = true> {
   foto?: T;
   epigrafe?: T;
   seccion?: T;
+  enPortada?: T;
   otrasSecciones?: T;
   autor?: T;
   entrevista?: T;
@@ -1455,7 +1453,6 @@ export interface NoticiasSelect<T extends boolean = true> {
   aprobadoPor?: T;
   publicadoPor?: T;
   firma?: T;
-  destacada?: T;
   seo?:
     | T
     | {
