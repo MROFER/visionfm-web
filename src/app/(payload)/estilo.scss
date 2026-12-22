@@ -1111,6 +1111,10 @@ html[data-theme='dark'] {
   }
 }
 // Candidata a destacada: un interruptor en su propia fila, como en el boceto
+.mp-interruptor--junto.checkbox {
+  // Al lado de un campo con título: baja lo que ocupa el título para quedar a la altura del campo
+  padding-top: 25px;
+}
 .mp-interruptor.checkbox {
   .checkbox-input {
     display: flex;

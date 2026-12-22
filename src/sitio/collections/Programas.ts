@@ -30,7 +30,9 @@ export const Programas: CollectionConfig = {
           name: 'activo',
           type: 'checkbox',
           defaultValue: true,
-          admin: { description: 'Si no está activo, no sale en la grilla.', width: '30%' },
+          label: 'Sale en la grilla',
+          // Interruptor a la altura del campo del nombre (estilo.scss)
+          admin: { className: 'mp-interruptor mp-interruptor--junto', width: '30%' },
         },
       ],
     },
