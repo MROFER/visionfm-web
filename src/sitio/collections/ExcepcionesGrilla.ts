@@ -1,4 +1,9 @@
-import { ValidationError, type CollectionBeforeChangeHook, type CollectionConfig } from 'payload'
+import {
+  ValidationError,
+  type CollectionBeforeChangeHook,
+  type CollectionBeforeValidateHook,
+  type CollectionConfig,
+} from 'payload'
 
 import { accesoPorArea } from '@/base/permisos'
 import { aMinutos, esHora, fechaMontevideo, franjasSePisan } from '../lib/grilla'
@@ -7,6 +12,12 @@ const hora = (valor: unknown) => (esHora(valor) ? true : 'Formato HH:MM, por eje
 
 const idDe = (valor: unknown) =>
   valor && typeof valor === 'object' ? (valor as { id: number }).id : (valor as number | null)
+
+/** Con un programa elegido y sin título (la API, la semilla), lo que sale es ese programa. */
+const queSaleSegunPrograma: CollectionBeforeValidateHook = ({ data }) => {
+  if (data && data.programa && !data.titulo) data.queSale = 'programa'
+  return data
+}
 
 /**
  * Guarda solo lo que corresponde a lo elegido en "¿Qué sale?": un programa de la grilla (con su nombre como
@@ -85,7 +96,7 @@ export const ExcepcionesGrilla: CollectionConfig = {
   },
   defaultSort: '-fecha',
   access: accesoPorArea('radio', { lecturaPublica: true }),
-  hooks: { beforeChange: [ordenarYSinPisarse] },
+  hooks: { beforeValidate: [queSaleSegunPrograma], beforeChange: [ordenarYSinPisarse] },
   fields: [
     {
       // No se guarda: sale de si hay un programa elegido, y decide qué campos se ven
