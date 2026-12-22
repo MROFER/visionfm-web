@@ -70,7 +70,14 @@ export const Peliculas: CollectionConfig = {
         {
           type: 'row',
           fields: [
-            { name: 'titulo', label: 'Título', type: 'text', required: true },
+            {
+              name: 'titulo',
+              label: 'Título',
+              type: 'text',
+              required: true,
+              // En la lista, el título también lleva a la ficha, como el ID (22/12/2026)
+              admin: { components: { Cell: '@/sitio/admin/destacada/Estrella#CeldaTitulo' } },
+            },
             { name: 'tituloOriginal', label: 'Título original', type: 'text' },
           ],
         },

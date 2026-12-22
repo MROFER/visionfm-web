@@ -1,6 +1,7 @@
 'use client'
 
-import { useListQuery, useTableColumns } from '@payloadcms/ui'
+import { useConfig, useListQuery, useTableColumns } from '@payloadcms/ui'
+import Link from 'next/link'
 import type { DefaultCellComponentProps } from 'payload'
 import { transformColumnsToSearchParams } from 'payload/shared'
 import { useEffect, useRef } from 'react'
@@ -111,5 +112,31 @@ export function ColumnasPeliculas() {
 export function ColumnasFunciones() {
   return (
     <ColumnasFijas fijas={['codigo', 'pelicula', 'fechaHora', 'idioma', 'formato', 'borrador']} />
+  )
+}
+
+/** La fecha y hora de la función, que también lleva a su ficha, como el ID (22/12/2026). */
+export function CeldaFechaFuncion({ cellData, rowData }: DefaultCellComponentProps) {
+  const {
+    config: { routes },
+  } = useConfig()
+  const id = (rowData as { id: number | string }).id
+  const texto = cellData
+    ? new Date(String(cellData))
+        .toLocaleString('es-UY', {
+          timeZone: 'America/Montevideo',
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+          hourCycle: 'h23',
+        })
+        .replace(',', '')
+    : ''
+  return (
+    <Link href={`${routes.admin}/collections/funciones/${id}`} prefetch={false}>
+      {texto}
+    </Link>
   )
 }

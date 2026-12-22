@@ -70,7 +70,10 @@ export const Funciones: CollectionConfig = {
       type: 'date',
       required: true,
       index: true,
-      admin: { date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd/MM/yyyy HH:mm' } },
+      admin: {
+        date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd/MM/yyyy HH:mm' },
+        components: { Cell: '@/sitio/admin/destacada/Columnas#CeldaFechaFuncion' },
+      },
     },
     {
       name: 'idioma',
