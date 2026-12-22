@@ -8,7 +8,8 @@ import { useEffect, useRef } from 'react'
 /**
  * Las columnas fijas van siempre primeras y a la vista (22/12/2026), aunque alguien tenga guardada una
  * lista de antes: Payload guarda las columnas de cada usuario y eso le ganaba a las de la colección. Si
- * faltan o están en otro orden, se acomodan una vez y queda guardado así. Las de `fuera` (la columna de
+ * faltan o están en otro orden, se acomodan una vez y queda guardado así. La última fija (Estado) va
+ * siempre al final de la fila. Las de `fuera` (la columna de
  * estado de Payload, que ya está con color en otra) se apagan.
  */
 export function ColumnasFijas({ fijas, fuera = [] }: { fijas: string[]; fuera?: string[] }) {
@@ -18,19 +19,24 @@ export function ColumnasFijas({ fijas, fuera = [] }: { fijas: string[]; fuera?: 
 
   useEffect(() => {
     if (hecho.current || !columns?.length) return
-    const delante = columns.slice(0, fijas.length)
-    const bien =
-      fijas.every((f, i) => delante[i]?.accessor === f && delante[i]?.active) &&
-      !columns.some((c) => fuera.includes(c.accessor) && c.active)
-    if (bien) return
-    hecho.current = true
+    // La última fija (el estado) cierra la fila: las columnas que alguien sume van antes que ella
     const existentes = fijas.filter((f) => columns.some((c) => c.accessor === f))
+    const ultima = existentes[existentes.length - 1]
+    const columna = (f: string) => ({ ...columns.find((c) => c.accessor === f)!, active: true })
+    const otras = columns
+      .filter((c) => !fijas.includes(c.accessor))
+      .map((c) => (fuera.includes(c.accessor) ? { ...c, active: false } : c))
     const nuevas = [
-      ...existentes.map((f) => ({ ...columns.find((c) => c.accessor === f)!, active: true })),
-      ...columns
-        .filter((c) => !fijas.includes(c.accessor))
-        .map((c) => (fuera.includes(c.accessor) ? { ...c, active: false } : c)),
+      ...existentes.slice(0, -1).map(columna),
+      ...otras.filter((c) => c.active),
+      ...(ultima ? [columna(ultima)] : []),
+      ...otras.filter((c) => !c.active),
     ]
+    const igual = nuevas.every(
+      (c, n) => columns[n]?.accessor === c.accessor && Boolean(columns[n]?.active) === c.active,
+    )
+    if (igual) return
+    hecho.current = true
     void refineListData({ columns: transformColumnsToSearchParams(nuevas) })
   }, [columns, fijas, fuera, refineListData])
 

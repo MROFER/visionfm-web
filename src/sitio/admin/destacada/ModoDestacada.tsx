@@ -32,7 +32,8 @@ export async function ModoDestacada({ payload, user }: Props) {
     <ModoDestacadaCliente
       coleccion="entrevistas"
       fijas={['destacada', 'titulo', 'programa', 'fecha', 'estado']}
-      fuera={['_status']}
+      // El estado de Payload ya está con color, y quién y qué ya están en el título
+      fuera={['_status', 'entrevistado', 'tema']}
       etiqueta="Destacada en Entrevistas"
       elegida={elegida ? { id: elegida.id, titulo: nombre(elegida) ?? '' } : null}
       ultima={nombre(ultima)}

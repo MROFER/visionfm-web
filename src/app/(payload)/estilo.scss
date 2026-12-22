@@ -1815,8 +1815,10 @@ html[data-theme='dark'] .mp-reemplaza {
       display: none;
     }
   }
-  // El estado ya está, con color, en su columna fija
-  #_status {
+  // El estado ya está, con color, en su columna fija; quién y qué, en el título
+  #_status,
+  #entrevistado,
+  #tema {
     display: none;
   }
 }
