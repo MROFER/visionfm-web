@@ -1804,17 +1804,20 @@ html[data-theme='dark'] .mp-reemplaza {
     color: #f5b700;
   }
 }
-// Columnas fijas: no se pueden sacar desde Columnas. Si alguien ya la había sacado antes, la sigue viendo
-// para volver a ponerla
+// Columnas fijas: no se pueden sacar desde Columnas, y van siempre primeras (src/sitio/admin/destacada/Columnas.tsx)
 .collection-list--entrevistas .pill-selector {
   #destacada,
   #titulo,
   #programa,
   #fecha,
-  #_status {
+  #estado {
     &.pill-selector__pill--selected {
       display: none;
     }
+  }
+  // El estado ya está, con color, en su columna fija
+  #_status {
+    display: none;
   }
 }
 .collection-list--noticias .pill-selector {
@@ -1828,4 +1831,71 @@ html[data-theme='dark'] .mp-reemplaza {
       display: none;
     }
   }
+}
+
+// El estado en las listas, como etiqueta de color (22/12/2026): los mismos colores que bajo el título
+.mp-etiqueta-celda {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.mp-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--mp-r-chico);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+.mp-etiqueta--verde {
+  background: #e3f3e8;
+  color: #1d6b40;
+}
+.mp-etiqueta--ambar {
+  background: #fdf0d5;
+  color: #7a5300;
+}
+.mp-etiqueta--azul {
+  background: #e7eefb;
+  color: #1f4c99;
+}
+.mp-etiqueta--rojo {
+  background: #fbe7e4;
+  color: #a3271b;
+}
+.mp-etiqueta--gris {
+  background: var(--mp-caja-2);
+  color: var(--theme-elevation-750);
+}
+html[data-theme='dark'] {
+  .mp-etiqueta--verde {
+    background: #173a29;
+    color: #7fd4a6;
+  }
+  .mp-etiqueta--ambar {
+    background: #3b3010;
+    color: #f2dc92;
+  }
+  .mp-etiqueta--azul {
+    background: #1b2a45;
+    color: #a9c3f2;
+  }
+  .mp-etiqueta--rojo {
+    background: #3d1a16;
+    color: #f2a99f;
+  }
+}
+.mp-etiqueta-celda__nota {
+  font-size: 12px;
+  color: var(--theme-elevation-500);
 }

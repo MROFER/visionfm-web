@@ -31,6 +31,8 @@ export async function ModoDestacada({ payload, user }: Props) {
   return (
     <ModoDestacadaCliente
       coleccion="entrevistas"
+      fijas={['destacada', 'titulo', 'programa', 'fecha', 'estado']}
+      fuera={['_status']}
       etiqueta="Destacada en Entrevistas"
       elegida={elegida ? { id: elegida.id, titulo: nombre(elegida) ?? '' } : null}
       ultima={nombre(ultima)}
@@ -64,6 +66,7 @@ export async function ModoPortada({ payload, user }: Props) {
   return (
     <ModoDestacadaCliente
       coleccion="noticias"
+      fijas={['enPortada', 'titulo', 'seccion', 'autor', 'estadoEditorial', 'fechaPublicacion']}
       etiqueta="Destacada en la portada"
       elegida={elegida ? { id: elegida.id, titulo: elegida.titulo } : null}
       ultima={ultima?.titulo ?? null}

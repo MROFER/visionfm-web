@@ -4,10 +4,14 @@ import { toast, useConfig } from '@payloadcms/ui'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
 
+import { ColumnasFijas } from './Columnas'
 import { elegirDestacada, type Destacable } from './Estrella'
 
 type Props = {
   coleccion: Destacable
+  /** Las columnas que no se pueden sacar, en orden. */
+  fijas: string[]
+  fuera?: string[]
   etiqueta: string
   /** Qué sale en Automática, por ejemplo "la última publicada". */
   automatica: string
@@ -18,6 +22,8 @@ type Props = {
 
 export function ModoDestacadaCliente({
   coleccion,
+  fijas,
+  fuera,
   etiqueta,
   automatica: cualAuto,
   elegida,
@@ -66,6 +72,7 @@ export function ModoDestacadaCliente({
 
   return (
     <div className="mp-modo-destacada">
+      <ColumnasFijas fijas={fijas} fuera={fuera} />
       <span className="mp-modo-destacada__titulo">
         <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
           <path d="M12 3.2l2.7 5.5 6 .9-4.35 4.25 1.03 6-5.38-2.83-5.38 2.83 1.03-6L3.3 9.6l6-.9z" />

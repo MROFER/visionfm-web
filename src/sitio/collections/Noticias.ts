@@ -301,7 +301,13 @@ export const Noticias: CollectionConfig = {
             { label: 'Aprobada', value: 'aprobada' },
             { label: 'Publicada', value: 'publicada' },
           ],
-          admin: { components: { Field: '@/sitio/admin/nota/PublicarNota#PublicarNota' } },
+          admin: {
+            components: {
+              Field: '@/sitio/admin/nota/PublicarNota#PublicarNota',
+              // En la lista, como etiqueta de color
+              Cell: '@/sitio/admin/destacada/Columnas#EstadoNotaCelda',
+            },
+          },
         },
         {
           name: 'fechaPublicacion',

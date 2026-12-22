@@ -470,6 +470,7 @@ export interface Entrevista {
   entrevistado: string;
   tema: string;
   titulo?: string | null;
+  estado?: string | null;
   subidaPor?: string | null;
   /**
    * Se completa solo; cambiarlo cambia la URL.
@@ -1493,6 +1494,7 @@ export interface EntrevistasSelect<T extends boolean = true> {
   entrevistado?: T;
   tema?: T;
   titulo?: T;
+  estado?: T;
   subidaPor?: T;
   slug?: T;
   programa?: T;

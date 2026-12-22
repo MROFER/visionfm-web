@@ -77,7 +77,7 @@ export const Entrevistas: CollectionConfig = {
     group: 'Radio',
     useAsTitle: 'titulo',
     // Las cinco primeras quedan fijas en la lista (estilo.scss); las demás se suman desde Columnas
-    defaultColumns: ['destacada', 'titulo', 'programa', 'fecha', '_status'],
+    defaultColumns: ['destacada', 'titulo', 'programa', 'fecha', 'estado'],
     components: {
       beforeListTable: ['@/sitio/admin/destacada/ModoDestacada#ModoDestacada'],
       views: { edit: { default: { tab: { label: 'Entrevista' } } } },
@@ -245,6 +245,21 @@ export const Entrevistas: CollectionConfig = {
           type: 'relationship',
           relationTo: 'usuarios',
           admin: { readOnly: true, components: { Field: '@/base/admin/acciones/Acciones#Nada' } },
+        },
+        {
+          // El estado en la lista, como etiqueta de color: Payload no deja cambiar cómo se ve su columna
+          name: 'estado',
+          label: 'Estado',
+          type: 'text',
+          virtual: true,
+          admin: {
+            readOnly: true,
+            components: {
+              Field: '@/base/admin/acciones/Acciones#Nada',
+              Cell: '@/sitio/admin/destacada/Columnas#EstadoCelda',
+            },
+          },
+          hooks: { afterRead: [({ data }) => data?._status ?? null] },
         },
         {
           // El nombre de quien la subió, para leerlo en la caja Publicar sin pedir la lista de usuarios
