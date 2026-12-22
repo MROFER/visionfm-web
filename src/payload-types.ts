@@ -270,7 +270,13 @@ export interface Noticia {
  */
 export interface Medio {
   id: number;
+  /**
+   * Una frase corta. No se ve en el sitio: la leen las personas ciegas con su lector de pantalla, y Google.
+   */
   alt: string;
+  /**
+   * Opcional. En las notas sale debajo de la foto: «Foto: …».
+   */
   credito?: string | null;
   origen?: string | null;
   prefix?: string | null;

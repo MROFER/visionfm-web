@@ -2042,3 +2042,8 @@ html[data-theme='dark'] {
   justify-content: center;
   text-decoration: none;
 }
+
+// El afiche de una película no pide datos (src/sitio/admin/cine/Afiche.tsx): sin campos, no queda la caja vacía
+.drawer .document-fields__fields:not(:has(.field-type)) {
+  display: none;
+}

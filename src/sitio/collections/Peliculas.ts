@@ -1,4 +1,4 @@
-import type { CollectionConfig, Field } from 'payload'
+import type { CollectionAfterChangeHook, CollectionConfig, Field } from 'payload'
 
 import { campoSeo } from '@/base/fields/seo'
 import { campoSlug } from '@/base/fields/slug'
@@ -28,6 +28,22 @@ export const campoId = (letra: 'P' | 'F'): Field => ({
   admin: { readOnly: true, components: { Field: '@/base/admin/acciones/Acciones#Nada' } },
   hooks: { afterRead: [({ data }) => (data?.id != null ? `${letra}-${data.id}` : null)] },
 })
+
+/**
+ * El texto alternativo del afiche sigue al título (22/12/2026): si la película cambia de nombre, o el afiche
+ * se subió antes de escribirlo, queda "Afiche de [título]". No toca uno escrito a mano.
+ */
+const altDelAfiche: CollectionAfterChangeHook = async ({ doc, req }) => {
+  const id = doc.afiche && typeof doc.afiche === 'object' ? doc.afiche.id : doc.afiche
+  if (!id || !doc.titulo) return doc
+  const alt = `Afiche de ${String(doc.titulo).trim()}`.slice(0, 160)
+  const medio = await req.payload
+    .findByID({ collection: 'medios', id, depth: 0, req, overrideAccess: true })
+    .catch(() => null)
+  if (medio && medio.alt !== alt && (!medio.alt || medio.alt.startsWith('Afiche de ')))
+    await req.payload.update({ collection: 'medios', id, data: { alt }, req, overrideAccess: true })
+  return doc
+}
 
 const NADA = '@/base/admin/acciones/Acciones#Nada'
 const CINE = '@/sitio/admin/cine/Pelicula'
@@ -60,6 +76,7 @@ export const Peliculas: CollectionConfig = {
   hooks: {
     beforeOperation: [anotarSiEsBorrador],
     beforeChange: [soloPublicaQuienPuede('cinevision')],
+    afterChange: [altDelAfiche],
   },
   fields: [
     campoId('P'),
@@ -153,7 +170,11 @@ export const Peliculas: CollectionConfig = {
               type: 'upload',
               relationTo: 'medios',
               required: true,
-              admin: { description: 'Vertical, proporción 2:3.', width: '50%' },
+              admin: {
+                description: 'Vertical, proporción 2:3.',
+                width: '50%',
+                components: { Field: '@/sitio/admin/cine/Afiche#CampoAfiche' },
+              },
             },
             {
               name: 'trailer',

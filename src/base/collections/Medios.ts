@@ -41,8 +41,28 @@ export const Medios: CollectionConfig = {
     focalPoint: true,
   },
   fields: [
-    { name: 'alt', label: 'Texto alternativo', type: 'text', required: true, maxLength: 160 },
-    { name: 'credito', label: 'Crédito', type: 'text' },
+    {
+      name: 'alt',
+      label: '¿Qué se ve en la imagen?',
+      type: 'text',
+      required: true,
+      maxLength: 160,
+      admin: {
+        description:
+          'Una frase corta. No se ve en el sitio: la leen las personas ciegas con su lector de pantalla, y Google.',
+        // En el afiche de una película se completa solo (src/sitio/admin/cine/Afiche.tsx)
+        components: { Field: '@/sitio/admin/cine/Afiche#AltDeImagen' },
+      },
+    },
+    {
+      name: 'credito',
+      label: '¿De quién es la foto?',
+      type: 'text',
+      admin: {
+        description: 'Opcional. En las notas sale debajo de la foto: «Foto: …».',
+        components: { Field: '@/sitio/admin/cine/Afiche#CreditoDeImagen' },
+      },
+    },
     {
       // Imágenes traídas en una migración: la dirección original evita bajarlas dos veces
       name: 'origen',
