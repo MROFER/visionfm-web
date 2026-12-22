@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 
-import { choquesCon, seSuperponen, validarHorario } from '@/sitio/lib/grilla'
+import { choquesCon, franjasSePisan, reemplazaA, seSuperponen, validarHorario } from '@/sitio/lib/grilla'
 
 describe('grilla', () => {
   it('detecta superposición el mismo día', () => {
@@ -32,5 +32,29 @@ describe('grilla', () => {
       { nombre: 'Deportiva', horarios: [{ dias: ['sab' as const], inicio: '15:00', fin: '18:00' }] },
     ]
     expect(choquesCon([{ dias: ['lun'], inicio: '08:00', fin: '10:00' }], otros)).toEqual(['La mañana'])
+  })
+})
+
+describe('cambios de programación', () => {
+  const programas = [
+    { nombre: 'Tarde de sábado', horarios: [{ dias: ['sab' as const], inicio: '14:00', fin: '18:00' }] },
+    { nombre: 'Noche', horarios: [{ dias: ['sab' as const], inicio: '18:00', fin: '00:00' }] },
+  ]
+
+  it('dice qué programa tapa y qué pedazo', () => {
+    // 26/12/2026 es sábado
+    expect(reemplazaA(programas, '2026-12-26', '15:00', '17:00')).toEqual([
+      { nombre: 'Tarde de sábado', inicio: '15:00', fin: '17:00' },
+    ])
+    expect(reemplazaA(programas, '2026-12-26', '17:00', '00:00')).toEqual([
+      { nombre: 'Tarde de sábado', inicio: '17:00', fin: '18:00' },
+      { nombre: 'Noche', inicio: '18:00', fin: '00:00' },
+    ])
+    expect(reemplazaA(programas, '2026-12-27', '15:00', '17:00')).toEqual([])
+  })
+
+  it('dos cambios se pisan si se cruzan, no si se tocan', () => {
+    expect(franjasSePisan({ inicio: '15:00', fin: '17:00' }, { inicio: '16:00', fin: '18:00' })).toBe(true)
+    expect(franjasSePisan({ inicio: '15:00', fin: '17:00' }, { inicio: '17:00', fin: '18:00' })).toBe(false)
   })
 })

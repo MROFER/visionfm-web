@@ -1662,3 +1662,17 @@ html[data-theme='dark'] {
     padding-inline: 18px;
   }
 }
+
+// Cambio de programación: qué programas tapa ese día, antes de guardar
+.mp-reemplaza {
+  padding: 12px 14px;
+  border-radius: var(--mp-r-control);
+  background: #fdf0d5;
+  color: #5c3f00;
+  font-size: 14px;
+  line-height: 1.45;
+}
+html[data-theme='dark'] .mp-reemplaza {
+  background: rgba(240, 180, 60, 0.18);
+  color: #f0c674;
+}

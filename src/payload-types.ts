@@ -578,6 +578,7 @@ export interface Archivo {
  */
 export interface ExcepcionesGrilla {
   id: number;
+  queSale?: ('especial' | 'programa') | null;
   fecha: string;
   inicio: string;
   fin: string;
@@ -1544,6 +1545,7 @@ export interface ProgramasSelect<T extends boolean = true> {
  * via the `definition` "excepcionesGrilla_select".
  */
 export interface ExcepcionesGrillaSelect<T extends boolean = true> {
+  queSale?: T;
   fecha?: T;
   inicio?: T;
   fin?: T;

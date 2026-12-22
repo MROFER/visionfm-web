@@ -215,3 +215,42 @@ export function programacionDelDia<T extends ProgramaEnGrilla>(
 ): Emision<T>[] {
   return delDia(programas, excepciones, fecha).map(sinPosicion)
 }
+
+const aHora = (minutos: number) =>
+  minutos >= MINUTOS_DIA
+    ? '00:00'
+    : `${String(Math.floor(minutos / 60)).padStart(2, '0')}:${String(minutos % 60).padStart(2, '0')}`
+
+/** Dos franjas del mismo día se pisan si se cruzan (tocarse en el borde no cuenta). */
+export const franjasSePisan = (
+  a: { inicio: string; fin: string },
+  b: { inicio: string; fin: string },
+) => aMinutos(a.inicio) < finEnMinutos(b.fin) && aMinutos(b.inicio) < finEnMinutos(a.fin)
+
+/**
+ * Qué tapa un cambio de programación: los programas de la grilla que salían ese día en ese horario, con el
+ * pedazo que se pierden. Para avisarlo en el panel antes de guardar.
+ */
+export function reemplazaA(
+  programas: ProgramaEnGrilla[],
+  fecha: string,
+  inicio: string,
+  fin: string,
+): { nombre: string; inicio: string; fin: string }[] {
+  if (!esHora(inicio) || !esHora(fin)) return []
+  const dia = diaDeFecha(fecha)
+  const desde = aMinutos(inicio)
+  const hasta = finEnMinutos(fin)
+  return programas
+    .flatMap((p) =>
+      p.horarios
+        .filter((h) => h.dias.includes(dia) && franjasSePisan(h, { inicio, fin }))
+        .map((h) => ({
+          nombre: p.nombre,
+          desde: Math.max(desde, aMinutos(h.inicio)),
+          hasta: Math.min(hasta, finEnMinutos(h.fin)),
+        })),
+    )
+    .sort((a, b) => a.desde - b.desde)
+    .map((t) => ({ nombre: t.nombre, inicio: aHora(t.desde), fin: aHora(t.hasta) }))
+}
