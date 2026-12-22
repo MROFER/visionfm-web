@@ -85,3 +85,17 @@ export function EstadoCelda({ cellData, rowData }: DefaultCellComponentProps) {
   if (cellData === 'published') return <Etiqueta tono="verde" texto="Publicada" />
   return <Etiqueta tono="ambar" texto="Borrador" />
 }
+
+/** Si el programa sale en la grilla: Sí en verde, No en rojo. */
+export function EnGrillaCelda({ cellData }: DefaultCellComponentProps) {
+  return cellData === false ? (
+    <Etiqueta tono="rojo" texto="No" />
+  ) : (
+    <Etiqueta tono="verde" texto="Sí" />
+  )
+}
+
+/** Programas: nombre, horario y si sale en la grilla, siempre a la vista y en ese orden. */
+export function ColumnasProgramas() {
+  return <ColumnasFijas fijas={['nombre', 'horario', 'activo']} />
+}

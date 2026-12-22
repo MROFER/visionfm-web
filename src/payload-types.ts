@@ -542,6 +542,7 @@ export interface Programa {
     fin: string;
     id?: string | null;
   }[];
+  horario?: string | null;
   activo?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -1539,6 +1540,7 @@ export interface ProgramasSelect<T extends boolean = true> {
         fin?: T;
         id?: T;
       };
+  horario?: T;
   activo?: T;
   updatedAt?: T;
   createdAt?: T;

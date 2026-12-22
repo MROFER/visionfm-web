@@ -254,3 +254,43 @@ export function reemplazaA(
     .sort((a, b) => a.desde - b.desde)
     .map((t) => ({ nombre: t.nombre, inicio: aHora(t.desde), fin: aHora(t.hasta) }))
 }
+
+const DIA_CORTO: Record<Dia, string> = {
+  lun: 'Lun',
+  mar: 'Mar',
+  mie: 'Mié',
+  jue: 'Jue',
+  vie: 'Vie',
+  sab: 'Sáb',
+  dom: 'Dom',
+}
+
+/**
+ * Los días en corto, con los seguidos como tramo: lun–vie → "Lun a Vie"; lun, mie, vie → "Lun, Mié, Vie";
+ * todos → "Todos los días".
+ */
+export function diasCortos(dias: readonly Dia[]): string {
+  const orden = DIAS.filter((d) => dias.includes(d))
+  if (orden.length === 7) return 'Todos los días'
+  const tramos: Dia[][] = []
+  for (const d of orden) {
+    const ultimo = tramos[tramos.length - 1]
+    if (ultimo && DIAS.indexOf(ultimo[ultimo.length - 1]) === DIAS.indexOf(d) - 1) ultimo.push(d)
+    else tramos.push([d])
+  }
+  return tramos
+    .flatMap((t) =>
+      t.length >= 3
+        ? [`${DIA_CORTO[t[0]]} a ${DIA_CORTO[t[t.length - 1]]}`]
+        : t.map((d) => DIA_CORTO[d]),
+    )
+    .join(', ')
+}
+
+/** Los horarios de un programa en una línea, para la lista: "Lun a Vie 07:00–09:00 · Sáb 10:00–12:00". */
+export function horarioCorto(horarios: readonly Partial<Horario>[] | null | undefined): string {
+  return (horarios ?? [])
+    .filter((h) => h.dias?.length && h.inicio && h.fin)
+    .map((h) => `${diasCortos(h.dias!)} ${h.inicio}–${h.fin}`)
+    .join(' · ')
+}

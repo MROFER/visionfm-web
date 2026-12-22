@@ -62,6 +62,8 @@ import { Duracion as Duracion_9ae7d00067ca6948289fcb0e9d64b606 } from '@/sitio/a
 import { PublicarEntrevista as PublicarEntrevista_d9a32ba5913f00f0e3aa08a47f8470c5 } from '@/sitio/admin/entrevistas/PublicarEntrevista'
 import { CeldaDuracion as CeldaDuracion_9ae7d00067ca6948289fcb0e9d64b606 } from '@/sitio/admin/entrevistas/Duracion'
 import { EstadoCelda as EstadoCelda_0aaebb868adc062e690035bc14064a1e } from '@/sitio/admin/destacada/Columnas'
+import { EnGrillaCelda as EnGrillaCelda_0aaebb868adc062e690035bc14064a1e } from '@/sitio/admin/destacada/Columnas'
+import { ColumnasProgramas as ColumnasProgramas_0aaebb868adc062e690035bc14064a1e } from '@/sitio/admin/destacada/Columnas'
 import { Estrella as Estrella_c1f8273334ef10df2b0faab30bc909a6 } from '@/sitio/admin/destacada/Estrella'
 import { AvisoDestacada as AvisoDestacada_c1f8273334ef10df2b0faab30bc909a6 } from '@/sitio/admin/destacada/Estrella'
 import { ModoDestacada as ModoDestacada_c2e8f21d9f587e43d09ab68edcdd6415 } from '@/sitio/admin/destacada/ModoDestacada'
@@ -130,6 +132,8 @@ export const importMap = {
   "@/sitio/admin/entrevistas/PublicarEntrevista#PublicarEntrevista": PublicarEntrevista_d9a32ba5913f00f0e3aa08a47f8470c5,
   "@/sitio/admin/entrevistas/Duracion#CeldaDuracion": CeldaDuracion_9ae7d00067ca6948289fcb0e9d64b606,
   "@/sitio/admin/destacada/Columnas#EstadoCelda": EstadoCelda_0aaebb868adc062e690035bc14064a1e,
+  "@/sitio/admin/destacada/Columnas#EnGrillaCelda": EnGrillaCelda_0aaebb868adc062e690035bc14064a1e,
+  "@/sitio/admin/destacada/Columnas#ColumnasProgramas": ColumnasProgramas_0aaebb868adc062e690035bc14064a1e,
   "@/sitio/admin/destacada/Estrella#Estrella": Estrella_c1f8273334ef10df2b0faab30bc909a6,
   "@/sitio/admin/destacada/Estrella#AvisoDestacada": AvisoDestacada_c1f8273334ef10df2b0faab30bc909a6,
   "@/sitio/admin/destacada/ModoDestacada#ModoDestacada": ModoDestacada_c2e8f21d9f587e43d09ab68edcdd6415,
