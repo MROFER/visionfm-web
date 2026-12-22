@@ -727,3 +727,54 @@ html:not([data-theme='dark']) {
     mask-image: none;
   }
 }
+
+// La barra de arriba, de punta a punta (22/12/2026): el fondo y la línea pasan también por debajo del logo,
+// sobre la columna del menú, y abajo llevan una línea finita, translúcida, y una sombra suave. Así se lee como
+// una sola barra que flota sobre la página, y no como dos. En una ficha, la línea va debajo de la fila del
+// estado, que baja pegada a la barra: las dos son la misma pieza
+.app-header,
+.doc-controls {
+  --mp-barra-izq: 0px;
+}
+@media (min-width: 761px) {
+  .app-header,
+  .doc-controls {
+    --mp-barra-izq: var(--mp-riel);
+  }
+  html[data-menu-abierto] .app-header,
+  html[data-menu-abierto] .doc-controls {
+    --mp-barra-izq: var(--mp-riel-abierto);
+  }
+  .app-header__bg,
+  .app-header::after,
+  .template-default .doc-controls::before,
+  .template-default .doc-controls::after {
+    left: calc(-1 * var(--mp-barra-izq));
+    right: 0;
+    width: auto;
+    transition: left 0.32s var(--mp-curva);
+  }
+}
+.app-header::after,
+.doc-controls::after,
+html:not([data-theme='dark']) .app-header::after,
+html:not([data-theme='dark']) .doc-controls::after {
+  --mp-linea-vidrio: color-mix(in srgb, var(--mp-tinta) 10%, transparent);
+  height: 12px;
+  opacity: 1;
+  animation: none;
+  background:
+    linear-gradient(var(--mp-linea-vidrio), var(--mp-linea-vidrio)) top / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgb(16 24 40 / 0.07), transparent) 0 1px / 100% 11px no-repeat;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-theme='dark'] .app-header::after,
+html[data-theme='dark'] .doc-controls::after {
+  --mp-linea-vidrio: rgb(255 255 255 / 0.1);
+  background:
+    linear-gradient(var(--mp-linea-vidrio), var(--mp-linea-vidrio)) top / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgb(0 0 0 / 0.3), transparent) 0 1px / 100% 11px no-repeat;
+}
