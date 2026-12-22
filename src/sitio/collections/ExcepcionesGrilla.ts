@@ -127,7 +127,7 @@ export const ExcepcionesGrilla: CollectionConfig = {
       admin: {
         allowCreate: false,
         allowEdit: false,
-        description: 'Sale con su nombre, su foto y su conducción, en el horario de abajo.',
+        description: 'Sale con su nombre, su foto y su conducción (si no escribís otra abajo).',
         condition: (_, siblingData) => siblingData?.queSale === 'programa',
       },
     },
@@ -136,7 +136,7 @@ export const ExcepcionesGrilla: CollectionConfig = {
       label: 'Conducción',
       type: 'text',
       admin: {
-        description: 'Opcional. Si es un programa y queda vacía, va la suya.',
+        description: 'Opcional.',
       },
     },
     {
