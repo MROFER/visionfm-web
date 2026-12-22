@@ -1914,6 +1914,7 @@ html[data-theme='dark'] {
 .collection-edit .mp-id {
   margin-right: 8px;
 }
+.mp-afiche .field-label .required,
 .mp-botones .field-label .required {
   margin-left: 4px;
 }
@@ -2046,4 +2047,71 @@ html[data-theme='dark'] {
 // El afiche de una película no pide datos (src/sitio/admin/cine/Afiche.tsx): sin campos, no queda la caja vacía
 .drawer .document-fields__fields:not(:has(.field-type)) {
   display: none;
+}
+
+// El afiche se sube en el campo, sin otra ventana
+.mp-afiche__soltar {
+  width: 100%;
+  min-height: 120px;
+  border: 1px dashed var(--mp-borde-campo);
+  border-radius: var(--mp-r-control);
+  background: var(--mp-sup);
+  color: var(--theme-elevation-600);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  &:hover,
+  &--encima {
+    border-color: var(--mp-tinta);
+    color: var(--mp-tinta);
+  }
+}
+.mp-afiche.error .mp-afiche__soltar {
+  border-color: var(--theme-error-500);
+}
+.mp-afiche__elegido {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: var(--mp-r-control);
+  background: var(--mp-sup);
+}
+.mp-afiche__img {
+  width: 64px;
+  height: 96px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--mp-caja-2);
+}
+.mp-afiche__datos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.mp-afiche__nombre {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-afiche__botones {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  .mp-boton {
+    padding: 8px 14px;
+  }
+}
+.mp-afiche__quitar {
+  border: 0;
+  background: none;
+  color: var(--theme-error-500);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
 }

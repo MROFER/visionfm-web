@@ -3,7 +3,7 @@
 import { FieldError, useConfig, useDocumentInfo, useField, useFormFields } from '@payloadcms/ui'
 import type { SelectFieldClientComponent } from 'payload'
 import Link from 'next/link'
-import { useEffect, useState } from 'react'
+import { type CSSProperties, useEffect, useState } from 'react'
 
 import { estadoEstreno, ultimoDiaDeEstreno } from '@/sitio/cinevision/estreno'
 import { EstadoDeLaNota } from '../nota/EstadoDeLaNota'
@@ -51,7 +51,12 @@ export const Botones: SelectFieldClientComponent = ({ field, path }) => {
   const cambiar = (v: string) =>
     setValue(elegidos.includes(v) ? elegidos.filter((e) => e !== v) : [...elegidos, v])
   return (
-    <div className={`field-type mp-botones${showError ? ' error' : ''}`}>
+    <div
+      className={`field-type mp-botones${showError ? ' error' : ''}`}
+      style={
+        field.admin?.width ? ({ '--field-width': field.admin.width } as CSSProperties) : undefined
+      }
+    >
       <span className="field-label">
         {etiqueta}
         {field.required && <span className="required">*</span>}
