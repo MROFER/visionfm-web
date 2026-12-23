@@ -606,6 +606,7 @@ export interface Pelicula {
   id: number;
   inicio?: boolean | null;
   codigo?: string | null;
+  createdAt: string;
   titulo: string;
   genero: string;
   duracion: number;
@@ -649,7 +650,6 @@ export interface Pelicula {
   funcionesProximas?: number | null;
   estado?: string | null;
   updatedAt: string;
-  createdAt: string;
   _status?: ('draft' | 'published') | null;
 }
 /**
@@ -1603,6 +1603,7 @@ export interface EquipoSelect<T extends boolean = true> {
 export interface PeliculasSelect<T extends boolean = true> {
   inicio?: T;
   codigo?: T;
+  createdAt?: T;
   titulo?: T;
   genero?: T;
   duracion?: T;
@@ -1638,7 +1639,6 @@ export interface PeliculasSelect<T extends boolean = true> {
   funcionesProximas?: T;
   estado?: T;
   updatedAt?: T;
-  createdAt?: T;
   _status?: T;
 }
 /**

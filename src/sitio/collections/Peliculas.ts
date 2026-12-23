@@ -117,6 +117,18 @@ export const Peliculas: CollectionConfig = {
     },
     campoId('P'),
     {
+      // La de Payload, con la fecha corta en la lista como Noticias y Entrevistas (23/12/2026): 21/12/2026 16:55
+      name: 'createdAt',
+      label: 'Fecha de creación',
+      type: 'date',
+      index: true,
+      admin: {
+        disableBulkEdit: true,
+        hidden: true,
+        date: { displayFormat: 'dd/MM/yyyy HH:mm' },
+      },
+    },
+    {
       type: 'collapsible',
       label: 'La película',
       fields: [
