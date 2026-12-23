@@ -1085,6 +1085,10 @@ select.pf-entrada {
   align-items: start;
   margin-top: 26px;
 }
+// La columna de la izquierda de una función: sus datos y sus entradas
+.pf-columna {
+  min-width: 0;
+}
 .pf-plegable .pf-t-cab {
   flex-wrap: nowrap;
   justify-content: flex-start;
@@ -1374,4 +1378,52 @@ select.pf-entrada {
 .pf-btn-rojo {
   border-color: color-mix(in srgb, var(--pf-peligro) 40%, transparent);
   color: var(--pf-peligro);
+}
+
+// Las entradas de una función (23/12/2026): automáticas o elegidas a mano, con su precio en ese formato
+.pf-ent {
+  margin-top: 18px;
+}
+.pf-ent-ayuda {
+  margin: 12px 0 6px;
+}
+.pf-ent-lista {
+  margin-top: 6px;
+}
+.pf-ent-fila {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 4px;
+  border-top: 1px solid var(--pf-linea-suave);
+
+  &:first-child {
+    border-top: 0;
+  }
+}
+.pf-ent-marca {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  cursor: pointer;
+
+  input[type='checkbox'] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    accent-color: var(--mp-negro);
+  }
+}
+.pf-ent-precio {
+  flex: none;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.pf-ent-vacio {
+  margin: 14px 0 0;
+  font-size: 15px;
+  color: var(--mp-meta);
 }

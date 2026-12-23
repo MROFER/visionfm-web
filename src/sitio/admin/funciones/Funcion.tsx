@@ -1,9 +1,12 @@
 import { redirect } from 'next/navigation'
 import type { DocumentViewServerProps } from 'payload'
 
+import { tienePermiso, type UsuarioConPermisos } from '@/base/permisos/permisos'
+
 import { funcionesEntre } from '../../cinevision/ocupacion'
 import { DESFASAJE } from '../../cinevision/semana'
 import { diaEnMontevideo, sumarDias } from '../../publicidad/fechas'
+import { entradasDeLaFuncion } from './entradas'
 import { FuncionCliente } from './FuncionCliente'
 
 /**
@@ -44,6 +47,30 @@ export async function Funcion({ doc, initPageResult }: DocumentViewServerProps) 
   const cerca = await funcionesEntre(req, desde, hasta)
   const pelicula = doc.pelicula as number | { id: number }
 
+  // Las entradas que ofrece, para quien ve los tipos de entrada (módulo de entradas)
+  const entradas = permissions?.collections?.tiposEntrada?.read
+    ? entradasDeLaFuncion(
+        (
+          await payload.find({
+            collection: 'tiposEntrada',
+            where: { enVenta: { equals: true } },
+            sort: '_order',
+            depth: 0,
+            limit: 100,
+            pagination: false,
+            user,
+            overrideAccess: false,
+          })
+        ).docs as unknown as Record<string, unknown>[],
+        {
+          formato: doc.formato as string,
+          fechaHora: doc.fechaHora as string,
+          tipos: doc.tipos,
+        },
+      )
+    : null
+  const vende = tienePermiso(user as unknown as UsuarioConPermisos, 'entradas', 'crear')
+
   const puede = permissions?.collections?.funciones
   return (
     <FuncionCliente
@@ -61,6 +88,8 @@ export async function Funcion({ doc, initPageResult }: DocumentViewServerProps) 
       admin={admin}
       puedeEditar={Boolean(puede?.update)}
       puedeBorrar={Boolean(puede?.delete)}
+      entradas={entradas}
+      boleteria={vende && !doc.borrador ? `${admin}/boleteria?funcion=${doc.id}` : undefined}
     />
   )
 }

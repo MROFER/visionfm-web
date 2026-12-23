@@ -118,10 +118,7 @@ describe('Programar funciones en el menú', () => {
   it('no va en el menú, pero es el botón de crear del área', () => {
     const cine = armarAreas(entidades).find((a) => a.clave === 'cine')
     // Ya está como botón en Funciones y en cada película (22/12/2026)
-    expect(cine?.items.map((i) => i.nombre)).toEqual(['Películas', 'Funciones', 'Boletería'])
-    // Boletería todavía no lleva a ninguna pantalla: avisa que llega con el módulo. Salas ya es una
-    // colección del módulo y sale con su grupo
-    expect(cine?.items.find((i) => i.nombre === 'Boletería')).toMatchObject({ nota: 'Pronto' })
+    expect(cine?.items.map((i) => i.nombre)).toEqual(['Películas', 'Funciones'])
     expect(cine?.nuevo).toEqual({
       nombre: 'Programar funciones',
       href: '/admin/collections/funciones/programar',
@@ -132,7 +129,7 @@ describe('Programar funciones en el menú', () => {
     const cine = armarAreas(entidades.map((e) => ({ ...e, puedeCrear: false }))).find(
       (a) => a.clave === 'cine',
     )
-    expect(cine?.items.map((i) => i.nombre)).toEqual(['Películas', 'Funciones', 'Boletería'])
+    expect(cine?.items.map((i) => i.nombre)).toEqual(['Películas', 'Funciones'])
     expect(cine?.nuevo).toBeUndefined()
   })
 
@@ -144,13 +141,17 @@ describe('Programar funciones en el menú', () => {
       grupo: 'Cinevisión',
       puedeCrear: true,
     })
-    const cine = armarAreas([
-      ...entidades,
-      del('salas', 'Salas'),
-      del('tiposEntrada', 'Tipos de entrada'),
-      del('listasPrecios', 'Listas de precios'),
-      del('cinevision', 'Cinevisión', 'ficha'),
-    ]).find((a) => a.clave === 'cine')
+    const cine = armarAreas(
+      [
+        ...entidades,
+        del('salas', 'Salas'),
+        del('tiposEntrada', 'Tipos de entrada'),
+        del('listasPrecios', 'Listas de precios'),
+        del('cinevision', 'Cinevisión', 'ficha'),
+      ],
+      '/admin',
+      ['vender'],
+    ).find((a) => a.clave === 'cine')
     expect(cine?.items.map((i) => i.nombre)).toEqual([
       'Salas',
       'Películas',
@@ -160,6 +161,22 @@ describe('Programar funciones en el menú', () => {
       'Cinevisión',
       'Boletería',
     ])
+  })
+
+  it('Boletería va a su pantalla, para quien puede vender aunque no vea nada más del cine', () => {
+    const conVenta = armarAreas(entidades, '/admin', ['vender']).find((a) => a.clave === 'cine')
+    expect(conVenta?.items.at(-1)).toEqual({ nombre: 'Boletería', href: '/admin/boleteria' })
+
+    // El usuario de la boletería no ve las colecciones del cine: el área tiene solo la Boletería
+    const boleteria = armarAreas([], '/admin', ['vender'])
+    expect(boleteria.map((a) => a.clave)).toEqual(['cine'])
+    expect(boleteria[0].items).toEqual([{ nombre: 'Boletería', href: '/admin/boleteria' }])
+    expect(boleteria[0].nuevo).toBeUndefined()
+    expect(ubicar(boleteria, '/admin/boleteria')).toEqual({
+      migas: [{ nombre: 'Inicio', href: '/admin' }],
+      actual: 'Boletería',
+    })
+    expect(armarAreas([], '/admin', [])).toEqual([])
   })
 
   it('arriba del título van las migas Inicio › Cinevisión › Funciones', () => {

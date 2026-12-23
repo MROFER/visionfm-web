@@ -671,6 +671,10 @@ export interface Funcione {
    * Con una sola sala posible se elige sola.
    */
   sala?: (number | null) | Sala;
+  /**
+   * Vacío: ofrece las que le corresponden por su formato y su día. Si elegís algunas, ofrece solo esas.
+   */
+  tipos?: (number | TipoEntrada)[] | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1071,6 +1075,10 @@ export interface TipoEntrada {
    * Si lo desmarcás, deja de ofrecerse. Lo ya vendido sigue igual.
    */
   enVenta?: boolean | null;
+  /**
+   * No se ofrece en todas: solo en las funciones que lo eligen, como una avant-première. Tampoco sale en la lista de precios del sitio.
+   */
+  especial?: boolean | null;
   seVende?: string | null;
   estado?: string | null;
   updatedAt: string;
@@ -1116,11 +1124,12 @@ export interface Orden {
     id?: string | null;
   }[];
   total: number;
-  comprador: {
-    nombre: string;
-    email: string;
+  comprador?: {
+    nombre?: string | null;
+    email?: string | null;
     telefono?: string | null;
   };
+  vendedor?: (number | null) | Usuario;
   condiciones?: number | null;
   copia?: {
     titulo?: string | null;
@@ -1132,6 +1141,7 @@ export interface Orden {
     cobrador?: string | null;
     cobro?: string | null;
     operacion?: string | null;
+    medio?: ('efectivo' | 'tarjeta' | 'transferencia') | null;
     estado?: string | null;
     monto?: number | null;
     fecha?: string | null;
@@ -1154,7 +1164,7 @@ export interface Entrada {
   funcion?: (number | null) | Funcione;
   butaca: string;
   codigo: string;
-  estado: 'valida' | 'usada' | 'devuelta';
+  estado: 'valida' | 'usada' | 'devuelta' | 'anulada';
   ingreso?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -1658,6 +1668,7 @@ export interface FuncionesSelect<T extends boolean = true> {
   formato?: T;
   borrador?: T;
   sala?: T;
+  tipos?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2012,6 +2023,7 @@ export interface TiposEntradaSelect<T extends boolean = true> {
   pideCodigo?: T;
   codigos?: T;
   enVenta?: T;
+  especial?: T;
   seVende?: T;
   estado?: T;
   updatedAt?: T;
@@ -2064,6 +2076,7 @@ export interface OrdenesSelect<T extends boolean = true> {
         email?: T;
         telefono?: T;
       };
+  vendedor?: T;
   condiciones?: T;
   copia?:
     | T
@@ -2079,6 +2092,7 @@ export interface OrdenesSelect<T extends boolean = true> {
         cobrador?: T;
         cobro?: T;
         operacion?: T;
+        medio?: T;
         estado?: T;
         monto?: T;
         fecha?: T;

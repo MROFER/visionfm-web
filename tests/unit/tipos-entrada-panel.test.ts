@@ -5,7 +5,7 @@ import { tituloNuevo } from '@/base/admin/acciones/nuevo'
 import { notasDelTipo, textoDias, textoSeVende } from '@/sitio/admin/cine/textosTipos'
 import { tiposEnElPanel } from '@/sitio/admin/cine/tiposEnElPanel'
 
-// Tipos de entrada como los arma el módulo de entradas 0.2.0, con lo justo para la prueba
+// Tipos de entrada como los arma el módulo de entradas 0.3, con lo justo para la prueba
 const delModulo = (): CollectionConfig => ({
   slug: 'tiposEntrada',
   orderable: true,
@@ -45,6 +45,12 @@ const delModulo = (): CollectionConfig => ({
     { name: 'pideCodigo', label: 'Pide código de convenio', type: 'checkbox' },
     { name: 'codigos', type: 'textarea' },
     { name: 'enVenta', label: 'En venta', type: 'checkbox', admin: { position: 'sidebar' } },
+    {
+      name: 'especial',
+      label: 'Solo para funciones especiales',
+      type: 'checkbox',
+      admin: { position: 'sidebar' },
+    },
   ],
 })
 
@@ -69,13 +75,28 @@ describe('Tipos de entrada en el panel', () => {
       'codigos',
       'seccionEstado',
       'enVenta',
+      'especial',
       'seVende',
       'estado',
     ])
     const fila = tipos.fields[1] as { fields: Field[] }
     expect(fila.fields.map(nombre)).toEqual(['nombre', 'butacas'])
-    const enVenta = tipos.fields.find((f) => nombre(f) === 'enVenta')!
-    expect(admin(enVenta).position).toBeUndefined()
+    for (const n of ['enVenta', 'especial']) {
+      const campo = tipos.fields.find((f) => nombre(f) === n)!
+      expect(admin(campo).position).toBeUndefined()
+      expect(admin(campo).disableListColumn).toBe(true)
+    }
+  })
+
+  it('con el módulo 0.2, sin "Solo para funciones especiales", la ficha queda igual', () => {
+    const vieja = delModulo()
+    vieja.fields = vieja.fields.filter((f) => nombre(f) !== 'especial')
+    expect(ajustada(vieja)[0].fields.map(nombre).slice(-4)).toEqual([
+      'seccionEstado',
+      'enVenta',
+      'seVende',
+      'estado',
+    ])
   })
 
   it('el precio queda como lo arma el módulo, con sus campos y su clase', () => {

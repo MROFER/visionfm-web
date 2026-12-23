@@ -2,9 +2,11 @@ import { getTranslation } from '@payloadcms/translations'
 import type { I18nClient } from '@payloadcms/translations'
 import type { Payload, SanitizedPermissions, TypedUser, VisibleEntities } from 'payload'
 
+import { tienePermiso, type UsuarioConPermisos } from '@/base/permisos/permisos'
+
 import { avisosDeLaPagina } from './Acciones'
 import { TIPOS_MENSAJE } from './avisos'
-import { armarAreas, conPendientes, type Entidad } from './areas'
+import { armarAreas, type Capacidad, conPendientes, type Entidad } from './areas'
 import type { MensajeCorto } from './MenuCliente'
 import { MenuCliente } from './MenuCliente'
 
@@ -52,6 +54,11 @@ export async function Menu({ payload, permissions, i18n, visibleEntities, user }
       })),
   ]
   const conSesion = user && user.collection === 'usuarios' ? user : null
+  // Las pantallas del panel que no son de una colección: la Boletería, para quien vende en el mostrador
+  const capacidades: Capacidad[] =
+    conSesion && tienePermiso(conSesion as unknown as UsuarioConPermisos, 'entradas', 'crear')
+      ? ['vender']
+      : []
   // Los números rojos sobre cada área: lo que espera por el usuario ahí
   const { conteos } = conSesion
     ? await avisosDeLaPagina(payload, conSesion, routes.admin)
@@ -85,7 +92,7 @@ export async function Menu({ payload, permissions, i18n, visibleEntities, user }
 
   return (
     <MenuCliente
-      areas={conPendientes(armarAreas(entidades, routes.admin), conteos, routes.admin)}
+      areas={conPendientes(armarAreas(entidades, routes.admin, capacidades), conteos, routes.admin)}
       admin={routes.admin}
       conteos={conteos}
       mensajes={mensajes}

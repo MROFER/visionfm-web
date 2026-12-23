@@ -40,14 +40,24 @@ type DefArea = {
   colecciones?: string[]
   /** `ruta` va después de la colección: `/create` si no se indica */
   nuevo?: { coleccion: string; nombre: string; ruta?: string }
-  /** Pantallas propias de una colección que van en la ventana del área, después de su lista */
-  extras?: ({ coleccion: string; nombre: string; alFinal?: boolean } & (
-    | { ruta: string }
-    | { pronto: string }
-  ))[]
+  /** Pantallas propias que van en la ventana del área */
+  extras?: Extra[]
   /** El orden de las colecciones y fichas en la ventana del área; las que no están van después */
   orden?: string[]
 }
+
+/** Lo que el usuario puede hacer fuera de las colecciones, para las pantallas propias del panel */
+export type Capacidad = 'vender'
+
+type Extra = { nombre: string } &
+  // De una colección, después de su lista (o al final del área): solo si puede crear en ella
+  (| { coleccion: string; ruta: string; alFinal?: boolean }
+    // Lo que llega pronto: a quien ve la colección
+    | { coleccion: string; pronto: string; alFinal?: boolean }
+    // Una pantalla del panel que no es de ninguna colección (`/admin` + `vista`), al final del área: solo
+    // si el usuario puede lo que dice `si`. Con ella el área aparece aunque no vea ninguna colección
+    | { vista: string; si: Capacidad }
+  )
 
 /** El orden y los íconos del boceto. Mensajes tiene su área aunque en Payload esté en Institucional. */
 export const AREAS: DefArea[] = [
@@ -75,16 +85,9 @@ export const AREAS: DefArea[] = [
     // Las colecciones de la sala y los precios son del módulo de entradas (@mrofer/entradas-cine)
     orden: ['salas', 'peliculas', 'funciones', 'tiposEntrada', 'listasPrecios'],
     // Programar funciones no va en el menú (22/12/2026): ya está como botón en Funciones y en cada película
-    extras: [
-      {
-        coleccion: 'funciones',
-        nombre: 'Boletería',
-        // Al final de todo (23/12/2026): se vende lo que ya está armado
-        alFinal: true,
-        pronto:
-          'Llega con el módulo de boletería: la venta en la boletería y el control en la puerta, dentro de este panel.',
-      },
-    ],
+    // Boletería al final de todo (23/12/2026): se vende lo que ya está armado. Es una pantalla del módulo
+    // de entradas y la ve quien puede vender en el mostrador, aunque no vea las colecciones del cine
+    extras: [{ vista: '/boleteria', nombre: 'Boletería', si: 'vender' }],
   },
   {
     clave: 'publi',
@@ -124,9 +127,14 @@ export type Entidad = {
 
 /**
  * Arma el menú con lo que el usuario puede ver. Un área sin nada visible no aparece, y "Nuevo" solo
- * si puede crear en esa colección.
+ * si puede crear en esa colección. `capacidades` es lo que puede fuera de las colecciones, como vender
+ * en la boletería.
  */
-export function armarAreas(entidades: Entidad[], admin = '/admin'): AreaMenu[] {
+export function armarAreas(
+  entidades: Entidad[],
+  admin = '/admin',
+  capacidades: readonly Capacidad[] = [],
+): AreaMenu[] {
   const href = (e: Entidad) =>
     `${admin}/${e.tipo === 'coleccion' ? 'collections' : 'globals'}/${e.slug}`
   const sueltas = new Set(AREAS.flatMap((a) => a.colecciones ?? []))
@@ -144,34 +152,41 @@ export function armarAreas(entidades: Entidad[], admin = '/admin'): AreaMenu[] {
       .map((e, n) => ({ e, n }))
       .sort((x, y) => lugar(x.e) - lugar(y.e) || x.n - y.n)
       .map(({ e }) => e)
-    if (!suyas.length) return []
-    // Lo que llega pronto o va al final, después de todas las colecciones y fichas del área
-    const extra = (x: NonNullable<DefArea['extras']>[number], e: Entidad): ItemMenu[] => {
-      if ('pronto' in x) return [{ nombre: x.nombre, href: `#${x.nombre}`, nota: 'Pronto', pronto: x.pronto }]
-      return e.puedeCrear ? [{ nombre: x.nombre, href: `${href(e)}${x.ruta}` }] : []
+    const extra = (x: Extra, e?: Entidad): ItemMenu[] => {
+      if ('vista' in x)
+        return capacidades.includes(x.si) ? [{ nombre: x.nombre, href: `${admin}${x.vista}` }] : []
+      if ('pronto' in x)
+        return [{ nombre: x.nombre, href: `#${x.nombre}`, nota: 'Pronto', pronto: x.pronto }]
+      return e?.puedeCrear ? [{ nombre: x.nombre, href: `${href(e)}${x.ruta}` }] : []
     }
+    // Lo que va al final, después de todas las colecciones y fichas del área
     const alFinal = (a.extras ?? []).flatMap((x) => {
+      if ('vista' in x) return extra(x)
       const e = x.alFinal && suyas.find((s) => s.slug === x.coleccion)
       return e ? extra(x, e) : []
     })
+    if (!suyas.length && !alFinal.length) return []
     const paraCrear = a.nuevo && suyas.find((e) => e.slug === a.nuevo?.coleccion && e.puedeCrear)
     return [
       {
         clave: a.clave,
         nombre: a.nombre,
         icono: a.icono,
-        items: suyas.flatMap((e) => [
-          {
-            // Mensajes es una sola lista: en su ventana va como en el boceto
-            nombre: a.clave === 'mensajes' && suyas.length === 1 ? 'Todos los mensajes' : e.nombre,
-            href: href(e),
-            ...(NOTAS_FIJAS[e.slug] ? { nota: NOTAS_FIJAS[e.slug] } : {}),
-          },
-          // Las pantallas propias solo si puede crear; lo que llega pronto, a quien ve la colección
-          ...(a.extras ?? []).flatMap((x) =>
-            x.coleccion === e.slug && !x.alFinal ? extra(x, e) : [],
-          ),
-        ]).concat(alFinal),
+        items: suyas
+          .flatMap((e) => [
+            {
+              // Mensajes es una sola lista: en su ventana va como en el boceto
+              nombre:
+                a.clave === 'mensajes' && suyas.length === 1 ? 'Todos los mensajes' : e.nombre,
+              href: href(e),
+              ...(NOTAS_FIJAS[e.slug] ? { nota: NOTAS_FIJAS[e.slug] } : {}),
+            },
+            // Las pantallas propias solo si puede crear; lo que llega pronto, a quien ve la colección
+            ...(a.extras ?? []).flatMap((x) =>
+              'coleccion' in x && x.coleccion === e.slug && !x.alFinal ? extra(x, e) : [],
+            ),
+          ])
+          .concat(alFinal),
         ...(paraCrear && a.nuevo
           ? {
               nuevo: {
@@ -239,7 +254,8 @@ export function ubicar(areas: AreaMenu[], ruta: string, admin = '/admin'): Ubica
     for (const i of a.items) {
       const area: Miga[] = a.items.length > 1 && i.nombre !== a.nombre ? [{ nombre: a.nombre }] : []
       if (limpia === i.href) return { migas: [inicio, ...area], actual: i.nombre }
-      if (limpia.startsWith(`${i.href}/`)) return { migas: [inicio, ...area, { nombre: i.nombre, href: i.href }] }
+      if (limpia.startsWith(`${i.href}/`))
+        return { migas: [inicio, ...area, { nombre: i.nombre, href: i.href }] }
     }
   }
   return null

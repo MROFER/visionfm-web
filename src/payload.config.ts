@@ -75,7 +75,15 @@ export default buildConfig({
       views: {
         dashboard: { Component: '@/sitio/admin/inicio/Inicio#Inicio' },
         // Todos los avisos de la campana, también los vistos y los resueltos (src/sitio/admin/avisos)
-        avisos: { Component: '@/sitio/admin/avisos/TodosLosAvisos#TodosLosAvisos', path: '/avisos' },
+        avisos: {
+          Component: '@/sitio/admin/avisos/TodosLosAvisos#TodosLosAvisos',
+          path: '/avisos',
+        },
+        // La venta en el mostrador, del módulo de entradas (src/sitio/admin/boleteria)
+        boleteria: {
+          Component: '@/sitio/admin/boleteria/VistaBoleteria#VistaBoleteria',
+          path: '/boleteria',
+        },
       },
       graphics: {
         Logo: '@/sitio/admin/Marca#Logo',
@@ -143,7 +151,10 @@ export default buildConfig({
   globals: [Portada, Cinevision, PortadaCinevision, Institucional, Ajustes],
   // Sin la línea gris de la izquierda: el texto arranca donde arranca el de los demás campos
   editor: lexicalEditor({
-    admin: { hideGutter: true, placeholder: 'Empezá a escribir, o escribí "/" para ver las opciones…' },
+    admin: {
+      hideGutter: true,
+      placeholder: 'Empezá a escribir, o escribí "/" para ver las opciones…',
+    },
   }),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
@@ -198,6 +209,8 @@ export default buildConfig({
         campoInicio: 'fechaHora',
         titulo: (f) => String((f.pelicula as { titulo?: string } | null)?.titulo ?? 'Función'),
         vendible: (f) => !f.borrador,
+        // La boletería vende con la película empezada hasta que termina
+        duracion: (f) => (f.pelicula as { duracion?: number } | null)?.duracion,
       },
       formatos: FORMATOS,
       grupo: 'Cinevisión',

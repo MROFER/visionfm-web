@@ -33,6 +33,7 @@ Así ninguna butaca se vende dos veces, y el cine ve cuánto vendió cada funci�
 | Salas y formatos | Hoy hay una sala. El cine suma salas o cambia las que tiene desde el panel. Los formatos y los idiomas pasan a ser una lista del panel, y cada sala dice qué formatos admite |
 | Hasta cuándo se vende | La web vende hasta 15 minutos antes de la función. El mostrador sigue vendiendo con la película empezada, hasta que termina |
 | Precios | Se cargan como números en pesos enteros, en cada tipo de entrada y por formato (2D, 3D). Una promo es un tipo que se vende solo algunos días. Admiten convenios con código. Al empezar no hay cargo por servicio |
+| Qué entradas ofrece cada función | Automáticas: cada tipo en venta con precio en el formato de la función que se vende ese día. En la tarjeta Entradas de la función se pueden elegir a mano, y entonces ofrece solo esas, sin mirar el día (un estreno sin 2x1, una función especial). Un tipo "Solo para funciones especiales" se ofrece únicamente donde se elige y no sale en la lista de precios (decidido el 23/12/2026) |
 | Devoluciones | Las compras web siguen la ley de arrepentimiento (Ley 20.531, que cambia el artículo 16 de la Ley 17.250 desde el 1/1/2027): se devuelven hasta que empieza la función, si no pasaron 10 días desde la compra. Las compras más viejas siguen la política del cine, de hasta 4 horas antes. Si se suspende la función, se devuelve todo |
 | Email que no llega | La boletería encuentra la compra por el número de operación de Mercado Pago o por el nombre, y reenvía la entrada |
 | Librería del QR | `qr`: es gratis, de código abierto y no tiene dependencias. Se instala recién en el PR 6 |
@@ -42,7 +43,7 @@ Así ninguna butaca se vende dos veces, y el cine ve cuánto vendió cada funci�
 ## 3. Lo que cambia en lo que ya existe
 
 - **Funciones con entradas vendidas.** Ya no cambian de hora ni de sala, y no se borran: se suspenden o se reprograman, y eso avisa a los compradores.
-- **Funciones en general.** Cada función suma su sala, si vende por la web y si está suspendida. El precio de cada tipo sale del formato y del día de la función. "Copiar semana anterior" también copia la sala.
+- **Funciones en general.** Cada función suma su sala, sus entradas (automáticas o elegidas a mano), si vende por la web y si está suspendida. El precio de cada tipo sale del formato y del día de la función. "Copiar semana anterior" también copia la sala.
 - **Cartelera.** Además de la hora, el idioma y el formato, le pasa al sitio el id de cada función, para armar el link de compra.
 - **Precios de Cinevisión.** Hoy son texto ("$ 300"). Con algún tipo de entrada en venta, el sitio muestra cada uno con su precio en cada formato ("General · 3D  $ 380"), y una promo con sus días, aunque la venta esté apagada. Sin tipos, sigue mostrando el texto de la ficha Cinevisión.
 - **Caché.** Las páginas de compra y la de cada entrada van sin caché y sin indexar.
@@ -58,7 +59,7 @@ Así ninguna butaca se vende dos veces, y el cine ve cuánto vendió cada funci�
 | Tipo de entrada | General, Menores, Jubilados, 2x1, una promo de miércoles o los que surjan. Trae todo lo que la define: cuántas personas entran, su precio en pesos en cada formato (vacío, no se vende en ese formato), qué días se vende, por qué canal y si pide un código de convenio. El orden se cambia arrastrando |
 | Butaca tomada | Una fila por butaca reservada, vendida o bloqueada. Tiene un **índice único (función, butaca)** |
 | Orden | La compra: canal, comprador, renglones con el precio del momento, total, estado, pago, devolución y su copia de la película, la fecha y la sala |
-| Entrada | Una por butaca, con su código secreto, su estado (válida, usada o devuelta) y la hora en que ingresó |
+| Entrada | Una por butaca, con su código secreto, su estado (válida, usada, devuelta o anulada) y la hora en que ingresó |
 | Aviso de pago | Cada aviso de Mercado Pago y el resultado de revisarlo |
 | Ajustes de la venta | El interruptor general y los canales, los minutos de reserva, los plazos de venta y de devolución, el tope de butacas por compra, el responsable de los datos y los textos legales |
 
@@ -99,7 +100,7 @@ La entrada se emite solo cuando llega el aviso firmado y la consulta del pago co
    2. Elige el tipo de entrada y carga sus datos.
    3. Paga en Mercado Pago.
    4. Vuelve al sitio y ve su entrada en "Tu compra".
-2. **Vender en el mostrador.** La boletería usa el mismo mapa, en el panel, también con la película empezada. Cobra como hoy, en efectivo o con su POS, y anota el medio de pago.
+2. **Vender en el mostrador.** La boletería usa el mismo mapa, en el panel (Cinevisión → Boletería, `/admin/boleteria`), también con la película empezada hasta que termina. Elige las butacas y las entradas se reparten solas (con "+" cambia una General por otro tipo). Cobra como hoy, en efectivo, con su POS o por transferencia, anota el medio y entrega las entradas impresas con su QR. Si se equivocó, anula la venta en el momento y las butacas quedan libres.
 3. **Entrar a la sala.**
    1. La puerta escanea el QR con la cámara del teléfono.
    2. La página de la compra marca en verde o en rojo, y la puerta toca "Marcar ingreso".
@@ -108,7 +109,7 @@ La entrada se emite solo cuando llega el aviso firmado y la consulta del pago co
 5. **Suspender o reprogramar una función.**
    - Al suspender, se devuelve todo lo de la web y se avisa por email. Lo del mostrador queda en una lista "a devolver en boletería".
    - Al reprogramar, cada comprador elige entre quedarse con su butaca o pedir la devolución.
-6. **Recuperar una entrada.** La boletería busca la compra por el número de operación o por el nombre, la compara con el comprobante y la reenvía.
+6. **Recuperar una entrada.** La boletería busca la compra por número de compra, número de operación, nombre o email, la compara con el comprobante e imprime sus entradas. Reenviarla por email llega con el email de la compra (PR 6).
 
 ## 8. Quién puede hacer qué
 

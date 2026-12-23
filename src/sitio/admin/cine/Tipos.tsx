@@ -17,6 +17,7 @@ type Tipo = {
   pideCodigo?: boolean | null
   canales?: Canales
   enVenta?: boolean | null
+  especial?: boolean | null
 }
 
 /** El título de una sección de la ficha: La entrada, Cuándo y dónde se vende, Convenio, Estado. */
@@ -39,19 +40,24 @@ export function CeldaNombre(props: DefaultCellComponentProps) {
   )
 }
 
-export function CeldaDias({ cellData }: DefaultCellComponentProps) {
-  return <span>{textoDias(cellData)}</span>
+/** Los de funciones especiales no miran el día: van en las funciones que los eligen. */
+export function CeldaDias({ cellData, rowData }: DefaultCellComponentProps) {
+  return <span>{(rowData as Tipo).especial ? 'Donde se elija' : textoDias(cellData)}</span>
 }
 
 export function CeldaSeVende({ rowData }: DefaultCellComponentProps) {
   return <span>{textoSeVende((rowData as Tipo).canales)}</span>
 }
 
-/** En venta en verde; Fuera de venta en gris. */
+/** En venta en verde; Fuera de venta en gris. El de funciones especiales lo dice abajo. */
 export function CeldaEstado({ rowData }: DefaultCellComponentProps) {
-  return (rowData as Tipo).enVenta === false ? (
-    <Etiqueta tono="gris" texto="Fuera de venta" />
-  ) : (
-    <Etiqueta tono="verde" texto="En venta" />
+  const tipo = rowData as Tipo
+  if (tipo.enVenta === false) return <Etiqueta tono="gris" texto="Fuera de venta" />
+  return (
+    <Etiqueta
+      tono="verde"
+      texto="En venta"
+      nota={tipo.especial ? 'Solo en funciones especiales' : undefined}
+    />
   )
 }

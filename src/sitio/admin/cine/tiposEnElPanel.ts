@@ -44,7 +44,8 @@ const esPrecio = (f: Field) =>
  * - La lista, sin buscador, columnas ni filtros: Nombre (con "Entran 2" o "Pide código" abajo), el precio
  *   de cada formato, Días, Se vende y Estado. El orden en que se ofrecen se cambia arrastrando.
  * - La ficha, en secciones dentro de una caja: La entrada, Precio (como lo arma el módulo), Cuándo y
- *   dónde se vende, Convenio y Estado. "En venta" deja la columna de al lado y va al final.
+ *   dónde se vende, Convenio y Estado. "En venta" y "Solo para funciones especiales" dejan la columna de
+ *   al lado y van al final.
  *
  * Si el módulo cambia y falta alguno de sus campos, la colección queda como la arma él.
  */
@@ -56,8 +57,13 @@ function ajustar(c: CollectionConfig): CollectionConfig {
     return c
   if (precio.type !== 'group') return c
 
+  // Desde el módulo 0.3: el tipo que se ofrece solo en las funciones que lo eligen (una avant-première)
+  const especial = campo('especial')
+
   const precios = precio.fields.flatMap((f) => nombreDe(f) ?? [])
-  const resto = c.fields.filter((f) => f !== precio && !CONOCIDOS.includes(nombreDe(f) ?? ''))
+  const resto = c.fields.filter(
+    (f) => f !== precio && f !== especial && !CONOCIDOS.includes(nombreDe(f) ?? ''),
+  )
   const descripcion = c.admin?.description
   const fijas = ['nombre', ...precios, 'dias', 'seVende', 'estado']
 
@@ -137,6 +143,7 @@ function ajustar(c: CollectionConfig): CollectionConfig {
         description: 'Si lo desmarcás, deja de ofrecerse. Lo ya vendido sigue igual.',
         disableListColumn: true,
       }),
+      ...(especial ? [conAdmin(especial, { position: undefined, disableListColumn: true })] : []),
       ...resto,
       columna('seVende', 'Se vende', 'CeldaSeVende'),
       columna('estado', 'Estado', 'CeldaEstado'),

@@ -1,55 +1,56 @@
-import * as migration_20261014_042502_inicial from './20261014_042502_inicial';
-import * as migration_20261014_050446_permisos_etapa_1 from './20261014_050446_permisos_etapa_1';
-import * as migration_20261014_050853_registro_actividad from './20261014_050853_registro_actividad';
-import * as migration_20261014_051806_colecciones from './20261014_051806_colecciones';
-import * as migration_20261014_160520_almacenamiento_r2 from './20261014_160520_almacenamiento_r2';
-import * as migration_20261014_161825_tareas_publicidad from './20261014_161825_tareas_publicidad';
-import * as migration_20261015_020800_sincronizar_access from './20261015_020800_sincronizar_access';
-import * as migration_20261015_163800_cinevision_publicidad from './20261015_163800_cinevision_publicidad';
-import * as migration_20261015_204916_aviso_rectangulo from './20261015_204916_aviso_rectangulo';
-import * as migration_20261017_000159_compartir from './20261017_000159_compartir';
-import * as migration_20261017_002804_busqueda from './20261017_002804_busqueda';
-import * as migration_20261017_021031_migracion_wordpress from './20261017_021031_migracion_wordpress';
-import * as migration_20261017_022820_migracion_entrevistas from './20261017_022820_migracion_entrevistas';
-import * as migration_20261018_195921_cinevision_arriba from './20261018_195921_cinevision_arriba';
-import * as migration_20261101_224027_rol_sin_default_en_base from './20261101_224027_rol_sin_default_en_base';
-import * as migration_20261103_040908_transcripcion_entrevistas from './20261103_040908_transcripcion_entrevistas';
-import * as migration_20261103_062502_tarea_transcribir from './20261103_062502_tarea_transcribir';
-import * as migration_20261105_041908_publicidad_abajo from './20261105_041908_publicidad_abajo';
-import * as migration_20261105_161554_entrevista_en_nota from './20261105_161554_entrevista_en_nota';
-import * as migration_20261105_193024_formatos_final_nota from './20261105_193024_formatos_final_nota';
-import * as migration_20261105_193519_publicidad_medio_nota from './20261105_193519_publicidad_medio_nota';
-import * as migration_20261105_205736_publicidad_costado_nota from './20261105_205736_publicidad_costado_nota';
-import * as migration_20261106_233941_publicidad_costado_entrevista from './20261106_233941_publicidad_costado_entrevista';
-import * as migration_20261108_021634_tu_musica from './20261108_021634_tu_musica';
-import * as migration_20261202_205932_pelicula_destacada_cinevision from './20261202_205932_pelicula_destacada_cinevision';
-import * as migration_20261202_221812_avisos_vistos from './20261202_221812_avisos_vistos';
-import * as migration_20261202_232557_anuncios_clics_hora from './20261202_232557_anuncios_clics_hora';
-import * as migration_20261203_013346_funciones_borrador from './20261203_013346_funciones_borrador';
-import * as migration_20261203_125052_entradas_roles from './20261203_125052_entradas_roles';
-import * as migration_20261203_130219_entradas_salas from './20261203_130219_entradas_salas';
-import * as migration_20261203_132132_entradas_precios from './20261203_132132_entradas_precios';
-import * as migration_20261203_133800_entradas_reservas from './20261203_133800_entradas_reservas';
-import * as migration_20261203_171923_entradas_ordenes from './20261203_171923_entradas_ordenes';
-import * as migration_20261203_193126_entradas_emitidas from './20261203_193126_entradas_emitidas';
-import * as migration_20261203_214818_cine_unico from './20261203_214818_cine_unico';
-import * as migration_20261204_014625_historial_avisos from './20261204_014625_historial_avisos';
-import * as migration_20261204_170436_precio_en_tipo from './20261204_170436_precio_en_tipo';
-import * as migration_20261211_042457_entrevista_publicada_en from './20261211_042457_entrevista_publicada_en';
-import * as migration_20261213_061500_programa_logo from './20261213_061500_programa_logo';
-import * as migration_20261214_053006_publicidad_titulo_entrevista from './20261214_053006_publicidad_titulo_entrevista';
-import * as migration_20261217_061000_institucional_rediseno from './20261217_061000_institucional_rediseno';
-import * as migration_20261219_172000_redes_spotify from './20261219_172000_redes_spotify';
-import * as migration_20261219_180000_entrevistas_plataformas from './20261219_180000_entrevistas_plataformas';
-import * as migration_20261221_030000_otras_secciones from './20261221_030000_otras_secciones';
-import * as migration_20261221_230140_conversacion_notas from './20261221_230140_conversacion_notas';
-import * as migration_20261222_020000_titulo_entrevistas from './20261222_020000_titulo_entrevistas';
-import * as migration_20261222_030000_sin_candidata from './20261222_030000_sin_candidata';
-import * as migration_20261222_040000_estreno_automatico from './20261222_040000_estreno_automatico';
-import * as migration_20261223_010000_etiqueta_estreno from './20261223_010000_etiqueta_estreno';
-import * as migration_20261223_020000_ultima_funcion from './20261223_020000_ultima_funcion';
-import * as migration_20261223_030000_sin_etiqueta_por_defecto from './20261223_030000_sin_etiqueta_por_defecto';
-import * as migration_20261223_040000_destacadas_cinevision from './20261223_040000_destacadas_cinevision';
+import * as migration_20261014_042502_inicial from './20261014_042502_inicial'
+import * as migration_20261014_050446_permisos_etapa_1 from './20261014_050446_permisos_etapa_1'
+import * as migration_20261014_050853_registro_actividad from './20261014_050853_registro_actividad'
+import * as migration_20261014_051806_colecciones from './20261014_051806_colecciones'
+import * as migration_20261014_160520_almacenamiento_r2 from './20261014_160520_almacenamiento_r2'
+import * as migration_20261014_161825_tareas_publicidad from './20261014_161825_tareas_publicidad'
+import * as migration_20261015_020800_sincronizar_access from './20261015_020800_sincronizar_access'
+import * as migration_20261015_163800_cinevision_publicidad from './20261015_163800_cinevision_publicidad'
+import * as migration_20261015_204916_aviso_rectangulo from './20261015_204916_aviso_rectangulo'
+import * as migration_20261017_000159_compartir from './20261017_000159_compartir'
+import * as migration_20261017_002804_busqueda from './20261017_002804_busqueda'
+import * as migration_20261017_021031_migracion_wordpress from './20261017_021031_migracion_wordpress'
+import * as migration_20261017_022820_migracion_entrevistas from './20261017_022820_migracion_entrevistas'
+import * as migration_20261018_195921_cinevision_arriba from './20261018_195921_cinevision_arriba'
+import * as migration_20261101_224027_rol_sin_default_en_base from './20261101_224027_rol_sin_default_en_base'
+import * as migration_20261103_040908_transcripcion_entrevistas from './20261103_040908_transcripcion_entrevistas'
+import * as migration_20261103_062502_tarea_transcribir from './20261103_062502_tarea_transcribir'
+import * as migration_20261105_041908_publicidad_abajo from './20261105_041908_publicidad_abajo'
+import * as migration_20261105_161554_entrevista_en_nota from './20261105_161554_entrevista_en_nota'
+import * as migration_20261105_193024_formatos_final_nota from './20261105_193024_formatos_final_nota'
+import * as migration_20261105_193519_publicidad_medio_nota from './20261105_193519_publicidad_medio_nota'
+import * as migration_20261105_205736_publicidad_costado_nota from './20261105_205736_publicidad_costado_nota'
+import * as migration_20261106_233941_publicidad_costado_entrevista from './20261106_233941_publicidad_costado_entrevista'
+import * as migration_20261108_021634_tu_musica from './20261108_021634_tu_musica'
+import * as migration_20261202_205932_pelicula_destacada_cinevision from './20261202_205932_pelicula_destacada_cinevision'
+import * as migration_20261202_221812_avisos_vistos from './20261202_221812_avisos_vistos'
+import * as migration_20261202_232557_anuncios_clics_hora from './20261202_232557_anuncios_clics_hora'
+import * as migration_20261203_013346_funciones_borrador from './20261203_013346_funciones_borrador'
+import * as migration_20261203_125052_entradas_roles from './20261203_125052_entradas_roles'
+import * as migration_20261203_130219_entradas_salas from './20261203_130219_entradas_salas'
+import * as migration_20261203_132132_entradas_precios from './20261203_132132_entradas_precios'
+import * as migration_20261203_133800_entradas_reservas from './20261203_133800_entradas_reservas'
+import * as migration_20261203_171923_entradas_ordenes from './20261203_171923_entradas_ordenes'
+import * as migration_20261203_193126_entradas_emitidas from './20261203_193126_entradas_emitidas'
+import * as migration_20261203_214818_cine_unico from './20261203_214818_cine_unico'
+import * as migration_20261204_014625_historial_avisos from './20261204_014625_historial_avisos'
+import * as migration_20261204_170436_precio_en_tipo from './20261204_170436_precio_en_tipo'
+import * as migration_20261211_042457_entrevista_publicada_en from './20261211_042457_entrevista_publicada_en'
+import * as migration_20261213_061500_programa_logo from './20261213_061500_programa_logo'
+import * as migration_20261214_053006_publicidad_titulo_entrevista from './20261214_053006_publicidad_titulo_entrevista'
+import * as migration_20261217_061000_institucional_rediseno from './20261217_061000_institucional_rediseno'
+import * as migration_20261219_172000_redes_spotify from './20261219_172000_redes_spotify'
+import * as migration_20261219_180000_entrevistas_plataformas from './20261219_180000_entrevistas_plataformas'
+import * as migration_20261221_030000_otras_secciones from './20261221_030000_otras_secciones'
+import * as migration_20261221_230140_conversacion_notas from './20261221_230140_conversacion_notas'
+import * as migration_20261222_020000_titulo_entrevistas from './20261222_020000_titulo_entrevistas'
+import * as migration_20261222_030000_sin_candidata from './20261222_030000_sin_candidata'
+import * as migration_20261222_040000_estreno_automatico from './20261222_040000_estreno_automatico'
+import * as migration_20261223_010000_etiqueta_estreno from './20261223_010000_etiqueta_estreno'
+import * as migration_20261223_020000_ultima_funcion from './20261223_020000_ultima_funcion'
+import * as migration_20261223_030000_sin_etiqueta_por_defecto from './20261223_030000_sin_etiqueta_por_defecto'
+import * as migration_20261223_040000_destacadas_cinevision from './20261223_040000_destacadas_cinevision'
+import * as migration_20261223_050000_boleteria from './20261223_050000_boleteria'
 
 export const migrations = [
   {
@@ -312,4 +313,9 @@ export const migrations = [
     down: migration_20261223_040000_destacadas_cinevision.down,
     name: '20261223_040000_destacadas_cinevision',
   },
-];
+  {
+    up: migration_20261223_050000_boleteria.up,
+    down: migration_20261223_050000_boleteria.down,
+    name: '20261223_050000_boleteria',
+  },
+]
