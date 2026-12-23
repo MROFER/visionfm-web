@@ -45,6 +45,17 @@ const altDelAfiche: CollectionAfterChangeHook = async ({ doc, req }) => {
   return doc
 }
 
+/**
+ * Campos que no sirven como columna de la lista (22/12/2026): la ficha técnica, lo de Google, la dirección,
+ * la sinopsis, el afiche y el tráiler. En Columnas quedan solo los datos que sirven para ordenar y mirar.
+ */
+const sinColumna = (campo: Field): Field => {
+  const c = { ...campo } as Field & { admin?: Record<string, unknown>; fields?: Field[] }
+  if ('name' in c) c.admin = { ...c.admin, disableListColumn: true }
+  if (c.fields) c.fields = c.fields.map(sinColumna)
+  return c
+}
+
 const NADA = '@/base/admin/acciones/Acciones#Nada'
 const CINE = '@/sitio/admin/cine/Pelicula'
 
@@ -152,11 +163,11 @@ export const Peliculas: CollectionConfig = {
             },
           ],
         },
-        { name: 'sinopsis', type: 'textarea', required: true },
+        sinColumna({ name: 'sinopsis', type: 'textarea', required: true }),
         {
           type: 'row',
           fields: [
-            {
+            sinColumna({
               name: 'afiche',
               type: 'upload',
               relationTo: 'medios',
@@ -166,8 +177,8 @@ export const Peliculas: CollectionConfig = {
                 width: '50%',
                 components: { Field: '@/sitio/admin/cine/Afiche#CampoAfiche' },
               },
-            },
-            {
+            }),
+            sinColumna({
               name: 'trailer',
               label: 'Tráiler',
               type: 'text',
@@ -177,7 +188,7 @@ export const Peliculas: CollectionConfig = {
               },
               validate: (valor: unknown) =>
                 !valor || idDeYouTube(String(valor)) ? true : 'No es un link de YouTube.',
-            },
+            }),
           ],
         },
       ],
@@ -201,7 +212,7 @@ export const Peliculas: CollectionConfig = {
             },
           ],
         },
-        {
+        sinColumna({
           name: 'creditos',
           label: false,
           type: 'group',
@@ -223,7 +234,7 @@ export const Peliculas: CollectionConfig = {
               ],
             },
           ],
-        },
+        }),
       ],
     },
     {
@@ -293,7 +304,7 @@ export const Peliculas: CollectionConfig = {
       admin: { position: 'sidebar', initCollapsed: true },
       fields: [
         // La dirección sale del título y no se muestra (src/base/fields/slug.ts)
-        campoSlug('titulo', { unique: true }),
+        sinColumna(campoSlug('titulo', { unique: true })),
         {
           name: 'vistaEnGoogle',
           type: 'ui',
@@ -307,7 +318,7 @@ export const Peliculas: CollectionConfig = {
           label: 'Personalizar para Google y redes',
           admin: { initCollapsed: true },
           fields: [
-            {
+            sinColumna({
               ...campoSeo,
               label: false,
               admin: {},
@@ -322,7 +333,7 @@ export const Peliculas: CollectionConfig = {
                   admin: { description: 'Si no ponés una, usa el afiche.' },
                 },
               ],
-            },
+            }),
           ],
         },
       ],
