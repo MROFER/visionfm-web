@@ -641,6 +641,7 @@ export interface Pelicula {
      */
     imagen?: (number | null) | Medio;
   };
+  funcionesProximas?: number | null;
   estado?: string | null;
   updatedAt: string;
   createdAt: string;
@@ -1627,6 +1628,7 @@ export interface PeliculasSelect<T extends boolean = true> {
         descripcion?: T;
         imagen?: T;
       };
+  funcionesProximas?: T;
   estado?: T;
   updatedAt?: T;
   createdAt?: T;

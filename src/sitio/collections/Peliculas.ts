@@ -68,7 +68,7 @@ export const Peliculas: CollectionConfig = {
     group: 'Cinevisión',
     useAsTitle: 'titulo',
     listSearchableFields: ['titulo', 'id'],
-    defaultColumns: ['codigo', 'titulo', 'fechaEstreno', 'estado'],
+    defaultColumns: ['codigo', 'titulo', 'fechaEstreno', 'funcionesProximas', 'estado'],
     components: {
       beforeListTable: ['@/sitio/admin/destacada/Columnas#ColumnasPeliculas'],
       views: { edit: { default: { tab: { label: 'Película' } } } },
@@ -337,6 +337,35 @@ export const Peliculas: CollectionConfig = {
           ],
         },
       ],
+    },
+    {
+      // En la lista: cuántas funciones publicadas le quedan por delante (22/12/2026). Se calcula, no se guarda
+      name: 'funcionesProximas',
+      label: 'Funciones',
+      type: 'number',
+      virtual: true,
+      admin: {
+        readOnly: true,
+        components: { Field: NADA, Cell: '@/sitio/admin/destacada/Columnas#FuncionesCelda' },
+      },
+      hooks: {
+        afterRead: [
+          async ({ data, req }) => {
+            if (data?.id == null) return 0
+            const { totalDocs } = await req.payload.count({
+              collection: 'funciones',
+              where: {
+                pelicula: { equals: data.id },
+                fechaHora: { greater_than_equal: new Date().toISOString() },
+                borrador: { not_equals: true },
+              },
+              overrideAccess: true,
+              req,
+            })
+            return totalDocs
+          },
+        ],
+      },
     },
     {
       // El estado en la lista, como etiqueta de color

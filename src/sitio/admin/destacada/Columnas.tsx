@@ -96,6 +96,16 @@ export function EnGrillaCelda({ cellData }: DefaultCellComponentProps) {
   )
 }
 
+/** Si a la película le quedan funciones por delante: Sí en verde (con cuántas) o No en rojo. */
+export function FuncionesCelda({ cellData }: DefaultCellComponentProps) {
+  const n = Number(cellData) || 0
+  return n > 0 ? (
+    <Etiqueta tono="verde" texto="Sí" nota={n === 1 ? '1 por delante' : `${n} por delante`} />
+  ) : (
+    <Etiqueta tono="rojo" texto="No" />
+  )
+}
+
 /** Programas: nombre, horario y si sale en la grilla, siempre a la vista y en ese orden. */
 export function ColumnasProgramas() {
   return <ColumnasFijas fijas={['nombre', 'horario', 'activo']} />
@@ -104,7 +114,7 @@ export function ColumnasProgramas() {
 /** Películas: fijos el ID (la boletería lo usa), el título y el estado al final; lo demás se elige. */
 export function ColumnasPeliculas() {
   // El ID de Payload (el número solo) se apaga: ya está con su letra en la primera columna
-  return <ColumnasFijas fijas={['codigo', 'titulo', 'estado']} fuera={['_status', 'id']} />
+  return <ColumnasFijas fijas={['codigo', 'titulo', 'funcionesProximas', 'estado']} fuera={['_status', 'id']} />
 }
 
 /** Funciones, en la vista de lista: el ID primero. */
