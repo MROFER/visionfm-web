@@ -11,11 +11,20 @@ import { useEffect, useRef } from 'react'
  * lista de antes: Payload guarda las columnas de cada usuario y eso le ganaba a las de la colección. Si
  * faltan o están en otro orden, se acomodan una vez y queda guardado así. La última fija (Estado) va
  * siempre al final de la fila. Las de `fuera` (la columna de
- * estado de Payload, que ya está con color en otra) se apagan.
+ * estado de Payload, que ya está con color en otra) se apagan. Con `orden`, la lista vuelve a ese orden si
+ * alguien la había ordenado por otra columna (Tipos de entrada, que se ordena arrastrando).
  */
-export function ColumnasFijas({ fijas, fuera = [] }: { fijas: string[]; fuera?: string[] }) {
+export function ColumnasFijas({
+  fijas,
+  fuera = [],
+  orden,
+}: {
+  fijas: string[]
+  fuera?: string[]
+  orden?: string
+}) {
   const { columns } = useTableColumns()
-  const { refineListData } = useListQuery()
+  const { query, refineListData } = useListQuery()
   const hecho = useRef(false)
 
   useEffect(() => {
@@ -36,17 +45,23 @@ export function ColumnasFijas({ fijas, fuera = [] }: { fijas: string[]; fuera?: 
     const igual = nuevas.every(
       (c, n) => columns[n]?.accessor === c.accessor && Boolean(columns[n]?.active) === c.active,
     )
-    if (igual) return
+    const otroOrden = Boolean(orden) && query.sort !== orden
+    if (igual && !otroOrden) return
     hecho.current = true
-    void refineListData({ columns: transformColumnsToSearchParams(nuevas) })
-  }, [columns, fijas, fuera, refineListData])
+    // Una sola vez y todo junto: dos cambios seguidos de la lista se pisan
+    void refineListData({
+      ...(igual ? {} : { columns: transformColumnsToSearchParams(nuevas) }),
+      ...(otroOrden ? { sort: orden } : {}),
+    })
+  }, [columns, fijas, fuera, orden, query.sort, refineListData])
 
   return null
 }
 
-type Tono = 'verde' | 'ambar' | 'azul' | 'rojo' | 'gris'
+export type Tono = 'verde' | 'ambar' | 'azul' | 'rojo' | 'gris'
 
-function Etiqueta({ tono, texto, nota }: { tono: Tono; texto: string; nota?: string }) {
+/** El estado como etiqueta de color, con una nota abajo si hace falta. */
+export function Etiqueta({ tono, texto, nota }: { tono: Tono; texto: string; nota?: string }) {
   return (
     <span className="mp-etiqueta-celda">
       <span className={`mp-etiqueta mp-etiqueta--${tono}`}>{texto}</span>

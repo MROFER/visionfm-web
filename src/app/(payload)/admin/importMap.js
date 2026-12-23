@@ -83,6 +83,13 @@ import { FuncionesCelda as FuncionesCelda_0aaebb868adc062e690035bc14064a1e } fro
 import { FiltrosPeliculas as FiltrosPeliculas_cda97d625bacc9b20626dc7afae8c8b2 } from '@/sitio/admin/cine/FiltrosPeliculas'
 import { EstrellaCine as EstrellaCine_62331318522587830ff65d78e13bb9b1 } from '@/sitio/admin/cine/DestacadasCliente'
 import { Destacadas as Destacadas_25ec3f7f296d4ac18afeb6efadbfc591 } from '@/sitio/admin/cine/Destacadas'
+import { TituloAlCrear as TituloAlCrear_578336ce1d49882ca028017cd28f1780 } from '@/base/admin/acciones/Acciones'
+import { Seccion as Seccion_cb43373a9acb00a377eeabde63553789 } from '@/sitio/admin/cine/Tipos'
+import { CeldaNombre as CeldaNombre_cb43373a9acb00a377eeabde63553789 } from '@/sitio/admin/cine/Tipos'
+import { CeldaDias as CeldaDias_cb43373a9acb00a377eeabde63553789 } from '@/sitio/admin/cine/Tipos'
+import { CeldaSeVende as CeldaSeVende_cb43373a9acb00a377eeabde63553789 } from '@/sitio/admin/cine/Tipos'
+import { CeldaEstado as CeldaEstado_cb43373a9acb00a377eeabde63553789 } from '@/sitio/admin/cine/Tipos'
+import { ColumnasFijas as ColumnasFijas_0aaebb868adc062e690035bc14064a1e } from '@/sitio/admin/destacada/Columnas'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -171,4 +178,11 @@ export const importMap = {
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24,
   "@/sitio/admin/cine/DestacadasCliente#EstrellaCine": EstrellaCine_62331318522587830ff65d78e13bb9b1,
   "@/sitio/admin/cine/Destacadas#Destacadas": Destacadas_25ec3f7f296d4ac18afeb6efadbfc591,
+  "@/base/admin/acciones/Acciones#TituloAlCrear": TituloAlCrear_578336ce1d49882ca028017cd28f1780,
+  "@/sitio/admin/cine/Tipos#Seccion": Seccion_cb43373a9acb00a377eeabde63553789,
+  "@/sitio/admin/cine/Tipos#CeldaNombre": CeldaNombre_cb43373a9acb00a377eeabde63553789,
+  "@/sitio/admin/cine/Tipos#CeldaDias": CeldaDias_cb43373a9acb00a377eeabde63553789,
+  "@/sitio/admin/cine/Tipos#CeldaSeVende": CeldaSeVende_cb43373a9acb00a377eeabde63553789,
+  "@/sitio/admin/cine/Tipos#CeldaEstado": CeldaEstado_cb43373a9acb00a377eeabde63553789,
+  "@/sitio/admin/destacada/Columnas#ColumnasFijas": ColumnasFijas_0aaebb868adc062e690035bc14064a1e
 }

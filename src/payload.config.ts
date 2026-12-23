@@ -21,6 +21,7 @@ import { Paginas } from './base/collections/Paginas'
 import { Redirecciones } from './base/collections/Redirecciones'
 import { Usuarios } from './base/collections/Usuarios'
 import { conRegistroDeActividad, RegistroActividad } from './base/registro'
+import { tiposEnElPanel } from './sitio/admin/cine/tiposEnElPanel'
 import { Anuncios } from './sitio/collections/Anuncios'
 import { AnunciosClicsHora } from './sitio/collections/AnunciosClicsHora'
 import { AnunciosMetricas } from './sitio/collections/AnunciosMetricas'
@@ -214,6 +215,8 @@ export default buildConfig({
       // Hay un solo cine: el panel no muestra Cines y toda sala va a este
       cineUnico: 'Cinevisión',
     }),
+    // Tipos de entrada del módulo, con la lista y la ficha del panel (src/sitio/admin/cine/tiposEnElPanel.ts)
+    tiposEnElPanel,
     // Últimos, así alcanzan también a lo que suman los plugins: la caché, el registro de actividad
     // y la pestaña API, que no la ve nadie (src/base/admin/sinPestanaApi.ts). Guardar y los demás botones
     // van al final de cada pantalla (src/base/admin/acciones)

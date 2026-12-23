@@ -471,9 +471,13 @@ body:has(.doc-controls) .app-header::after {
     font-weight: 500;
   }
   p {
-    margin: 0 0 20px;
+    margin: 0;
     color: var(--mp-meta);
   }
+}
+// Sin el segundo "Crear" debajo del aviso: el de arriba de la lista alcanza (23/12/2026)
+.collection-list .no-results__actions {
+  display: none;
 }
 
 // Los campos de código (los "Datos" de un mensaje): la caja también redondeada
@@ -672,6 +676,10 @@ body:has(.doc-controls) .app-header::after {
 .mp-final__zona:empty {
   display: none;
 }
+// Con Guardar adentro de la caja, el pie solo trae Eliminar: más cerca de la caja
+.mp-final:has(> .mp-final__guardar:empty) {
+  padding-top: 0;
+}
 // Ya publicado no se programa: sin la flecha de "Programar publicación" y con las dos puntas redondas
 .mp-final__publicar[data-publicado] {
   .popup-button,
@@ -810,6 +818,85 @@ body:has(#action-save-cuenta) .doc-controls__controls-wrapper {
   }
 }
 
+/* Guardar, adentro de la caja del formulario y abajo de todo (23/12/2026). Va pegado debajo de la caja
+   (acciones/Acciones.tsx) y se dibuja como su parte de abajo, con una raya arriba de los botones */
+.document-fields__fields:has(+ .mp-final__guardar--en-caja:not(:empty)) {
+  margin-bottom: 0;
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.mp-final__guardar--en-caja {
+  position: relative;
+  padding: 20px 24px 24px;
+  border: 1px solid var(--mp-borde-caja);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  background: var(--mp-caja);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    border-top: 1px solid var(--mp-borde-caja);
+  }
+}
+@media (max-width: 768px) {
+  .mp-final__guardar--en-caja {
+    padding: 16px;
+
+    &::before {
+      left: 16px;
+      right: 16px;
+    }
+  }
+}
+
+/* Fichas en secciones dentro de la misma caja (Tipos de entrada, 23/12/2026): cada sección con su título y
+   una raya arriba, menos la primera. Un grupo puede abrir una sección con su propio título (el Precio del
+   módulo de entradas) o ser solo un rótulo con sus campos abajo ("Dónde": En la web, En el mostrador) */
+.mp-seccion__titulo,
+.render-fields > .mp-seccion-grupo .group-field__title .field-label {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--theme-elevation-900);
+}
+.render-fields > .mp-seccion:not(:first-child),
+.render-fields > .group-field.mp-seccion-grupo {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mp-borde-caja);
+}
+.render-fields > .group-field.mp-seccion-grupo,
+.render-fields > .group-field.mp-grupo-simple {
+  margin-inline: 0;
+  margin-bottom: var(--spacing-field);
+  padding-inline: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  background: transparent;
+}
+.render-fields > .group-field.mp-grupo-simple {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+
+  .group-field__header {
+    margin-bottom: 10px;
+  }
+  .render-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .render-fields > .field-type {
+    margin: 0;
+  }
+}
+
 // Grupos y listas que se repiten (fotos de la galería, redes): encabezado un tono más, sin caja blanca
 .collapsible {
   border-color: var(--mp-borde-caja);
@@ -846,6 +933,21 @@ body:has(#action-save-cuenta) .doc-controls__controls-wrapper {
    pasa por detrás */
 html:not([data-theme='dark']) .doc-header::after {
   display: none;
+}
+// La descripción de la colección ("General, Menores, Jubilados…") va en la lista; en la ficha sobra. En las
+// páginas sueltas (Ajustes, Portada) queda, porque no tienen lista (23/12/2026)
+.doc-header:has(~ .collection-edit:not([class*='global-edit--'])) .doc-header__after-header {
+  display: none;
+}
+// Una ficha nueva ya dice "Nuevo tipo de entrada" en el título: sin el "Creando Tipo de entrada" de abajo, y
+// sin la barra entera si no le queda nada
+.collection-edit:not(.collection-edit--is-editing) {
+  .doc-controls__content {
+    display: none;
+  }
+  .doc-controls:not(:has(.doc-controls__controls > :not([hidden]))) {
+    display: none;
+  }
 }
 .doc-controls::after {
   opacity: 0;

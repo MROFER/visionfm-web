@@ -1036,7 +1036,7 @@ export interface PlanosSala {
   createdAt: string;
 }
 /**
- * General, Menores, Jubilados, 2x1… Cada uno con su precio en cada formato.
+ * General, Menores, Jubilados, 2x1… Cada uno con su precio en cada formato. Arrastrá ⠿ para cambiar el orden en que se ofrecen.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tiposEntrada".
@@ -1059,15 +1059,20 @@ export interface TipoEntrada {
     web?: boolean | null;
     mostrador?: boolean | null;
   };
+  /**
+   * Para socios o empresas con convenio: al comprar se pide uno de los códigos que cargues.
+   */
   pideCodigo?: boolean | null;
   /**
    * Uno por renglón. Al comprar se pide uno de estos, sin importar mayúsculas ni espacios.
    */
   codigos?: string | null;
   /**
-   * Un tipo que no está en venta no se ofrece, pero lo ya vendido sigue igual.
+   * Si lo desmarcás, deja de ofrecerse. Lo ya vendido sigue igual.
    */
   enVenta?: boolean | null;
+  seVende?: string | null;
+  estado?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -2007,6 +2012,8 @@ export interface TiposEntradaSelect<T extends boolean = true> {
   pideCodigo?: T;
   codigos?: T;
   enVenta?: T;
+  seVende?: T;
+  estado?: T;
   updatedAt?: T;
   createdAt?: T;
 }

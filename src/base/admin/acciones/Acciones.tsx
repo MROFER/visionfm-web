@@ -9,6 +9,7 @@ import {
   UnpublishButton,
   useConfig,
   useDocumentInfo,
+  useDocumentTitle,
   useEditDepth,
   useForm,
   useFormModified,
@@ -17,11 +18,14 @@ import {
   useModal,
   useOperation,
   useRouteTransition,
+  useTranslation,
 } from '@payloadcms/ui'
 import { usePathname, useRouter } from 'next/navigation'
 import { formatAdminURL } from 'payload/shared'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+
+import { tituloNuevo } from './nuevo'
 
 /*
  * Guardar, publicar, despublicar y eliminar van al final de cada pantalla del panel, no arriba ni fijos
@@ -36,6 +40,25 @@ import { createPortal } from 'react-dom'
 
 type Lugar = 'guardar' | 'zona'
 
+/**
+ * Guardar va adentro de la caja del formulario, abajo de todo, cuando la ficha es una sola caja (23/12/2026).
+ * Va pegado debajo de la caja y se dibuja como parte de ella (estilo.scss): lo de adentro de la caja lo
+ * arma Payload, que podría sumar un campo después de algo nuestro. Las fichas armadas por secciones (la
+ * nota) siguen con el pie de siempre.
+ */
+function guardarEnLaCaja(form: HTMLFormElement) {
+  const caja = form.querySelector<HTMLElement>('.document-fields__edit > .document-fields__fields')
+  if (!caja || caja.querySelector(':scope > .collapsible-field')) return null
+  let lugar = caja.nextElementSibling as HTMLElement | null
+  if (!lugar?.classList.contains('mp-final__guardar--en-caja')) {
+    lugar = document.createElement('div')
+    lugar.className = 'mp-final__guardar mp-final__guardar--en-caja'
+    // Justo debajo de la caja: en Mi cuenta, después vienen el idioma y el tema, que no se guardan con esto
+    caja.after(lugar)
+  }
+  return lugar
+}
+
 /** El pie del formulario donde va cada cosa; lo arma el primero que lo necesita. */
 function usePie(lugar: Lugar) {
   const [destino, setDestino] = useState<HTMLElement | null>(null)
@@ -43,6 +66,11 @@ function usePie(lugar: Lugar) {
     (marca: HTMLSpanElement | null) => {
       const form = marca?.closest('form')
       if (!form) return
+      const enLaCaja = lugar === 'guardar' ? guardarEnLaCaja(form) : null
+      if (enLaCaja) {
+        setDestino(enLaCaja)
+        return
+      }
       let pie = form.querySelector<HTMLElement>(':scope > .mp-final')
       if (!pie) {
         pie = document.createElement('div')
@@ -188,6 +216,30 @@ export function BorradorAlFinal() {
 
 /** Arriba, en los tres puntos, no va nada: Despublicar está en el pie. */
 export function Nada() {
+  return null
+}
+
+/**
+ * Una ficha nueva se titula "Nuevo tipo de entrada", "Nueva película"… hasta que se le escribe el nombre
+ * (23/12/2026). Payload pone "[Sin título]", y lo vuelve a poner si se borra el nombre: se cambia cada vez.
+ * Las migas leen el título del encabezado, así que también dicen "Nuevo…".
+ */
+export function TituloAlCrear() {
+  const { id, collectionSlug } = useDocumentInfo()
+  const { getEntityConfig } = useConfig()
+  const { title, setDocumentTitle } = useDocumentTitle()
+  const { i18n } = useTranslation()
+  const singular = collectionSlug ? getEntityConfig({ collectionSlug })?.labels.singular : undefined
+  const nuevo = typeof singular === 'string' ? tituloNuevo(singular) : ''
+  const sinTitulo = `[${i18n.t('general:untitled')}]`
+
+  useEffect(() => {
+    if (id || !nuevo || (title && title !== sinTitulo)) return
+    // En el cuadro siguiente: al abrir la ficha, Payload pone "[Sin título]" en el mismo momento
+    const cuadro = requestAnimationFrame(() => setDocumentTitle(nuevo))
+    return () => cancelAnimationFrame(cuadro)
+  }, [id, nuevo, title, sinTitulo, setDocumentTitle])
+
   return null
 }
 
