@@ -116,7 +116,7 @@ export function ColumnasPeliculas() {
   // El ID de Payload (el número solo) se apaga: ya está con su letra en la primera columna
   return (
     <ColumnasFijas
-      fijas={['codigo', 'titulo', 'funcionesProximas', 'estado']}
+      fijas={['codigo', 'titulo', 'createdAt', 'funcionesProximas', 'estado']}
       fuera={['_status', 'id', 'updatedAt']}
     />
   )

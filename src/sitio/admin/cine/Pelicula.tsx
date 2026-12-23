@@ -5,12 +5,7 @@ import type { SelectFieldClientComponent } from 'payload'
 import Link from 'next/link'
 import { type CSSProperties, useEffect, useState } from 'react'
 
-import {
-  DIAS_ENTRE_TANDAS,
-  esTandaNueva,
-  estadoEstreno,
-  ultimoDiaDeEstreno,
-} from '@/sitio/cinevision/estreno'
+import { estadoEstreno, ultimoDiaDeEstreno } from '@/sitio/cinevision/estreno'
 import { EstadoDeLaNota } from '../nota/EstadoDeLaNota'
 import { dominioDelSitio } from '../nota/usarSeccion'
 
@@ -90,75 +85,40 @@ export const Botones: SelectFieldClientComponent = ({ field, path }) => {
   )
 }
 
-type FechasDeLaPelicula = { fechaEstreno?: string | null; primeraFuncion?: string | null }
-
-/**
- * Qué muestra el sitio hoy y hasta cuándo. Las fechas salen de las funciones publicadas y se guardan sin
- * crear versión, así que se leen de la película publicada y no del formulario.
- */
+/** Debajo de la fecha: qué muestra el sitio hoy y hasta cuándo, con la etiqueta elegida. */
 export function EstadoDelEstreno() {
-  const { id } = useDocumentInfo()
-  const {
-    config: { routes, serverURL },
-  } = useConfig()
-  const [fechas, setFechas] = useState<FechasDeLaPelicula | null>(null)
+  const fecha = useFormFields(([c]) => c.fechaEstreno?.value as string | null | undefined)
   const etiqueta = useFormFields(
     ([c]) => (c.etiquetaEstreno?.value as string | undefined) ?? 'estreno',
   )
-  useEffect(() => {
-    if (!id) return
-    let vivo = true
-    const q = 'depth=0&select[fechaEstreno]=true&select[primeraFuncion]=true'
-    fetch(`${serverURL ?? ''}${routes.api}/peliculas/${id}?${q}`, { credentials: 'include' })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d: FechasDeLaPelicula | null) => vivo && setFechas(d ?? {}))
-      .catch(() => vivo && setFechas({}))
-    return () => {
-      vivo = false
-    }
-  }, [id, routes.api, serverURL])
-
-  const fecha = fechas?.fechaEstreno ?? null
-  const vuelve = esTandaNueva(fechas ?? {})
-  const elegida = etiqueta === 'reestreno' ? 'Reestreno' : etiqueta === 'sin' ? null : 'Estreno'
-  const palabra = vuelve ? 'Reestreno' : elegida
   const estado = estadoEstreno(fecha)
+  const palabra = etiqueta === 'reestreno' ? 'Reestreno' : etiqueta === 'sin' ? null : 'Estreno'
   let tono = 'gris'
-  let nombre = 'Sin funciones'
-  let detalle =
-    'Cuando programes su primera función, ese día pasa a estar en cartelera. Hasta entonces no sale en el sitio.'
+  let nombre = 'En cartelera'
+  let detalle = 'Sin fecha, sale en la cartelera sin etiqueta.'
   if (fecha) {
     const desde = fechaCorta(fecha)
     const hasta = fechaCorta(`${ultimoDiaDeEstreno(fecha)}T12:00:00Z`)
-    const origen = vuelve
-      ? `Vuelve el ${desde}, después de más de ${DIAS_ENTRE_TANDAS} días sin funciones. `
-      : `Su primera función es el ${desde}. `
     if (estado === 'proximo') {
       tono = 'azul'
       nombre = palabra ? `Próximo ${palabra.toLowerCase()}` : 'Próximamente'
-      detalle =
-        origen +
-        (palabra
-          ? `Hasta ese día sale en «Próximos estrenos». Del ${desde} al ${hasta} lleva la etiqueta «${palabra}», y después queda «En cartelera».`
-          : `Hasta ese día sale en «Próximos estrenos». Después queda «En cartelera», sin etiqueta.`)
+      detalle = palabra
+        ? `Hasta el ${desde} sale en «Próximos estrenos». Del ${desde} al ${hasta} lleva la etiqueta «${palabra}», y después queda «En cartelera».`
+        : `Hasta el ${desde} sale en «Próximos estrenos». Desde el ${desde} queda «En cartelera», sin etiqueta.`
     } else if (estado === 'estreno' && palabra) {
       tono = 'verde'
       nombre = palabra
-      detalle = `${origen}Lleva la etiqueta «${palabra}» hasta el ${hasta}. Después queda «En cartelera».`
+      detalle = `Lleva la etiqueta «${palabra}» hasta el ${hasta}. Después queda «En cartelera».`
     } else {
-      nombre = 'En cartelera'
-      detalle = `En cartelera desde el ${desde}.${palabra ? ` Ya pasó su semana de ${palabra.toLowerCase()}.` : ''}`
+      detalle = palabra
+        ? `Ya pasó su semana de ${palabra.toLowerCase()}.`
+        : 'Sale en la cartelera sin etiqueta.'
     }
   }
-  if (!id) detalle = 'Guardá la película y programale funciones.'
   return (
     <div className="field-type mp-estreno">
-      {fechas || !id ? <span className={`mp-etiqueta mp-etiqueta--${tono}`}>{nombre}</span> : null}
-      <p className="field-description">{fechas || !id ? detalle : 'Cargando…'}</p>
-      <p className="field-description">
-        Si deja de tener funciones más de {DIAS_ENTRE_TANDAS} días y después vuelve, dice
-        «Reestreno» solo.
-      </p>
+      <span className={`mp-etiqueta mp-etiqueta--${tono}`}>{nombre}</span>
+      <p className="field-description">{detalle}</p>
     </div>
   )
 }

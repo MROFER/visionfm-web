@@ -3534,12 +3534,6 @@
           "notNull": false,
           "default": "'draft'"
         },
-        "primera_funcion": {
-          "name": "primera_funcion",
-          "type": "timestamp(3) with time zone",
-          "primaryKey": false,
-          "notNull": false
-        },
         "ultima_funcion": {
           "name": "ultima_funcion",
           "type": "timestamp(3) with time zone",
@@ -4021,12 +4015,6 @@
         "latest": {
           "name": "latest",
           "type": "boolean",
-          "primaryKey": false,
-          "notNull": false
-        },
-        "version_primera_funcion": {
-          "name": "version_primera_funcion",
-          "type": "timestamp(3) with time zone",
           "primaryKey": false,
           "notNull": false
         },

@@ -47,7 +47,7 @@ import * as migration_20261222_020000_titulo_entrevistas from './20261222_020000
 import * as migration_20261222_030000_sin_candidata from './20261222_030000_sin_candidata';
 import * as migration_20261222_040000_estreno_automatico from './20261222_040000_estreno_automatico';
 import * as migration_20261223_010000_etiqueta_estreno from './20261223_010000_etiqueta_estreno';
-import * as migration_20261223_020000_fechas_desde_funciones from './20261223_020000_fechas_desde_funciones';
+import * as migration_20261223_020000_ultima_funcion from './20261223_020000_ultima_funcion';
 
 export const migrations = [
   {
@@ -296,8 +296,8 @@ export const migrations = [
     name: '20261223_010000_etiqueta_estreno',
   },
   {
-    up: migration_20261223_020000_fechas_desde_funciones.up,
-    down: migration_20261223_020000_fechas_desde_funciones.down,
-    name: '20261223_020000_fechas_desde_funciones',
+    up: migration_20261223_020000_ultima_funcion.up,
+    down: migration_20261223_020000_ultima_funcion.down,
+    name: '20261223_020000_ultima_funcion',
   },
 ];

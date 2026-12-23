@@ -630,11 +630,13 @@ export interface Pelicula {
     idiomaOriginal?: string | null;
     distribuidora?: string | null;
   };
+  /**
+   * Viene con la fecha de hoy. Si la película ya estaba en el cine, poné el día real.
+   */
   fechaEstreno?: string | null;
-  primeraFuncion?: string | null;
   ultimaFuncion?: string | null;
   /**
-   * Reestreno: una película vieja que vuelve a los cines. Ya estaba en cartelera: una que se venía dando antes de cargarla acá.
+   * Sale los primeros 7 días. Reestreno: una película que ya terminó su paso por los cines y vuelve tiempo después, como un clásico.
    */
   etiquetaEstreno?: ('estreno' | 'reestreno' | 'sin') | null;
   slug: string;
@@ -1624,7 +1626,6 @@ export interface PeliculasSelect<T extends boolean = true> {
         distribuidora?: T;
       };
   fechaEstreno?: T;
-  primeraFuncion?: T;
   ultimaFuncion?: T;
   etiquetaEstreno?: T;
   slug?: T;

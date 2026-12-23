@@ -9,6 +9,7 @@ import {
   anotarSiEsBorrador,
 } from '@/base/permisos'
 import { idDeYouTube } from '../lib/youtube'
+import { diaEnMontevideo } from '../publicidad/fechas'
 
 export const IDIOMAS = [
   { label: 'Subtitulada', value: 'subtitulada' },
@@ -265,41 +266,46 @@ export const Peliculas: CollectionConfig = {
       label: 'En el cine',
       admin: { position: 'sidebar' },
       fields: [
-        // Salen de las funciones publicadas (src/sitio/cinevision/fechasDePelicula.ts): no se cargan a mano
-        ...(['fechaEstreno', 'primeraFuncion', 'ultimaFuncion'] as const).map(
-          (name): Field => ({
-            name,
-            label:
-              name === 'fechaEstreno'
-                ? 'En cartelera desde'
-                : name === 'primeraFuncion'
-                  ? 'Primera función'
-                  : 'Última función',
-            type: 'date',
-            admin: {
-              readOnly: true,
-              disableListColumn: true,
-              disableListFilter: true,
-              components: { Field: NADA },
-            },
-          }),
-        ),
+        {
+          name: 'fechaEstreno',
+          label: 'En cartelera desde',
+          type: 'date',
+          // Hoy por defecto, para cargar rápido; se cambia si ya estaba en el cine (22/12/2026)
+          defaultValue: () => `${diaEnMontevideo(new Date())}T12:00:00.000Z`,
+          admin: {
+            // En la lista va la fecha de creación (22/12/2026)
+            disableListColumn: true,
+            date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+            description:
+              'Viene con la fecha de hoy. Si la película ya estaba en el cine, poné el día real.',
+          },
+        },
+        {
+          // La última función publicada, para los filtros de la lista (src/sitio/cinevision/ultimaFuncion.ts)
+          name: 'ultimaFuncion',
+          label: 'Última función',
+          type: 'date',
+          admin: {
+            readOnly: true,
+            disableListColumn: true,
+            disableListFilter: true,
+            components: { Field: NADA },
+          },
+        },
         {
           name: 'etiquetaEstreno',
-          // Lo único que no sale de las funciones (22/12/2026): cómo llega la película la primera vez.
-          // Sin elegir cuenta como Estreno (src/sitio/cinevision/estreno.ts)
-          label: 'Cuando llega',
+          label: 'Etiqueta',
           type: 'select',
+          // Sin elegir cuenta como Estreno (src/sitio/cinevision/estreno.ts)
           defaultValue: 'estreno',
           options: [
             { label: 'Estreno', value: 'estreno' },
             { label: 'Reestreno', value: 'reestreno' },
-            { label: 'Ya estaba en cartelera', value: 'sin' },
+            { label: 'Sin etiqueta', value: 'sin' },
           ],
           admin: {
-            disableListColumn: true,
             description:
-              'Reestreno: una película vieja que vuelve a los cines. Ya estaba en cartelera: una que se venía dando antes de cargarla acá.',
+              'Sale los primeros 7 días. Reestreno: una película que ya terminó su paso por los cines y vuelve tiempo después, como un clásico.',
             components: { Field: `${CINE}#Botones` },
           },
         },

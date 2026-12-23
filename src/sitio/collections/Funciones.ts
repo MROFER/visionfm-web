@@ -2,7 +2,7 @@ import type { CollectionConfig, PayloadRequest } from 'payload'
 
 import { accesoPorArea, lecturaSinBorradorOArea } from '@/base/permisos'
 import { endpointCopiarSemana } from '../cinevision/copiarSemana'
-import { fechasAlBorrarFuncion, fechasAlCambiarFuncion } from '../cinevision/fechasDePelicula'
+import { ultimaFuncionAlBorrar, ultimaFuncionAlCambiar } from '../cinevision/ultimaFuncion'
 import { controlarSuperposicion } from '../cinevision/ocupacion'
 import { endpointProgramar } from '../cinevision/programar'
 import { campoId, FORMATOS, IDIOMAS } from './Peliculas'
@@ -54,11 +54,11 @@ export const Funciones: CollectionConfig = {
   defaultSort: 'fechaHora',
   // Los borradores no salen en el sitio: solo los ve quien tiene acceso a Cinevisión
   access: { ...accesoPorArea('cinevision'), read: lecturaSinBorradorOArea('cinevision') },
-  // Las fechas de la película (En cartelera desde, primera y última función) salen de sus funciones
+  // La película guarda su última función, para los filtros de la lista
   hooks: {
     beforeChange: [controlarSuperposicion],
-    afterChange: [fechasAlCambiarFuncion],
-    afterDelete: [fechasAlBorrarFuncion],
+    afterChange: [ultimaFuncionAlCambiar],
+    afterDelete: [ultimaFuncionAlBorrar],
   },
   indexes: [{ fields: ['pelicula', 'fechaHora'] }],
   fields: [

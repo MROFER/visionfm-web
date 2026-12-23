@@ -4,8 +4,8 @@ import { useListQuery } from '@payloadcms/ui'
 import type { Where } from 'payload'
 
 /**
- * Arriba de la lista de películas, lo que más se busca sin armar un filtro (22/12/2026). Las fechas salen
- * de las funciones publicadas (src/sitio/cinevision/fechasDePelicula.ts).
+ * Arriba de la lista de películas, lo que más se busca sin armar un filtro (22/12/2026). La última función
+ * la guarda src/sitio/cinevision/ultimaFuncion.ts.
  */
 const FILTROS: { id: string; nombre: string; where: (ahora: string) => Where | undefined }[] = [
   { id: 'todas', nombre: 'Todas', where: () => undefined },
