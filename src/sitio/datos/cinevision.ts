@@ -2,6 +2,7 @@ import { formatoPesos } from '@mrofer/entradas-cine/reglas'
 import { preciosPublicos } from '@mrofer/entradas-cine'
 import { unstable_cache } from 'next/cache'
 
+import { palabraDeEtiqueta } from '@/sitio/cinevision/estreno'
 import { aImagen, aTarjetaPelicula } from './formas'
 import { payload } from './index'
 
@@ -67,7 +68,12 @@ export const proximosEstrenos = unstable_cache(
       depth: 1,
       ...publico,
     })
-    return docs.map((d) => ({ ...aTarjetaPelicula(d), fechaEstreno: d.fechaEstreno! }))
+    // La cinta dice la etiqueta elegida y el día: Estreno 30/12, Reestreno 30/12 o Desde 30/12
+    return docs.map((d) => ({
+      ...aTarjetaPelicula(d),
+      fechaEstreno: d.fechaEstreno!,
+      etiquetaElegida: palabraDeEtiqueta(d.etiquetaEstreno),
+    }))
   },
   ['proximos-estrenos'],
   { tags: ['cartelera'], revalidate: 3600 },

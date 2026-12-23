@@ -1,6 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
-import { slugify } from '@/base/lib/slug'
+import { campoSlug } from '@/base/fields/slug'
 import { accesoPorArea } from '@/base/permisos'
 
 // docs/04-esquema.md (secciones)
@@ -19,17 +19,7 @@ export const Secciones: CollectionConfig = {
   },
   fields: [
     { name: 'nombre', type: 'text', required: true },
-    {
-      name: 'slug',
-      type: 'text',
-      required: true,
-      unique: true,
-      index: true,
-      admin: { position: 'sidebar', description: 'Se completa solo a partir del nombre.' },
-      hooks: {
-        beforeValidate: [({ value, data }) => slugify(String(value || data?.nombre || ''))],
-      },
-    },
+    campoSlug('nombre', { unique: true }),
     {
       name: 'descripcion',
       label: 'Descripción',

@@ -42,21 +42,45 @@ export const PROGRAMAS: {
       deLunesAViernes('22:00', '22:05'),
     ],
   },
-  { nombre: 'Visión temprana', conductores: ['Idilia Rodríguez'], horarios: [deLunesAViernes('08:00', '10:00')] },
-  { nombre: 'Conectados', conductores: ['Paolo Piazzoli'], horarios: [deLunesAViernes('10:00', '12:00')] },
+  {
+    nombre: 'Visión temprana',
+    conductores: ['Idilia Rodríguez'],
+    horarios: [deLunesAViernes('08:00', '10:00')],
+  },
+  {
+    nombre: 'Conectados',
+    conductores: ['Paolo Piazzoli'],
+    horarios: [deLunesAViernes('10:00', '12:00')],
+  },
   { nombre: 'Anita y las chicas del country', horarios: [deLunesAViernes('12:00', '12:55')] },
-  { nombre: 'La vida es bella', conductores: ['Luper Orellano'], horarios: [deLunesAViernes('13:00', '15:00')] },
-  { nombre: 'Alta magia', conductores: ['Mariana Ferreyra'], horarios: [deLunesAViernes('15:00', '16:00')] },
+  {
+    nombre: 'La vida es bella',
+    conductores: ['Luper Orellano'],
+    horarios: [deLunesAViernes('13:00', '15:00')],
+  },
+  {
+    nombre: 'Alta magia',
+    conductores: ['Mariana Ferreyra'],
+    horarios: [deLunesAViernes('15:00', '16:00')],
+  },
   { nombre: 'Mate dulce', horarios: [deLunesAViernes('16:05', '17:00')] },
   {
     nombre: 'Sirenas',
     horarios: [deLunesAViernes('17:00', '17:35'), deLunesAViernes('19:30', '20:00')],
   },
-  { nombre: 'Divas', conductores: ['Idilia Rodríguez'], horarios: [deLunesAViernes('17:35', '18:30')] },
+  {
+    nombre: 'Divas',
+    conductores: ['Idilia Rodríguez'],
+    horarios: [deLunesAViernes('17:35', '18:30')],
+  },
   { nombre: 'El propio reggae', horarios: [deLunesAViernes('18:30', '19:30')] },
   { nombre: 'Hecho en Uruguay', horarios: [deLunesAViernes('20:05', '21:00')] },
   { nombre: 'RYB', horarios: [deLunesAViernes('21:00', '22:00')] },
-  { nombre: 'Los propios discos', conductores: ['Nicolás Umpierrez'], horarios: [deLunesAViernes('22:05', '23:00')] },
+  {
+    nombre: 'Los propios discos',
+    conductores: ['Nicolás Umpierrez'],
+    horarios: [deLunesAViernes('22:05', '23:00')],
+  },
   { nombre: 'Jazz a la radio', horarios: [deLunesAViernes('23:00', '00:00')] },
   // Sábados y domingos: la grilla real (sábado del 12/12/2026, domingo del 13/12/2026)
   { nombre: 'Noche en la radio', horarios: [{ dias: ['sab'], inicio: '00:00', fin: '02:00' }] },
@@ -68,15 +92,38 @@ export const PROGRAMAS: {
       { dias: ['dom'], inicio: '23:00', fin: '00:00' },
     ],
   },
-  { nombre: 'Las chicas del tango', horarios: [{ dias: ['sab', 'dom'], inicio: '06:00', fin: '07:00' }] },
-  { nombre: 'La hora clásica', conductores: ['Antonio Albarracín'], horarios: [{ dias: ['sab', 'dom'], inicio: '07:00', fin: '08:00' }] },
-  { nombre: 'La música de mis viejos', horarios: [{ dias: ['sab', 'dom'], inicio: '09:00', fin: '10:00' }] },
-  { nombre: 'Música para limpiar', horarios: [{ dias: ['sab', 'dom'], inicio: '10:00', fin: '11:00' }] },
-  { nombre: 'Glitter and gold', horarios: [{ dias: ['sab', 'dom'], inicio: '11:00', fin: '12:00' }] },
+  {
+    nombre: 'Las chicas del tango',
+    horarios: [{ dias: ['sab', 'dom'], inicio: '06:00', fin: '07:00' }],
+  },
+  {
+    nombre: 'La hora clásica',
+    conductores: ['Antonio Albarracín'],
+    horarios: [{ dias: ['sab', 'dom'], inicio: '07:00', fin: '08:00' }],
+  },
+  {
+    nombre: 'La música de mis viejos',
+    horarios: [{ dias: ['sab', 'dom'], inicio: '09:00', fin: '10:00' }],
+  },
+  {
+    nombre: 'Música para limpiar',
+    horarios: [{ dias: ['sab', 'dom'], inicio: '10:00', fin: '11:00' }],
+  },
+  {
+    nombre: 'Glitter and gold',
+    horarios: [{ dias: ['sab', 'dom'], inicio: '11:00', fin: '12:00' }],
+  },
   { nombre: 'Biolatina', horarios: [{ dias: ['sab', 'dom'], inicio: '12:00', fin: '13:00' }] },
   { nombre: 'Alcohólicos anónimos', horarios: [{ dias: ['sab'], inicio: '13:00', fin: '13:15' }] },
-  { nombre: 'Marica tica', conductores: ['Matías Miñán'], horarios: [{ dias: ['sab'], inicio: '13:15', fin: '15:00' }] },
-  { nombre: 'Candombe de esquina', horarios: [{ dias: ['sab', 'dom'], inicio: '15:00', fin: '16:00' }] },
+  {
+    nombre: 'Marica tica',
+    conductores: ['Matías Miñán'],
+    horarios: [{ dias: ['sab'], inicio: '13:15', fin: '15:00' }],
+  },
+  {
+    nombre: 'Candombe de esquina',
+    horarios: [{ dias: ['sab', 'dom'], inicio: '15:00', fin: '16:00' }],
+  },
   { nombre: 'Tarde uruguaya', horarios: [{ dias: ['sab'], inicio: '16:00', fin: '17:00' }] },
   { nombre: 'Verde amarelho', horarios: [{ dias: ['sab'], inicio: '17:00', fin: '18:00' }] },
   {
@@ -94,14 +141,27 @@ export const PROGRAMAS: {
   { nombre: 'Smooth jazz', horarios: [{ dias: ['dom'], inicio: '00:00', fin: '02:00' }] },
   { nombre: 'Cantos a la tierra', horarios: [{ dias: ['dom'], inicio: '02:00', fin: '04:00' }] },
   { nombre: 'Love songs', horarios: [{ dias: ['dom'], inicio: '04:00', fin: '06:00' }] },
-  { nombre: 'Mensaje de la Iglesia Católica', horarios: [{ dias: ['dom'], inicio: '08:00', fin: '08:10' }] },
-  { nombre: 'Tapas, vino y gazpacho', horarios: [{ dias: ['dom'], inicio: '08:10', fin: '09:00' }] },
+  {
+    nombre: 'Mensaje de la Iglesia Católica',
+    horarios: [{ dias: ['dom'], inicio: '08:00', fin: '08:10' }],
+  },
+  {
+    nombre: 'Tapas, vino y gazpacho',
+    horarios: [{ dias: ['dom'], inicio: '08:10', fin: '09:00' }],
+  },
   { nombre: 'Cantos de Abya Yala', horarios: [{ dias: ['dom'], inicio: '13:00', fin: '14:00' }] },
   { nombre: 'Bocaditos resumen', horarios: [{ dias: ['dom'], inicio: '14:00', fin: '15:00' }] },
   { nombre: 'Color caribeño', horarios: [{ dias: ['dom'], inicio: '16:00', fin: '17:00' }] },
-  { nombre: 'Tarde uruguaya edición mujeres', horarios: [{ dias: ['dom'], inicio: '18:00', fin: '19:00' }] },
+  {
+    nombre: 'Tarde uruguaya edición mujeres',
+    horarios: [{ dias: ['dom'], inicio: '18:00', fin: '19:00' }],
+  },
   { nombre: 'La argentinidad pop', horarios: [{ dias: ['dom'], inicio: '19:00', fin: '20:00' }] },
-  { nombre: 'Tarde urbana', conductores: ['Roberto «Titi» Medina'], horarios: [{ dias: ['dom'], inicio: '20:00', fin: '22:00' }] },
+  {
+    nombre: 'Tarde urbana',
+    conductores: ['Roberto «Titi» Medina'],
+    horarios: [{ dias: ['dom'], inicio: '20:00', fin: '22:00' }],
+  },
   { nombre: 'Blues sunday', horarios: [{ dias: ['dom'], inicio: '22:00', fin: '23:00' }] },
 ]
 
@@ -133,7 +193,6 @@ export const NOTICIAS: {
   bajada: string
   parrafos: string[]
   diasAtras: number
-  destacada?: boolean
 }[] = [
   {
     titulo: 'La rambla suma nuevas luminarias LED en el tramo del Anglo',
@@ -145,7 +204,6 @@ export const NOTICIAS: {
       'Según la dirección de obras, el ahorro de energía rondará el cuarenta por ciento respecto a las lámparas anteriores.',
     ],
     diasAtras: 0,
-    destacada: true,
   },
   {
     titulo: 'Abren las inscripciones para los talleres de verano en el Centro Cultural',

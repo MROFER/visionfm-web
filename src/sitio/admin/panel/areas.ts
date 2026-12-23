@@ -41,7 +41,12 @@ type DefArea = {
   /** `ruta` va después de la colección: `/create` si no se indica */
   nuevo?: { coleccion: string; nombre: string; ruta?: string }
   /** Pantallas propias de una colección que van en la ventana del área, después de su lista */
-  extras?: ({ coleccion: string; nombre: string } & ({ ruta: string } | { pronto: string }))[]
+  extras?: ({ coleccion: string; nombre: string; alFinal?: boolean } & (
+    | { ruta: string }
+    | { pronto: string }
+  ))[]
+  /** El orden de las colecciones y fichas en la ventana del área; las que no están van después */
+  orden?: string[]
 }
 
 /** El orden y los íconos del boceto. Mensajes tiene su área aunque en Payload esté en Institucional. */
@@ -66,11 +71,16 @@ export const AREAS: DefArea[] = [
     icono: 'cine',
     grupo: 'Cinevisión',
     nuevo: { coleccion: 'funciones', nombre: 'Programar funciones', ruta: '/programar' },
+    // En el orden en que se arma el cine (23/12/2026): la sala, la película, sus funciones y los precios.
+    // Las colecciones de la sala y los precios son del módulo de entradas (@mrofer/entradas-cine)
+    orden: ['salas', 'peliculas', 'funciones', 'tiposEntrada', 'listasPrecios'],
+    // Programar funciones no va en el menú (22/12/2026): ya está como botón en Funciones y en cada película
     extras: [
-      { coleccion: 'funciones', nombre: 'Programar funciones', ruta: '/programar' },
       {
         coleccion: 'funciones',
         nombre: 'Boletería',
+        // Al final de todo (23/12/2026): se vende lo que ya está armado
+        alFinal: true,
         pronto:
           'Llega con el módulo de boletería: la venta en la boletería y el control en la puerta, dentro de este panel.',
       },
@@ -121,10 +131,29 @@ export function armarAreas(entidades: Entidad[], admin = '/admin'): AreaMenu[] {
     `${admin}/${e.tipo === 'coleccion' ? 'collections' : 'globals'}/${e.slug}`
   const sueltas = new Set(AREAS.flatMap((a) => a.colecciones ?? []))
   return AREAS.flatMap((a) => {
-    const suyas = entidades.filter((e) =>
-      a.colecciones ? a.colecciones.includes(e.slug) : e.grupo === a.grupo && !sueltas.has(e.slug),
-    )
+    const lugar = (e: Entidad) => {
+      const i = a.orden?.indexOf(e.slug) ?? -1
+      return i < 0 ? Infinity : i
+    }
+    const suyas = entidades
+      .filter((e) =>
+        a.colecciones
+          ? a.colecciones.includes(e.slug)
+          : e.grupo === a.grupo && !sueltas.has(e.slug),
+      )
+      .map((e, n) => ({ e, n }))
+      .sort((x, y) => lugar(x.e) - lugar(y.e) || x.n - y.n)
+      .map(({ e }) => e)
     if (!suyas.length) return []
+    // Lo que llega pronto o va al final, después de todas las colecciones y fichas del área
+    const extra = (x: NonNullable<DefArea['extras']>[number], e: Entidad): ItemMenu[] => {
+      if ('pronto' in x) return [{ nombre: x.nombre, href: `#${x.nombre}`, nota: 'Pronto', pronto: x.pronto }]
+      return e.puedeCrear ? [{ nombre: x.nombre, href: `${href(e)}${x.ruta}` }] : []
+    }
+    const alFinal = (a.extras ?? []).flatMap((x) => {
+      const e = x.alFinal && suyas.find((s) => s.slug === x.coleccion)
+      return e ? extra(x, e) : []
+    })
     const paraCrear = a.nuevo && suyas.find((e) => e.slug === a.nuevo?.coleccion && e.puedeCrear)
     return [
       {
@@ -139,14 +168,10 @@ export function armarAreas(entidades: Entidad[], admin = '/admin'): AreaMenu[] {
             ...(NOTAS_FIJAS[e.slug] ? { nota: NOTAS_FIJAS[e.slug] } : {}),
           },
           // Las pantallas propias solo si puede crear; lo que llega pronto, a quien ve la colección
-          ...(a.extras ?? []).flatMap((x) => {
-            if (x.coleccion !== e.slug) return []
-            if ('pronto' in x) {
-              return [{ nombre: x.nombre, href: `#${x.nombre}`, nota: 'Pronto', pronto: x.pronto }]
-            }
-            return e.puedeCrear ? [{ nombre: x.nombre, href: `${href(e)}${x.ruta}` }] : []
-          }),
-        ]),
+          ...(a.extras ?? []).flatMap((x) =>
+            x.coleccion === e.slug && !x.alFinal ? extra(x, e) : [],
+          ),
+        ]).concat(alFinal),
         ...(paraCrear && a.nuevo
           ? {
               nuevo: {
@@ -195,25 +220,26 @@ export function conPendientes(
   }))
 }
 
-export type Ubicacion = { sobre: string; volver: string }
+/** Una parte de las migas de arriba del título: con `href` se puede tocar para ir ahí */
+export type Miga = { nombre: string; href?: string }
 
 /**
- * Lo que va arriba del título de cada pantalla (boceto del panel nuevo): el área, y en un documento
- * también la lista, más adónde lleva la flecha de volver.
+ * Las migas de cada pantalla, sin la pantalla misma: "Inicio › Noticias" en una nota, más el nombre de la
+ * pantalla en `actual` cuando se sabe acá (las listas). En un documento, lo último es su título, que pone
+ * la pantalla. El área solo aparece cuando tiene más de una lista ("Inicio › Noticias › Secciones").
  */
+export type Ubicacion = { migas: Miga[]; actual?: string }
+
 export function ubicar(areas: AreaMenu[], ruta: string, admin = '/admin'): Ubicacion | null {
   const limpia = ruta.replace(/\/+$/, '')
-  if (limpia === `${admin}/account` || limpia === `${admin}/avisos`) return { sobre: 'Tu cuenta', volver: admin }
+  const inicio: Miga = { nombre: 'Inicio', href: admin }
+  if (limpia === `${admin}/account`) return { migas: [inicio], actual: 'Tu cuenta' }
+  if (limpia === `${admin}/avisos`) return { migas: [inicio], actual: 'Todos los avisos' }
   for (const a of areas) {
     for (const i of a.items) {
-      if (limpia === i.href) {
-        return { sobre: a.nombre, volver: admin }
-      }
-      if (limpia.startsWith(`${i.href}/`)) {
-        const lista =
-          a.items.length > 1 && i.nombre !== a.nombre ? `${a.nombre} · ${i.nombre}` : a.nombre
-        return { sobre: lista, volver: i.href }
-      }
+      const area: Miga[] = a.items.length > 1 && i.nombre !== a.nombre ? [{ nombre: a.nombre }] : []
+      if (limpia === i.href) return { migas: [inicio, ...area], actual: i.nombre }
+      if (limpia.startsWith(`${i.href}/`)) return { migas: [inicio, ...area, { nombre: i.nombre, href: i.href }] }
     }
   }
   return null

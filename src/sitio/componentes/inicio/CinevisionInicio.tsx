@@ -4,6 +4,7 @@ import type { TarjetaPelicula } from '../../datos/formas'
 import { IconoFlecha } from '../ui/iconos'
 import { CarruselAfiches } from './CarruselAfiches'
 import { CarruselCine } from './CarruselCine'
+import { ordenDelInicio } from '../../cinevision/ordenDelInicio'
 
 type PeliculaEnCartelera = TarjetaPelicula & { funciones: { fechaHora: string }[] }
 
@@ -13,13 +14,16 @@ type PeliculaEnCartelera = TarjetaPelicula & { funciones: { fechaHora: string }[
  */
 export function CinevisionInicio({
   cartelera,
-  destacadaId,
+  destacadas,
 }: {
   cartelera: PeliculaEnCartelera[]
-  destacadaId: number | null
+  destacadas: number[]
 }) {
-  const destacada = cartelera.find((p) => p.id === destacadaId) ?? cartelera[0]
-  const peliculas = destacada ? [destacada, ...cartelera.filter((p) => p !== destacada)] : []
+  // Primero las elegidas en Películas, en su orden; después las demás por la próxima función (23/12/2026)
+  const peliculas = ordenDelInicio(
+    cartelera.map((p) => p.id),
+    destacadas,
+  ).map((id) => cartelera.find((p) => p.id === id)!)
 
   return (
     <section id="cine" aria-label="Cinevisión" className="bg-negativo text-blanco">
@@ -32,7 +36,8 @@ export function CinevisionInicio({
             El cine de Fray Bentos
           </h2>
           <p className="m-0 text-[length:calc(min(100vw-32px,398px)*0.0522)] leading-[1.45] text-oscuro-1 md:text-[23px] md:leading-[1.35]">
-            Esta semana en la pantalla <span className="hidden md:inline">grande </span>de Cinevisión.
+            Esta semana en la pantalla <span className="hidden md:inline">grande </span>de
+            Cinevisión.
           </p>
         </div>
         {peliculas.length ? (
@@ -71,9 +76,13 @@ export function CinevisionInicio({
           <h2 className="m-0 font-titulos text-[64px] leading-[0.95] font-bold tracking-[-0.02em]">
             El cine de Fray Bentos
           </h2>
-          <p className="m-0 text-[23px] leading-[1.35] text-oscuro-1">Esta semana en la pantalla grande de Cinevisión.</p>
+          <p className="m-0 text-[23px] leading-[1.35] text-oscuro-1">
+            Esta semana en la pantalla grande de Cinevisión.
+          </p>
         </div>
-        {!destacada && <p className="m-0 text-oscuro-1">La cartelera de esta semana todavía no está cargada.</p>}
+        {!peliculas.length && (
+          <p className="m-0 text-oscuro-1">La cartelera de esta semana todavía no está cargada.</p>
+        )}
         <CarruselAfiches peliculas={peliculas} />
       </div>
     </section>

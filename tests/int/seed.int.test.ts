@@ -36,7 +36,7 @@ async function vaciar() {
     slug: 'portada',
     data: { notaDestacada: null },
   })
-  await payload.updateGlobal({ slug: 'portada-cinevision', data: { peliculaDestacada: null } })
+  await payload.updateGlobal({ slug: 'portada-cinevision', data: { peliculasDestacadas: [] } })
   await payload.updateGlobal({
     slug: 'cinevision',
     data: { carrusel: [], precios: [], comoLlegar: { mapaImagen: null } },

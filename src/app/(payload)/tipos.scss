@@ -1,0 +1,34 @@
+/* Tipos de entrada (src/sitio/admin/cine/tiposEnElPanel.ts), como en el boceto aprobado el 23/12/2026 */
+
+// La lista: sin buscador, columnas ni filtros, sin casillas para elegir varios y sin ordenar por columna.
+// El orden es el que se arrastra
+.collection-list--tiposEntrada {
+  .list-controls,
+  .sort-column__buttons,
+  #heading-_dragHandle > *,
+  #heading-_select,
+  .cell-_select {
+    display: none;
+  }
+}
+
+// El nombre y, abajo en gris, si entran 2 o pide código
+.mp-celda-nombre {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.mp-celda-nombre__nota {
+  font-size: 13px;
+  color: var(--mp-meta);
+}
+
+// La ficha, del ancho del boceto: con una sola columna, la caja de lado a lado alejaba cada precio de su
+// formato
+.collection-edit--tiposEntrada {
+  .document-fields__fields,
+  .mp-final__guardar--en-caja,
+  .mp-final__zona {
+    max-width: 880px;
+  }
+}

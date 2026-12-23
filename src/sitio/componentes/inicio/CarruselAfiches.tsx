@@ -33,7 +33,10 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
     const tarjeta = el?.firstElementChild as HTMLElement | null
     if (!el || !tarjeta) return
     const alFinal = el.scrollLeft + el.clientWidth >= el.scrollWidth - 2
-    el.scrollTo({ left: alFinal ? 0 : el.scrollLeft + tarjeta.offsetWidth + 24, behavior: 'smooth' })
+    el.scrollTo({
+      left: alFinal ? 0 : el.scrollLeft + tarjeta.offsetWidth + 24,
+      behavior: 'smooth',
+    })
   }
 
   return (
@@ -62,7 +65,7 @@ export function CarruselAfiches({ peliculas }: { peliculas: TarjetaPelicula[] })
             />
             <span className="absolute inset-x-4 bottom-5 flex flex-col items-start">
               <span className="inline-block bg-acento px-2 py-1 text-[12px] font-extrabold tracking-[0.1em] uppercase">
-                {p.esEstreno ? 'Estreno' : 'En cartelera'}
+                {p.etiquetaEstreno ?? 'En cartelera'}
               </span>
               <h3 className="m-0 mt-2.5 font-titulos text-[26px] leading-[1.05] font-extrabold tracking-[-0.015em]">
                 {p.titulo}

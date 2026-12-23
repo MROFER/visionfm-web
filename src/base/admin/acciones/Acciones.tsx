@@ -9,6 +9,7 @@ import {
   UnpublishButton,
   useConfig,
   useDocumentInfo,
+  useDocumentTitle,
   useEditDepth,
   useForm,
   useFormModified,
@@ -17,11 +18,14 @@ import {
   useModal,
   useOperation,
   useRouteTransition,
+  useTranslation,
 } from '@payloadcms/ui'
 import { usePathname, useRouter } from 'next/navigation'
 import { formatAdminURL } from 'payload/shared'
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
+
+import { tituloNuevo } from './nuevo'
 
 /*
  * Guardar, publicar, despublicar y eliminar van al final de cada pantalla del panel, no arriba ni fijos
@@ -36,6 +40,25 @@ import { createPortal } from 'react-dom'
 
 type Lugar = 'guardar' | 'zona'
 
+/**
+ * Guardar va adentro de la caja del formulario, abajo de todo, cuando la ficha es una sola caja (23/12/2026).
+ * Va pegado debajo de la caja y se dibuja como parte de ella (estilo.scss): lo de adentro de la caja lo
+ * arma Payload, que podría sumar un campo después de algo nuestro. Las fichas armadas por secciones (la
+ * nota) siguen con el pie de siempre.
+ */
+function guardarEnLaCaja(form: HTMLFormElement) {
+  const caja = form.querySelector<HTMLElement>('.document-fields__edit > .document-fields__fields')
+  if (!caja || caja.querySelector(':scope > .collapsible-field')) return null
+  let lugar = caja.nextElementSibling as HTMLElement | null
+  if (!lugar?.classList.contains('mp-final__guardar--en-caja')) {
+    lugar = document.createElement('div')
+    lugar.className = 'mp-final__guardar mp-final__guardar--en-caja'
+    // Justo debajo de la caja: en Mi cuenta, después vienen el idioma y el tema, que no se guardan con esto
+    caja.after(lugar)
+  }
+  return lugar
+}
+
 /** El pie del formulario donde va cada cosa; lo arma el primero que lo necesita. */
 function usePie(lugar: Lugar) {
   const [destino, setDestino] = useState<HTMLElement | null>(null)
@@ -43,6 +66,11 @@ function usePie(lugar: Lugar) {
     (marca: HTMLSpanElement | null) => {
       const form = marca?.closest('form')
       if (!form) return
+      const enLaCaja = lugar === 'guardar' ? guardarEnLaCaja(form) : null
+      if (enLaCaja) {
+        setDestino(enLaCaja)
+        return
+      }
       let pie = form.querySelector<HTMLElement>(':scope > .mp-final')
       if (!pie) {
         pie = document.createElement('div')
@@ -113,41 +141,52 @@ export function PublicarAlFinal() {
 }
 
 /**
- * Guardar borrador: lo mismo que el botón de Payload (guarda sin publicar, sin validar), con el texto que
- * corresponde. Con la nota ya publicada dice "Guardar sin publicar": el sitio sigue con la versión publicada.
+ * Guardar sin publicar, como el botón de Payload (sin validar). `extra` suma valores al guardado: así la nota
+ * se envía a revisión o se devuelve en el mismo paso (src/sitio/admin/nota/PublicarNota.tsx).
  */
-export function BorradorAlFinal() {
+export function useGuardarBorrador() {
   const {
     config: {
       routes: { api },
     },
   } = useConfig()
-  const { id, collectionSlug, globalSlug, hasPublishedDoc, setUnpublishedVersionCount, uploadStatus } =
-    useDocumentInfo()
+  const { id, collectionSlug, globalSlug, setUnpublishedVersionCount, uploadStatus } = useDocumentInfo()
   const modificado = useFormModified()
   const { code: idioma } = useLocale()
-  const boton = useRef<HTMLButtonElement>(null)
-  const profundidad = useEditDepth()
   const { submit } = useForm()
   const operacion = useOperation()
   const apagado = (operacion === 'update' && !modificado) || uploadStatus === 'uploading'
 
-  const guardar = useCallback(async () => {
-    if (apagado) return
-    const busqueda = `?locale=${idioma}&depth=0&fallback-locale=null&draft=true`
-    let action: string | undefined
-    let method: 'PATCH' | 'POST' = 'POST'
-    if (collectionSlug) {
-      action = formatAdminURL({
-        apiRoute: api,
-        path: `/${collectionSlug}${id ? `/${id}` : ''}${busqueda}`,
-      })
-      if (id) method = 'PATCH'
-    }
-    if (globalSlug) action = formatAdminURL({ apiRoute: api, path: `/globals/${globalSlug}${busqueda}` })
-    await submit({ action, method, overrides: { _status: 'draft' }, skipValidation: true })
-    setUnpublishedVersionCount((n) => n + 1)
-  }, [apagado, idioma, collectionSlug, globalSlug, api, id, submit, setUnpublishedVersionCount])
+  const guardar = useCallback(
+    async (extra: Record<string, unknown> = {}) => {
+      const busqueda = `?locale=${idioma}&depth=0&fallback-locale=null&draft=true`
+      let action: string | undefined
+      let method: 'PATCH' | 'POST' = 'POST'
+      if (collectionSlug) {
+        action = formatAdminURL({
+          apiRoute: api,
+          path: `/${collectionSlug}${id ? `/${id}` : ''}${busqueda}`,
+        })
+        if (id) method = 'PATCH'
+      }
+      if (globalSlug) action = formatAdminURL({ apiRoute: api, path: `/globals/${globalSlug}${busqueda}` })
+      await submit({ action, method, overrides: { ...extra, _status: 'draft' }, skipValidation: true })
+      setUnpublishedVersionCount((n) => n + 1)
+    },
+    [idioma, collectionSlug, globalSlug, api, id, submit, setUnpublishedVersionCount],
+  )
+  return { guardar, apagado }
+}
+
+/**
+ * Guardar borrador: lo mismo que el botón de Payload (guarda sin publicar, sin validar), con el texto que
+ * corresponde. Con la nota ya publicada dice "Guardar sin publicar": el sitio sigue con la versión publicada.
+ */
+export function BorradorAlFinal() {
+  const { hasPublishedDoc } = useDocumentInfo()
+  const { guardar, apagado } = useGuardarBorrador()
+  const boton = useRef<HTMLButtonElement>(null)
+  const profundidad = useEditDepth()
 
   useHotkey({ cmdCtrlKey: true, editDepth: profundidad, keyCodes: ['s'] }, (e) => {
     e.preventDefault()
@@ -162,7 +201,9 @@ export function BorradorAlFinal() {
         buttonStyle="secondary"
         className="save-draft"
         disabled={apagado}
-        onClick={() => void guardar()}
+        onClick={() => {
+          if (!apagado) void guardar()
+        }}
         ref={boton}
         size="medium"
         type="button"
@@ -175,6 +216,30 @@ export function BorradorAlFinal() {
 
 /** Arriba, en los tres puntos, no va nada: Despublicar está en el pie. */
 export function Nada() {
+  return null
+}
+
+/**
+ * Una ficha nueva se titula "Nuevo tipo de entrada", "Nueva película"… hasta que se le escribe el nombre
+ * (23/12/2026). Payload pone "[Sin título]", y lo vuelve a poner si se borra el nombre: se cambia cada vez.
+ * Las migas leen el título del encabezado, así que también dicen "Nuevo…".
+ */
+export function TituloAlCrear() {
+  const { id, collectionSlug } = useDocumentInfo()
+  const { getEntityConfig } = useConfig()
+  const { title, setDocumentTitle } = useDocumentTitle()
+  const { i18n } = useTranslation()
+  const singular = collectionSlug ? getEntityConfig({ collectionSlug })?.labels.singular : undefined
+  const nuevo = typeof singular === 'string' ? tituloNuevo(singular) : ''
+  const sinTitulo = `[${i18n.t('general:untitled')}]`
+
+  useEffect(() => {
+    if (id || !nuevo || (title && title !== sinTitulo)) return
+    // En el cuadro siguiente: al abrir la ficha, Payload pone "[Sin título]" en el mismo momento
+    const cuadro = requestAnimationFrame(() => setDocumentTitle(nuevo))
+    return () => cancelAnimationFrame(cuadro)
+  }, [id, nuevo, title, sinTitulo, setDocumentTitle])
+
   return null
 }
 

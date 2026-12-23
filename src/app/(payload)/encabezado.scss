@@ -11,8 +11,10 @@
 
 :root {
   --font-body: 'Urbanist', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --mp-fondo: #efefed;
-  --mp-fondo-luz: #f9f9f8;
+  // Fondo blanco liso: lo que se apoya encima (tablas, tarjetas) se separa con un borde fino, no con sombra
+  --mp-fondo: #fff;
+  --mp-fondo-luz: #fff;
+  --mp-borde-fino: 0 0 0 1px var(--mp-borde-caja);
   --mp-acento: #c03a0b;
   --mp-sombra-pop: 0 30px 70px -28px rgba(20, 20, 20, 0.35), 0 4px 14px rgba(20, 20, 20, 0.07);
 }
@@ -20,6 +22,7 @@
 html[data-theme='dark'] {
   --mp-fondo: #121313;
   --mp-fondo-luz: #1a1b1b;
+  --mp-borde-fino: 0 0 0 1px rgba(255, 255, 255, 0.08);
   --mp-sombra-pop: 0 30px 70px -28px rgba(0, 0, 0, 0.7), 0 4px 14px rgba(0, 0, 0, 0.35);
 }
 
@@ -123,29 +126,16 @@ body {
   display: none;
 }
 
-/* Un solo criterio para el encabezado de todas las pantallas (listas, fichas, Programar, una función): la
-   línea gris arriba, el título del mismo tamaño, la flecha a la altura del título y el botón de la derecha
-   centrado con el título. Todo cuelga de estas medidas */
+/* Un solo criterio para el encabezado de todas las pantallas (listas, fichas, Programar, una función): las
+   migas arriba, el título del mismo tamaño y el botón de la derecha centrado con el título. Todo cuelga de
+   estas medidas */
 :root {
   --mp-tit-fs: clamp(36px, 4.2vw, 62px);
   --mp-tit-lh: calc(var(--mp-tit-fs) * 1.08);
-  --mp-sobre-h: 23px; // la línea gris: 16px × 1,3 más 2px de margen
-  --mp-volver-t: 62px;
+  --mp-sobre-h: 26px; // las migas: 14px × 1,4 más 6px de margen
   // Lo que se le suma o resta arriba y abajo a un botón para que quede centrado con el título sin hacer
   // más alto el renglón
   --mp-cab-btn: 48px;
-}
-@media (min-width: 761px) and (max-width: 1024px) {
-  :root {
-    --mp-volver-t: 52px;
-    --mp-volver-sep: 18px;
-  }
-}
-@media (max-width: 760px) {
-  :root {
-    --mp-volver-t: 44px;
-    --mp-volver-sep: 14px;
-  }
 }
 .list-header__title,
 .doc-header__title {
@@ -158,50 +148,65 @@ body {
   margin-top: 0;
 }
 
-// Flecha para volver y área en gris, arriba del título de cada pantalla
-.mp-con-volver {
-  position: relative;
-}
-header.list-header.mp-con-volver {
-  padding-left: calc(var(--mp-volver-t) + var(--mp-volver-sep, 22px));
-}
-.doc-header.mp-con-volver {
-  padding-left: calc(var(--gutter-h) + var(--mp-volver-t) + var(--mp-volver-sep, 22px));
-}
-.mp-cab-extra {
-  display: contents;
-}
-.mp-volver {
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  width: var(--mp-volver-t);
-  height: var(--mp-volver-t);
-  border-radius: 50%;
-  border: 1px solid var(--mp-linea);
-  display: grid;
-  place-items: center;
-  color: var(--mp-tinta);
-  transition: border-color 0.2s;
-  // A la altura del título, debajo de la línea gris
-  .mp-con-volver > .mp-cab-extra > &,
-  .mp-con-volver & {
-    top: calc(var(--mp-sobre-h) + (var(--mp-tit-lh) - var(--mp-volver-t)) / 2);
-    transform: none;
-  }
+// Migas arriba del título de cada pantalla ("Inicio › Noticias › La rambla…"): las anteriores se tocan para
+// volver ahí, la última es la pantalla en la que se está
+.mp-migas {
+  margin: 0 0 6px;
+  min-width: 0;
 
-  &:hover,
-  &:focus-visible {
-    border-color: var(--mp-tinta);
+  ol {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 14px;
+    line-height: 1.4;
+    color: var(--mp-meta);
   }
-  .mp-i {
-    width: 22px;
-    height: 22px;
+  li {
+    display: flex;
+    flex: none;
+  }
+  a {
+    margin: -2px -4px;
+    padding: 2px 4px;
+    border-radius: 6px;
+    color: var(--mp-meta);
+    text-decoration: none;
+
+    &:hover,
+    &:focus-visible {
+      color: var(--mp-tinta);
+      background: var(--mp-caja-2);
+    }
+  }
+  .mp-migas-sep {
+    color: var(--theme-elevation-350);
+
+    .mp-i {
+      width: 16px;
+      height: 16px;
+    }
+  }
+  .mp-migas-actual {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--mp-tinta);
+    white-space: nowrap;
+    text-overflow: ellipsis;
   }
 }
-.doc-header .mp-volver {
-  left: var(--gutter-h);
+// En una ficha, las migas ocupan su propio renglón arriba del título y los botones de Editar y Versiones
+.doc-header.mp-con-migas {
+  flex-wrap: wrap;
+
+  > .mp-migas {
+    flex: 1 0 100%;
+  }
 }
 
 // Editar y Versiones de una ficha: una píldora chica con las dos opciones a la misma altura, la que se
@@ -209,7 +214,7 @@ header.list-header.mp-con-volver {
 .doc-tabs__tabs {
   gap: 2px;
   padding: 3px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   border: 1px solid var(--mp-linea);
   background: var(--mp-sup);
 }
@@ -219,7 +224,7 @@ header.list-header.mp-con-volver {
   height: 34px;
   min-height: 0;
   padding: 0 14px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-chico);
   background: transparent;
   color: var(--mp-tinta);
   font-size: 14px;
@@ -242,18 +247,11 @@ header.list-header.mp-con-volver {
   }
   .pill-version-count {
     padding: 2px 7px;
-    border-radius: 999px;
+    border-radius: 6px;
     font-size: 12px;
     line-height: 16px;
   }
 }
-.mp-sobre {
-  margin: 0 0 2px;
-  font-size: 16px;
-  line-height: 1.3;
-  color: var(--mp-meta);
-}
-
 // Ventanas del menú: bajada, notas chicas y los últimos mensajes
 .mp-fly-bajada {
   margin: 0;
@@ -263,7 +261,7 @@ header.list-header.mp-con-volver {
 .mp-nota {
   margin-left: auto;
   padding: 3px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--mp-sup-2);
   color: var(--mp-meta);
   font-size: 12px;
@@ -418,6 +416,7 @@ button.mp-pronto {
   gap: 12px;
   height: 62px;
   padding: 0 20px 0 6px;
+  // La única píldora del panel, a pedido: el perfil en la barra de arriba
   border-radius: 999px;
   border: 1px solid var(--mp-linea);
   background: transparent;
@@ -698,7 +697,7 @@ button.mp-pronto {
   padding: 14px 10px;
   border: 1px solid var(--mp-linea);
   border-radius: 22px;
-  background: var(--mp-sup);
+  background: var(--mp-caja);
 
   h2 {
     margin: 0 0 6px;
@@ -706,5 +705,91 @@ button.mp-pronto {
     font-size: 15px;
     font-weight: 600;
     color: var(--mp-meta);
+  }
+}
+
+// Modo claro, fondo blanco: las barras fijas de arriba (la general y la de guardar de las fichas) son blancas
+// sólidas y se cortan con una línea fina; el vidrio borroso sobre blanco dejaba ver manchas de las fotos
+html:not([data-theme='dark']) {
+  .app-header__bg,
+  .doc-controls::before {
+    background: var(--mp-fondo);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+  .app-header::after,
+  .doc-controls::after {
+    height: 1px;
+    background: #ececea;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}
+
+// La barra de arriba, de punta a punta (22/12/2026): el fondo y la línea pasan también por debajo del logo,
+// sobre la columna del menú, y abajo llevan una línea finita, translúcida, y una sombra suave. Así se lee como
+// una sola barra que flota sobre la página, y no como dos. En una ficha, la línea va debajo de la fila del
+// estado, que baja pegada a la barra: las dos son la misma pieza
+.app-header,
+.doc-controls {
+  --mp-barra-izq: 0px;
+}
+@media (min-width: 761px) {
+  .app-header,
+  .doc-controls {
+    --mp-barra-izq: var(--mp-riel);
+  }
+  html[data-menu-abierto] .app-header,
+  html[data-menu-abierto] .doc-controls {
+    --mp-barra-izq: var(--mp-riel-abierto);
+  }
+  .app-header__bg,
+  .app-header::after,
+  .template-default .doc-controls::before,
+  .template-default .doc-controls::after {
+    left: calc(-1 * var(--mp-barra-izq));
+    right: 0;
+    width: auto;
+    transition: left 0.32s var(--mp-curva);
+  }
+}
+.app-header::after,
+.doc-controls::after,
+html:not([data-theme='dark']) .app-header::after,
+html:not([data-theme='dark']) .doc-controls::after {
+  --mp-linea-vidrio: color-mix(in srgb, var(--mp-tinta) 10%, transparent);
+  height: 12px;
+  opacity: 1;
+  animation: none;
+  background:
+    linear-gradient(var(--mp-linea-vidrio), var(--mp-linea-vidrio)) top / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgb(16 24 40 / 0.07), transparent) 0 1px / 100% 11px no-repeat;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+html[data-theme='dark'] .app-header::after,
+html[data-theme='dark'] .doc-controls::after {
+  --mp-linea-vidrio: rgb(255 255 255 / 0.1);
+  background:
+    linear-gradient(var(--mp-linea-vidrio), var(--mp-linea-vidrio)) top / 100% 1px no-repeat,
+    linear-gradient(to bottom, rgb(0 0 0 / 0.3), transparent) 0 1px / 100% 11px no-repeat;
+}
+// En la compu, la fila del estado y las fechas de una ficha es parte de la página, no de la barra
+// (22/12/2026): baja con el contenido, sin fondo ni línea propia, y la línea queda siempre bajo la barra
+@media (min-width: 1025px) {
+  .template-default .doc-controls {
+    position: relative;
+    top: auto;
+  }
+  .template-default .doc-controls::before,
+  .template-default .doc-controls::after {
+    display: none;
+  }
+  html body:has(.doc-controls) .app-header::after {
+    display: block;
   }
 }

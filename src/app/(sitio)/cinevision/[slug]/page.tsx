@@ -61,9 +61,12 @@ export default async function Pelicula({ params }: Parametros) {
 
   const funciones = cartelera.find((p) => p.id === pelicula.id)?.funciones ?? []
   const fechas = funciones.map((f) => f.fechaHora)
-  const rango = fechas.length ? `${fechaNumerica(fechas[0])} al ${fechaNumerica(fechas.at(-1)!)}` : ''
+  const rango = fechas.length
+    ? `${fechaNumerica(fechas[0])} al ${fechaNumerica(fechas.at(-1)!)}`
+    : ''
   const otras = cartelera.filter((p) => p.id !== pelicula.id).slice(0, 4)
-  const proximoEstreno = pelicula.fechaEstreno && pelicula.fechaEstreno.slice(0, 10) > hoy ? pelicula.fechaEstreno : null
+  const proximoEstreno =
+    pelicula.fechaEstreno && pelicula.fechaEstreno.slice(0, 10) > hoy ? pelicula.fechaEstreno : null
   const tieneFicha = Object.values(pelicula.creditos).some(Boolean) || pelicula.anio
   const origen = urlDelSitio().origin
   const datos = [
@@ -77,10 +80,7 @@ export default async function Pelicula({ params }: Parametros) {
       },
       cine.precios,
     ),
-    migas(origen, [
-      { nombre: 'Cinevisión', ruta: '/cinevision' },
-      { nombre: pelicula.titulo },
-    ]),
+    migas(origen, [{ nombre: 'Cinevisión', ruta: '/cinevision' }, { nombre: pelicula.titulo }]),
   ]
 
   return (
@@ -90,7 +90,10 @@ export default async function Pelicula({ params }: Parametros) {
         pelicula={pelicula}
         ruta={
           <nav aria-label="Ruta" className="contenedor pt-4 text-[13px] lg:pt-7">
-            <Link href="/cinevision#cartelera" className="font-bold text-blanco/70 no-underline lg:hidden">
+            <Link
+              href="/cinevision#cartelera"
+              className="font-bold text-blanco/70 no-underline lg:hidden"
+            >
               ‹ Cartelera
             </Link>
             <span className="hidden flex-wrap gap-1.5 text-blanco/60 lg:flex">
@@ -113,7 +116,11 @@ export default async function Pelicula({ params }: Parametros) {
       {/* Tráiler y funciones lado a lado desde 1024 px. Entre 1024 y 1279 los títulos bajan a 40 px y el botón
           con ellos, así la columna de Funciones vuelve a 400 px y el tráiler no queda chico (16/12/2026) */}
       <div className="contenedor flex flex-col gap-7 pt-6 lg:grid lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-x-12 lg:gap-y-14 lg:pt-12 xl:grid-cols-[minmax(0,1fr)_490px]">
-        <section id="funciones" aria-labelledby="titulo-funciones" className="flex scroll-mt-4 flex-col gap-4 lg:col-start-2 lg:row-start-1">
+        <section
+          id="funciones"
+          aria-labelledby="titulo-funciones"
+          className="flex scroll-mt-4 flex-col gap-4 lg:col-start-2 lg:row-start-1"
+        >
           {/* Como CARTELERA: a la derecha, Comprar entrada abre la Compra rápida con esta película ya elegida,
               y la fecha va chica debajo del botón. Sin la línea gruesa de abajo (4/12/2026) */}
           <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-2 pb-2 lg:pb-2.5">
@@ -123,7 +130,11 @@ export default async function Pelicula({ params }: Parametros) {
             {funciones.length > 0 && (
               <div className="ml-auto flex flex-col items-end text-right">
                 <CompraRapida
-                  peliculas={cartelera.map((p) => ({ slug: p.slug, titulo: p.titulo, funciones: p.funciones }))}
+                  peliculas={cartelera.map((p) => ({
+                    slug: p.slug,
+                    titulo: p.titulo,
+                    funciones: p.funciones,
+                  }))}
                   elegida={pelicula.slug}
                   etiqueta="Comprar entrada"
                   junto="pelicula"
@@ -190,7 +201,9 @@ export default async function Pelicula({ params }: Parametros) {
             <h2 id="titulo-otras" className={tituloPelicula}>
               También en cartelera
             </h2>
-            <Link href="/cinevision#cartelera" className="hidden items-center gap-2 text-[13px] font-extrabold tracking-[0.1em] uppercase no-underline lg:flex"
+            <Link
+              href="/cinevision#cartelera"
+              className="hidden items-center gap-2 text-[13px] font-extrabold tracking-[0.1em] uppercase no-underline lg:flex"
             >
               Ver cartelera
               <IconoFlecha />
@@ -199,9 +212,19 @@ export default async function Pelicula({ params }: Parametros) {
           <ul className="-mx-4 m-0 flex list-none gap-3 overflow-x-auto px-4 pb-1 lg:mx-0 lg:grid lg:grid-cols-4 lg:gap-6 lg:overflow-visible lg:px-0">
             {otras.map((p) => (
               <li key={p.id} className="w-[130px] shrink-0 lg:w-auto">
-                <Link href={`/cinevision/${p.slug}`} className="group flex flex-col gap-1.5 no-underline">
-                  <Foto imagen={p.afiche} sizes="(min-width: 1024px) 290px, 130px" className="aspect-[2/3] w-full" textoSinFoto="Afiche" />
-                  <span className="font-titulos text-base font-bold group-hover:text-acento lg:sr-only">{p.titulo}</span>
+                <Link
+                  href={`/cinevision/${p.slug}`}
+                  className="group flex flex-col gap-1.5 no-underline"
+                >
+                  <Foto
+                    imagen={p.afiche}
+                    sizes="(min-width: 1024px) 290px, 130px"
+                    className="aspect-[2/3] w-full"
+                    textoSinFoto="Afiche"
+                  />
+                  <span className="font-titulos text-base font-bold group-hover:text-acento lg:sr-only">
+                    {p.titulo}
+                  </span>
                 </Link>
               </li>
             ))}
@@ -230,9 +253,9 @@ function Franja({ pelicula, ruta }: { pelicula: PeliculaCompleta; ruta: React.Re
           textoSinFoto="Afiche"
         />
         <div className="flex min-w-0 flex-1 flex-col gap-2 lg:gap-4">
-          {pelicula.esEstreno && (
+          {pelicula.etiquetaEstreno && (
             <span className="self-start bg-acento px-2 py-1 text-[10px] font-extrabold tracking-[0.1em] uppercase lg:px-2.5 lg:py-1.5 lg:text-xs">
-              Estreno
+              {pelicula.etiquetaEstreno}
             </span>
           )}
           <h1
@@ -250,7 +273,9 @@ function Franja({ pelicula, ruta }: { pelicula: PeliculaCompleta; ruta: React.Re
               {calificacion(pelicula.calificacion)}
             </span>
             <span>{pelicula.genero}</span>
-            <span aria-hidden className="hidden lg:inline">·</span>
+            <span aria-hidden className="hidden lg:inline">
+              ·
+            </span>
             <span>{duracionPelicula(pelicula.duracion)}</span>
             {[idiomas, formatos].filter(Boolean).map((v) => (
               <span key={v} className="hidden lg:contents">
@@ -259,7 +284,9 @@ function Franja({ pelicula, ruta }: { pelicula: PeliculaCompleta; ruta: React.Re
               </span>
             ))}
           </div>
-          <span className="text-xs text-oscuro-1 lg:hidden">{[idiomas, formatos].filter(Boolean).join(' · ')}</span>
+          <span className="text-xs text-oscuro-1 lg:hidden">
+            {[idiomas, formatos].filter(Boolean).join(' · ')}
+          </span>
           <p className="m-0 mt-2 hidden max-w-[640px] text-lg leading-relaxed whitespace-pre-line text-[#e4e5e8] lg:block">
             {pelicula.sinopsis}
           </p>
@@ -286,7 +313,9 @@ function Ficha({ pelicula }: { pelicula: PeliculaCompleta }) {
           key={nombre}
           className="flex flex-col gap-0.5 border-b border-linea py-2.5 lg:grid lg:grid-cols-[160px_1fr] lg:gap-4 lg:py-3"
         >
-          <dt className="text-[11px] font-extrabold tracking-[0.1em] text-meta uppercase lg:pt-0.5 lg:text-xs">{nombre}</dt>
+          <dt className="text-[11px] font-extrabold tracking-[0.1em] text-meta uppercase lg:pt-0.5 lg:text-xs">
+            {nombre}
+          </dt>
           <dd className="m-0 text-[15px] lg:text-base">{valor}</dd>
         </div>
       ))}

@@ -6,7 +6,7 @@
   --style-radius-s: 14px;
   --style-radius-m: 18px;
   --style-radius-l: 28px;
-  --ee-sombra: 0 26px 60px -42px rgba(20, 20, 20, 0.4), 0 1px 3px rgba(20, 20, 20, 0.04);
+  --ee-sombra: var(--mp-borde-fino);
   --theme-input-bg: var(--mp-sup);
 }
 html[data-theme='dark'] {
@@ -15,7 +15,7 @@ html[data-theme='dark'] {
 
 /* Botones: negro para la acción principal, con borde para las demás, siempre redondos */
 .btn {
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   font-weight: 600;
 }
 .btn--style-primary,
@@ -31,6 +31,7 @@ html[data-theme='dark'] {
   --hover-color: var(--mp-tinta);
 }
 .btn--style-pill {
+  border-radius: var(--mp-r-chico);
   --bg-color: transparent;
   --hover-bg: transparent;
   --btn-border: 1px solid var(--mp-linea);
@@ -56,10 +57,10 @@ html[data-theme='dark'] {
 .btn--withPopup {
   display: inline-flex;
   align-items: stretch;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
 
   > .btn {
-    border-radius: 999px 0 0 999px;
+    border-radius: var(--mp-r-control) 0 0 var(--mp-r-control);
     --btn-padding-inline-end: 16px;
   }
   .popup,
@@ -74,16 +75,16 @@ html[data-theme='dark'] {
     width: 40px;
     height: auto;
     padding: 0 4px 0 0;
-    border-radius: 0 999px 999px 0;
+    border-radius: 0 var(--mp-r-control) var(--mp-r-control) 0;
     border-left: 1px solid color-mix(in srgb, var(--mp-sobre-negro) 25%, transparent);
   }
 }
 
 /* Campos: píldoras con borde fino, etiqueta gris arriba */
 .field-label {
-  color: var(--mp-meta);
-  font-size: 15px;
-  font-weight: 500;
+  color: var(--theme-elevation-750);
+  font-size: 14px;
+  font-weight: 600;
 }
 .field-description {
   color: var(--mp-meta);
@@ -93,20 +94,20 @@ html[data-theme='dark'] {
   input:not([type='checkbox']):not([type='radio']):not([type='color']),
   .rs__control,
   .react-datepicker__input-container input {
-    min-height: 50px;
-    padding-inline: 20px;
-    border-radius: 999px;
-    border-color: var(--mp-linea);
+    min-height: 46px;
+    padding-inline: 16px;
+    border-radius: 12px;
+    border-color: var(--mp-borde-campo);
     background: var(--mp-sup);
     box-shadow: none;
 
     &:hover {
-      border-color: var(--theme-elevation-300);
+      border-color: var(--mp-tinta);
     }
     &:focus,
     &:focus-within {
       border-color: var(--mp-tinta);
-      box-shadow: none;
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--mp-tinta) 12%, transparent);
     }
   }
   .rs__control {
@@ -129,13 +130,13 @@ html[data-theme='dark'] {
   // Un campo de relación con el "+" al costado: la píldora abarca los dos
   .relationship-add-new + *,
   .relationship__wrap .rs__control {
-    border-radius: 999px;
+    border-radius: 12px;
   }
   textarea {
-    border-radius: 22px;
-    border-color: var(--mp-linea);
+    border-radius: 12px;
+    border-color: var(--mp-borde-campo);
     background: var(--mp-sup);
-    padding: 14px 20px;
+    padding: 12px 16px;
     box-shadow: none;
 
     &:focus {
@@ -146,11 +147,13 @@ html[data-theme='dark'] {
   input:not([type='checkbox']):not([type='radio']):read-only,
   input:not([type='checkbox']):not([type='radio']):disabled,
   .rs--is-disabled .rs__control {
-    background: var(--mp-sup-2);
+    border-color: var(--mp-borde-caja);
+    background: var(--mp-caja-2);
   }
 }
 .relationship-add-new__add-button {
-  border-radius: 50%;
+  border-radius: 12px;
+  border-color: var(--mp-borde-campo);
 }
 
 // Las listas que se abren de los selectores
@@ -451,7 +454,7 @@ body:has(.doc-controls) .app-header::after {
     width: auto;
     padding: 10px 16px;
     border-radius: 22px;
-    background: var(--mp-sup);
+    background: var(--mp-caja);
     box-shadow: var(--mp-sombra);
   }
 }
@@ -460,7 +463,7 @@ body:has(.doc-controls) .app-header::after {
 .collection-list .no-results {
   padding: 32px;
   border-radius: 28px;
-  background: var(--mp-sup);
+  background: var(--mp-caja);
   box-shadow: var(--ee-sombra);
 
   h3 {
@@ -468,9 +471,13 @@ body:has(.doc-controls) .app-header::after {
     font-weight: 500;
   }
   p {
-    margin: 0 0 20px;
+    margin: 0;
     color: var(--mp-meta);
   }
+}
+// Sin el segundo "Crear" debajo del aviso: el de arriba de la lista alcanza (23/12/2026)
+.collection-list .no-results__actions {
+  display: none;
 }
 
 // Los campos de código (los "Datos" de un mensaje): la caja también redondeada
@@ -484,7 +491,7 @@ body:has(.doc-controls) .app-header::after {
 .search-bar {
   --search-bg: var(--mp-sup);
   border: 1px solid var(--mp-linea);
-  border-radius: 999px;
+  border-radius: 14px;
   min-height: 54px;
   padding-inline: 8px 6px;
 
@@ -546,8 +553,8 @@ body:has(.doc-controls) .app-header::after {
 
 .collection-list__tables .table {
   padding: 8px 14px;
-  border-radius: 28px;
-  background: var(--mp-sup);
+  border-radius: 20px;
+  background: var(--mp-caja);
   box-shadow: var(--ee-sombra);
 }
 .table {
@@ -564,10 +571,10 @@ body:has(.doc-controls) .app-header::after {
     font-size: 15px;
   }
   tbody tr + tr td {
-    border-top: 1px solid var(--theme-elevation-100);
+    border-top: 1px solid var(--mp-borde-caja);
   }
   tbody tr:hover {
-    background: var(--mp-sup-2);
+    background: var(--mp-caja-2);
   }
   // Sí/no y otros valores cortos: texto común, no letra de código
   td code {
@@ -603,7 +610,7 @@ body:has(.doc-controls) .app-header::after {
   border-radius: 7px;
 }
 .pill {
-  border-radius: 999px;
+  border-radius: var(--mp-r-chico);
 }
 
 // Avisos de Payload (guardado, errores): negros como en el boceto
@@ -669,6 +676,10 @@ body:has(.doc-controls) .app-header::after {
 .mp-final__zona:empty {
   display: none;
 }
+// Con Guardar adentro de la caja, el pie solo trae Eliminar: más cerca de la caja
+.mp-final:has(> .mp-final__guardar:empty) {
+  padding-top: 0;
+}
 // Ya publicado no se programa: sin la flecha de "Programar publicación" y con las dos puntas redondas
 .mp-final__publicar[data-publicado] {
   .popup-button,
@@ -677,7 +688,7 @@ body:has(.doc-controls) .app-header::after {
     display: none;
   }
   .btn {
-    border-radius: var(--style-radius-l, 999px);
+    border-radius: var(--mp-r-control);
   }
 }
 // Despublicar y eliminar: aparte, en una tarjeta con su aviso
@@ -688,9 +699,9 @@ body:has(.doc-controls) .app-header::after {
   justify-content: space-between;
   gap: 12px 20px;
   padding: 16px 20px;
-  border: 1px solid var(--mp-linea);
-  border-radius: 22px;
-  background: var(--mp-sup);
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 20px;
+  background: var(--mp-caja);
 }
 .mp-final__aviso {
   margin: 0;
@@ -714,7 +725,7 @@ body:has(.doc-controls) .app-header::after {
     min-height: 40px;
     padding: 0 18px;
     border: 1px solid var(--mp-linea);
-    border-radius: 999px;
+    border-radius: var(--mp-r-chico);
     background: var(--mp-sup);
     color: var(--theme-text);
     font-size: 14px;
@@ -743,5 +754,1626 @@ body:has(#action-save-cuenta) .doc-controls__controls-wrapper {
   body:has(.payload__modal-item) .mp-hamburguesa,
   body:has(.payload__modal-item) .mp-riel {
     display: none;
+  }
+}
+
+/* Superficies sobre la página blanca (ver --mp-caja en menu.scss): lo que agrupa va en gris suave y lo que
+   se completa, en blanco con borde. Los menús que se abren encima siguen blancos con sombra. */
+
+// Buscador de las listas: la barra entera es la zona para escribir
+.search-bar {
+  border-color: var(--mp-borde-caja);
+  background: var(--mp-caja);
+}
+.list-controls__toggle-columns,
+.list-controls__toggle-where {
+  background: var(--mp-sup);
+}
+
+// Tabla: la cabecera un tono más
+.collection-list__tables .table {
+  padding: 0;
+
+  thead th {
+    background: var(--mp-cabecera);
+    color: var(--mp-cabecera-texto);
+    font-weight: 600;
+
+    // Las flechitas de ordenar, del mismo color
+    button,
+    svg {
+      color: inherit;
+    }
+
+    &:first-child {
+      border-top-left-radius: 20px;
+    }
+    &:last-child {
+      border-top-right-radius: 20px;
+    }
+  }
+}
+
+// Fichas: el formulario y la columna de al lado, cada uno en su caja
+.document-fields__fields {
+  padding: 24px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 20px;
+  background: var(--mp-caja);
+}
+.document-fields__sidebar-fields > .render-fields {
+  padding: 24px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 20px;
+  background: var(--mp-caja);
+}
+.document-fields__sidebar-wrap,
+.document-fields__main {
+  border-color: transparent;
+}
+@media (max-width: 768px) {
+  .document-fields__fields,
+  .document-fields__sidebar-fields > .render-fields {
+    padding: 16px;
+  }
+}
+
+/* Guardar, adentro de la caja del formulario y abajo de todo (23/12/2026). Va pegado debajo de la caja
+   (acciones/Acciones.tsx) y se dibuja como su parte de abajo, con una raya arriba de los botones */
+.document-fields__fields:has(+ .mp-final__guardar--en-caja:not(:empty)) {
+  margin-bottom: 0;
+  border-bottom: 0;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.mp-final__guardar--en-caja {
+  position: relative;
+  padding: 20px 24px 24px;
+  border: 1px solid var(--mp-borde-caja);
+  border-top: 0;
+  border-radius: 0 0 20px 20px;
+  background: var(--mp-caja);
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+    border-top: 1px solid var(--mp-borde-caja);
+  }
+}
+@media (max-width: 768px) {
+  .mp-final__guardar--en-caja {
+    padding: 16px;
+
+    &::before {
+      left: 16px;
+      right: 16px;
+    }
+  }
+}
+
+/* Fichas en secciones dentro de la misma caja (Tipos de entrada, 23/12/2026): cada sección con su título y
+   una raya arriba, menos la primera. Un grupo puede abrir una sección con su propio título (el Precio del
+   módulo de entradas) o ser solo un rótulo con sus campos abajo ("Dónde": En la web, En el mostrador) */
+.mp-seccion__titulo,
+.render-fields > .mp-seccion-grupo .group-field__title .field-label {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--theme-elevation-900);
+}
+.render-fields > .mp-seccion:not(:first-child),
+.render-fields > .group-field.mp-seccion-grupo {
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--mp-borde-caja);
+}
+.render-fields > .group-field.mp-seccion-grupo,
+.render-fields > .group-field.mp-grupo-simple {
+  margin-inline: 0;
+  margin-bottom: var(--spacing-field);
+  padding-inline: 0;
+  padding-bottom: 0;
+  border-bottom: 0;
+  background: transparent;
+}
+.render-fields > .group-field.mp-grupo-simple {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+
+  .group-field__header {
+    margin-bottom: 10px;
+  }
+  .render-fields {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .render-fields > .field-type {
+    margin: 0;
+  }
+}
+
+// Grupos y listas que se repiten (fotos de la galería, redes): encabezado un tono más, sin caja blanca
+.collapsible {
+  border-color: var(--mp-borde-caja);
+  border-radius: 16px;
+}
+.collapsible__toggle-wrap {
+  background: var(--mp-caja-2);
+  border-radius: 16px 16px 0 0;
+}
+.collapsible--collapsed .collapsible__toggle-wrap {
+  border-radius: 16px;
+}
+.collapsible__content {
+  background: transparent;
+}
+
+// Archivo elegido en un campo: tarjeta blanca, como un campo
+.upload-field-card {
+  border-color: var(--mp-borde-campo);
+  border-radius: 12px;
+  background: var(--mp-sup);
+}
+// Un grupo dentro de la columna de al lado (SEO): sigue en la misma caja, con una línea arriba
+.document-fields__sidebar-fields .group-field--top-level {
+  margin-inline: 0;
+  padding-inline: 0;
+  width: auto;
+  background: transparent;
+  border-color: var(--mp-borde-caja);
+}
+
+/* Fichas: el estado y las fechas, en una línea debajo del título y sin las rayas de arriba y abajo. El
+   estado va como etiqueta de color; las rayas solo aparecen al bajar, para separar la barra fija de lo que
+   pasa por detrás */
+html:not([data-theme='dark']) .doc-header::after {
+  display: none;
+}
+// La descripción de la colección ("General, Menores, Jubilados…") va en la lista; en la ficha sobra. En las
+// páginas sueltas (Ajustes, Portada) queda, porque no tienen lista (23/12/2026)
+.doc-header:has(~ .collection-edit:not([class*='global-edit--'])) .doc-header__after-header {
+  display: none;
+}
+// Una ficha nueva ya dice "Nuevo tipo de entrada" en el título: sin el "Creando Tipo de entrada" de abajo, y
+// sin la barra entera si no le queda nada
+.collection-edit:not(.collection-edit--is-editing) {
+  .doc-controls__content {
+    display: none;
+  }
+  .doc-controls:not(:has(.doc-controls__controls > :not([hidden]))) {
+    display: none;
+  }
+}
+.doc-controls::after {
+  opacity: 0;
+}
+@supports (animation-timeline: scroll()) {
+  .doc-controls::after {
+    animation: mp-linea-al-bajar linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 1px;
+  }
+}
+@keyframes mp-linea-al-bajar {
+  to {
+    opacity: 1;
+  }
+}
+.doc-controls__meta {
+  align-items: center;
+  gap: 6px 18px;
+  font-size: 14px;
+  color: var(--mp-meta);
+}
+.doc-controls__label {
+  color: var(--mp-meta);
+}
+.doc-controls__value {
+  color: var(--theme-elevation-750);
+}
+// El estado: sin "Estado:", como etiqueta. Payload solo lo dice en el título del elemento, así que el color
+// sale de ahí
+.doc-controls__status {
+  .status__label {
+    display: none;
+  }
+  .status__value {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 10px;
+    border-radius: var(--mp-r-chico);
+    background: var(--mp-caja-2);
+    color: var(--theme-elevation-750);
+    font-size: 13px;
+    font-weight: 600;
+
+    &::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+  }
+  .status[title$='Publicado'] .status__value {
+    background: #e3f3e8;
+    color: #1d6b40;
+  }
+  .status[title$='Borrador'] .status__value {
+    background: #fdf0d5;
+    color: #7a5300;
+  }
+}
+html[data-theme='dark'] .doc-controls__status {
+  .status[title$='Publicado'] .status__value {
+    background: #173a29;
+    color: #7fd4a6;
+  }
+  .status[title$='Borrador'] .status__value {
+    background: #3b3010;
+    color: #f2dc92;
+  }
+}
+
+/* Fichas armadas por secciones (la nota): cada sección es su propia caja, sin la caja de afuera. A la
+   izquierda la nota en gris; a la derecha Publicar, Dónde sale y Más opciones, blancas con borde, como un
+   panel de ajustes (21/12/2026) */
+.document-fields__fields:has(> .collapsible-field),
+.document-fields__sidebar-fields > .render-fields:has(> .collapsible-field) {
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.document-fields__fields > .collapsible-field > .collapsible,
+.document-fields__sidebar-fields > .render-fields > .collapsible-field > .collapsible {
+  border: 0;
+  border-radius: 20px;
+  background: var(--mp-caja);
+
+  > .collapsible__toggle-wrap {
+    background: transparent;
+    border-radius: 20px;
+    padding-block: 8px;
+  }
+  > .collapsible__toggle-wrap .row-label {
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--theme-elevation-800);
+  }
+}
+.document-fields__sidebar-fields > .render-fields > .collapsible-field > .collapsible {
+  border: 1px solid var(--mp-borde-caja);
+  background: var(--mp-sup);
+
+  > .collapsible__toggle-wrap .row-label {
+    font-size: 15px;
+  }
+}
+.document-fields__sidebar-fields > .render-fields > .field-type.collapsible-field {
+  margin-bottom: 16px;
+}
+.document-fields__sidebar-fields > .render-fields > .field-type.collapsible-field + .field-type {
+  margin-top: 0;
+}
+
+// La vista de Google de la nota
+.mp-google__caja {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: var(--mp-r-control);
+  background: var(--mp-sup);
+}
+.mp-boton-chico {
+  flex: none;
+  padding: 7px 12px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: var(--mp-r-chico);
+  background: var(--mp-sup);
+  color: var(--theme-elevation-800);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    background: var(--mp-caja-2);
+  }
+}
+.mp-direccion .field-description,
+.mp-google .field-description {
+  margin-top: 6px;
+}
+
+// Cómo sale la nota en Google: una muestra con los colores de Google
+.mp-google__caja {
+  display: block;
+}
+.mp-google__url {
+  font-size: 12px;
+  color: var(--theme-elevation-750);
+}
+.mp-google__titulo {
+  margin: 4px 0;
+  font-size: 17px;
+  line-height: 1.3;
+  color: #1a0dab;
+}
+.mp-google__texto {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 13px;
+  color: #4d5156;
+}
+html[data-theme='dark'] .mp-google__titulo {
+  color: #8ab4f8;
+}
+html[data-theme='dark'] .mp-google__texto {
+  color: #bdc1c6;
+}
+
+// Las dos columnas juntas, como en el boceto: sin la raya del medio y con 24 px entre una y otra
+.document-fields--has-sidebar:has(.document-fields__fields > .collapsible-field) {
+  .document-fields__edit {
+    border-right-color: transparent;
+    padding-right: 12px;
+  }
+  .document-fields__sidebar-fields {
+    padding-left: 12px;
+  }
+}
+// Los títulos de las secciones, firmes; solo Más opciones se abre y se cierra
+.document-fields__fields > .collapsible-field > .collapsible,
+.document-fields__sidebar-fields > .render-fields > .collapsible-field > .collapsible {
+  > .collapsible__toggle-wrap .row-label {
+    font-weight: 700;
+    color: var(--theme-elevation-900);
+  }
+}
+.document-fields__fields > .collapsible-field > .collapsible,
+.document-fields__sidebar-fields > .render-fields > .collapsible-field:not(:last-child) > .collapsible {
+  > .collapsible__toggle-wrap {
+    pointer-events: none;
+    .collapsible__actions-wrap {
+      display: none;
+    }
+  }
+}
+
+// Estado de la nota: los pasos en una fila pegada, como en el boceto. Hechos en verde, el actual en
+// oscuro, Devuelta en ámbar
+.mp-estado__pasos {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: var(--mp-r-control);
+  overflow: hidden;
+  background: var(--mp-sup);
+}
+.mp-estado__paso {
+  min-width: 0;
+  padding: 12px 2px;
+  border: 0;
+  border-left: 1px solid var(--mp-borde-caja);
+  background: transparent;
+  color: var(--theme-elevation-500);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+  &:first-child {
+    border-left: 0;
+  }
+  &:hover:not(:disabled) {
+    background: var(--mp-caja-2);
+  }
+  &:disabled {
+    cursor: default;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--theme-elevation-800);
+    outline-offset: -2px;
+  }
+}
+.mp-estado__paso--hecho {
+  background: #e3f3e8;
+  color: #1d6b40;
+  &:hover:not(:disabled) {
+    background: #d3ecdc;
+  }
+}
+.mp-estado__paso--actual {
+  background: var(--theme-elevation-900);
+  color: var(--theme-elevation-0);
+}
+.mp-estado__paso--devuelta {
+  background: #fdf0d5;
+  color: #7a5300;
+}
+html[data-theme='dark'] {
+  .mp-estado__paso--hecho {
+    background: rgba(63, 185, 110, 0.18);
+    color: #8fdcaa;
+  }
+  .mp-estado__paso--devuelta {
+    background: rgba(240, 180, 60, 0.18);
+    color: #f0c674;
+  }
+}
+// Candidata a destacada: un interruptor en su propia fila, como en el boceto
+.mp-interruptor--junto.checkbox {
+  // Al lado de un campo con título: baja lo que ocupa el título para quedar a la altura del campo
+  padding-top: 25px;
+}
+.mp-interruptor.checkbox {
+  .checkbox-input {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 14px;
+    border: 1px solid var(--mp-borde-caja);
+    border-radius: var(--mp-r-control);
+    background: var(--mp-sup);
+  }
+  .checkbox-input label.field-label {
+    padding-left: 0;
+    font-size: 14px;
+    font-weight: 500;
+  }
+  .checkbox-input__input {
+    width: 40px;
+    height: 24px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--theme-elevation-200);
+    box-shadow: none;
+    transition: background 0.15s;
+    &::after {
+      content: '';
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      transition: transform 0.15s;
+    }
+  }
+  .checkbox-input__icon {
+    display: none;
+  }
+  .checkbox-input--checked .checkbox-input__input {
+    background: var(--theme-elevation-900);
+    &::after {
+      transform: translateX(16px);
+    }
+  }
+}
+
+// Más opciones: en vez de la flechita, un botón que dice Mostrar u Ocultar
+.document-fields__sidebar-fields > .render-fields > .collapsible-field:last-child > .collapsible {
+  > .collapsible__toggle-wrap .collapsible__actions-wrap {
+    display: none;
+  }
+  > .collapsible__toggle-wrap::after {
+    content: 'Ocultar';
+    position: absolute;
+    top: 50%;
+    right: 28px;
+    transform: translateY(-50%);
+    padding: 4px 10px;
+    border: 1px solid var(--mp-borde-campo);
+    border-radius: var(--mp-r-chico);
+    background: var(--mp-sup);
+    font-size: 13px;
+    font-weight: 600;
+    pointer-events: none;
+  }
+}
+.document-fields__sidebar-fields
+  > .render-fields
+  > .collapsible-field:last-child
+  > .collapsible--collapsed
+  > .collapsible__toggle-wrap::after {
+  content: 'Mostrar';
+}
+
+// Dentro de una ficha armada por secciones, lo escrito en los campos a 14 px, como en el boceto
+.document-fields:has(.document-fields__fields > .collapsible-field) {
+  .field-type input,
+  .field-type textarea,
+  .field-type .rs__single-value,
+  .field-type .rs__placeholder,
+  .field-type .rs__input-container {
+    font-size: 14px;
+  }
+}
+
+// Caja Publicar de la nota: tres pasos, un dato, el aviso si la devolvieron y los botones de quien mira
+.mp-publicar .mp-estado__pasos {
+  grid-template-columns: repeat(3, 1fr);
+}
+.mp-publicar .mp-estado__pasos--dos {
+  grid-template-columns: repeat(2, 1fr);
+}
+.mp-publicar span.mp-estado__paso {
+  text-align: center;
+  cursor: default;
+}
+.mp-estado__paso--programada {
+  background: #e7eefb;
+  color: #1f4c99;
+}
+html[data-theme='dark'] .mp-estado__paso--programada {
+  background: rgba(90, 140, 230, 0.2);
+  color: #a9c4f5;
+}
+.mp-publicar__dato {
+  margin: 12px 0 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--theme-elevation-600);
+  b {
+    color: var(--theme-elevation-900);
+  }
+}
+.mp-publicar__aviso {
+  margin-top: 12px;
+  padding: 12px 14px;
+  border-radius: var(--mp-r-control);
+  background: #fdf0d5;
+  color: #5c3f00;
+  font-size: 13px;
+  line-height: 1.45;
+}
+html[data-theme='dark'] .mp-publicar__aviso {
+  background: rgba(240, 180, 60, 0.18);
+  color: #f0c674;
+}
+.mp-publicar__botones {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+  > * {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+}
+.mp-boton {
+  min-height: 44px;
+  padding: 8px 8px;
+  border: 1px solid var(--theme-elevation-900);
+  border-radius: var(--mp-r-control);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+}
+.mp-boton--pri {
+  background: var(--theme-elevation-900);
+  color: var(--theme-elevation-0);
+}
+.mp-boton--sec {
+  border-color: var(--mp-borde-campo);
+  background: var(--mp-sup);
+  color: var(--theme-elevation-900);
+  &:hover:not(:disabled) {
+    background: var(--mp-caja-2);
+  }
+}
+// El Publicar de Payload (con su menú para programar) ocupa su mitad y no suma márgenes
+.mp-publicar__publicar {
+  display: flex;
+  .btn {
+    flex: 1;
+    margin: 0;
+  }
+  .btn--withPopup {
+    flex: 1;
+    margin: 0;
+  }
+  .btn .btn__content {
+    min-height: 42px;
+  }
+}
+.mp-publicar__devolver {
+  margin-top: 14px;
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--mp-borde-campo);
+    border-radius: var(--mp-r-control);
+    background: var(--mp-sup);
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+}
+.mp-publicar__link {
+  margin-top: 10px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--theme-elevation-700);
+  font: inherit;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+// Firma en el sitio, dentro de la caja Publicar: dos opciones lado a lado; solo la cambia quien la escribió
+.mp-firma {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid var(--mp-borde-caja);
+}
+.mp-firma__titulo {
+  margin: 0 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--theme-elevation-900);
+}
+.mp-firma__opciones {
+  display: flex;
+  gap: 8px;
+}
+.mp-firma__opcion {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: var(--mp-r-control);
+  background: var(--mp-sup);
+  color: var(--theme-elevation-800);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  &::before {
+    content: '';
+    flex: none;
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid currentColor;
+    border-radius: 50%;
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.6;
+  }
+}
+.mp-firma__opcion--elegida {
+  border: 2px solid var(--theme-elevation-900);
+  color: var(--theme-elevation-900);
+  font-weight: 600;
+  &::before {
+    background: currentColor;
+    box-shadow: inset 0 0 0 2px var(--mp-sup);
+  }
+  &:disabled {
+    opacity: 1;
+  }
+}
+.mp-firma__nota {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--theme-elevation-500);
+}
+
+// Bajo el título de la nota, el estado y su historia en orden (EstadoDeLaNota.tsx): reemplaza Última
+// modificación y Creado de Payload, que van con otro formato y en el orden inverso (21/12/2026)
+.doc-controls__status:has(.mp-fechas-nota) {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 0;
+}
+.mp-fechas-nota {
+  font-size: 14px;
+  color: var(--mp-meta);
+  white-space: nowrap;
+  &::before {
+    content: '·';
+    margin: 0 8px;
+  }
+}
+.doc-controls__meta:has(.mp-fechas-nota) > .doc-controls__value-wrap {
+  display: none;
+}
+
+// Conversación con el editor: en la columna, una caja que siempre mide lo mismo con lo último
+.document-fields__sidebar-fields > .render-fields > .field-type.mp-conv {
+  margin: 0 0 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 20px;
+  background: var(--mp-sup);
+}
+.mp-conv__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--theme-elevation-900);
+  }
+}
+.mp-conv__nuevos {
+  padding: 2px 9px;
+  border-radius: var(--mp-r-chico);
+  background: #ff4d00;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mp-conv__msg {
+  padding: 10px 14px;
+  border-radius: var(--mp-r-control);
+  background: var(--mp-caja);
+  & + & {
+    margin-top: 10px;
+  }
+}
+.mp-conv__msg--devolvio {
+  background: #fdf0d5;
+}
+.mp-conv__msg--propio {
+  margin-left: 32px;
+  background: #edf2fb;
+}
+html[data-theme='dark'] {
+  .mp-conv__msg--devolvio {
+    background: rgba(240, 180, 60, 0.18);
+  }
+  .mp-conv__msg--propio {
+    background: rgba(90, 140, 230, 0.18);
+  }
+}
+.mp-conv__quien {
+  font-size: 12px;
+  color: var(--theme-elevation-600);
+  b {
+    color: var(--theme-elevation-900);
+  }
+}
+.mp-conv__texto {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--theme-elevation-900);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+// En la caja, el último mensaje en dos renglones como mucho
+.mp-conv > .mp-conv__msg .mp-conv__texto {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mp-conv > .mp-conv__msg--propio {
+  margin-left: 0;
+}
+.mp-conv__vacio {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--theme-elevation-600);
+}
+.mp-conv__pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--theme-elevation-600);
+}
+.mp-conv__ver {
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  color: var(--theme-elevation-900);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+}
+.mp-conv__cambio {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 13px;
+  color: var(--theme-elevation-600);
+  &::before {
+    content: '';
+    flex: none;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--theme-elevation-300);
+  }
+}
+.mp-conv__raya {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 14px 0 10px;
+  color: #ff4d00;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: #ff4d00;
+    opacity: 0.6;
+  }
+}
+.mp-conv__error {
+  flex-basis: 100%;
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--theme-error-500);
+}
+
+// El panel al costado: la nota queda a la vista a la izquierda y se puede seguir corrigiendo
+.mp-conv-panel {
+  position: fixed;
+  z-index: 60;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(420px, 100vw);
+  border-left: 1px solid var(--mp-borde-caja);
+  background: var(--mp-sup);
+  box-shadow: -16px 0 40px rgba(0, 0, 0, 0.12);
+  animation: mp-conv-entra 0.25s var(--mp-curva, ease-out);
+}
+@keyframes mp-conv-entra {
+  from {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mp-conv-panel {
+    animation: none;
+  }
+}
+.mp-conv-panel__cabeza {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 20px 18px 24px;
+  border-bottom: 1px solid var(--mp-borde-caja);
+  h2 {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    color: var(--theme-elevation-900);
+  }
+}
+.mp-conv-panel__cerrar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: var(--mp-r-chico);
+  background: none;
+  color: var(--theme-elevation-800);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  &:hover {
+    background: var(--mp-caja-2);
+  }
+}
+.mp-conv-panel__lista {
+  position: relative;
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 24px 16px;
+  overscroll-behavior: contain;
+}
+.mp-conv-panel__escribir {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+  padding: 14px 20px 18px 24px;
+  border-top: 1px solid var(--mp-borde-caja);
+  textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 44px;
+    max-height: 160px;
+    padding: 10px 12px;
+    border: 1px solid var(--mp-borde-campo);
+    border-radius: var(--mp-r-control);
+    background: var(--mp-sup);
+    font: inherit;
+    font-size: 14px;
+    resize: vertical;
+  }
+  .mp-boton {
+    flex: none;
+    padding-inline: 18px;
+  }
+}
+
+// Cambio de programación: qué programas tapa ese día, antes de guardar
+.mp-reemplaza {
+  padding: 12px 14px;
+  border-radius: var(--mp-r-control);
+  background: #fdf0d5;
+  color: #5c3f00;
+  font-size: 14px;
+  line-height: 1.45;
+}
+html[data-theme='dark'] .mp-reemplaza {
+  background: rgba(240, 180, 60, 0.18);
+  color: #f0c674;
+}
+
+/* Entrevistas (21/12/2026): la estrella de la destacada, la franja del modo y los datos que se completan
+   solos, como texto y no como campos grises */
+.mp-estrella {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin: -8px 0;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--theme-elevation-300);
+  cursor: pointer;
+  transition: color 0.15s, background-color 0.15s;
+  svg {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linejoin: round;
+  }
+  &:hover:not(:disabled) {
+    color: #e0a400;
+    background: color-mix(in srgb, #f5b700 12%, transparent);
+  }
+  &:disabled {
+    cursor: default;
+    opacity: 0.45;
+  }
+  &:focus-visible {
+    outline: 2px solid var(--theme-elevation-900);
+    outline-offset: 1px;
+  }
+}
+.mp-estrella--elegida,
+.mp-estrella--elegida:disabled {
+  color: #f5b700;
+  opacity: 1;
+  svg {
+    fill: currentColor;
+    stroke: #e0a400;
+  }
+}
+// En Automática, la que sale sola: amarilla suave, para distinguirla de la elegida a mano
+.mp-estrella--auto,
+.mp-estrella--auto:disabled {
+  color: #e0a400;
+  opacity: 1;
+  svg {
+    fill: color-mix(in srgb, #f5b700 35%, transparent);
+    stroke: #e0a400;
+  }
+}
+.mp-celda-entrevista {
+  color: var(--theme-elevation-900);
+  font-weight: 500;
+  text-decoration: none;
+  &:hover {
+    text-decoration: underline;
+  }
+}
+.mp-modo-destacada {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin: 0 0 16px;
+  padding: 12px 16px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 20px;
+  background: var(--mp-caja);
+}
+.mp-modo-destacada__titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+  color: var(--theme-elevation-900);
+  svg {
+    fill: #f5b700;
+    stroke: #e0a400;
+    stroke-width: 1.4;
+  }
+}
+.mp-modo-destacada__opciones {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: 999px;
+  background: var(--mp-sup);
+}
+.mp-modo-destacada__opcion {
+  padding: 6px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--theme-elevation-700);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  &:disabled {
+    cursor: default;
+  }
+}
+.mp-modo-destacada__opcion--elegida {
+  background: var(--theme-elevation-900);
+  color: var(--theme-elevation-0);
+  font-weight: 600;
+}
+.mp-modo-destacada__texto {
+  flex: 1 1 260px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--theme-elevation-600);
+  b {
+    color: var(--theme-elevation-900);
+  }
+}
+// Cinevisión (23/12/2026): hasta 3 destacadas en el Inicio, en orden, con su número en la estrella
+.mp-modo-destacada__texto--abajo {
+  flex-basis: 100%;
+}
+.mp-destacadas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-destacadas__una {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 4px 0 4px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: 999px;
+  background: var(--mp-sup);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-elevation-900);
+}
+.mp-destacadas__n {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f5b700;
+  color: #4a3500;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mp-destacadas__botones {
+  display: inline-flex;
+  gap: 2px;
+  button {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--theme-elevation-600);
+    font: inherit;
+    font-weight: 400;
+    cursor: pointer;
+    &:hover:not(:disabled) {
+      background: var(--theme-elevation-100);
+      color: var(--theme-elevation-900);
+    }
+    &:disabled {
+      cursor: default;
+      opacity: 0.3;
+    }
+  }
+}
+.mp-estrella--cine {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+.mp-estrella__n {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a3500;
+}
+.mp-dato-auto {
+  margin: -8px 0 var(--spacing-field, 16px);
+  font-size: 13px;
+  color: var(--theme-elevation-600);
+  b {
+    color: var(--theme-elevation-900);
+    font-weight: 600;
+  }
+}
+.mp-dato-auto--destacada {
+  margin: 12px 0 0;
+  color: var(--theme-elevation-900);
+  span {
+    color: #f5b700;
+  }
+}
+// Columnas fijas: no se pueden sacar desde Columnas, y van siempre primeras (src/sitio/admin/destacada/Columnas.tsx)
+.collection-list--entrevistas .pill-selector {
+  #destacada,
+  #titulo,
+  #programa,
+  #fecha,
+  #estado {
+    &.pill-selector__pill--selected {
+      display: none;
+    }
+  }
+  // El estado ya está, con color, en su columna fija; quién y qué, en el título
+  #_status,
+  #entrevistado,
+  #tema {
+    display: none;
+  }
+}
+.collection-list--noticias .pill-selector {
+  #enPortada,
+  #titulo,
+  #seccion,
+  #autor,
+  #estadoEditorial,
+  #fechaPublicacion {
+    &.pill-selector__pill--selected {
+      display: none;
+    }
+  }
+}
+
+// El estado en las listas, como etiqueta de color (22/12/2026): los mismos colores que bajo el título
+.mp-etiqueta-celda {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+}
+.mp-etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: var(--mp-r-chico);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  &::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+}
+.mp-etiqueta--verde {
+  background: #e3f3e8;
+  color: #1d6b40;
+}
+.mp-etiqueta--ambar {
+  background: #fdf0d5;
+  color: #7a5300;
+}
+.mp-etiqueta--azul {
+  background: #e7eefb;
+  color: #1f4c99;
+}
+.mp-etiqueta--rojo {
+  background: #fbe7e4;
+  color: #a3271b;
+}
+.mp-etiqueta--gris {
+  background: var(--mp-caja-2);
+  color: var(--theme-elevation-750);
+}
+html[data-theme='dark'] {
+  .mp-etiqueta--verde {
+    background: #173a29;
+    color: #7fd4a6;
+  }
+  .mp-etiqueta--ambar {
+    background: #3b3010;
+    color: #f2dc92;
+  }
+  .mp-etiqueta--azul {
+    background: #1b2a45;
+    color: #a9c3f2;
+  }
+  .mp-etiqueta--rojo {
+    background: #3d1a16;
+    color: #f2a99f;
+  }
+}
+.mp-etiqueta-celda__nota {
+  font-size: 12px;
+  color: var(--theme-elevation-500);
+}
+
+// ─── Cinevisión (22/12/2026) ───
+// El ID con su letra (P-12, F-345), siempre a la vista: la boletería lo usa
+.mp-id {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--mp-tinta) 7%, transparent);
+  color: var(--mp-tinta);
+  font: 600 11.5px/1.4 ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+.doc-controls .mp-id,
+.collection-edit .mp-id {
+  margin-right: 8px;
+}
+.mp-afiche .field-label .required,
+.mp-botones .field-label .required {
+  margin-left: 4px;
+}
+.fs-fn b .mp-id {
+  margin-left: 4px;
+  padding: 0 5px;
+  font-size: 10.5px;
+  vertical-align: 2px;
+}
+.pf-sub-titulo .mp-id {
+  margin-right: 6px;
+  vertical-align: 2px;
+}
+.collection-list--peliculas td.cell-codigo,
+.collection-list--funciones td.cell-codigo {
+  font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  font-weight: 600;
+  white-space: nowrap;
+  width: 1%;
+}
+// Las columnas fijas no se pueden sacar (como en Entrevistas y Noticias)
+.collection-list--peliculas .pill-selector {
+  #inicio,
+  #codigo,
+  #titulo,
+  #createdAt,
+  #funcionesProximas,
+  #estado {
+    &.pill-selector__pill--selected {
+      display: none;
+    }
+  }
+  #_status,
+  #id,
+  #updatedAt {
+    display: none;
+  }
+}
+.collection-list--funciones .pill-selector #codigo.pill-selector__pill--selected,
+.collection-list--funciones .pill-selector #id {
+  display: none;
+}
+
+// Idiomas y formatos como botones
+.mp-botones__fila {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mp-boton-pastilla {
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 20px;
+  border: 1px solid var(--mp-borde-caja);
+  background: var(--mp-sup);
+  color: var(--mp-tinta);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+.mp-boton-pastilla:hover {
+  border-color: var(--mp-tinta);
+}
+.mp-boton-pastilla--on {
+  background: var(--mp-tinta);
+  border-color: var(--mp-tinta);
+  color: var(--mp-sup);
+}
+.mp-botones.error .mp-boton-pastilla {
+  border-color: var(--theme-error-500);
+}
+
+// Estreno y funciones de la película, en la columna de la derecha
+.mp-estreno {
+  margin-top: 4px;
+}
+.mp-tramos {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: var(--mp-r-control);
+  overflow: hidden;
+}
+.mp-tramo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: var(--theme-elevation-500);
+  & + & {
+    border-top: 1px solid var(--mp-borde-caja);
+  }
+  &--hoy {
+    background: var(--theme-elevation-50);
+    color: var(--theme-elevation-900);
+    font-weight: 600;
+  }
+}
+.mp-tramo__cuando {
+  flex: 0 0 auto;
+  min-width: 112px;
+}
+.mp-tramo__nombre {
+  flex: 1;
+}
+.mp-tramo__hoy {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--theme-elevation-900);
+  color: var(--theme-bg);
+  font-size: 11px;
+  font-weight: 600;
+}
+.mp-estreno .field-description {
+  margin-top: 10px;
+  line-height: 1.45;
+}
+.mp-funciones-peli {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.mp-funciones-peli__total {
+  font-size: 13px;
+  color: var(--theme-elevation-500);
+}
+.mp-funciones-peli__lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.mp-funciones-peli__lista li {
+  border-bottom: 1px solid color-mix(in srgb, var(--mp-tinta) 9%, transparent);
+}
+.mp-funciones-peli__lista li:last-child {
+  border-bottom: 0;
+}
+.mp-funciones-peli__lista a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  color: inherit;
+  text-decoration: none;
+  font-size: 14px;
+}
+.mp-funciones-peli__lista a:hover span {
+  text-decoration: underline;
+}
+.mp-funciones-peli__lista small {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 12px;
+  color: var(--theme-elevation-500);
+}
+.mp-funciones-peli__mas {
+  padding: 10px 0;
+  font-size: 13px;
+  color: var(--theme-elevation-500);
+}
+.mp-funciones-peli__boton {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  justify-content: center;
+  text-decoration: none;
+}
+
+// El afiche de una película no pide datos (src/sitio/admin/cine/Afiche.tsx): sin campos, no queda la caja vacía
+.drawer .document-fields__fields:not(:has(.field-type)) {
+  display: none;
+}
+
+// El afiche se sube en el campo, sin otra ventana
+.mp-afiche__soltar {
+  width: 100%;
+  min-height: 120px;
+  border: 1px dashed var(--mp-borde-campo);
+  border-radius: var(--mp-r-control);
+  background: var(--mp-sup);
+  color: var(--theme-elevation-600);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  &:hover,
+  &--encima {
+    border-color: var(--mp-tinta);
+    color: var(--mp-tinta);
+  }
+}
+.mp-afiche.error .mp-afiche__soltar {
+  border-color: var(--theme-error-500);
+}
+.mp-afiche__elegido {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: var(--mp-r-control);
+  background: var(--mp-sup);
+}
+.mp-afiche__img {
+  width: 64px;
+  height: 96px;
+  flex: none;
+  border-radius: 8px;
+  object-fit: cover;
+  background: var(--mp-caja-2);
+}
+.mp-afiche__datos {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+.mp-afiche__nombre {
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mp-afiche__botones {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  .mp-boton {
+    padding: 8px 14px;
+  }
+}
+.mp-afiche__quitar {
+  border: 0;
+  background: none;
+  color: var(--theme-error-500);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+// Ficha técnica de la película: los créditos siguen en la misma caja, sin línea de grupo
+.collection-edit--peliculas .group-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+// Películas: filtros rápidos arriba de la lista (22/12/2026)
+.mp-filtros-rapidos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.mp-filtro-rapido {
+  padding: 6px 14px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 999px;
+  background: var(--mp-sup);
+  color: var(--theme-elevation-800);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  &:hover {
+    border-color: var(--theme-elevation-400);
+  }
+  &--activo {
+    border-color: var(--theme-elevation-900);
+    background: var(--theme-elevation-900);
+    color: var(--theme-bg);
   }
 }

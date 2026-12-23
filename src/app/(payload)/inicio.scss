@@ -6,8 +6,8 @@
   --ini-tag-1-t: #3f3200;
   --ini-tag-2: #f7d5c2;
   --ini-tag-2-t: #5a2209;
-  --ini-vidrio: rgba(255, 255, 255, 0.62);
-  --ini-sombra-flota: 0 36px 70px -32px rgba(20, 20, 20, 0.34), 0 3px 10px rgba(20, 20, 20, 0.05);
+  --ini-vidrio: var(--mp-caja);
+  --ini-sombra-flota: var(--mp-borde-fino);
 }
 html[data-theme='dark'] {
   --ini-tag-1: #4a3f15;
@@ -97,7 +97,7 @@ html[data-theme='dark'] {
   gap: 10px;
   height: 54px;
   padding: 0 22px 0 16px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-chico);
   border: 1px solid var(--mp-linea);
   font-size: 19px;
   background: color-mix(in srgb, var(--mp-sup) 50%, transparent);
@@ -142,7 +142,7 @@ html[data-theme='dark'] {
 .ini-pend-tarjeta {
   padding: 12px;
   border-radius: 34px;
-  background: var(--mp-sup);
+  background: var(--mp-caja);
   box-shadow: var(--ini-sombra-flota);
   transform: rotate(-2deg);
 }
@@ -167,7 +167,7 @@ html[data-theme='dark'] {
 }
 .ini-pend:hover,
 .ini-pend:focus-visible {
-  background: var(--mp-sup-2);
+  background: var(--mp-caja-2);
 }
 .ini-pend:focus-visible {
   outline: 2px solid var(--mp-tinta);
@@ -401,7 +401,7 @@ html[data-theme='dark'] {
   width: min(450px, 100%);
   padding: 22px 24px 24px;
   border-radius: 38px;
-  background: var(--mp-sup);
+  background: var(--mp-caja);
   box-shadow: var(--ini-sombra-flota);
   animation: ini-sube 0.6s 0.08s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
@@ -516,6 +516,7 @@ html[data-theme='dark'] {
   border-radius: 30px;
   background: var(--ini-vidrio);
   backdrop-filter: blur(16px) saturate(1.2);
+  box-shadow: var(--mp-borde-fino);
   text-align: center;
   animation: ini-sube 0.6s 0.16s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 

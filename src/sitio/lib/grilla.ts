@@ -215,3 +215,88 @@ export function programacionDelDia<T extends ProgramaEnGrilla>(
 ): Emision<T>[] {
   return delDia(programas, excepciones, fecha).map(sinPosicion)
 }
+
+const aHora = (minutos: number) =>
+  minutos >= MINUTOS_DIA
+    ? '00:00'
+    : `${String(Math.floor(minutos / 60)).padStart(2, '0')}:${String(minutos % 60).padStart(2, '0')}`
+
+/** Dos franjas del mismo día se pisan si se cruzan (tocarse en el borde no cuenta). */
+export const franjasSePisan = (
+  a: { inicio: string; fin: string },
+  b: { inicio: string; fin: string },
+) => aMinutos(a.inicio) < finEnMinutos(b.fin) && aMinutos(b.inicio) < finEnMinutos(a.fin)
+
+/**
+ * Qué tapa un cambio de programación: los programas de la grilla que salían ese día en ese horario, con el
+ * pedazo que se pierden. Para avisarlo en el panel antes de guardar.
+ */
+export function reemplazaA(
+  programas: ProgramaEnGrilla[],
+  fecha: string,
+  inicio: string,
+  fin: string,
+): { nombre: string; inicio: string; fin: string }[] {
+  if (!esHora(inicio) || !esHora(fin)) return []
+  const dia = diaDeFecha(fecha)
+  const desde = aMinutos(inicio)
+  const hasta = finEnMinutos(fin)
+  return programas
+    .flatMap((p) =>
+      p.horarios
+        .filter((h) => h.dias.includes(dia) && franjasSePisan(h, { inicio, fin }))
+        .map((h) => ({
+          nombre: p.nombre,
+          desde: Math.max(desde, aMinutos(h.inicio)),
+          hasta: Math.min(hasta, finEnMinutos(h.fin)),
+        })),
+    )
+    .sort((a, b) => a.desde - b.desde)
+    .map((t) => ({ nombre: t.nombre, inicio: aHora(t.desde), fin: aHora(t.hasta) }))
+}
+
+const DIA_CORTO: Record<Dia, string> = {
+  lun: 'Lun',
+  mar: 'Mar',
+  mie: 'Mié',
+  jue: 'Jue',
+  vie: 'Vie',
+  sab: 'Sáb',
+  dom: 'Dom',
+}
+
+/**
+ * Los días en corto, con los seguidos como tramo: lun–vie → "Lun a Vie"; lun, mie, vie → "Lun, Mié, Vie";
+ * todos → "Todos los días".
+ */
+export function diasCortos(dias: readonly Dia[]): string {
+  const orden = DIAS.filter((d) => dias.includes(d))
+  if (orden.length === 7) return 'Todos los días'
+  const tramos: Dia[][] = []
+  for (const d of orden) {
+    const ultimo = tramos[tramos.length - 1]
+    if (ultimo && DIAS.indexOf(ultimo[ultimo.length - 1]) === DIAS.indexOf(d) - 1) ultimo.push(d)
+    else tramos.push([d])
+  }
+  return tramos
+    .flatMap((t) =>
+      t.length >= 3
+        ? [`${DIA_CORTO[t[0]]} a ${DIA_CORTO[t[t.length - 1]]}`]
+        : t.map((d) => DIA_CORTO[d]),
+    )
+    .join(', ')
+}
+
+/**
+ * Los horarios de un programa en una línea, para la lista. Los que comparten días van juntos, con los
+ * días una sola vez: "Lun a Vie 07:00–09:00 | 13:00–14:00 · Sáb 10:00–12:00".
+ */
+export function horarioCorto(horarios: readonly Partial<Horario>[] | null | undefined): string {
+  const grupos = new Map<string, string[]>()
+  for (const h of horarios ?? []) {
+    if (!h.dias?.length || !h.inicio || !h.fin) continue
+    const dias = diasCortos(h.dias)
+    grupos.set(dias, [...(grupos.get(dias) ?? []), `${h.inicio}–${h.fin}`])
+  }
+  return [...grupos].map(([dias, horas]) => `${dias} ${[...horas].sort().join(' | ')}`).join(' · ')
+}

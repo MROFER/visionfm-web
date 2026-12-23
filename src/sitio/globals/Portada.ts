@@ -27,7 +27,8 @@ const soloPublicadas: RelationshipFieldSingleValidation = async (value, { siblin
 // docs/04-esquema.md (portada): elegir la destacada es publicar en la portada
 export const Portada: GlobalConfig = {
   slug: 'portada',
-  admin: { group: 'Noticias' },
+  // Se elige con la estrella de la lista de Noticias (22/12/2026): no hace falta en el menú
+  admin: { group: 'Noticias', hidden: true },
   access: {
     read: () => true,
     update: ({ req }) =>

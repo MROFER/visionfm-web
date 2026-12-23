@@ -21,6 +21,7 @@ import { Paginas } from './base/collections/Paginas'
 import { Redirecciones } from './base/collections/Redirecciones'
 import { Usuarios } from './base/collections/Usuarios'
 import { conRegistroDeActividad, RegistroActividad } from './base/registro'
+import { tiposEnElPanel } from './sitio/admin/cine/tiposEnElPanel'
 import { Anuncios } from './sitio/collections/Anuncios'
 import { AnunciosClicsHora } from './sitio/collections/AnunciosClicsHora'
 import { AnunciosMetricas } from './sitio/collections/AnunciosMetricas'
@@ -30,6 +31,7 @@ import { ExcepcionesGrilla } from './sitio/collections/ExcepcionesGrilla'
 import { Funciones } from './sitio/collections/Funciones'
 import { Mensajes } from './sitio/collections/Mensajes'
 import { HistorialAvisos } from './sitio/collections/HistorialAvisos'
+import { ConversacionNotas } from './sitio/collections/ConversacionNotas'
 import { Noticias } from './sitio/collections/Noticias'
 import { FORMATOS, Peliculas } from './sitio/collections/Peliculas'
 import { Programas } from './sitio/collections/Programas'
@@ -118,10 +120,10 @@ export default buildConfig({
   collections: [
     Noticias,
     Secciones,
-    Entrevistas,
+    // En Radio, en este orden: la grilla fija, sus cambios puntuales y las entrevistas (21/12/2026)
     Programas,
     ExcepcionesGrilla,
-    Equipo,
+    Entrevistas,
     Peliculas,
     Funciones,
     Anuncios,
@@ -129,12 +131,14 @@ export default buildConfig({
     AnunciosClicsHora,
     Mensajes,
     Paginas,
+    Equipo,
     Medios,
     Archivos,
     Usuarios,
     Redirecciones,
     RegistroActividad,
     HistorialAvisos,
+    ConversacionNotas,
   ],
   globals: [Portada, Cinevision, PortadaCinevision, Institucional, Ajustes],
   // Sin la línea gris de la izquierda: el texto arranca donde arranca el de los demás campos
@@ -211,6 +215,8 @@ export default buildConfig({
       // Hay un solo cine: el panel no muestra Cines y toda sala va a este
       cineUnico: 'Cinevisión',
     }),
+    // Tipos de entrada del módulo, con la lista y la ficha del panel (src/sitio/admin/cine/tiposEnElPanel.ts)
+    tiposEnElPanel,
     // Últimos, así alcanzan también a lo que suman los plugins: la caché, el registro de actividad
     // y la pestaña API, que no la ve nadie (src/base/admin/sinPestanaApi.ts). Guardar y los demás botones
     // van al final de cada pantalla (src/base/admin/acciones)

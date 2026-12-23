@@ -86,6 +86,7 @@ export interface Config {
     redirecciones: Redireccione;
     registroActividad: RegistroActividad;
     historialAvisos: HistorialAviso;
+    conversacionNotas: ConversacionNota;
     salas: Sala;
     cines: Cine;
     planosSala: PlanosSala;
@@ -120,6 +121,7 @@ export interface Config {
     redirecciones: RedireccionesSelect<false> | RedireccionesSelect<true>;
     registroActividad: RegistroActividadSelect<false> | RegistroActividadSelect<true>;
     historialAvisos: HistorialAvisosSelect<false> | HistorialAvisosSelect<true>;
+    conversacionNotas: ConversacionNotasSelect<false> | ConversacionNotasSelect<true>;
     salas: SalasSelect<false> | SalasSelect<true>;
     cines: CinesSelect<false> | CinesSelect<true>;
     planosSala: PlanosSalaSelect<false> | PlanosSalaSelect<true>;
@@ -230,6 +232,7 @@ export interface Noticia {
    * Hasta 2 más donde también aparece la nota.
    */
   otrasSecciones?: (number | Seccione)[] | null;
+  enPortada?: boolean | null;
   autor?: (number | null) | Usuario;
   /**
    * Si la nota tiene una entrevista de la radio, su reproductor va arriba del texto.
@@ -244,10 +247,7 @@ export interface Noticia {
   comentarioEditor?: string | null;
   aprobadoPor?: (number | null) | Usuario;
   publicadoPor?: (number | null) | Usuario;
-  /**
-   * Candidata a destacada.
-   */
-  destacada?: boolean | null;
+  firma?: ('autor' | 'redaccion') | null;
   seo?: {
     titulo?: string | null;
     descripcion?: string | null;
@@ -270,7 +270,13 @@ export interface Noticia {
  */
 export interface Medio {
   id: number;
+  /**
+   * Una frase corta. No se ve en el sitio: la leen las personas ciegas con su lector de pantalla, y Google.
+   */
   alt: string;
+  /**
+   * Opcional. En las notas sale debajo de la foto: «Foto: …».
+   */
   credito?: string | null;
   origen?: string | null;
   prefix?: string | null;
@@ -469,6 +475,9 @@ export interface Entrevista {
   id: number;
   entrevistado: string;
   tema: string;
+  titulo?: string | null;
+  estado?: string | null;
+  subidaPor?: string | null;
   /**
    * Se completa solo; cambiarlo cambia la URL.
    */
@@ -539,6 +548,7 @@ export interface Programa {
     fin: string;
     id?: string | null;
   }[];
+  horario?: string | null;
   activo?: boolean | null;
   updatedAt: string;
   createdAt: string;
@@ -575,6 +585,7 @@ export interface Archivo {
  */
 export interface ExcepcionesGrilla {
   id: number;
+  queSale?: ('especial' | 'programa') | null;
   fecha: string;
   inicio: string;
   fin: string;
@@ -593,13 +604,10 @@ export interface ExcepcionesGrilla {
  */
 export interface Pelicula {
   id: number;
+  inicio?: boolean | null;
+  codigo?: string | null;
+  createdAt: string;
   titulo: string;
-  /**
-   * Se completa solo; cambiarlo cambia la URL.
-   */
-  slug: string;
-  tituloOriginal?: string | null;
-  anio?: number | null;
   genero: string;
   duracion: number;
   calificacion: 'atp' | '7' | '13' | '16' | '18';
@@ -607,33 +615,41 @@ export interface Pelicula {
   formatos: ('2d' | '3d')[];
   sinopsis: string;
   /**
-   * Proporción 2:3.
+   * Vertical, proporción 2:3.
    */
   afiche: number | Medio;
   /**
-   * Link de YouTube; se guarda solo el ID del video.
+   * Pegá el link de YouTube.
    */
   trailer?: string | null;
+  tituloOriginal?: string | null;
+  anio?: number | null;
   creditos?: {
     direccion?: string | null;
-    reparto?: string | null;
     guion?: string | null;
+    reparto?: string | null;
     pais?: string | null;
     idiomaOriginal?: string | null;
     distribuidora?: string | null;
   };
-  esEstreno?: boolean | null;
   /**
-   * Si es futura, va a "Próximos estrenos".
+   * Viene con la fecha de hoy. Si la película ya estaba en el cine, poné el día real.
    */
   fechaEstreno?: string | null;
+  ultimaFuncion?: string | null;
+  etiquetaEstreno?: ('sin' | 'estreno' | 'reestreno') | null;
+  slug: string;
   seo?: {
     titulo?: string | null;
     descripcion?: string | null;
+    /**
+     * Si no ponés una, usa el afiche.
+     */
     imagen?: (number | null) | Medio;
   };
+  funcionesProximas?: number | null;
+  estado?: string | null;
   updatedAt: string;
-  createdAt: string;
   _status?: ('draft' | 'published') | null;
 }
 /**
@@ -642,6 +658,7 @@ export interface Pelicula {
  */
 export interface Funcione {
   id: number;
+  codigo?: string | null;
   pelicula: number | Pelicula;
   fechaHora: string;
   idioma: 'subtitulada' | 'doblada';
@@ -984,6 +1001,20 @@ export interface HistorialAviso {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "conversacionNotas".
+ */
+export interface ConversacionNota {
+  id: number;
+  nota: number | Noticia;
+  autor?: (number | null) | Usuario;
+  tipo: 'mensaje' | 'creo' | 'envio' | 'reenvio' | 'correccion' | 'devolvio' | 'publico';
+  texto?: string | null;
+  leidoPor?: (number | Usuario)[] | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "planosSala".
  */
 export interface PlanosSala {
@@ -1005,7 +1036,7 @@ export interface PlanosSala {
   createdAt: string;
 }
 /**
- * General, Menores, Jubilados, 2x1… Cada uno con su precio en cada formato.
+ * General, Menores, Jubilados, 2x1… Cada uno con su precio en cada formato. Arrastrá ⠿ para cambiar el orden en que se ofrecen.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "tiposEntrada".
@@ -1028,15 +1059,20 @@ export interface TipoEntrada {
     web?: boolean | null;
     mostrador?: boolean | null;
   };
+  /**
+   * Para socios o empresas con convenio: al comprar se pide uno de los códigos que cargues.
+   */
   pideCodigo?: boolean | null;
   /**
    * Uno por renglón. Al comprar se pide uno de estos, sin importar mayúsculas ni espacios.
    */
   codigos?: string | null;
   /**
-   * Un tipo que no está en venta no se ofrece, pero lo ya vendido sigue igual.
+   * Si lo desmarcás, deja de ofrecerse. Lo ya vendido sigue igual.
    */
   enVenta?: boolean | null;
+  seVende?: string | null;
+  estado?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1340,6 +1376,10 @@ export interface PayloadLockedDocument {
         value: number | HistorialAviso;
       } | null)
     | ({
+        relationTo: 'conversacionNotas';
+        value: number | ConversacionNota;
+      } | null)
+    | ({
         relationTo: 'salas';
         value: number | Sala;
       } | null)
@@ -1421,6 +1461,7 @@ export interface NoticiasSelect<T extends boolean = true> {
   foto?: T;
   epigrafe?: T;
   seccion?: T;
+  enPortada?: T;
   otrasSecciones?: T;
   autor?: T;
   entrevista?: T;
@@ -1430,7 +1471,7 @@ export interface NoticiasSelect<T extends boolean = true> {
   comentarioEditor?: T;
   aprobadoPor?: T;
   publicadoPor?: T;
-  destacada?: T;
+  firma?: T;
   seo?:
     | T
     | {
@@ -1470,6 +1511,9 @@ export interface SeccionesSelect<T extends boolean = true> {
 export interface EntrevistasSelect<T extends boolean = true> {
   entrevistado?: T;
   tema?: T;
+  titulo?: T;
+  estado?: T;
+  subidaPor?: T;
   slug?: T;
   programa?: T;
   fecha?: T;
@@ -1513,6 +1557,7 @@ export interface ProgramasSelect<T extends boolean = true> {
         fin?: T;
         id?: T;
       };
+  horario?: T;
   activo?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -1522,6 +1567,7 @@ export interface ProgramasSelect<T extends boolean = true> {
  * via the `definition` "excepcionesGrilla_select".
  */
 export interface ExcepcionesGrillaSelect<T extends boolean = true> {
+  queSale?: T;
   fecha?: T;
   inicio?: T;
   fin?: T;
@@ -1560,10 +1606,10 @@ export interface EquipoSelect<T extends boolean = true> {
  * via the `definition` "peliculas_select".
  */
 export interface PeliculasSelect<T extends boolean = true> {
+  inicio?: T;
+  codigo?: T;
+  createdAt?: T;
   titulo?: T;
-  slug?: T;
-  tituloOriginal?: T;
-  anio?: T;
   genero?: T;
   duracion?: T;
   calificacion?: T;
@@ -1572,18 +1618,22 @@ export interface PeliculasSelect<T extends boolean = true> {
   sinopsis?: T;
   afiche?: T;
   trailer?: T;
+  tituloOriginal?: T;
+  anio?: T;
   creditos?:
     | T
     | {
         direccion?: T;
-        reparto?: T;
         guion?: T;
+        reparto?: T;
         pais?: T;
         idiomaOriginal?: T;
         distribuidora?: T;
       };
-  esEstreno?: T;
   fechaEstreno?: T;
+  ultimaFuncion?: T;
+  etiquetaEstreno?: T;
+  slug?: T;
   seo?:
     | T
     | {
@@ -1591,8 +1641,9 @@ export interface PeliculasSelect<T extends boolean = true> {
         descripcion?: T;
         imagen?: T;
       };
+  funcionesProximas?: T;
+  estado?: T;
   updatedAt?: T;
-  createdAt?: T;
   _status?: T;
 }
 /**
@@ -1600,6 +1651,7 @@ export interface PeliculasSelect<T extends boolean = true> {
  * via the `definition` "funciones_select".
  */
 export interface FuncionesSelect<T extends boolean = true> {
+  codigo?: T;
   pelicula?: T;
   fechaHora?: T;
   idioma?: T;
@@ -1890,6 +1942,19 @@ export interface HistorialAvisosSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "conversacionNotas_select".
+ */
+export interface ConversacionNotasSelect<T extends boolean = true> {
+  nota?: T;
+  autor?: T;
+  tipo?: T;
+  texto?: T;
+  leidoPor?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "salas_select".
  */
 export interface SalasSelect<T extends boolean = true> {
@@ -1947,6 +2012,8 @@ export interface TiposEntradaSelect<T extends boolean = true> {
   pideCodigo?: T;
   codigos?: T;
   enVenta?: T;
+  seVende?: T;
+  estado?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -2175,11 +2242,7 @@ export interface Cinevision {
  */
 export interface PortadaCinevision {
   id: number;
-  /**
-   * En automática va la película con la próxima función. Si la elegida sale de cartelera, el Inicio vuelve solo a la automática.
-   */
-  modoPelicula?: ('automatica' | 'elegir') | null;
-  peliculaDestacada?: (number | null) | Pelicula;
+  peliculasDestacadas?: (number | Pelicula)[] | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2444,8 +2507,7 @@ export interface CinevisionSelect<T extends boolean = true> {
  * via the `definition` "portada-cinevision_select".
  */
 export interface PortadaCinevisionSelect<T extends boolean = true> {
-  modoPelicula?: T;
-  peliculaDestacada?: T;
+  peliculasDestacadas?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

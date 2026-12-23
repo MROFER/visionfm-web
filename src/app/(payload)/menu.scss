@@ -5,6 +5,20 @@
 :root {
   --mp-sup: var(--theme-elevation-0);
   --mp-sup-2: var(--theme-elevation-50);
+  // Superficies sobre la página blanca: los contenedores (tablas, tarjetas, el formulario) van en un gris
+  // suave y lo que está adentro de ellos un tono más; el blanco queda para donde se escribe
+  --mp-caja: #f5f5f2;
+  --mp-caja-2: #ebebe6;
+  --mp-borde-caja: #e3e3de;
+  // El borde de los campos llega al 3 a 1 contra el blanco (WCAG 1.4.11), para que se vea dónde se escribe
+  --mp-borde-campo: #8f8f89;
+  // Esquinas: nada con forma de óvalo. Botones y campos a 12 px, botones chicos y etiquetas a 8 px; lo que
+  // es un círculo (íconos, campana, volver) sigue redondo
+  --mp-r-control: 12px;
+  --mp-r-chico: 8px;
+  // Cabecera de las tablas: gris azulado
+  --mp-cabecera: #dfe4ea;
+  --mp-cabecera-texto: #26313d;
   --mp-linea: var(--theme-elevation-150);
   --mp-tinta: var(--theme-text);
   --mp-meta: var(--theme-elevation-500);
@@ -15,6 +29,14 @@
   --mp-riel-abierto: 286px;
   --mp-circ: 54px;
   --mp-curva: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+html[data-theme='dark'] {
+  --mp-caja: var(--theme-elevation-50);
+  --mp-caja-2: var(--theme-elevation-100);
+  --mp-borde-caja: var(--theme-elevation-150);
+  --mp-borde-campo: var(--theme-elevation-400);
+  --mp-cabecera: #232a33;
+  --mp-cabecera-texto: #dfe6ee;
 }
 
 // La barra lateral y la hamburguesa de Payload no se usan: las reemplaza este menú
@@ -210,7 +232,7 @@
     left: calc(var(--mp-riel) - 6px);
     margin-top: 0;
     padding: 7px 14px;
-    border-radius: 999px;
+    border-radius: var(--mp-r-chico);
     background: var(--mp-negro);
     color: var(--mp-sobre-negro);
     font-size: 14px;
@@ -271,7 +293,7 @@
   gap: 8px;
   height: 42px;
   padding: 0 18px 0 14px;
-  border-radius: 999px;
+  border-radius: var(--mp-r-control);
   background: var(--mp-negro);
   color: var(--mp-sobre-negro);
   font-weight: 600;

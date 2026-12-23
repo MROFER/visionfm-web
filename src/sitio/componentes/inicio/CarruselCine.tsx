@@ -69,7 +69,7 @@ export function CarruselCine({ peliculas }: { peliculas: TarjetaPelicula[] }) {
             />
             <span className="absolute inset-x-4 bottom-[34px] flex flex-col items-start md:hidden">
               <span className="inline-block bg-acento px-[7px] py-1 text-[10px] font-extrabold tracking-[0.1em] uppercase">
-                {p.esEstreno ? 'Estreno' : 'En cartelera'}
+                {p.etiquetaEstreno ?? 'En cartelera'}
               </span>
               <h3 className="m-0 mt-2 font-titulos text-[28px] leading-[1.05] font-extrabold tracking-[-0.015em]">
                 {p.titulo}
@@ -92,11 +92,18 @@ export function CarruselCine({ peliculas }: { peliculas: TarjetaPelicula[] }) {
           >
             <IconoChevron />
           </button>
-          <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-3 flex md:bottom-4 items-center justify-center gap-[5px]">
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-3 flex md:bottom-4 items-center justify-center gap-[5px]"
+          >
             {peliculas.map((p, i) => (
               <span
                 key={p.id}
-                className={i === actual ? 'h-[5px] w-5 rounded-full bg-acento' : 'size-[7px] rounded-full bg-blanco/40'}
+                className={
+                  i === actual
+                    ? 'h-[5px] w-5 rounded-full bg-acento'
+                    : 'size-[7px] rounded-full bg-blanco/40'
+                }
               />
             ))}
           </div>
@@ -127,7 +134,7 @@ const TarjetaTablet = ({ pelicula: p }: { pelicula: TarjetaPelicula }) => {
         />
         <span className="flex min-w-0 flex-col items-start gap-2.5">
           <span className="inline-block bg-acento px-2 py-1 text-[12px] font-extrabold tracking-[0.1em] uppercase">
-            {p.esEstreno ? 'Estreno' : 'En cartelera'}
+            {p.etiquetaEstreno ?? 'En cartelera'}
           </span>
           <h3 className="m-0 mt-1 font-titulos text-[40px] leading-[1.05] font-extrabold tracking-[-0.015em] group-hover:text-vivo-claro">
             {p.titulo}
@@ -136,7 +143,9 @@ const TarjetaTablet = ({ pelicula: p }: { pelicula: TarjetaPelicula }) => {
             {p.genero} · {duracionPelicula(p.duracion)} · {calificacion(p.calificacion)}
           </span>
           {p.sinopsis && (
-            <span className="mt-1 line-clamp-4 text-[17px] leading-normal text-oscuro-1">{p.sinopsis}</span>
+            <span className="mt-1 line-clamp-4 text-[17px] leading-normal text-oscuro-1">
+              {p.sinopsis}
+            </span>
           )}
         </span>
       </span>

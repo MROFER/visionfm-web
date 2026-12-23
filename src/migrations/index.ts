@@ -42,6 +42,14 @@ import * as migration_20261217_061000_institucional_rediseno from './20261217_06
 import * as migration_20261219_172000_redes_spotify from './20261219_172000_redes_spotify';
 import * as migration_20261219_180000_entrevistas_plataformas from './20261219_180000_entrevistas_plataformas';
 import * as migration_20261221_030000_otras_secciones from './20261221_030000_otras_secciones';
+import * as migration_20261221_230140_conversacion_notas from './20261221_230140_conversacion_notas';
+import * as migration_20261222_020000_titulo_entrevistas from './20261222_020000_titulo_entrevistas';
+import * as migration_20261222_030000_sin_candidata from './20261222_030000_sin_candidata';
+import * as migration_20261222_040000_estreno_automatico from './20261222_040000_estreno_automatico';
+import * as migration_20261223_010000_etiqueta_estreno from './20261223_010000_etiqueta_estreno';
+import * as migration_20261223_020000_ultima_funcion from './20261223_020000_ultima_funcion';
+import * as migration_20261223_030000_sin_etiqueta_por_defecto from './20261223_030000_sin_etiqueta_por_defecto';
+import * as migration_20261223_040000_destacadas_cinevision from './20261223_040000_destacadas_cinevision';
 
 export const migrations = [
   {
@@ -263,5 +271,45 @@ export const migrations = [
     up: migration_20261221_030000_otras_secciones.up,
     down: migration_20261221_030000_otras_secciones.down,
     name: '20261221_030000_otras_secciones',
+  },
+  {
+    up: migration_20261221_230140_conversacion_notas.up,
+    down: migration_20261221_230140_conversacion_notas.down,
+    name: '20261221_230140_conversacion_notas',
+  },
+  {
+    up: migration_20261222_020000_titulo_entrevistas.up,
+    down: migration_20261222_020000_titulo_entrevistas.down,
+    name: '20261222_020000_titulo_entrevistas',
+  },
+  {
+    up: migration_20261222_030000_sin_candidata.up,
+    down: migration_20261222_030000_sin_candidata.down,
+    name: '20261222_030000_sin_candidata',
+  },
+  {
+    up: migration_20261222_040000_estreno_automatico.up,
+    down: migration_20261222_040000_estreno_automatico.down,
+    name: '20261222_040000_estreno_automatico',
+  },
+  {
+    up: migration_20261223_010000_etiqueta_estreno.up,
+    down: migration_20261223_010000_etiqueta_estreno.down,
+    name: '20261223_010000_etiqueta_estreno',
+  },
+  {
+    up: migration_20261223_020000_ultima_funcion.up,
+    down: migration_20261223_020000_ultima_funcion.down,
+    name: '20261223_020000_ultima_funcion',
+  },
+  {
+    up: migration_20261223_030000_sin_etiqueta_por_defecto.up,
+    down: migration_20261223_030000_sin_etiqueta_por_defecto.down,
+    name: '20261223_030000_sin_etiqueta_por_defecto',
+  },
+  {
+    up: migration_20261223_040000_destacadas_cinevision.up,
+    down: migration_20261223_040000_destacadas_cinevision.down,
+    name: '20261223_040000_destacadas_cinevision',
   },
 ];

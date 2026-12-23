@@ -1,104 +1,101 @@
-import type { GlobalConfig, PayloadRequest, RelationshipFieldSingleValidation, Where } from 'payload'
+import type {
+  GlobalConfig,
+  Payload,
+  PayloadRequest,
+  RelationshipFieldManyValidation,
+} from 'payload'
 
 import { accesoFichaPorArea } from '@/base/permisos'
 import { hoyEnMontevideo } from '@/sitio/lib/fecha'
 
-type Modo = 'automatica' | 'elegir'
-
-/** Las películas publicadas con funciones de hoy a 7 días: la misma cartelera que muestra el Inicio. */
-export async function peliculasEnCartelera(req: PayloadRequest, hoy = hoyEnMontevideo()) {
+/**
+ * Las películas con funciones de hoy a 7 días, por la próxima función: la misma cartelera y en el mismo orden
+ * que el Inicio (que además deja afuera las no publicadas).
+ */
+export async function peliculasEnCartelera(
+  payload: Payload,
+  req?: PayloadRequest,
+  hoy = hoyEnMontevideo(),
+) {
   const desde = `${hoy}T00:00:00-03:00`
   const hasta = new Date(new Date(desde).getTime() + 7 * 24 * 3600_000).toISOString()
-  const { docs } = await req.payload.find({
+  const { docs } = await payload.find({
     collection: 'funciones',
     // Los borradores no salen en la cartelera
     where: {
       fechaHora: { greater_than_equal: desde, less_than: hasta },
       borrador: { not_equals: true },
     },
+    sort: 'fechaHora',
     limit: 500,
     depth: 0,
     pagination: false,
     select: { pelicula: true },
     req,
   })
-  return [...new Set(docs.map((f) => (typeof f.pelicula === 'object' ? f.pelicula.id : f.pelicula)))]
+  return [
+    ...new Set(docs.map((f) => (typeof f.pelicula === 'object' ? f.pelicula.id : f.pelicula))),
+  ]
 }
 
-// Solo se controla al elegir una película nueva: si la elegida sale de cartelera, el resto de la ficha se sigue
-// pudiendo guardar y el Inicio pone sola la primera de la cartelera.
-const enCartelera: RelationshipFieldSingleValidation = async (
-  value,
-  { siblingData, previousValue, req },
-) => {
-  if ((siblingData as { modoPelicula?: Modo }).modoPelicula === 'elegir' && !value)
-    return 'Elegí una película o volvé a automática.'
-  if (!value || value === previousValue) return true
-  const id = typeof value === 'object' ? ('value' in value ? value.value : (value as { id: number }).id) : value
-  const enCartel = await peliculasEnCartelera(req)
-  if (!enCartel.includes(Number(id))) return 'Solo se puede destacar una película que esté en cartelera.'
-  const { totalDocs } = await req.payload.count({
+const idDe = (v: unknown) =>
+  Number(typeof v === 'object' && v ? ('value' in v ? v.value : (v as { id: number }).id) : v)
+
+/** Las películas publicadas entre estas. */
+async function publicadas(req: PayloadRequest, ids: number[]) {
+  if (!ids.length) return []
+  const { docs } = await req.payload.find({
     collection: 'peliculas',
-    where: { and: [{ id: { equals: id } }, { _status: { equals: 'published' } }] },
+    where: { and: [{ id: { in: ids } }, { _status: { equals: 'published' } }] },
+    depth: 0,
+    limit: ids.length,
+    pagination: false,
+    select: {},
+    overrideAccess: true,
     req,
   })
-  return totalDocs ? true : 'Solo se puede destacar una película publicada.'
+  return docs.map((d) => d.id)
 }
 
-// La película destacada del Inicio. Es de Cinevisión: la edita quien tiene "Editar todo" en el cine.
+// Solo se controlan las que se suman: si una elegida sale de cartelera, la lista se sigue pudiendo guardar
+// y el Inicio la saltea (su lugar lo toma la película siguiente por la próxima función).
+const enCartelera: RelationshipFieldManyValidation = async (value, { previousValue, req }) => {
+  const ids = (value ?? []).map(idDe)
+  if (new Set(ids).size !== ids.length) return 'Una película no puede estar dos veces.'
+  if (ids.length > MAX_DESTACADAS) return `Se pueden destacar hasta ${MAX_DESTACADAS} películas.`
+  const antes = new Set(((previousValue as unknown[] | null) ?? []).map(idDe))
+  const nuevas = ids.filter((id) => !antes.has(id))
+  if (!nuevas.length) return true
+  const enCartel = await peliculasEnCartelera(req.payload, req)
+  if (nuevas.some((id) => !enCartel.includes(id)))
+    return 'Solo se puede destacar una película que esté en cartelera.'
+  if ((await publicadas(req, nuevas)).length !== nuevas.length)
+    return 'Solo se puede destacar una película publicada.'
+  return true
+}
+
+export const MAX_DESTACADAS = 3
+
+/**
+ * Las películas que salen primero en el bloque de Cinevisión del Inicio, en orden (23/12/2026): son los tres
+ * afiches que se ven en web sin tocar la flecha. Se eligen con las estrellas de la lista de Películas
+ * (src/sitio/cinevision/destacadas.ts); sin ninguna, el modo es Automática y van por la próxima función.
+ * Es de Cinevisión: la cambia quien publica en el cine.
+ */
 export const PortadaCinevision: GlobalConfig = {
   slug: 'portada-cinevision',
-  label: 'Portada de Cinevisión',
-  admin: { group: 'Cinevisión' },
+  label: 'Destacadas de Cinevisión',
+  // Se cambia desde la lista de Películas, no desde el menú
+  admin: { group: 'Cinevisión', hidden: true },
   access: accesoFichaPorArea('cinevision'),
-  hooks: {
-    // Igual que en la portada de Noticias: solo un cambio de modo cuenta como elección en el panel;
-    // si no cambió (seed, API), el modo sale de la película que llega.
-    beforeValidate: [
-      ({ data, originalDoc }) => {
-        if (!data) return data
-        const antes: Modo = originalDoc?.peliculaDestacada ? 'elegir' : 'automatica'
-        if (data.modoPelicula !== antes) {
-          if (data.modoPelicula === 'automatica') data.peliculaDestacada = null
-        } else data.modoPelicula = data.peliculaDestacada ? 'elegir' : 'automatica'
-        return data
-      },
-    ],
-  },
   fields: [
     {
-      name: 'modoPelicula',
-      label: 'Película destacada en el Inicio',
-      type: 'radio',
-      virtual: true,
-      options: [
-        { label: 'Automática: la primera de la cartelera', value: 'automatica' },
-        { label: 'Elegir una de las películas en cartelera', value: 'elegir' },
-      ],
-      admin: {
-        // Payload deja los campos virtuales de solo lectura si no se le dice lo contrario
-        readOnly: false,
-        layout: 'vertical',
-        description:
-          'En automática va la película con la próxima función. Si la elegida sale de cartelera, el Inicio vuelve solo a la automática.',
-      },
-      hooks: {
-        afterRead: [({ siblingData }) => (siblingData?.peliculaDestacada ? 'elegir' : 'automatica')],
-      },
-    },
-    {
-      name: 'peliculaDestacada',
-      label: 'Película elegida',
+      name: 'peliculasDestacadas',
+      label: 'Películas destacadas en el Inicio',
       type: 'relationship',
       relationTo: 'peliculas',
-      // La lista trae solo las publicadas que tienen funciones esta semana; desde acá no se crean películas
-      filterOptions: async ({ req }): Promise<Where> => ({
-        and: [{ _status: { equals: 'published' } }, { id: { in: await peliculasEnCartelera(req) } }],
-      }),
-      admin: {
-        allowCreate: false,
-        condition: (_, siblingData) => siblingData?.modoPelicula === 'elegir',
-      },
+      hasMany: true,
+      maxRows: MAX_DESTACADAS,
       validate: enCartelera,
     },
   ],

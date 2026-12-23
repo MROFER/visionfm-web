@@ -115,14 +115,10 @@ describe('Programar funciones en el menú', () => {
     },
   ]
 
-  it('va después de Funciones y es el botón de crear del área', () => {
+  it('no va en el menú, pero es el botón de crear del área', () => {
     const cine = armarAreas(entidades).find((a) => a.clave === 'cine')
-    expect(cine?.items.map((i) => i.nombre)).toEqual([
-      'Películas',
-      'Funciones',
-      'Programar funciones',
-      'Boletería',
-    ])
+    // Ya está como botón en Funciones y en cada película (22/12/2026)
+    expect(cine?.items.map((i) => i.nombre)).toEqual(['Películas', 'Funciones', 'Boletería'])
     // Boletería todavía no lleva a ninguna pantalla: avisa que llega con el módulo. Salas ya es una
     // colección del módulo y sale con su grupo
     expect(cine?.items.find((i) => i.nombre === 'Boletería')).toMatchObject({ nota: 'Pronto' })
@@ -140,10 +136,39 @@ describe('Programar funciones en el menú', () => {
     expect(cine?.nuevo).toBeUndefined()
   })
 
-  it('arriba del título dice Cinevisión · Funciones y vuelve a la semana', () => {
+  it('va en el orden en que se arma el cine, con Boletería al final', () => {
+    const del = (slug: string, nombre: string, tipo: Entidad['tipo'] = 'coleccion'): Entidad => ({
+      tipo,
+      slug,
+      nombre,
+      grupo: 'Cinevisión',
+      puedeCrear: true,
+    })
+    const cine = armarAreas([
+      ...entidades,
+      del('salas', 'Salas'),
+      del('tiposEntrada', 'Tipos de entrada'),
+      del('listasPrecios', 'Listas de precios'),
+      del('cinevision', 'Cinevisión', 'ficha'),
+    ]).find((a) => a.clave === 'cine')
+    expect(cine?.items.map((i) => i.nombre)).toEqual([
+      'Salas',
+      'Películas',
+      'Funciones',
+      'Tipos de entrada',
+      'Listas de precios',
+      'Cinevisión',
+      'Boletería',
+    ])
+  })
+
+  it('arriba del título van las migas Inicio › Cinevisión › Funciones', () => {
     expect(ubicar(armarAreas(entidades), '/admin/collections/funciones/programar')).toEqual({
-      sobre: 'Cinevisión · Funciones',
-      volver: '/admin/collections/funciones',
+      migas: [
+        { nombre: 'Inicio', href: '/admin' },
+        { nombre: 'Cinevisión' },
+        { nombre: 'Funciones', href: '/admin/collections/funciones' },
+      ],
     })
   })
 })

@@ -171,8 +171,10 @@ export const obtenerPortada = unstable_cache(
     ])
     return {
       notaDestacada: typeof portada.notaDestacada === 'number' ? portada.notaDestacada : null,
-      // La elige Cinevisión; si no está en la cartelera, el Inicio pone la primera
-      peliculaDestacada: typeof cine.peliculaDestacada === 'number' ? cine.peliculaDestacada : null,
+      // Las elige Cinevisión, en orden; las que salieron de cartelera el Inicio las saltea
+      peliculasDestacadas: (cine.peliculasDestacadas ?? []).map((d) =>
+        typeof d === 'object' ? d.id : d,
+      ),
     }
   },
   ['portada'],
@@ -195,8 +197,8 @@ export const ultimasNoticias = unstable_cache(
       where: destacada ? { id: { not_equals: destacada.id } } : undefined,
       ...publico,
     })
-    // Sin destacada elegida en la portada, va la más reciente marcada como destacada, o la última
-    const principal = destacada ?? docs.find((n) => n.destacada) ?? docs[0] ?? null
+    // Sin destacada elegida con la estrella de la lista de Noticias, va la última publicada
+    const principal = destacada ?? docs[0] ?? null
     return {
       destacada: principal ? aTarjetaNota(principal) : null,
       resto: docs.filter((n) => n.id !== principal?.id).map(aTarjetaNota),
@@ -206,28 +208,17 @@ export const ultimasNoticias = unstable_cache(
   { tags: ['noticias', 'portada'] },
 )
 
-/**
- * Las notas que pasan en la cinta del encabezado del celular: la destacada de la portada y las marcadas
- * como destacadas, las más nuevas primero. Si no hay ninguna marcada, las últimas.
- */
+/** Las notas que pasan en la cinta del encabezado del celular: las últimas publicadas (22/12/2026). */
 export const notasParaLaCinta = unstable_cache(
   async (cantidad: number) => {
     const p = await payload()
-    const { notaDestacada } = await obtenerPortada()
-    const destacadas: Where = notaDestacada
-      ? { or: [{ destacada: { equals: true } }, { id: { equals: notaDestacada } }] }
-      : { destacada: { equals: true } }
-    const buscar = (where?: Where) =>
-      p.find({
-        collection: 'noticias',
-        sort: '-fechaPublicacion',
-        limit: cantidad,
-        depth: 1,
-        where,
-        ...publico,
-      })
-    let { docs } = await buscar(destacadas)
-    if (!docs.length) docs = (await buscar()).docs
+    const { docs } = await p.find({
+      collection: 'noticias',
+      sort: '-fechaPublicacion',
+      limit: cantidad,
+      depth: 1,
+      ...publico,
+    })
     return docs.map((n) => {
       const { titulo, href } = aTarjetaNota(n)
       return { titulo, href }
@@ -538,13 +529,13 @@ export const diasDeNoticias = unstable_cache(
   { tags: ['noticias'] },
 )
 
-/** Destacada de una sección: la última marcada como destacada, o la última publicada. */
+/** Destacada de una sección: la última publicada (22/12/2026). */
 export const destacadaDeSeccion = unstable_cache(
   async (seccion: string) => {
     const p = await payload()
     const { docs } = await p.find({
       collection: 'noticias',
-      sort: ['-destacada', '-fechaPublicacion'],
+      sort: '-fechaPublicacion',
       limit: 1,
       depth: 1,
       where: { 'seccion.slug': { equals: seccion } },
@@ -570,11 +561,13 @@ export const obtenerNota = unstable_cache(
     if (!n) return null
     // Los usuarios no son públicos: de quien escribió solo sale el nombre de su ficha del equipo
     const autorId = n.autor && typeof n.autor === 'object' ? n.autor.id : n.autor
-    const autor = autorId
-      ? await p
-          .findByID({ collection: 'usuarios', id: autorId, depth: 1, select: { equipo: true } })
-          .catch(() => null)
-      : null
+    // Quien la escribió puede elegir que salga como Redacción en vez de con su firma (21/12/2026)
+    const autor =
+      autorId && n.firma !== 'redaccion'
+        ? await p
+            .findByID({ collection: 'usuarios', id: autorId, depth: 1, select: { equipo: true } })
+            .catch(() => null)
+        : null
     const firma = autor?.equipo && typeof autor.equipo === 'object' ? autor.equipo.nombre : null
     const foto = typeof n.foto === 'object' ? n.foto : null
     return {

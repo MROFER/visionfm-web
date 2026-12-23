@@ -111,7 +111,7 @@ Acceso: área Noticias (Editar todo).
 | `foto`* | relación → `medios` | |
 | `epigrafe` | texto | |
 | `seccion`* | relación → `secciones` | la principal: se ve en Todas y va en la dirección de la nota |
-| `otrasSecciones` | relación múltiple → `secciones` | hasta 2 más, sin la principal; al filtrar por una de ellas la nota sale ahí con ese nombre. La destacada de cada sección sale solo de las notas con esa sección como principal |
+| `otrasSecciones` | relación múltiple → `secciones` | hasta 2 más, sin la principal; al filtrar por una de ellas la nota sale ahí con ese nombre. La destacada de cada sección es la última publicada con esa sección como principal |
 | `autor`* | relación → `usuarios` | por defecto, quien crea |
 | `fechaPublicacion`* | fecha y hora | por defecto, al publicar; si es futura, la nota se programa |
 | `fechaActualizacion` | fecha y hora | se completa al corregir una nota publicada; se muestra "Actualizado …" |
@@ -119,7 +119,6 @@ Acceso: área Noticias (Editar todo).
 | `comentarioEditor` | textarea | motivo al devolver una nota; visible para el autor |
 | `aprobadoPor` | relación → `usuarios` | se completa al aprobar |
 | `publicadoPor` | relación → `usuarios` | se completa al publicar |
-| `destacada` | checkbox | candidata a destacada en Noticias |
 | `seo` | grupo | `titulo`, `descripcion`, `imagen` (opcionales; caen a título, bajada y foto) |
 
 Índices: `(seccion, fechaPublicacion desc)`, `estadoEditorial`, `slug`, búsqueda de texto completo en español con `unaccent` sobre `titulo + bajada + cuerpo`.
@@ -144,7 +143,8 @@ Hooks: al publicar o cambiar → revalidar nota, sección, `/noticias`, `/`, RSS
 | `resumen` | textarea | para SEO y buscador |
 | `spotify` | texto (https) | el episodio en Spotify; vacío, el botón «Escuchar en Spotify» lleva al canal de la radio (Ajustes → Redes) |
 | `youtube` | texto (https) | el video en YouTube; vacío, «Ver en YouTube» lleva al canal |
-| `destacada` | checkbox | |
+| `titulo` | texto | se arma solo: «entrevistado: tema» |
+| `destacada` | checkbox | se elige con la estrella de la lista; una sola a la vez. Ninguna = automática (la última que salió al aire) |
 
 Índices: `fecha desc`, `programa`, búsqueda de texto sobre `entrevistado + tema + resumen`.
 Acceso: área Radio (Periodista y Editor pueden crear).
@@ -214,8 +214,10 @@ Acceso: área Radio. Cada persona se carga una vez, en su área principal. Los p
 | `afiche`* | relación → `medios` | proporción 2:3 |
 | `trailer` | URL | YouTube; se guarda el ID |
 | `creditos` | grupo | `direccion`, `reparto`, `guion`, `pais`, `idiomaOriginal`, `distribuidora` |
-| `esEstreno` | checkbox | etiqueta "Estreno" |
-| `fechaEstreno` | fecha | si es futura, va a "Próximos estrenos" |
+| ~~`esEstreno`~~ | — | se quitó el 22/12/2026: la etiqueta "Estreno" va sola la primera semana desde `fechaEstreno` (`src/sitio/cinevision/estreno.ts`) |
+| `fechaEstreno` | fecha | "En cartelera desde", obligatoria: el día que empieza en Cinevisión. Viene con la fecha de hoy y se cambia si ya estaba en el cine. Si es futura, la película está "Próximamente" y va a "Próximos estrenos" |
+| `etiquetaEstreno` | select | `sin` (por defecto), `estreno` o `reestreno` (ya terminó su paso por los cines y vuelve tiempo después). Sale solo los primeros 7 días desde `fechaEstreno` |
+| `ultimaFuncion` | fecha | la última función publicada, para los filtros de la lista (`src/sitio/cinevision/ultimaFuncion.ts`) |
 
 Acceso: área Cinevisión.
 
@@ -305,10 +307,10 @@ Se cargan en la migración de WordPress y las crean los hooks de noticias. Acces
 `streamUrl`*, `telefono`*, `whatsapp`*, `direccion`, `email`, `redes` (array red/url; red: instagram · facebook · x · youtube · tiktok · whatsapp · spotify), `emailsFormularios` (contacto, sumarse, tarifas, musica; no se publican), `avisoPropio` (`imagenWeb` 970×90, `imagenMovil` 320×100, `imagenRectangulo` 300×250, `link`: el aviso de la radio que ocupa las ubicaciones sin anuncios). Acceso: área Sistema.
 
 ### portada
-`notaDestacada` (→ noticias, solo publicadas; vacía = automática: la última marcada como destacada o la última publicada). Acceso: área Noticias (Publicar).
+`notaDestacada` (→ noticias, solo publicadas; vacía = automática: la última publicada). Se elige con la estrella de la lista de Noticias; la ficha no está en el menú. Acceso: área Noticias (Publicar).
 
 ### portada-cinevision
-`peliculaDestacada` (→ peliculas, solo publicadas con funciones de hoy a 7 días; vacía = automática: la primera de la cartelera). Acceso: área Cinevisión (Editar todo).
+`peliculasDestacadas` (→ peliculas, varias y en orden, hasta 3; solo publicadas con funciones de hoy a 7 días; vacía = automática: las de la función más próxima). Salen primero en el bloque de Cinevisión del Inicio, y las que salen de cartelera se saltean. No está en el menú: se eligen con la estrella de la lista de Películas (`POST /peliculas/destacadas`, quien publica en Cinevisión). Acceso: área Cinevisión (Editar todo).
 
 ### cinevision
 `carrusel` (array: `imagenWeb` 2480×768 (se muestra a 1240×384 como máximo, el doble para pantallas retina), `imagenMovil` 390×240, `alt`*, `link`, `orden`), `precios` (array: `concepto`, `precio`; con el módulo de entradas y algún tipo de entrada en venta, el sitio muestra esos precios en su lugar), `promociones` (array), `comoSeCompran` (textarea), `comoLlegar` (`direccion`, `mapaImagen`, `mapaLink`, `telefono`). Acceso: área Cinevisión.

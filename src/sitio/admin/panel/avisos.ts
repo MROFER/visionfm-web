@@ -1,5 +1,8 @@
 import type { Payload, TypedUser } from 'payload'
 
+import { SLUG_CONVERSACION } from '../../collections/ConversacionNotas'
+import { esNuevoPara } from '../../conversacion/conversacion'
+
 /** Área del menú a la que lleva cada aviso (las claves de AREAS en areas.ts). */
 export type AreaAviso = 'noticias' | 'publi' | 'mensajes'
 
@@ -64,7 +67,7 @@ export async function buscarAvisos(
   const tope = new Date(hoy.getTime() + DIAS_AVISO_ANUNCIO * DIA)
   const inicioDeHoy = new Date(hoy.getFullYear(), hoy.getMonth(), hoy.getDate())
 
-  const [notas, anuncios, mensajes] = await Promise.all([
+  const [notas, anuncios, mensajes, conversacion] = await Promise.all([
     payload
       .find({
         ...comun,
@@ -96,6 +99,24 @@ export async function buscarAvisos(
         where: { estado: { equals: 'nuevo' } },
         sort: '-createdAt',
         select: { nombre: true, tipo: true, createdAt: true },
+      })
+      .catch(() => null),
+    // Lo que te escribieron en la conversación de una nota en el último mes (cada uno ve solo las suyas)
+    payload
+      .find({
+        ...comun,
+        collection: SLUG_CONVERSACION,
+        where: {
+          and: [
+            { autor: { not_equals: user.id } },
+            { texto: { exists: true } },
+            { createdAt: { greater_than: new Date(hoy.getTime() - 30 * DIA).toISOString() } },
+          ],
+        },
+        sort: '-createdAt',
+        limit: 100,
+        depth: 0,
+        select: { nota: true, autor: true, texto: true, leidoPor: true, createdAt: true },
       })
       .catch(() => null),
   ])
@@ -142,12 +163,67 @@ export async function buscarAvisos(
     })
   }
 
+  // Un aviso por nota, con el último mensaje sin leer
+  const porNota = new Map<number, { fecha: string; autor: number | null; cantidad: number }>()
+  for (const m of conversacion?.docs ?? []) {
+    if (!esNuevoPara(m, user.id)) continue
+    const nota = Number(typeof m.nota === 'object' ? m.nota?.id : m.nota)
+    const previo = porNota.get(nota)
+    if (previo) previo.cantidad += 1
+    else
+      porNota.set(nota, {
+        fecha: String(m.createdAt),
+        autor: m.autor == null ? null : Number(typeof m.autor === 'object' ? m.autor.id : m.autor),
+        cantidad: 1,
+      })
+  }
+  if (porNota.size) {
+    const ids = [...porNota.keys()]
+    const autores = [...new Set([...porNota.values()].map((v) => v.autor).filter((a) => a != null))]
+    const [titulos, nombres] = await Promise.all([
+      payload
+        .find({
+          collection: 'noticias',
+          where: { id: { in: ids } },
+          draft: true,
+          depth: 0,
+          pagination: false,
+          select: { titulo: true },
+          overrideAccess: true,
+        })
+        .catch(() => null),
+      payload
+        .find({
+          collection: 'usuarios',
+          where: { id: { in: autores } },
+          depth: 0,
+          pagination: false,
+          select: { nombre: true },
+          overrideAccess: true,
+        })
+        .catch(() => null),
+    ])
+    for (const [nota, { fecha, autor, cantidad }] of porNota) {
+      const titulo = titulos?.docs.find((n) => n.id === nota)?.titulo
+      const quien = nombres?.docs.find((u) => u.id === autor)?.nombre
+      avisos.push({
+        clave: `conversacion-${nota}-${fecha}`,
+        area: 'noticias',
+        antes: `${quien ?? 'Te escribieron'}${quien ? ' te escribió' : ''}${cantidad > 1 ? ` (${cantidad} mensajes)` : ''} sobre`,
+        destacado: titulo ? `«${titulo}»` : 'una nota',
+        etiqueta: 'Conversación',
+        fecha,
+        href: `${admin}/collections/noticias/${nota}?conversacion=1`,
+      })
+    }
+  }
+
   avisos.sort((a, b) => b.fecha.localeCompare(a.fecha))
 
   return {
     avisos,
     conteos: {
-      noticias: notas?.totalDocs ?? 0,
+      noticias: (notas?.totalDocs ?? 0) + porNota.size,
       publi: anuncios?.totalDocs ?? 0,
       mensajes: mensajes?.totalDocs ?? 0,
     },
