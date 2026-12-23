@@ -171,8 +171,10 @@ export const obtenerPortada = unstable_cache(
     ])
     return {
       notaDestacada: typeof portada.notaDestacada === 'number' ? portada.notaDestacada : null,
-      // La elige Cinevisión; si no está en la cartelera, el Inicio pone la primera
-      peliculaDestacada: typeof cine.peliculaDestacada === 'number' ? cine.peliculaDestacada : null,
+      // Las elige Cinevisión, en orden; las que salieron de cartelera el Inicio las saltea
+      peliculasDestacadas: (cine.peliculasDestacadas ?? []).map((d) =>
+        typeof d === 'object' ? d.id : d,
+      ),
     }
   },
   ['portada'],

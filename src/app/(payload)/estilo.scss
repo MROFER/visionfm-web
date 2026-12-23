@@ -1783,6 +1783,87 @@ html[data-theme='dark'] .mp-reemplaza {
     color: var(--theme-elevation-900);
   }
 }
+// Cinevisión (23/12/2026): hasta 3 destacadas en el Inicio, en orden, con su número en la estrella
+.mp-modo-destacada__texto--abajo {
+  flex-basis: 100%;
+}
+.mp-destacadas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.mp-destacadas__una {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 34px;
+  padding: 0 4px 0 4px;
+  border: 1px solid var(--mp-borde-campo);
+  border-radius: 999px;
+  background: var(--mp-sup);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--theme-elevation-900);
+}
+.mp-destacadas__n {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #f5b700;
+  color: #4a3500;
+  font-size: 12px;
+  font-weight: 700;
+}
+.mp-destacadas__botones {
+  display: inline-flex;
+  gap: 2px;
+  button {
+    display: inline-grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--theme-elevation-600);
+    font: inherit;
+    font-weight: 400;
+    cursor: pointer;
+    &:hover:not(:disabled) {
+      background: var(--theme-elevation-100);
+      color: var(--theme-elevation-900);
+    }
+    &:disabled {
+      cursor: default;
+      opacity: 0.3;
+    }
+  }
+}
+.mp-estrella--cine {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  svg {
+    width: 32px;
+    height: 32px;
+  }
+}
+.mp-estrella__n {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding-top: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4a3500;
+}
 .mp-dato-auto {
   margin: -8px 0 var(--spacing-field, 16px);
   font-size: 13px;
@@ -1937,6 +2018,7 @@ html[data-theme='dark'] {
 }
 // Las columnas fijas no se pueden sacar (como en Entrevistas y Noticias)
 .collection-list--peliculas .pill-selector {
+  #inicio,
   #codigo,
   #titulo,
   #createdAt,

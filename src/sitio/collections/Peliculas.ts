@@ -9,6 +9,7 @@ import {
   anotarSiEsBorrador,
 } from '@/base/permisos'
 import { idDeYouTube } from '../lib/youtube'
+import { endpointDestacadas } from '../cinevision/destacadas'
 import { diaEnMontevideo } from '../publicidad/fechas'
 
 export const IDIOMAS = [
@@ -74,11 +75,12 @@ export const Peliculas: CollectionConfig = {
     group: 'Cinevisión',
     useAsTitle: 'titulo',
     listSearchableFields: ['titulo', 'id'],
-    defaultColumns: ['codigo', 'titulo', 'createdAt', 'funcionesProximas', 'estado'],
+    defaultColumns: ['inicio', 'codigo', 'titulo', 'createdAt', 'funcionesProximas', 'estado'],
     components: {
+      // Las destacadas del Inicio (que también fijan las columnas) y después los filtros rápidos
       beforeListTable: [
+        '@/sitio/admin/cine/Destacadas#Destacadas',
         '@/sitio/admin/cine/FiltrosPeliculas#FiltrosPeliculas',
-        '@/sitio/admin/destacada/Columnas#ColumnasPeliculas',
       ],
       views: { edit: { default: { tab: { label: 'Película' } } } },
       edit: {
@@ -88,6 +90,7 @@ export const Peliculas: CollectionConfig = {
       },
     },
   },
+  endpoints: [endpointDestacadas],
   versions: { drafts: true, maxPerDoc: 20 },
   access: {
     ...accesoPorArea('cinevision'),
@@ -99,6 +102,19 @@ export const Peliculas: CollectionConfig = {
     afterChange: [altDelAfiche],
   },
   fields: [
+    {
+      // En la lista: la estrella de las destacadas del Inicio (23/12/2026). Se guardan en
+      // src/sitio/globals/PortadaCinevision.ts; la columna solo muestra y cambia
+      name: 'inicio',
+      label: 'Inicio',
+      type: 'checkbox',
+      virtual: true,
+      admin: {
+        disableBulkEdit: true,
+        disableListFilter: true,
+        components: { Field: NADA, Cell: '@/sitio/admin/cine/DestacadasCliente#EstrellaCine' },
+      },
+    },
     campoId('P'),
     {
       type: 'collapsible',

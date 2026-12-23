@@ -310,7 +310,7 @@ Se cargan en la migración de WordPress y las crean los hooks de noticias. Acces
 `notaDestacada` (→ noticias, solo publicadas; vacía = automática: la última publicada). Se elige con la estrella de la lista de Noticias; la ficha no está en el menú. Acceso: área Noticias (Publicar).
 
 ### portada-cinevision
-`peliculaDestacada` (→ peliculas, solo publicadas con funciones de hoy a 7 días; vacía = automática: la primera de la cartelera). Acceso: área Cinevisión (Editar todo).
+`peliculasDestacadas` (→ peliculas, varias y en orden, hasta 3; solo publicadas con funciones de hoy a 7 días; vacía = automática: las de la función más próxima). Salen primero en el bloque de Cinevisión del Inicio, y las que salen de cartelera se saltean. No está en el menú: se eligen con la estrella de la lista de Películas (`POST /peliculas/destacadas`, quien publica en Cinevisión). Acceso: área Cinevisión (Editar todo).
 
 ### cinevision
 `carrusel` (array: `imagenWeb` 2480×768 (se muestra a 1240×384 como máximo, el doble para pantallas retina), `imagenMovil` 390×240, `alt`*, `link`, `orden`), `precios` (array: `concepto`, `precio`; con el módulo de entradas y algún tipo de entrada en venta, el sitio muestra esos precios en su lugar), `promociones` (array), `comoSeCompran` (textarea), `comoLlegar` (`direccion`, `mapaImagen`, `mapaLink`, `telefono`). Acceso: área Cinevisión.

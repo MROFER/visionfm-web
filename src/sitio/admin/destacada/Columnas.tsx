@@ -111,17 +111,6 @@ export function ColumnasProgramas() {
   return <ColumnasFijas fijas={['nombre', 'horario', 'activo']} />
 }
 
-/** Películas: fijos el ID (la boletería lo usa), el título y el estado al final; lo demás se elige. */
-export function ColumnasPeliculas() {
-  // El ID de Payload (el número solo) se apaga: ya está con su letra en la primera columna
-  return (
-    <ColumnasFijas
-      fijas={['codigo', 'titulo', 'createdAt', 'funcionesProximas', 'estado']}
-      fuera={['_status', 'id', 'updatedAt']}
-    />
-  )
-}
-
 /** Funciones, en la vista de lista: el ID primero. */
 export function ColumnasFunciones() {
   return (

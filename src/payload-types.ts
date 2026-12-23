@@ -604,6 +604,7 @@ export interface ExcepcionesGrilla {
  */
 export interface Pelicula {
   id: number;
+  inicio?: boolean | null;
   codigo?: string | null;
   titulo: string;
   genero: string;
@@ -1600,6 +1601,7 @@ export interface EquipoSelect<T extends boolean = true> {
  * via the `definition` "peliculas_select".
  */
 export interface PeliculasSelect<T extends boolean = true> {
+  inicio?: T;
   codigo?: T;
   titulo?: T;
   genero?: T;
@@ -2233,11 +2235,7 @@ export interface Cinevision {
  */
 export interface PortadaCinevision {
   id: number;
-  /**
-   * En automática va la película con la próxima función. Si la elegida sale de cartelera, el Inicio vuelve solo a la automática.
-   */
-  modoPelicula?: ('automatica' | 'elegir') | null;
-  peliculaDestacada?: (number | null) | Pelicula;
+  peliculasDestacadas?: (number | Pelicula)[] | null;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -2502,8 +2500,7 @@ export interface CinevisionSelect<T extends boolean = true> {
  * via the `definition` "portada-cinevision_select".
  */
 export interface PortadaCinevisionSelect<T extends boolean = true> {
-  modoPelicula?: T;
-  peliculaDestacada?: T;
+  peliculasDestacadas?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;
