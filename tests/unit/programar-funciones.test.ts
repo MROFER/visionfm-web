@@ -136,6 +136,32 @@ describe('Programar funciones en el menú', () => {
     expect(cine?.nuevo).toBeUndefined()
   })
 
+  it('va en el orden en que se arma el cine, con Boletería al final', () => {
+    const del = (slug: string, nombre: string, tipo: Entidad['tipo'] = 'coleccion'): Entidad => ({
+      tipo,
+      slug,
+      nombre,
+      grupo: 'Cinevisión',
+      puedeCrear: true,
+    })
+    const cine = armarAreas([
+      ...entidades,
+      del('salas', 'Salas'),
+      del('tiposEntrada', 'Tipos de entrada'),
+      del('listasPrecios', 'Listas de precios'),
+      del('cinevision', 'Cinevisión', 'ficha'),
+    ]).find((a) => a.clave === 'cine')
+    expect(cine?.items.map((i) => i.nombre)).toEqual([
+      'Salas',
+      'Películas',
+      'Funciones',
+      'Tipos de entrada',
+      'Listas de precios',
+      'Cinevisión',
+      'Boletería',
+    ])
+  })
+
   it('arriba del título van las migas Inicio › Cinevisión › Funciones', () => {
     expect(ubicar(armarAreas(entidades), '/admin/collections/funciones/programar')).toEqual({
       migas: [
