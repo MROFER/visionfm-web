@@ -76,9 +76,14 @@ export const Botones: SelectFieldClientComponent = ({ field, path }) => {
           </button>
         ))}
       </div>
-      {typeof field.admin?.description === 'string' && (
-        <p className="field-description">{field.admin.description}</p>
-      )}
+      {(() => {
+        // Una ayuda por opción, la de la elegida (admin.custom.ayuda); si no, la descripción del campo
+        const ayuda = (field.admin?.custom?.ayuda ?? {}) as Record<string, string>
+        const texto =
+          (!field.hasMany && elegidos[0] && ayuda[elegidos[0]]) ||
+          (typeof field.admin?.description === 'string' ? field.admin.description : '')
+        return texto ? <p className="field-description">{texto}</p> : null
+      })()}
     </div>
   )
 }

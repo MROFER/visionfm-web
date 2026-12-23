@@ -307,8 +307,16 @@ export const Peliculas: CollectionConfig = {
             { label: 'Reestreno', value: 'reestreno' },
           ],
           admin: {
-            description:
-              'Sale los primeros 7 días. Reestreno: una película que ya terminó su paso por los cines y vuelve tiempo después, como un clásico.',
+            // La ayuda cambia según el botón elegido (22/12/2026)
+            custom: {
+              ayuda: {
+                sin: 'No lleva etiqueta: desde la fecha sale como «En cartelera».',
+                estreno:
+                  'Dice «Estreno» los primeros 7 días desde la fecha. Para una película nueva.',
+                reestreno:
+                  'Dice «Reestreno» los primeros 7 días. Para una película que ya terminó su paso por los cines y vuelve tiempo después, como un clásico.',
+              },
+            },
             components: { Field: `${CINE}#Botones` },
           },
         },
