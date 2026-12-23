@@ -49,11 +49,17 @@ beforeAll(async () => {
   sinFunciones = await pelicula('Sin funciones', 'published')
   borrador = await pelicula('Borrador', 'draft')
   otra = await pelicula('Otra en cartelera', 'published')
-  const manana = new Date(Date.now() + 24 * 3600_000).toISOString()
-  for (const p of [enCartelera, borrador, otra]) {
+  // Cada una en otro horario: una sala, y una función que se superpone queda en borrador
+  const manana = Date.now() + 24 * 3600_000
+  for (const [i, p] of [enCartelera, borrador, otra].entries()) {
     await payload.create({
       collection: 'funciones',
-      data: { pelicula: p.id, fechaHora: manana, idioma: 'subtitulada', formato: '2d' },
+      data: {
+        pelicula: p.id,
+        fechaHora: new Date(manana + i * 3 * 3600_000).toISOString(),
+        idioma: 'subtitulada',
+        formato: '2d',
+      },
     })
   }
 })
