@@ -163,6 +163,7 @@ describe('pelicula', () => {
     calificacion: '13',
     sinopsis: 'Sinopsis.',
     esEstreno: false,
+    etiquetaEstreno: null,
     afiche: null,
     tituloOriginal: '',
     anio: 2026,

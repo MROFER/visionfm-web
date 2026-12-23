@@ -606,11 +606,9 @@ export interface Pelicula {
   id: number;
   codigo?: string | null;
   titulo: string;
-  tituloOriginal?: string | null;
   genero: string;
   duracion: number;
   calificacion: 'atp' | '7' | '13' | '16' | '18';
-  anio?: number | null;
   idiomas: ('subtitulada' | 'doblada')[];
   formatos: ('2d' | '3d')[];
   sinopsis: string;
@@ -622,6 +620,8 @@ export interface Pelicula {
    * Pegá el link de YouTube.
    */
   trailer?: string | null;
+  tituloOriginal?: string | null;
+  anio?: number | null;
   creditos?: {
     direccion?: string | null;
     guion?: string | null;
@@ -631,6 +631,7 @@ export interface Pelicula {
     distribuidora?: string | null;
   };
   fechaEstreno?: string | null;
+  etiquetaEstreno?: ('estreno' | 'reestreno' | 'sin') | null;
   slug: string;
   seo?: {
     titulo?: string | null;
@@ -1596,16 +1597,16 @@ export interface EquipoSelect<T extends boolean = true> {
 export interface PeliculasSelect<T extends boolean = true> {
   codigo?: T;
   titulo?: T;
-  tituloOriginal?: T;
   genero?: T;
   duracion?: T;
   calificacion?: T;
-  anio?: T;
   idiomas?: T;
   formatos?: T;
   sinopsis?: T;
   afiche?: T;
   trailer?: T;
+  tituloOriginal?: T;
+  anio?: T;
   creditos?:
     | T
     | {
@@ -1617,6 +1618,7 @@ export interface PeliculasSelect<T extends boolean = true> {
         distribuidora?: T;
       };
   fechaEstreno?: T;
+  etiquetaEstreno?: T;
   slug?: T;
   seo?:
     | T

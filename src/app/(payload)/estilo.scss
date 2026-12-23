@@ -2115,3 +2115,10 @@ html[data-theme='dark'] {
   font-size: 13px;
   cursor: pointer;
 }
+
+// Ficha técnica de la película: los créditos siguen en la misma caja, sin línea de grupo
+.collection-edit--peliculas .group-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}

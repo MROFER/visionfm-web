@@ -48,8 +48,11 @@ export const Botones: SelectFieldClientComponent = ({ field, path }) => {
     typeof o === 'string' ? { label: o, value: o } : { label: String(o.label), value: o.value },
   )
   const etiqueta = typeof field.label === 'string' ? field.label : field.name
+  // Con varias opciones (idiomas) se marcan y desmarcan; con una sola (la etiqueta) se elige una
   const cambiar = (v: string) =>
-    setValue(elegidos.includes(v) ? elegidos.filter((e) => e !== v) : [...elegidos, v])
+    field.hasMany
+      ? setValue(elegidos.includes(v) ? elegidos.filter((e) => e !== v) : [...elegidos, v])
+      : setValue(v)
   return (
     <div
       className={`field-type mp-botones${showError ? ' error' : ''}`}
@@ -79,27 +82,35 @@ export const Botones: SelectFieldClientComponent = ({ field, path }) => {
   )
 }
 
-const ESTADOS = {
-  proximo: ['azul', 'Próximo estreno'],
-  estreno: ['verde', 'Estreno'],
-  cartelera: ['gris', 'En cartelera'],
-} as const
-
-/** Debajo de la fecha de estreno: qué muestra el sitio hoy y hasta cuándo. */
+/** Debajo de la fecha: qué muestra el sitio hoy y hasta cuándo, con la etiqueta elegida. */
 export function EstadoDelEstreno() {
   const fecha = useFormFields(([c]) => c.fechaEstreno?.value as string | null | undefined)
+  const etiqueta = useFormFields(
+    ([c]) => (c.etiquetaEstreno?.value as string | undefined) ?? 'estreno',
+  )
   const estado = estadoEstreno(fecha)
-  const [tono, nombre] = ESTADOS[estado]
-  let detalle = 'Sin fecha de estreno, sale en la cartelera sin la etiqueta «Estreno».'
+  const palabra = etiqueta === 'reestreno' ? 'Reestreno' : etiqueta === 'sin' ? null : 'Estreno'
+  let tono = 'gris'
+  let nombre = 'En cartelera'
+  let detalle = 'Sin fecha, sale en la cartelera sin etiqueta.'
   if (fecha) {
     const desde = fechaCorta(fecha)
     const hasta = fechaCorta(`${ultimoDiaDeEstreno(fecha)}T12:00:00Z`)
-    detalle =
-      estado === 'proximo'
-        ? `Hasta el ${desde} sale en «Próximos estrenos». Del ${desde} al ${hasta} lleva la etiqueta «Estreno», y después queda «En cartelera».`
-        : estado === 'estreno'
-          ? `Lleva la etiqueta «Estreno» hasta el ${hasta}. Después queda «En cartelera».`
-          : 'Ya pasó su semana de estreno.'
+    if (estado === 'proximo') {
+      tono = 'azul'
+      nombre = palabra ? `Próximo ${palabra.toLowerCase()}` : 'Próximamente'
+      detalle = palabra
+        ? `Hasta el ${desde} sale en «Próximos estrenos». Del ${desde} al ${hasta} lleva la etiqueta «${palabra}», y después queda «En cartelera».`
+        : `Hasta el ${desde} sale en «Próximos estrenos». Desde el ${desde} queda «En cartelera», sin etiqueta.`
+    } else if (estado === 'estreno' && palabra) {
+      tono = 'verde'
+      nombre = palabra
+      detalle = `Lleva la etiqueta «${palabra}» hasta el ${hasta}. Después queda «En cartelera».`
+    } else {
+      detalle = palabra
+        ? `Ya pasó su semana de ${palabra.toLowerCase()}.`
+        : 'Sale en la cartelera sin etiqueta.'
+    }
   }
   return (
     <div className="field-type mp-estreno">

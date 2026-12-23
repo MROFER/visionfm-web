@@ -78,6 +78,8 @@ export type TarjetaPelicula = {
   calificacion: Pelicula['calificacion']
   sinopsis: string
   esEstreno: boolean
+  /** La palabra de la etiqueta en su primera semana (Estreno o Reestreno), o null si no lleva. */
+  etiquetaEstreno: 'Estreno' | 'Reestreno' | null
   afiche: Imagen | null
 }
 
@@ -90,8 +92,17 @@ export function aTarjetaPelicula(p: Pelicula): TarjetaPelicula {
     duracion: p.duracion,
     calificacion: p.calificacion,
     sinopsis: p.sinopsis,
-    // La etiqueta va sola la primera semana desde el estreno (src/sitio/cinevision/estreno.ts)
-    esEstreno: estadoEstreno(p.fechaEstreno) === 'estreno',
+    // La etiqueta va sola la primera semana desde el estreno (src/sitio/cinevision/estreno.ts), con la
+    // palabra elegida en el panel
+    ...(() => {
+      const etiquetaEstreno =
+        estadoEstreno(p.fechaEstreno) !== 'estreno' || p.etiquetaEstreno === 'sin'
+          ? null
+          : p.etiquetaEstreno === 'reestreno'
+            ? 'Reestreno'
+            : 'Estreno'
+      return { esEstreno: etiquetaEstreno !== null, etiquetaEstreno } as const
+    })(),
     afiche: aImagen(p.afiche),
   }
 }

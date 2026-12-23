@@ -95,7 +95,6 @@ export const Peliculas: CollectionConfig = {
               // En la lista, el título también lleva a la ficha, como el ID (22/12/2026)
               admin: { components: { Cell: '@/sitio/admin/destacada/Estrella#CeldaTitulo' } },
             },
-            { name: 'tituloOriginal', label: 'Título original', type: 'text' },
           ],
         },
         {
@@ -106,7 +105,7 @@ export const Peliculas: CollectionConfig = {
               label: 'Género',
               type: 'text',
               required: true,
-              admin: { width: '40%' },
+              admin: { width: '50%' },
             },
             {
               name: 'duracion',
@@ -114,14 +113,14 @@ export const Peliculas: CollectionConfig = {
               type: 'number',
               required: true,
               min: 1,
-              admin: { width: '20%' },
+              admin: { width: '25%' },
             },
             {
               name: 'calificacion',
               label: 'Calificación',
               type: 'select',
               required: true,
-              admin: { width: '20%' },
+              admin: { width: '25%' },
               options: [
                 { label: 'ATP', value: 'atp' },
                 { label: '+7', value: '7' },
@@ -129,14 +128,6 @@ export const Peliculas: CollectionConfig = {
                 { label: '+16', value: '16' },
                 { label: '+18', value: '18' },
               ],
-            },
-            {
-              name: 'anio',
-              label: 'Año',
-              type: 'number',
-              min: 1890,
-              max: 2100,
-              admin: { width: '20%' },
             },
           ],
         },
@@ -192,10 +183,24 @@ export const Peliculas: CollectionConfig = {
       ],
     },
     {
+      // La ficha técnica, abierta (22/12/2026): antes se llamaba Créditos y quedaba cerrada
       type: 'collapsible',
-      label: 'Créditos',
-      admin: { initCollapsed: true },
+      label: 'Ficha técnica',
       fields: [
+        {
+          type: 'row',
+          fields: [
+            { name: 'tituloOriginal', label: 'Título original', type: 'text' },
+            {
+              name: 'anio',
+              label: 'Año',
+              type: 'number',
+              min: 1890,
+              max: 2100,
+              admin: { width: '25%' },
+            },
+          ],
+        },
         {
           name: 'creditos',
           label: false,
@@ -238,14 +243,27 @@ export const Peliculas: CollectionConfig = {
     },
     {
       type: 'collapsible',
-      label: 'Estreno',
+      label: 'En el cine',
       admin: { position: 'sidebar' },
       fields: [
         {
           name: 'fechaEstreno',
-          label: 'Se estrena el',
+          label: 'Empieza en Cinevisión el',
           type: 'date',
           admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' } },
+        },
+        {
+          name: 'etiquetaEstreno',
+          label: 'Etiqueta',
+          type: 'select',
+          // Sin elegir cuenta como Estreno (src/sitio/datos/formas.ts)
+          defaultValue: 'estreno',
+          options: [
+            { label: 'Estreno', value: 'estreno' },
+            { label: 'Reestreno', value: 'reestreno' },
+            { label: 'Sin etiqueta', value: 'sin' },
+          ],
+          admin: { components: { Field: `${CINE}#Botones` } },
         },
         {
           name: 'verEstreno',
