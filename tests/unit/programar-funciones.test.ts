@@ -115,14 +115,10 @@ describe('Programar funciones en el menú', () => {
     },
   ]
 
-  it('va después de Funciones y es el botón de crear del área', () => {
+  it('no va en el menú, pero es el botón de crear del área', () => {
     const cine = armarAreas(entidades).find((a) => a.clave === 'cine')
-    expect(cine?.items.map((i) => i.nombre)).toEqual([
-      'Películas',
-      'Funciones',
-      'Programar funciones',
-      'Boletería',
-    ])
+    // Ya está como botón en Funciones y en cada película (22/12/2026)
+    expect(cine?.items.map((i) => i.nombre)).toEqual(['Películas', 'Funciones', 'Boletería'])
     // Boletería todavía no lleva a ninguna pantalla: avisa que llega con el módulo. Salas ya es una
     // colección del módulo y sale con su grupo
     expect(cine?.items.find((i) => i.nombre === 'Boletería')).toMatchObject({ nota: 'Pronto' })

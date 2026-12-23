@@ -66,8 +66,8 @@ export const AREAS: DefArea[] = [
     icono: 'cine',
     grupo: 'Cinevisión',
     nuevo: { coleccion: 'funciones', nombre: 'Programar funciones', ruta: '/programar' },
+    // Programar funciones no va en el menú (22/12/2026): ya está como botón en Funciones y en cada película
     extras: [
-      { coleccion: 'funciones', nombre: 'Programar funciones', ruta: '/programar' },
       {
         coleccion: 'funciones',
         nombre: 'Boletería',
