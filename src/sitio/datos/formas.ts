@@ -1,5 +1,5 @@
 import type { Entrevista, Medio, Noticia, Pelicula } from '@/payload-types'
-import { estadoEstreno } from '@/sitio/cinevision/estreno'
+import { etiquetaDeEstreno } from '@/sitio/cinevision/estreno'
 
 // Lo que viaja a los componentes: solo los campos que muestran, sin el documento entero de Payload.
 
@@ -92,15 +92,10 @@ export function aTarjetaPelicula(p: Pelicula): TarjetaPelicula {
     duracion: p.duracion,
     calificacion: p.calificacion,
     sinopsis: p.sinopsis,
-    // La etiqueta va sola la primera semana desde el estreno (src/sitio/cinevision/estreno.ts), con la
-    // palabra elegida en el panel
+    // La etiqueta va sola la primera semana de la tanda (src/sitio/cinevision/estreno.ts): la elegida en el
+    // panel la primera vez y Reestreno cuando vuelve después de una pausa
     ...(() => {
-      const etiquetaEstreno =
-        estadoEstreno(p.fechaEstreno) !== 'estreno' || p.etiquetaEstreno === 'sin'
-          ? null
-          : p.etiquetaEstreno === 'reestreno'
-            ? 'Reestreno'
-            : 'Estreno'
+      const etiquetaEstreno = etiquetaDeEstreno(p)
       return { esEstreno: etiquetaEstreno !== null, etiquetaEstreno } as const
     })(),
     afiche: aImagen(p.afiche),

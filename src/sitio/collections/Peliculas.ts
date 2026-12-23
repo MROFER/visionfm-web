@@ -25,7 +25,11 @@ export const campoId = (letra: 'P' | 'F'): Field => ({
   label: 'ID',
   type: 'text',
   virtual: true,
-  admin: { readOnly: true, components: { Field: '@/base/admin/acciones/Acciones#Nada' } },
+  admin: {
+    readOnly: true,
+    disableListFilter: true,
+    components: { Field: '@/base/admin/acciones/Acciones#Nada' },
+  },
   hooks: { afterRead: [({ data }) => (data?.id != null ? `${letra}-${data.id}` : null)] },
 })
 
@@ -49,9 +53,10 @@ const altDelAfiche: CollectionAfterChangeHook = async ({ doc, req }) => {
  * Campos que no sirven como columna de la lista (22/12/2026): la ficha técnica, lo de Google, la dirección,
  * la sinopsis, el afiche y el tráiler. En Columnas quedan solo los datos que sirven para ordenar y mirar.
  */
+/** Ni columna ni filtro en la lista: no sirve para encontrar una película. */
 const sinColumna = (campo: Field): Field => {
   const c = { ...campo } as Field & { admin?: Record<string, unknown>; fields?: Field[] }
-  if ('name' in c) c.admin = { ...c.admin, disableListColumn: true }
+  if ('name' in c) c.admin = { ...c.admin, disableListColumn: true, disableListFilter: true }
   if (c.fields) c.fields = c.fields.map(sinColumna)
   return c
 }
@@ -68,9 +73,12 @@ export const Peliculas: CollectionConfig = {
     group: 'Cinevisión',
     useAsTitle: 'titulo',
     listSearchableFields: ['titulo', 'id'],
-    defaultColumns: ['codigo', 'titulo', 'fechaEstreno', 'funcionesProximas', 'estado'],
+    defaultColumns: ['codigo', 'titulo', 'createdAt', 'funcionesProximas', 'estado'],
     components: {
-      beforeListTable: ['@/sitio/admin/destacada/Columnas#ColumnasPeliculas'],
+      beforeListTable: [
+        '@/sitio/admin/cine/FiltrosPeliculas#FiltrosPeliculas',
+        '@/sitio/admin/destacada/Columnas#ColumnasPeliculas',
+      ],
       views: { edit: { default: { tab: { label: 'Película' } } } },
       edit: {
         SaveDraftButton: NADA,
@@ -257,24 +265,43 @@ export const Peliculas: CollectionConfig = {
       label: 'En el cine',
       admin: { position: 'sidebar' },
       fields: [
-        {
-          name: 'fechaEstreno',
-          label: 'En cartelera desde',
-          type: 'date',
-          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' } },
-        },
+        // Salen de las funciones publicadas (src/sitio/cinevision/fechasDePelicula.ts): no se cargan a mano
+        ...(['fechaEstreno', 'primeraFuncion', 'ultimaFuncion'] as const).map(
+          (name): Field => ({
+            name,
+            label:
+              name === 'fechaEstreno'
+                ? 'En cartelera desde'
+                : name === 'primeraFuncion'
+                  ? 'Primera función'
+                  : 'Última función',
+            type: 'date',
+            admin: {
+              readOnly: true,
+              disableListColumn: true,
+              disableListFilter: true,
+              components: { Field: NADA },
+            },
+          }),
+        ),
         {
           name: 'etiquetaEstreno',
-          label: 'Etiqueta',
+          // Lo único que no sale de las funciones (22/12/2026): cómo llega la película la primera vez.
+          // Sin elegir cuenta como Estreno (src/sitio/cinevision/estreno.ts)
+          label: 'Cuando llega',
           type: 'select',
-          // Sin elegir cuenta como Estreno (src/sitio/datos/formas.ts)
           defaultValue: 'estreno',
           options: [
             { label: 'Estreno', value: 'estreno' },
             { label: 'Reestreno', value: 'reestreno' },
-            { label: 'Sin etiqueta', value: 'sin' },
+            { label: 'Ya estaba en cartelera', value: 'sin' },
           ],
-          admin: { components: { Field: `${CINE}#Botones` } },
+          admin: {
+            disableListColumn: true,
+            description:
+              'Reestreno: una película vieja que vuelve a los cines. Ya estaba en cartelera: una que se venía dando antes de cargarla acá.',
+            components: { Field: `${CINE}#Botones` },
+          },
         },
         {
           name: 'verEstreno',
@@ -346,6 +373,7 @@ export const Peliculas: CollectionConfig = {
       virtual: true,
       admin: {
         readOnly: true,
+        disableListFilter: true,
         components: { Field: NADA, Cell: '@/sitio/admin/destacada/Columnas#FuncionesCelda' },
       },
       hooks: {
@@ -374,6 +402,7 @@ export const Peliculas: CollectionConfig = {
       virtual: true,
       admin: {
         readOnly: true,
+        disableListFilter: true,
         components: { Field: NADA, Cell: '@/sitio/admin/destacada/Columnas#EstadoCelda' },
       },
       hooks: { afterRead: [({ data }) => data?._status ?? null] },

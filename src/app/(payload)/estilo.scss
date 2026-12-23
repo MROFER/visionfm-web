@@ -1947,7 +1947,6 @@ html[data-theme='dark'] {
   }
   #_status,
   #id,
-  #createdAt,
   #updatedAt {
     display: none;
   }
@@ -2125,4 +2124,30 @@ html[data-theme='dark'] {
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+// Películas: filtros rápidos arriba de la lista (22/12/2026)
+.mp-filtros-rapidos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.mp-filtro-rapido {
+  padding: 6px 14px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 999px;
+  background: var(--mp-sup);
+  color: var(--theme-elevation-800);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  &:hover {
+    border-color: var(--theme-elevation-400);
+  }
+  &--activo {
+    border-color: var(--theme-elevation-900);
+    background: var(--theme-elevation-900);
+    color: var(--theme-bg);
+  }
 }

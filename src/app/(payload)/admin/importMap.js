@@ -81,6 +81,7 @@ import { CampoAfiche as CampoAfiche_67b64f208d428fc4ab29d7173fd0cc1e } from '@/s
 import { AltDeImagen as AltDeImagen_67b64f208d428fc4ab29d7173fd0cc1e } from '@/sitio/admin/cine/Afiche'
 import { CreditoDeImagen as CreditoDeImagen_67b64f208d428fc4ab29d7173fd0cc1e } from '@/sitio/admin/cine/Afiche'
 import { FuncionesCelda as FuncionesCelda_0aaebb868adc062e690035bc14064a1e } from '@/sitio/admin/destacada/Columnas'
+import { FiltrosPeliculas as FiltrosPeliculas_cda97d625bacc9b20626dc7afae8c8b2 } from '@/sitio/admin/cine/FiltrosPeliculas'
 
 /** @type import('payload').ImportMap */
 export const importMap = {
@@ -165,6 +166,7 @@ export const importMap = {
   "@/sitio/admin/cine/Afiche#AltDeImagen": AltDeImagen_67b64f208d428fc4ab29d7173fd0cc1e,
   "@/sitio/admin/cine/Afiche#CreditoDeImagen": CreditoDeImagen_67b64f208d428fc4ab29d7173fd0cc1e,
   "@/sitio/admin/destacada/Columnas#FuncionesCelda": FuncionesCelda_0aaebb868adc062e690035bc14064a1e,
+  "@/sitio/admin/cine/FiltrosPeliculas#FiltrosPeliculas": FiltrosPeliculas_cda97d625bacc9b20626dc7afae8c8b2,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,
   "@payloadcms/storage-s3/client#S3ClientUploadHandler": S3ClientUploadHandler_f97aa6c64367fa259c5bc0567239ef24
 }

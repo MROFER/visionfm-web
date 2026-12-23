@@ -53,6 +53,7 @@ export const Programas: CollectionConfig = {
       virtual: true,
       admin: {
         readOnly: true,
+        disableListFilter: true,
         components: { Field: '@/base/admin/acciones/Acciones#Nada' },
       },
       hooks: {

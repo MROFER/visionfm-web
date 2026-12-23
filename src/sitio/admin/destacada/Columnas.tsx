@@ -117,7 +117,7 @@ export function ColumnasPeliculas() {
   return (
     <ColumnasFijas
       fijas={['codigo', 'titulo', 'funcionesProximas', 'estado']}
-      fuera={['_status', 'id', 'createdAt', 'updatedAt']}
+      fuera={['_status', 'id', 'updatedAt']}
     />
   )
 }

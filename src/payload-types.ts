@@ -631,6 +631,11 @@ export interface Pelicula {
     distribuidora?: string | null;
   };
   fechaEstreno?: string | null;
+  primeraFuncion?: string | null;
+  ultimaFuncion?: string | null;
+  /**
+   * Reestreno: una película vieja que vuelve a los cines. Ya estaba en cartelera: una que se venía dando antes de cargarla acá.
+   */
   etiquetaEstreno?: ('estreno' | 'reestreno' | 'sin') | null;
   slug: string;
   seo?: {
@@ -1619,6 +1624,8 @@ export interface PeliculasSelect<T extends boolean = true> {
         distribuidora?: T;
       };
   fechaEstreno?: T;
+  primeraFuncion?: T;
+  ultimaFuncion?: T;
   etiquetaEstreno?: T;
   slug?: T;
   seo?:
