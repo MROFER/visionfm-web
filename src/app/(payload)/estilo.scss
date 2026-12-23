@@ -1945,11 +1945,13 @@ html[data-theme='dark'] {
       display: none;
     }
   }
-  #_status {
+  #_status,
+  #id {
     display: none;
   }
 }
-.collection-list--funciones .pill-selector #codigo.pill-selector__pill--selected {
+.collection-list--funciones .pill-selector #codigo.pill-selector__pill--selected,
+.collection-list--funciones .pill-selector #id {
   display: none;
 }
 
