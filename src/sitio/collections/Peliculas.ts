@@ -272,6 +272,8 @@ export const Peliculas: CollectionConfig = {
           type: 'date',
           // Hoy por defecto, para cargar rápido; se cambia si ya estaba en el cine (22/12/2026)
           defaultValue: () => `${diaEnMontevideo(new Date())}T12:00:00.000Z`,
+          // Obligatoria (22/12/2026): de ella salen Próximamente, la etiqueta y En cartelera
+          validate: (valor: unknown) => (valor ? true : 'Poné desde qué día está en cartelera.'),
           admin: {
             // En la lista va la fecha de creación (22/12/2026)
             disableListColumn: true,
@@ -296,12 +298,13 @@ export const Peliculas: CollectionConfig = {
           name: 'etiquetaEstreno',
           label: 'Etiqueta',
           type: 'select',
-          // Sin elegir cuenta como Estreno (src/sitio/cinevision/estreno.ts)
-          defaultValue: 'estreno',
+          // Sin etiqueta por defecto (22/12/2026): una película vieja cargada sin tocar nada no queda como
+          // estreno por error
+          defaultValue: 'sin',
           options: [
+            { label: 'Sin etiqueta', value: 'sin' },
             { label: 'Estreno', value: 'estreno' },
             { label: 'Reestreno', value: 'reestreno' },
-            { label: 'Sin etiqueta', value: 'sin' },
           ],
           admin: {
             description:

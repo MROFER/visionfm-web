@@ -638,7 +638,7 @@ export interface Pelicula {
   /**
    * Sale los primeros 7 días. Reestreno: una película que ya terminó su paso por los cines y vuelve tiempo después, como un clásico.
    */
-  etiquetaEstreno?: ('estreno' | 'reestreno' | 'sin') | null;
+  etiquetaEstreno?: ('sin' | 'estreno' | 'reestreno') | null;
   slug: string;
   seo?: {
     titulo?: string | null;

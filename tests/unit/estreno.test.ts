@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest'
 
-import { estadoEstreno, etiquetaDeEstreno, ultimoDiaDeEstreno } from '@/sitio/cinevision/estreno'
+import {
+  estadoEstreno,
+  etiquetaDeEstreno,
+  tramosDelEstreno,
+  ultimoDiaDeEstreno,
+} from '@/sitio/cinevision/estreno'
 
 describe('estado de estreno de una película', () => {
   const fecha = '2026-12-30T12:00:00.000Z'
@@ -30,5 +35,23 @@ describe('etiquetaDeEstreno', () => {
     expect(etiquetaDeEstreno({ ...p, etiquetaEstreno: 'estreno' }, '2027-01-06')).toBeNull()
     expect(etiquetaDeEstreno({ ...p, etiquetaEstreno: 'estreno' }, '2026-12-29')).toBeNull()
     expect(etiquetaDeEstreno({ ...p, etiquetaEstreno: 'sin' }, '2026-12-30')).toBeNull()
+    expect(etiquetaDeEstreno({ ...p, etiquetaEstreno: null }, '2026-12-30')).toBeNull()
+  })
+})
+
+describe('tramosDelEstreno', () => {
+  it('con etiqueta: Próximamente, la etiqueta 7 días y En cartelera', () => {
+    expect(tramosDelEstreno('2026-12-30T12:00:00.000Z', 'estreno')).toEqual([
+      { estado: 'proximo', nombre: 'Próximamente', cuando: 'Hasta el 29/12' },
+      { estado: 'estreno', nombre: 'Estreno', cuando: 'Del 30/12 al 05/01' },
+      { estado: 'cartelera', nombre: 'En cartelera', cuando: 'Desde el 06/01' },
+    ])
+  })
+
+  it('sin etiqueta: Próximamente y En cartelera desde la fecha', () => {
+    expect(tramosDelEstreno('2026-12-30T12:00:00.000Z', 'sin')).toEqual([
+      { estado: 'proximo', nombre: 'Próximamente', cuando: 'Hasta el 29/12' },
+      { estado: 'cartelera', nombre: 'En cartelera', cuando: 'Desde el 30/12' },
+    ])
   })
 })

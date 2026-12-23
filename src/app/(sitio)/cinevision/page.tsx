@@ -135,14 +135,14 @@ export default async function Cinevision() {
                         aria-hidden="true"
                         className="absolute top-[26px] -right-[34px] w-[150px] rotate-45 bg-acento py-1 text-center text-[10px] font-extrabold tracking-[0.06em] text-blanco uppercase shadow-[0_2px_6px_rgba(0,0,0,0.35)] lg:top-10 lg:-right-12 lg:w-[220px] lg:py-1.5 lg:text-sm lg:tracking-[0.08em]"
                       >
-                        Estreno {fechaCorta(p.fechaEstreno)}
+                        {p.etiquetaElegida ?? 'Desde'} {fechaCorta(p.fechaEstreno)}
                       </span>
                     </div>
                     <span className="text-center font-titulos text-base font-bold group-hover:text-acento md:sr-only">
                       {p.titulo}
                     </span>
                     <span className="sr-only">
-                      Estreno: {fechaNumerica(p.fechaEstreno)}
+                      {p.etiquetaElegida ?? 'En cartelera desde'}: {fechaNumerica(p.fechaEstreno)}
                     </span>
                   </Link>
                 </li>

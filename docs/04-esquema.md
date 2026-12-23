@@ -215,8 +215,8 @@ Acceso: área Radio. Cada persona se carga una vez, en su área principal. Los p
 | `trailer` | URL | YouTube; se guarda el ID |
 | `creditos` | grupo | `direccion`, `reparto`, `guion`, `pais`, `idiomaOriginal`, `distribuidora` |
 | ~~`esEstreno`~~ | — | se quitó el 22/12/2026: la etiqueta "Estreno" va sola la primera semana desde `fechaEstreno` (`src/sitio/cinevision/estreno.ts`) |
-| `fechaEstreno` | fecha | "En cartelera desde": el día que empieza en Cinevisión. Viene con la fecha de hoy y se cambia si ya estaba en el cine. Si es futura, va a "Próximos estrenos" |
-| `etiquetaEstreno` | select | `estreno`, `reestreno` (ya terminó su paso por los cines y vuelve tiempo después) o `sin`. Sale solo los primeros 7 días |
+| `fechaEstreno` | fecha | "En cartelera desde", obligatoria: el día que empieza en Cinevisión. Viene con la fecha de hoy y se cambia si ya estaba en el cine. Si es futura, la película está "Próximamente" y va a "Próximos estrenos" |
+| `etiquetaEstreno` | select | `sin` (por defecto), `estreno` o `reestreno` (ya terminó su paso por los cines y vuelve tiempo después). Sale solo los primeros 7 días desde `fechaEstreno` |
 | `ultimaFuncion` | fecha | la última función publicada, para los filtros de la lista (`src/sitio/cinevision/ultimaFuncion.ts`) |
 
 Acceso: área Cinevisión.

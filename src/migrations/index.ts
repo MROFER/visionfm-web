@@ -48,6 +48,7 @@ import * as migration_20261222_030000_sin_candidata from './20261222_030000_sin_
 import * as migration_20261222_040000_estreno_automatico from './20261222_040000_estreno_automatico';
 import * as migration_20261223_010000_etiqueta_estreno from './20261223_010000_etiqueta_estreno';
 import * as migration_20261223_020000_ultima_funcion from './20261223_020000_ultima_funcion';
+import * as migration_20261223_030000_sin_etiqueta_por_defecto from './20261223_030000_sin_etiqueta_por_defecto';
 
 export const migrations = [
   {
@@ -299,5 +300,10 @@ export const migrations = [
     up: migration_20261223_020000_ultima_funcion.up,
     down: migration_20261223_020000_ultima_funcion.down,
     name: '20261223_020000_ultima_funcion',
+  },
+  {
+    up: migration_20261223_030000_sin_etiqueta_por_defecto.up,
+    down: migration_20261223_030000_sin_etiqueta_por_defecto.down,
+    name: '20261223_030000_sin_etiqueta_por_defecto',
   },
 ];

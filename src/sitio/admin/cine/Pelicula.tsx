@@ -5,14 +5,12 @@ import type { SelectFieldClientComponent } from 'payload'
 import Link from 'next/link'
 import { type CSSProperties, useEffect, useState } from 'react'
 
-import { estadoEstreno, ultimoDiaDeEstreno } from '@/sitio/cinevision/estreno'
+import { estadoEstreno, palabraDeEtiqueta, tramosDelEstreno } from '@/sitio/cinevision/estreno'
 import { EstadoDeLaNota } from '../nota/EstadoDeLaNota'
 import { dominioDelSitio } from '../nota/usarSeccion'
 
 const texto = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 const ZONA = 'America/Montevideo'
-const fechaCorta = (iso: string) =>
-  new Date(iso).toLocaleDateString('es-UY', { timeZone: ZONA, day: '2-digit', month: '2-digit' })
 
 /** El ID con su letra (P-12, F-345): la boletería usa ese número (22/12/2026). */
 export function EtiquetaId({ letra, id }: { letra: 'P' | 'F'; id?: number | string | null }) {
@@ -85,40 +83,38 @@ export const Botones: SelectFieldClientComponent = ({ field, path }) => {
   )
 }
 
-/** Debajo de la fecha: qué muestra el sitio hoy y hasta cuándo, con la etiqueta elegida. */
+/**
+ * Debajo de la fecha y la etiqueta (22/12/2026): la línea de tiempo de lo que muestra el sitio, con el
+ * tramo de hoy marcado. Todo sale de esos dos datos.
+ */
 export function EstadoDelEstreno() {
   const fecha = useFormFields(([c]) => c.fechaEstreno?.value as string | null | undefined)
-  const etiqueta = useFormFields(
-    ([c]) => (c.etiquetaEstreno?.value as string | undefined) ?? 'estreno',
-  )
-  const estado = estadoEstreno(fecha)
-  const palabra = etiqueta === 'reestreno' ? 'Reestreno' : etiqueta === 'sin' ? null : 'Estreno'
-  let tono = 'gris'
-  let nombre = 'En cartelera'
-  let detalle = 'Sin fecha, sale en la cartelera sin etiqueta.'
-  if (fecha) {
-    const desde = fechaCorta(fecha)
-    const hasta = fechaCorta(`${ultimoDiaDeEstreno(fecha)}T12:00:00Z`)
-    if (estado === 'proximo') {
-      tono = 'azul'
-      nombre = palabra ? `Próximo ${palabra.toLowerCase()}` : 'Próximamente'
-      detalle = palabra
-        ? `Hasta el ${desde} sale en «Próximos estrenos». Del ${desde} al ${hasta} lleva la etiqueta «${palabra}», y después queda «En cartelera».`
-        : `Hasta el ${desde} sale en «Próximos estrenos». Desde el ${desde} queda «En cartelera», sin etiqueta.`
-    } else if (estado === 'estreno' && palabra) {
-      tono = 'verde'
-      nombre = palabra
-      detalle = `Lleva la etiqueta «${palabra}» hasta el ${hasta}. Después queda «En cartelera».`
-    } else {
-      detalle = palabra
-        ? `Ya pasó su semana de ${palabra.toLowerCase()}.`
-        : 'Sale en la cartelera sin etiqueta.'
-    }
+  const etiqueta = useFormFields(([c]) => c.etiquetaEstreno?.value as string | null | undefined)
+  if (!fecha) {
+    return (
+      <div className="field-type mp-estreno">
+        <p className="field-description">Poné la fecha para ver qué va a mostrar el sitio.</p>
+      </div>
+    )
   }
+  const hoy = estadoEstreno(fecha)
+  // Sin etiqueta, la primera semana ya es En cartelera
+  const actual = hoy === 'estreno' && !palabraDeEtiqueta(etiqueta) ? 'cartelera' : hoy
   return (
     <div className="field-type mp-estreno">
-      <span className={`mp-etiqueta mp-etiqueta--${tono}`}>{nombre}</span>
-      <p className="field-description">{detalle}</p>
+      <ol className="mp-tramos" aria-label="Qué muestra el sitio">
+        {tramosDelEstreno(fecha, etiqueta).map((t) => (
+          <li
+            key={t.estado}
+            className={`mp-tramo${t.estado === actual ? ' mp-tramo--hoy' : ''}`}
+            aria-current={t.estado === actual ? 'step' : undefined}
+          >
+            <span className="mp-tramo__cuando">{t.cuando}</span>
+            <span className="mp-tramo__nombre">{t.nombre}</span>
+            {t.estado === actual && <span className="mp-tramo__hoy">Hoy</span>}
+          </li>
+        ))}
+      </ol>
     </div>
   )
 }
