@@ -1286,3 +1286,92 @@ select.pf-entrada {
     color: var(--pf-peligro);
   }
 }
+
+/* En blanco (boceto del 23/12/2026): sin película, el afiche gris y los pasos 2 y 3 apagados */
+.pf-afichito--vacio {
+  background: var(--theme-elevation-100);
+  box-shadow: inset 0 0 0 1px var(--mp-borde-caja);
+}
+.pf-sin-elegir b {
+  color: var(--mp-meta);
+  font-weight: 500;
+}
+.pf-apagada {
+  opacity: 0.5;
+  .pf-paso-n {
+    background: var(--theme-elevation-200);
+    color: var(--theme-elevation-600);
+  }
+}
+
+/* Las funciones en borrador de la película, arriba de las filas, para corregirlas o borrarlas */
+.pf-borradores {
+  margin: 0 0 16px;
+  padding: 14px 16px;
+  border-radius: 18px;
+  background: var(--pf-aviso-suave);
+  color: var(--pf-aviso);
+  h3 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 4px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  p {
+    margin: 0 0 10px;
+    font-size: 13px;
+  }
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 8px 10px;
+    border-radius: 12px;
+    background: var(--mp-sup);
+    color: var(--theme-elevation-900);
+    font-size: 14px;
+  }
+}
+.pf-borrador-motivo {
+  color: var(--pf-peligro);
+  font-size: 13px;
+}
+.pf-borrador-acciones {
+  display: flex;
+  gap: 8px;
+  margin-left: auto;
+}
+.pf-btn-chico {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 10px;
+  background: var(--mp-sup);
+  color: var(--theme-elevation-900);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  &:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+.pf-btn-rojo {
+  border-color: color-mix(in srgb, var(--pf-peligro) 40%, transparent);
+  color: var(--pf-peligro);
+}

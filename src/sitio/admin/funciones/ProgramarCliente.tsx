@@ -237,7 +237,7 @@ export function ProgramarCliente({
   }
 }) {
   const router = useRouter()
-  const [peliId, setPeliId] = useState<number | undefined>(inicial.pelicula ?? peliculas[0]?.id)
+  const [peliId, setPeliId] = useState<number | undefined>(inicial.pelicula)
   const peli = peliculas.find((p) => p.id === peliId)
   const [busca, setBusca] = useState('')
   // La lista de películas se abre al tocar la elegida; arranca abierta si no se llegó con una
@@ -277,11 +277,13 @@ export function ProgramarCliente({
         formato: formato(d.formato),
       }))
     }
-    return [
-      { id: 0, fecha: sumarDias(hoy, 1), hora: '19:00', idioma: idioma(), formato: formato() },
-    ]
+    // Arranca en blanco (23/12/2026): sin fecha ni hora, para no marcar nada que no se cargó
+    return [{ id: 0, fecha: '', hora: '', idioma: idioma(), formato: formato() }]
   })
   const [creando, setCreando] = useState(false)
+  // Funciones en borrador de la película: se confirma antes de borrar (sin ventanas del navegador)
+  const [aBorrar, setABorrar] = useState<number | null>(null)
+  const [borrando, setBorrando] = useState(false)
   const enfocar = useRef<string | null>(null)
 
   useEffect(() => {
@@ -342,7 +344,7 @@ export function ProgramarCliente({
     if (!p) return
     setPeliId(id)
     setFilas((fs) =>
-      fs.map((f) => ({
+      (fs.length ? fs : [nuevaFila({ fecha: '', hora: '', idioma: '', formato: '' })]).map((f) => ({
         ...f,
         idioma: p.idiomas.includes(f.idioma) ? f.idioma : (p.idiomas[0] ?? ''),
         formato: p.formatos.includes(f.formato) ? f.formato : (p.formatos[0] ?? ''),
@@ -357,8 +359,8 @@ export function ProgramarCliente({
     const nueva = ult
       ? nuevaFila({ ...ult, fecha: ult.fecha ? sumarDias(ult.fecha, 1) : '' })
       : nuevaFila({
-          fecha: sumarDias(hoy, 1),
-          hora: '19:00',
+          fecha: '',
+          hora: '',
           idioma: peli.idiomas[0] ?? '',
           formato: peli.formatos[0] ?? '',
         })
@@ -403,6 +405,21 @@ export function ProgramarCliente({
         : 'Esta función ya está creada: no se va a repetir.'
     const mas = choques.length > 1 ? ` y ${choques.length - 1} más` : ''
     return `Se superpone con ${otraTxt(a, c)}${mas}.`
+  }
+
+  const borrar = async (id: number) => {
+    setBorrando(true)
+    try {
+      const r = await fetch(`${api}/${id}`, { method: 'DELETE', credentials: 'include' })
+      if (!r.ok) throw new Error()
+      toast.success('Se borró la función en borrador.')
+      setABorrar(null)
+      router.refresh()
+    } catch {
+      toast.error('No se pudo borrar la función.')
+    } finally {
+      setBorrando(false)
+    }
   }
 
   const crear = async () => {
@@ -511,7 +528,184 @@ export function ProgramarCliente({
         : `Se copian ${plural(nCopia, 'función', 'funciones')} a ${plural(cuantas, 'semana', 'semanas')}. Las que ya existen se saltean.`
   const semanaTxt = (s: string) => etiquetaSemana(s).replace(/^Semana/, 'semana')
 
-  if (!peliculas.length || !peli || !an) {
+  // El paso 1 y Copiar una semana se ven también antes de elegir la película
+  const paso1 = (
+    <section className="pf-tarjeta pf-paso-1" aria-labelledby="pf-t-peli">
+      <Paso n={1} id="pf-t-peli" titulo="Elegí la película" />
+      <div className="pf-combo-zona" ref={cajaPeli}>
+        <button
+          type="button"
+          className="pf-combo"
+          aria-expanded={abierta}
+          aria-controls="pf-combo-lista"
+          onClick={() => setAbierta((x) => !x)}
+        >
+          {peli ? (
+            <>
+              <Afichito p={peli} />
+              <span className="pf-peli-txt">
+                <b>{peli.titulo}</b>
+                <small>
+                  P-{peli.id} · {cargadaTxt(peli.cargada, hoy)} · {duracionTxt(peli.duracion)}
+                  {versionesTxt(peli) && ` · ${versionesTxt(peli)}`}
+                </small>
+              </span>
+            </>
+          ) : (
+            <>
+              <span className="pf-afichito pf-afichito--vacio" aria-hidden="true" />
+              <span className="pf-peli-txt pf-sin-elegir">
+                <b>Elegí una película</b>
+                <small>Buscala por nombre o ID</small>
+              </span>
+            </>
+          )}
+          <span className="pf-combo-cambiar">
+            {abierta ? 'Cerrar' : peli ? 'Cambiar' : 'Elegir'}
+            <Icono nombre="abajo" />
+          </span>
+        </button>
+        {abierta && (
+          <div className="pf-combo-lista" id="pf-combo-lista">
+            <div className="pf-buscar">
+              <Icono nombre="lupa" />
+              <input
+                className="pf-entrada"
+                type="search"
+                placeholder="Buscar película por nombre o ID"
+                aria-label="Buscar película por nombre o ID"
+                autoComplete="off"
+                spellCheck={false}
+                autoFocus
+                value={busca}
+                onChange={(e) => setBusca(e.target.value)}
+                onKeyDown={(e) => e.key === 'Escape' && setAbierta(false)}
+              />
+            </div>
+            <div className="pf-pelis" role="listbox" aria-labelledby="pf-t-peli">
+              {listaPelis.length ? (
+                listaPelis.map((p) => (
+                  <button
+                    key={p.id}
+                    type="button"
+                    role="option"
+                    aria-selected={p.id === peliId}
+                    className={`pf-peli${p.id === peliId ? ' pf-elegida' : ''}`}
+                    onClick={() => {
+                      elegir(p.id)
+                      setAbierta(false)
+                      setBusca('')
+                    }}
+                  >
+                    <Afichito p={p} />
+                    <span className="pf-peli-txt">
+                      <b>{p.titulo}</b>
+                      <small>
+                        P-{p.id} · {cargadaTxt(p.cargada, hoy)} · {duracionTxt(p.duracion)}
+                        {versionesTxt(p) && ` · ${versionesTxt(p)}`}
+                      </small>
+                    </span>
+                    <Icono nombre="check" />
+                  </button>
+                ))
+              ) : (
+                <p className="pf-pelis-vacio">No hay ninguna película con «{busca.trim()}».</p>
+              )}
+            </div>
+            <p className="pf-pelis-pie">Arriba, las últimas que se cargaron.</p>
+          </div>
+        )}
+      </div>
+    </section>
+  )
+  const copiarSec = (
+    <section className={plegable('copiar')} id="pf-copiar" aria-labelledby="pf-t-copiar">
+      <div className="pf-t-cab">
+        <div>
+          <h2 className="pf-t-tit" id="pf-t-copiar">
+            Otra forma: copiar una semana entera
+          </h2>
+          <p className="pf-ayuda">Cualquier semana, no solo la anterior.</p>
+        </div>
+        {botonPlegar('copiar', 'Copiar una semana')}
+      </div>
+      <div className="pf-copiar-fila">
+        <div className="pf-campo">
+          <label className="pf-etiqueta" htmlFor="pf-c-desde">
+            Copiar las funciones de la
+          </label>
+          <select
+            className="pf-entrada"
+            id="pf-c-desde"
+            value={copia.desde}
+            onChange={(e) => setCopia((c) => ({ ...c, desde: e.target.value }))}
+          >
+            {[...new Set([...semanas, copia.desde])].sort().map((s) => {
+              const k = deSemana(s)
+              return (
+                <option key={s} value={s}>
+                  {semanaTxt(s)} · {k ? plural(k, 'función', 'funciones') : 'vacía'}
+                </option>
+              )
+            })}
+          </select>
+        </div>
+        <div className="pf-campo">
+          <label className="pf-etiqueta" htmlFor="pf-c-a">
+            A la
+          </label>
+          <select
+            className="pf-entrada"
+            id="pf-c-a"
+            value={copia.a}
+            onChange={(e) => setCopia((c) => ({ ...c, a: e.target.value }))}
+          >
+            {[...new Set([...semanas, copia.a])].sort().map((s) => (
+              <option key={s} value={s}>
+                {semanaTxt(s)}
+              </option>
+            ))}
+          </select>
+        </div>
+        <button
+          className="pf-btn pf-btn-linea"
+          type="button"
+          disabled={copia.desde === copia.a || !nCopia || copiando}
+          onClick={copiar}
+        >
+          <Icono nombre="copiar" />
+          {copiando ? 'Copiando…' : 'Copiar'}
+        </button>
+      </div>
+      <div className="pf-repetir">
+        <input
+          type="checkbox"
+          id="pf-c-repetir"
+          checked={repetir}
+          onChange={(e) => setRepetir(e.target.checked)}
+        />
+        <label htmlFor="pf-c-repetir">Repetir también en las semanas siguientes:</label>
+        <Fragment>
+          <label className="pf-sr" htmlFor="pf-c-veces">
+            Cuántas semanas más
+          </label>
+          <input
+            className="pf-entrada"
+            type="number"
+            id="pf-c-veces"
+            min={1}
+            max={4}
+            value={veces}
+            disabled={!repetir}
+            onChange={(e) => setVeces(Math.max(1, Math.min(4, Number(e.target.value) || 1)))}
+          />
+        </Fragment>
+      </div>
+      <p className="pf-resumen">{resumenCopia}</p>
+    </section>
+  )
+
+  if (!peliculas.length) {
     return (
       <div className="gutter--left gutter--right pf">
         <header className="list-header">
@@ -527,6 +721,32 @@ export function ProgramarCliente({
             Nueva película
           </a>
         </section>
+      </div>
+    )
+  }
+
+  // Sin película elegida (23/12/2026): en blanco, con los pasos 2 y 3 apagados hasta elegirla
+  if (!peli || !an) {
+    return (
+      <div className="gutter--left gutter--right pf">
+        <header className="list-header">
+          <h1 className="list-header__title">Programar funciones</h1>
+        </header>
+        <p className="pf-bajada">
+          Tres pasos: elegí la película, sumá sus funciones y revisalas antes de publicar.
+        </p>
+        {paso1}
+        {[
+          [2, 'Sumá las funciones'],
+          [3, 'Revisá y publicá'],
+        ].map(([k, t]) => (
+          <section key={k} className="pf-tarjeta pf-apagada">
+            <Paso n={Number(k)} id={`pf-t-apagado-${k}`} titulo={String(t)}>
+              <p className="pf-ayuda">Primero elegí la película.</p>
+            </Paso>
+          </section>
+        ))}
+        {copiarSec}
       </div>
     )
   }
@@ -597,8 +817,17 @@ export function ProgramarCliente({
   const n = an.aCrear.length
   const nb = an.enBorrador.size
   // Filas a medio completar y funciones que ya existen o están dos veces: no se crean
-  const incompletas = filas.filter((f) => !f.fecha || !f.hora).length
+  const incompletas = filas.filter((f) => !f.fecha !== !f.hora).length
   const repetidas = an.completas.length - n
+  // Las funciones en borrador de esta película, de hoy en adelante, con lo que las tiene trabadas
+  const borradores = existentes
+    .filter((f) => f.borrador && Number(f.pelicula) === peli.id && diaDe(f.inicio) >= hoy)
+    .map((f) => ({
+      f,
+      con: existentes.find(
+        (o) => o.id !== f.id && !o.borrador && o.inicio < finDe(f) && f.inicio < finDe(o),
+      ),
+    }))
 
   return (
     <div className="gutter--left gutter--right pf">
@@ -609,81 +838,7 @@ export function ProgramarCliente({
         Tres pasos: elegí la película, sumá sus funciones y revisalas antes de publicar.
       </p>
 
-      <section className="pf-tarjeta pf-paso-1" aria-labelledby="pf-t-peli">
-        <Paso n={1} id="pf-t-peli" titulo="Elegí la película" />
-        <div className="pf-combo-zona" ref={cajaPeli}>
-          <button
-            type="button"
-            className="pf-combo"
-            aria-expanded={abierta}
-            aria-controls="pf-combo-lista"
-            onClick={() => setAbierta((x) => !x)}
-          >
-            <Afichito p={peli} />
-            <span className="pf-peli-txt">
-              <b>{peli.titulo}</b>
-              <small>
-                P-{peli.id} · {cargadaTxt(peli.cargada, hoy)} · {duracionTxt(peli.duracion)}
-                {versionesTxt(peli) && ` · ${versionesTxt(peli)}`}
-              </small>
-            </span>
-            <span className="pf-combo-cambiar">
-              {abierta ? 'Cerrar' : 'Cambiar'}
-              <Icono nombre="abajo" />
-            </span>
-          </button>
-          {abierta && (
-            <div className="pf-combo-lista" id="pf-combo-lista">
-              <div className="pf-buscar">
-                <Icono nombre="lupa" />
-                <input
-                  className="pf-entrada"
-                  type="search"
-                  placeholder="Buscar película por nombre o ID"
-                  aria-label="Buscar película por nombre o ID"
-                  autoComplete="off"
-                  spellCheck={false}
-                  autoFocus
-                  value={busca}
-                  onChange={(e) => setBusca(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Escape' && setAbierta(false)}
-                />
-              </div>
-              <div className="pf-pelis" role="listbox" aria-labelledby="pf-t-peli">
-                {listaPelis.length ? (
-                  listaPelis.map((p) => (
-                    <button
-                      key={p.id}
-                      type="button"
-                      role="option"
-                      aria-selected={p.id === peliId}
-                      className={`pf-peli${p.id === peliId ? ' pf-elegida' : ''}`}
-                      onClick={() => {
-                        elegir(p.id)
-                        setAbierta(false)
-                        setBusca('')
-                      }}
-                    >
-                      <Afichito p={p} />
-                      <span className="pf-peli-txt">
-                        <b>{p.titulo}</b>
-                        <small>
-                          P-{p.id} · {cargadaTxt(p.cargada, hoy)} · {duracionTxt(p.duracion)}
-                          {versionesTxt(p) && ` · ${versionesTxt(p)}`}
-                        </small>
-                      </span>
-                      <Icono nombre="check" />
-                    </button>
-                  ))
-                ) : (
-                  <p className="pf-pelis-vacio">No hay ninguna película con «{busca.trim()}».</p>
-                )}
-              </div>
-              <p className="pf-pelis-pie">Arriba, las últimas que se cargaron.</p>
-            </div>
-          )}
-        </div>
-      </section>
+      {paso1}
 
       <section className="pf-tarjeta" aria-labelledby="pf-t-filas">
         <Paso n={2} id="pf-t-filas" titulo={`Sumá las funciones de ${peli.titulo}`}>
@@ -693,6 +848,68 @@ export function ProgramarCliente({
             {peli.formatos.map((x) => FORMATO[x] ?? x).join(' y ')}.
           </p>
         </Paso>
+        {borradores.length > 0 && (
+          <div className="pf-borradores" role="region" aria-label="Funciones en borrador">
+            <h3>
+              <Icono nombre="alerta" />
+              {peli.titulo} tiene{' '}
+              {plural(borradores.length, 'función en borrador', 'funciones en borrador')}
+            </h3>
+            <p>
+              {borradores.length === 1
+                ? 'No sale en la cartelera. Corregila o borrala antes de sumar nuevas.'
+                : 'No salen en la cartelera. Corregilas o borralas antes de sumar nuevas.'}
+            </p>
+            <ul>
+              {borradores.map(({ f, con }) => (
+                <li key={f.id}>
+                  <b>
+                    {DIAS_CORTO[diaSemana(diaDe(f.inicio))]} {diaDe(f.inicio).slice(8, 10)}/
+                    {diaDe(f.inicio).slice(5, 7)} · {horaDe(f.inicio)}
+                  </b>
+                  <span className="pf-borrador-motivo">
+                    {con ? `Se superpone con ${con.titulo} ${rango(con)}` : 'Sin publicar'}
+                  </span>
+                  <span className="pf-borrador-acciones">
+                    {aBorrar === f.id ? (
+                      <>
+                        <button
+                          type="button"
+                          className="pf-btn-chico"
+                          disabled={borrando}
+                          onClick={() => setABorrar(null)}
+                        >
+                          No
+                        </button>
+                        <button
+                          type="button"
+                          className="pf-btn-chico pf-btn-rojo"
+                          disabled={borrando}
+                          onClick={() => void borrar(f.id)}
+                        >
+                          {borrando ? 'Borrando…' : 'Sí, borrar'}
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <a className="pf-btn-chico" href={`${admin}/collections/funciones/${f.id}`}>
+                          Abrir
+                        </a>
+                        <button
+                          type="button"
+                          className="pf-btn-chico pf-btn-rojo"
+                          onClick={() => setABorrar(f.id)}
+                        >
+                          Borrar
+                        </button>
+                      </>
+                    )}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
         <div className="pf-filas-zona">
           {filas.length > 0 && (
             <div className="pf-filas-cab" aria-hidden="true">
@@ -708,8 +925,11 @@ export function ProgramarCliente({
                 const choques = an.choques.get(f.id) ?? []
                 const falta = !f.fecha || !f.hora
                 const nueva = an.completas.find((a) => a.id === f.id)
+                // Una fila en blanco no avisa nada: recién cuando se empieza a llenar
                 const aviso = falta
-                  ? `Completá la ${f.fecha ? 'hora' : 'fecha'} para sumarla.`
+                  ? !f.fecha && !f.hora
+                    ? ''
+                    : `Completá la ${f.fecha ? 'hora' : 'fecha'} para sumarla.`
                   : nueva && choques.length
                     ? avisoCorto(nueva, choques)
                     : ''
@@ -1035,90 +1255,7 @@ export function ProgramarCliente({
         </div>
       </section>
 
-      <section className={plegable('copiar')} id="pf-copiar" aria-labelledby="pf-t-copiar">
-        <div className="pf-t-cab">
-          <div>
-            <h2 className="pf-t-tit" id="pf-t-copiar">
-              Otra forma: copiar una semana entera
-            </h2>
-            <p className="pf-ayuda">Cualquier semana, no solo la anterior.</p>
-          </div>
-          {botonPlegar('copiar', 'Copiar una semana')}
-        </div>
-        <div className="pf-copiar-fila">
-          <div className="pf-campo">
-            <label className="pf-etiqueta" htmlFor="pf-c-desde">
-              Copiar las funciones de la
-            </label>
-            <select
-              className="pf-entrada"
-              id="pf-c-desde"
-              value={copia.desde}
-              onChange={(e) => setCopia((c) => ({ ...c, desde: e.target.value }))}
-            >
-              {[...new Set([...semanas, copia.desde])].sort().map((s) => {
-                const k = deSemana(s)
-                return (
-                  <option key={s} value={s}>
-                    {semanaTxt(s)} · {k ? plural(k, 'función', 'funciones') : 'vacía'}
-                  </option>
-                )
-              })}
-            </select>
-          </div>
-          <div className="pf-campo">
-            <label className="pf-etiqueta" htmlFor="pf-c-a">
-              A la
-            </label>
-            <select
-              className="pf-entrada"
-              id="pf-c-a"
-              value={copia.a}
-              onChange={(e) => setCopia((c) => ({ ...c, a: e.target.value }))}
-            >
-              {[...new Set([...semanas, copia.a])].sort().map((s) => (
-                <option key={s} value={s}>
-                  {semanaTxt(s)}
-                </option>
-              ))}
-            </select>
-          </div>
-          <button
-            className="pf-btn pf-btn-linea"
-            type="button"
-            disabled={copia.desde === copia.a || !nCopia || copiando}
-            onClick={copiar}
-          >
-            <Icono nombre="copiar" />
-            {copiando ? 'Copiando…' : 'Copiar'}
-          </button>
-        </div>
-        <div className="pf-repetir">
-          <input
-            type="checkbox"
-            id="pf-c-repetir"
-            checked={repetir}
-            onChange={(e) => setRepetir(e.target.checked)}
-          />
-          <label htmlFor="pf-c-repetir">Repetir también en las semanas siguientes:</label>
-          <Fragment>
-            <label className="pf-sr" htmlFor="pf-c-veces">
-              Cuántas semanas más
-            </label>
-            <input
-              className="pf-entrada"
-              type="number"
-              id="pf-c-veces"
-              min={1}
-              max={4}
-              value={veces}
-              disabled={!repetir}
-              onChange={(e) => setVeces(Math.max(1, Math.min(4, Number(e.target.value) || 1)))}
-            />
-          </Fragment>
-        </div>
-        <p className="pf-resumen">{resumenCopia}</p>
-      </section>
+      {copiarSec}
     </div>
   )
 }
