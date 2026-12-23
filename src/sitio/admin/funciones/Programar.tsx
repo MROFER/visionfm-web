@@ -10,8 +10,8 @@ const SEMANAS_ATRAS = 8
 const SEMANAS_ADELANTE = 26
 
 /**
- * Programar funciones (boceto del panel nuevo): se elige la película, se suma una fila por función y
- * abajo se ven junto a las que ya están, con las que se superponen en rojo. Al final, Copiar una semana.
+ * Programar funciones en tres pasos (boceto del 22/12/2026): se elige la película, se suma una fila por
+ * función y se revisan junto a las que ya están antes de publicar. Al final, aparte, Copiar una semana.
  */
 export async function Programar({ initPageResult, searchParams }: AdminViewServerProps) {
   const { req, permissions } = initPageResult
@@ -32,9 +32,18 @@ export async function Programar({ initPageResult, searchParams }: AdminViewServe
 
   const { docs } = await payload.find({
     collection: 'peliculas',
-    select: { titulo: true, duracion: true, idiomas: true, formatos: true, createdAt: true },
+    select: {
+      titulo: true,
+      duracion: true,
+      idiomas: true,
+      formatos: true,
+      createdAt: true,
+      afiche: true,
+    },
+    // El afiche chico, para elegir la película viéndola (22/12/2026)
+    populate: { medios: { url: true, sizes: true } },
     sort: '-createdAt',
-    depth: 0,
+    depth: 1,
     draft: true,
     limit: 300,
     pagination: false,
@@ -48,6 +57,10 @@ export async function Programar({ initPageResult, searchParams }: AdminViewServe
     idiomas: (p.idiomas ?? []) as string[],
     formatos: (p.formatos ?? []) as string[],
     cargada: diaEnMontevideo(p.createdAt),
+    afiche:
+      p.afiche && typeof p.afiche === 'object'
+        ? (p.afiche.sizes?.w320?.url ?? p.afiche.url ?? null)
+        : null,
   }))
 
   const hoy = diaEnMontevideo(new Date())

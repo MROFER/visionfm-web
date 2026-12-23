@@ -1,13 +1,15 @@
-// Programar funciones (boceto del panel nuevo): película a la izquierda, filas de funciones a la derecha,
-// la vista previa del día con las que ya están y, al final, Copiar una semana.
+// Programar funciones en tres pasos numerados, uno abajo del otro (boceto del 22/12/2026): la película,
+// las filas de funciones y la vista previa con lo que va a pasar. Al final, aparte, Copiar una semana.
 
 :root {
   --pf-peligro: #b3261e;
   --pf-peligro-suave: #fbe5e2;
   --pf-sobre-peligro: #ffffff;
   --pf-aviso: #6a4f00;
+  --pf-aviso-suave: #fbf1d0;
   --pf-ok: #1d7347;
   --pf-ok-suave: #dcf0e3;
+  --pf-sobre-ok: #ffffff;
   --pf-linea-suave: var(--mp-borde-caja);
   --pf-sombra: var(--mp-borde-fino);
   --pf-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b6b67' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
@@ -17,8 +19,10 @@ html[data-theme='dark'] {
   --pf-peligro-suave: #3d1c19;
   --pf-sobre-peligro: #141414;
   --pf-aviso: #f2dc92;
+  --pf-aviso-suave: #3a3013;
   --pf-ok: #7fd4a6;
   --pf-ok-suave: #173a29;
+  --pf-sobre-ok: #141414;
   --pf-sombra: 0 26px 60px -42px rgba(0, 0, 0, 0.9), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
@@ -190,18 +194,83 @@ select.pf-entrada {
   }
 }
 
-.pf-prog {
-  display: grid;
-  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  gap: 22px;
-  align-items: start;
+.pf-paso {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.pf-paso-n {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--mp-negro);
+  color: var(--mp-sobre-negro);
+  font-weight: 600;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+}
+.pf-paso-txt {
+  min-width: 0;
+  padding-top: 3px;
+}
 
-  .pf-tarjeta {
-    margin-bottom: 0;
+/* Paso 1: la película elegida con su afiche; al tocarla se abre la lista con buscador */
+.pf-combo {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: 100%;
+  padding: 10px 20px 10px 10px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 22px;
+  background: var(--mp-sup);
+  color: var(--mp-tinta);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s;
+
+  &:hover {
+    border-color: var(--mp-linea);
   }
-  & + .pf-tarjeta {
-    margin-top: 22px;
+  &:focus-visible {
+    outline: 2px solid var(--mp-tinta);
+    outline-offset: 2px;
   }
+  .pf-peli-txt b {
+    font-size: 17px;
+  }
+  .pf-peli-txt small {
+    font-size: 14px;
+  }
+}
+.pf-combo-cambiar {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 600;
+
+  .mp-i {
+    width: 18px;
+    height: 18px;
+    transition: transform 0.2s;
+  }
+}
+.pf-combo[aria-expanded='true'] .pf-combo-cambiar .mp-i {
+  transform: rotate(180deg);
+}
+.pf-combo-lista {
+  margin-top: 10px;
+  padding: 12px;
+  border: 1px solid var(--mp-borde-caja);
+  border-radius: 22px;
+  background: var(--mp-sup);
 }
 
 /* Película: las últimas cargadas arriba, con lupa para buscar */
@@ -237,8 +306,14 @@ select.pf-entrada {
   display: flex;
   align-items: center;
   gap: 14px;
+  width: 100%;
   padding: 8px 16px 8px 8px;
-  border-radius: 20px;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
   cursor: pointer;
   transition:
     background-color 0.15s,
@@ -248,9 +323,9 @@ select.pf-entrada {
     background: var(--mp-sup-2);
   }
   &.pf-elegida {
-    background: var(--mp-negro);
-    color: var(--mp-sobre-negro);
+    background: var(--mp-sup-2);
   }
+  &:focus-visible,
   &:has(:focus-visible) {
     outline: 2px solid var(--mp-tinta);
     outline-offset: 2px;
@@ -265,9 +340,9 @@ select.pf-entrada {
   }
 }
 .pf-afichito {
-  width: 40px;
-  height: 54px;
-  border-radius: 10px;
+  width: 46px;
+  height: 69px;
+  border-radius: 8px;
   flex: none;
   display: grid;
   place-items: center;
@@ -280,6 +355,11 @@ select.pf-entrada {
     var(--c) 48%,
     color-mix(in srgb, var(--c) 62%, #000)
   );
+}
+.pf-afichito--foto {
+  display: block;
+  object-fit: cover;
+  background: var(--mp-caja-2);
 }
 .pf-peli-txt {
   flex: 1;
@@ -299,10 +379,6 @@ select.pf-entrada {
     line-height: 1.35;
     color: var(--mp-meta);
   }
-}
-.pf-elegida .pf-peli-txt small {
-  color: inherit;
-  opacity: 0.72;
 }
 .pf-pelis-vacio {
   margin: 0;
@@ -356,6 +432,10 @@ select.pf-entrada {
   &.pf-choca {
     background: var(--pf-peligro-suave);
   }
+  // Ya creada o dos veces: no se crea, en amarillo como su aviso de abajo
+  &.pf-repetida {
+    background: var(--pf-aviso-suave);
+  }
   .pf-entrada {
     height: 48px;
     padding: 0 12px 0 16px;
@@ -378,6 +458,10 @@ select.pf-entrada {
 .pf-choca .pf-dia {
   border-color: var(--pf-peligro);
   color: var(--pf-peligro);
+}
+.pf-repetida .pf-dia {
+  border-color: var(--pf-aviso);
+  color: var(--pf-aviso);
 }
 .pf-mini {
   width: 44px;
@@ -420,7 +504,8 @@ select.pf-entrada {
     height: 17px;
     margin-top: 1px;
   }
-  &.pf-falta {
+  &.pf-falta,
+  .pf-repetida > & {
     color: var(--pf-aviso);
   }
 }
@@ -566,31 +651,24 @@ select.pf-entrada {
     box-shadow: inset 0 0 0 1px var(--mp-linea);
   }
   .pf-l-nueva {
-    background: var(--mp-negro);
+    background: var(--pf-ok);
+    box-shadow: none;
+  }
+  .pf-l-propia {
+    background: var(--mp-sup);
+    box-shadow: inset 0 0 0 2px var(--mp-negro);
+  }
+  .pf-l-otra {
+    background: color-mix(in srgb, var(--mp-tinta) 16%, var(--mp-sup));
     box-shadow: none;
   }
   .pf-l-choca {
     background: var(--pf-peligro);
     box-shadow: none;
   }
-}
-.pf-total {
-  display: flex;
-  align-items: baseline;
-  flex-wrap: wrap;
-  gap: 4px 12px;
-  margin: 0 0 16px;
-
-  > b {
-    font-weight: 300;
-    font-size: 54px;
-    line-height: 1;
-    letter-spacing: -0.03em;
-    font-variant-numeric: tabular-nums;
-  }
-  > span {
-    color: var(--mp-meta);
-    font-size: 16px;
+  .pf-l-chocada {
+    background: var(--pf-peligro-suave);
+    box-shadow: inset 0 0 0 2px var(--pf-peligro);
   }
 }
 .pf-dias {
@@ -698,10 +776,28 @@ select.pf-entrada {
     outline: 1.5px dashed var(--pf-peligro);
     outline-offset: -1.5px;
   }
+  // Verde lo nuevo de esta película, como el mensaje de "listas para publicar"; borde negro lo que ya
+  // tiene creado y gris lo de otras películas (22/12/2026)
   &.pf-nueva {
-    background: var(--mp-negro);
-    color: var(--mp-sobre-negro);
+    background: var(--pf-ok);
+    color: var(--pf-sobre-ok);
     box-shadow: none;
+  }
+  &.pf-propia {
+    background: var(--mp-sup);
+    color: var(--mp-tinta);
+    box-shadow: inset 0 0 0 2px var(--mp-negro);
+  }
+  &.pf-otra {
+    background: color-mix(in srgb, var(--mp-tinta) 16%, var(--mp-sup));
+    color: var(--mp-meta);
+    box-shadow: none;
+  }
+  // Ya creada o dos veces: no se crea
+  &.pf-repetida {
+    background: var(--pf-aviso-suave);
+    color: var(--pf-aviso);
+    box-shadow: inset 0 0 0 1.5px var(--pf-aviso);
   }
   &.pf-choca {
     background: var(--pf-peligro-suave);
@@ -743,7 +839,8 @@ select.pf-entrada {
     white-space: nowrap;
   }
   &.pf-nueva small,
-  &.pf-choca small {
+  &.pf-choca small,
+  &.pf-otra small {
     color: inherit;
     opacity: 0.8;
   }
@@ -790,6 +887,10 @@ select.pf-entrada {
     font-weight: 700;
   }
 }
+.pf-alerta-aviso {
+  background: var(--pf-aviso-suave);
+  color: var(--pf-aviso);
+}
 .pf-previa-vacia {
   margin: 0;
   padding: 28px 16px;
@@ -798,11 +899,48 @@ select.pf-entrada {
   text-align: center;
   color: var(--mp-meta);
 }
+.pf-estado {
+  display: grid;
+  gap: 8px;
+  margin-top: 18px;
+}
+.pf-msj {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 0;
+  padding: 12px 16px;
+  border-radius: 16px;
+  background: var(--mp-caja-2);
+  color: var(--mp-meta);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+
+  .mp-i {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    margin-top: 1px;
+  }
+}
+.pf-msj-ok {
+  background: var(--pf-ok-suave);
+  color: var(--pf-ok);
+}
+.pf-msj-mal {
+  background: var(--pf-peligro-suave);
+  color: var(--pf-peligro);
+}
+.pf-msj-aviso {
+  background: var(--pf-aviso-suave);
+  color: var(--pf-aviso);
+}
 .pf-previa-pie {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   gap: 14px;
   margin-top: 18px;
 
@@ -879,9 +1017,6 @@ select.pf-entrada {
 }
 
 @media (max-width: 1100px) {
-  .pf-prog {
-    grid-template-columns: minmax(0, 1fr);
-  }
   .pf-pelis {
     max-height: 300px;
   }
