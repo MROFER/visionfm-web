@@ -1946,7 +1946,9 @@ html[data-theme='dark'] {
     }
   }
   #_status,
-  #id {
+  #id,
+  #createdAt,
+  #updatedAt {
     display: none;
   }
 }
