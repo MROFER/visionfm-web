@@ -630,6 +630,9 @@ export interface Pelicula {
     idiomaOriginal?: string | null;
     distribuidora?: string | null;
   };
+  /**
+   * El día que empieza en Cinevisión, aunque la película sea vieja.
+   */
   fechaEstreno?: string | null;
   etiquetaEstreno?: ('estreno' | 'reestreno' | 'sin') | null;
   slug: string;

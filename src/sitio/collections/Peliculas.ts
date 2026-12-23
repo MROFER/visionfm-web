@@ -259,9 +259,12 @@ export const Peliculas: CollectionConfig = {
       fields: [
         {
           name: 'fechaEstreno',
-          label: 'Empieza en Cinevisión el',
+          label: 'Fecha de estreno',
           type: 'date',
-          admin: { date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' } },
+          admin: {
+            date: { pickerAppearance: 'dayOnly', displayFormat: 'dd/MM/yyyy' },
+            description: 'El día que empieza en Cinevisión, aunque la película sea vieja.',
+          },
         },
         {
           name: 'etiquetaEstreno',
