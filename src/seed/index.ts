@@ -335,6 +335,8 @@ export async function sembrar(payload: Payload, hoy = new Date()) {
               )
             ).id,
             fechaEstreno: mediodiaUTC(sumarDias(dia, p.estreno)),
+            // Las de ejemplo son estrenos; una película nueva viene en Sin etiqueta (22/12/2026)
+            etiquetaEstreno: 'estreno',
             _status: 'published',
           },
         }),
